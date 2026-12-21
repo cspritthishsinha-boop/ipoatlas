@@ -43,6 +43,7 @@ const subscribeBox=async()=>{
 const accountBox=()=>open(`<h3 id="mt">Your account</h3><p>${esc(user.email)}</p><p>${sub?.is_owner?'<b>Owner</b>: full access.':`Premium active until <b>${fmtD(sub.paid_until)}</b>.`}</p><button class="btn ghost" type="button" id="so">Sign out</button>`);
 document.addEventListener('click',async e=>{
  const t=e.target;
+ if(t.closest('[data-open="signin"]')&&user&&premium()){e.preventDefault();$('premium').scrollIntoView({behavior:'smooth'});return}
  if(t.id==='signin'||t.closest('[data-open="signin"]')){e.preventDefault();if(!user)return signInBox();return premium()?accountBox():subscribeBox()}
  if(t.id==='so'){await sb.auth.signOut();close()}
  const a=t.closest('[data-pay]');if(a){a.disabled=true;const {error}=await sb.rpc('decide_payment',{p_id:+a.dataset.pay,p_approve:a.dataset.ok==='1',p_days:30});if(error)alertRow(a,error.message);await loadAdmin()}
@@ -61,13 +62,20 @@ const renderPremium=async()=>{
 const loadAdmin=async()=>{
  const {data}=await sb.from('payments').select('id,email,utr,amount,status,created_at').order('created_at',{ascending:false}).limit(100);
  $('paybody').innerHTML=(data||[]).map(p=>`<tr><td>${fmtD(p.created_at)}</td><td>${esc(p.email)}</td><td>${esc(p.utr)}</td><td>₹${p.amount}</td><td>${esc(p.status)}</td><td>${p.status==='pending'?`<button class="btn sm" data-pay="${p.id}" data-ok="1">Approve 30 days</button> <button class="btn sm red" data-pay="${p.id}" data-ok="0">Reject</button>`:''}</td></tr>`).join('')||'<tr><td colspan="6">No payments yet.</td></tr>'};
+let lastUid='__';let busy=false;
+const setCTAs=()=>{document.querySelectorAll('[data-open="signin"]').forEach(b=>{b.textContent=!user?'Sign in to subscribe':premium()?'View premium data':'Subscribe'});
+ let bn=$('pbanner');if(!bn){document.querySelector('header .wrap').insertAdjacentHTML('beforeend','<div id="pbanner" class="plain" style="margin-top:14px;background:#11332e;color:#e8f4f0;border:1px solid var(--mint)" hidden></div>');bn=$('pbanner')}
+ if(user&&premium()){bn.innerHTML=`${sub.is_owner?'<b>Owner account</b>: full premium access':'<b>Premium active</b> until '+fmtD(sub.paid_until)}. <a href="#premium" style="color:#f3c56b">Go to premium data</a>${sub.is_owner?' · <a href="#admin" style="color:#f3c56b">Payments panel</a>':''}`;bn.hidden=false}else bn.hidden=true};
 const refresh=async session=>{
+ const uid=session?.user?.id||null;if(busy&&uid===lastUid)return;busy=true;lastUid=uid;try{await refresh2(session)}finally{busy=false}};
+const refresh2=async session=>{
  user=session?.user||null;sub=null;const b=$('signin');
- if(!user){b.textContent='Sign in';$('plive').hidden=true;$('pwrap').hidden=false;$('admin').hidden=true;return}
+ if(!user){b.textContent='Sign in';$('plive').hidden=true;$('pwrap').hidden=false;$('admin').hidden=true;setCTAs();return}
  const {data}=await sb.from('subscribers').select('paid_until,is_owner').eq('user_id',user.id).maybeSingle();sub=data;
  b.textContent=premium()?'My account':'Subscribe';
  if(premium())await renderPremium();else{$('plive').hidden=true;$('pwrap').hidden=false}
  if(sub?.is_owner){$('admin').hidden=false;await loadAdmin()}else $('admin').hidden=true;
+ setCTAs();
  if(/[#&]access_token=|[?&]code=/.test(location.href))history.replaceState(null,'',location.pathname);
 };
 sb.auth.onAuthStateChange((_e,s)=>{setTimeout(()=>refresh(s),0)});
