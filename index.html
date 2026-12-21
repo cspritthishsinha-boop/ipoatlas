@@ -87,7 +87,7 @@ nav a:hover{background:var(--mintS)}
  <div class="kpis" id="kpis"></div>
 </div></header>
 <nav class="nav"><div class="wrap">
- <a href="#picks">Highest scores</a><a href="#screen">Screener</a><a href="#ratios">Valuation</a><a href="#news">News &amp; analysts</a><a href="#sectors">Sectors</a><a href="#mkt">Market tests</a><a href="#listed">Listed tracker</a><a href="#log">Updates</a><a href="#about">About</a>
+ <a href="#picks">Highest scores</a><a href="#outlook">Listing outlook</a><a href="#screen">Screener</a><a href="#ratios">Valuation</a><a href="#news">News &amp; analysts</a><a href="#sectors">Sectors</a><a href="#mkt">Market tests</a><a href="#listed">Listed tracker</a><a href="#log">Updates</a><a href="#about">About</a>
 </div></nav>
 
 <style>
@@ -129,6 +129,27 @@ details.box summary{cursor:pointer;font-weight:600;min-height:32px;display:flex;
 .sbar{height:6px;border-radius:3px;background:var(--trk);margin-top:6px;overflow:hidden}.sbar i{display:block;height:100%;border-radius:3px}
 .rk{font-family:"Source Serif 4",serif;font-size:22px;font-weight:700;color:var(--acc)}
 </style>
+<style>
+.olk{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px}
+.olk .card{padding:14px 16px}
+.olk h4{margin:0 0 6px;font-size:15px}
+.olk ul{margin:6px 0 0;padding-left:18px;font-size:13px;color:var(--mute)}
+.meter{display:flex;gap:3px;margin:6px 0}.meter i{flex:1;height:6px;border-radius:3px;background:var(--trk)}
+.feed{display:grid;gap:0}
+.feed .it{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:12px;padding:10px 0;border-bottom:1px solid var(--line);font-size:14.5px}
+.feed .it:last-child{border-bottom:0}
+@media(max-width:600px){.feed .it{grid-template-columns:minmax(0,1fr);gap:2px}}
+</style>
+<section id="outlook"><div class="wrap">
+ <h2>Listing outlook and what changed</h2>
+ <p class="lede">How the latest public news, demand and market mood shape the likely listing of each issue. This is checked every hour on market days and updated when something material changes.</p>
+ <div class="g2">
+  <div><div class="olk" id="olk"></div></div>
+  <div class="card" style="padding:16px 18px"><h3 style="font-size:19px;margin-bottom:6px">What changed and why</h3><div class="feed" id="feed"></div></div>
+ </div>
+ <p class="small">Listing outlook combines grey-market premium, institutional (QIB) and overall subscription, the valuation verdict, the market regime and a news adjustment. It describes sentiment, not a forecast or advice.</p>
+</div></section>
+
 <section id="screen"><div class="wrap">
  <h2>The screener</h2>
  <p class="lede">Every open and upcoming mainboard issue, ranked. The score is the weighted share of nine tests passed. Valuation and analyst consensus can move the assessment up or down one level.</p>
@@ -321,6 +342,16 @@ const vtag=v=>v==='Cheap'||v==='Fair'?'t-g':v==='Stretched'?'t-r':'t-a';
 const scol=s=>s>=65?'#3FA586':s>=55?'#7fb38a':s>=45?'#D9962B':'#c0493f';
 const ring=(s,big)=>{const r=32,c=2*Math.PI*r;return `<svg class="ring" viewBox="0 0 78 78" aria-label="Score ${s} of 100"><circle cx="39" cy="39" r="${r}" fill="none" stroke="var(--trk)" stroke-width="8"/><circle cx="39" cy="39" r="${r}" fill="none" stroke="${scol(s)}" stroke-width="8" stroke-linecap="round" stroke-dasharray="${c*s/100} ${c}" transform="rotate(-90 39 39)"/><text x="39" y="44" text-anchor="middle" font-family="Source Serif 4,serif" font-size="20" font-weight="700" fill="currentColor">${s}</text></svg>`};
 
+const outlook=(u,x)=>{let p=0;const d=[];
+ if(u.gmp!=null){const g=u.gmp>=15?2:u.gmp>=5?1:u.gmp>=0?0:-1;p+=g;d.push(`GMP ${u.gmp}% (${g>0?'+':''}${g})`)}
+ if(u.qib!=null){const q=u.qib>=5?2:u.qib>=1?1:-1;p+=q;d.push(`QIB ${u.qib}x (${q>0?'+':''}${q})`)}
+ if(u.sub!=null){const s=u.sub>=10?1:u.sub<1?-2:0;if(s){p+=s;d.push(`Subscription ${u.sub}x (${s>0?'+':''}${s})`)}}
+ const v=x.verdict==='Cheap'?1:x.verdict==='Stretched'?-1:0;if(v){p+=v;d.push(`Valuation ${x.verdict.toLowerCase()} (${v>0?'+':''}${v})`)}
+ const m=regimeName==='Risk-on'?1:regimeName==='Defensive'?-1:0;if(m){p+=m;d.push(`${regimeName} market (${m>0?'+':''}${m})`)}
+ if(u.news_adj){p+=u.news_adj;d.push(`News: ${u.news_note||''} (${u.news_adj>0?'+':''}${u.news_adj})`)}
+ const lab=p>=4?'Positive':p>=1?'Neutral':'Weak';return{p,lab,d}};
+const drawOutlook=()=>{const R=ROWS;$('olk').innerHTML=R.map(r=>{const o=outlook(r.u,r.x);const lv=Math.max(0,Math.min(5,o.p));return `<div class="card"><h4>${esc(r.u.name)} <span class="tag ${o.lab==='Positive'?'t-g':o.lab==='Neutral'?'t-a':'t-r'}">${o.lab}</span></h4><span class="small">${esc(r.u.status)}${r.u.listing?' · lists '+dm(r.u.listing):''}</span><div class="meter">${[0,1,2,3,4].map(i=>`<i style="background:${i<lv?(o.lab==='Positive'?'var(--mint)':o.lab==='Neutral'?'var(--amb)':'var(--red)'):'var(--trk)'}"></i>`).join('')}</div><ul>${o.d.map(t=>`<li>${esc(t)}</li>`).join('')||'<li>No demand data yet</li>'}</ul></div>`}).join('');
+ const C=(D.changes||[]).slice(-10).reverse();$('feed').innerHTML=C.length?C.map(c=>`<div class="it"><span class="small">${esc((c.time||'').replace('T',' ').replace('+05:30',''))}</span><div><b>${esc(c.name||'Market')}</b>: ${esc(c.text)}${c.effect?`<br><span class="small">Effect: ${esc(c.effect)}</span>`:''}</div></div>`).join(''):'<p class="small">No changes recorded yet.</p>'};
 const drawPresets=()=>{$('presets').innerHTML=[['auto',`Follow market (${regimeName})`],...Object.keys(PRE).map(k=>[k,k]),['custom','Custom']].map(([k,l])=>`<button data-p="${k}" class="${mode===k?'on':''}">${esc(l)}</button>`).join('');
  $('wts').innerHTML=TN.map((n,i)=>`<label for="w${i}">${n}<b id="wv${i}">${W[i]}</b><input id="w${i}" type="range" min="0" max="3" step="0.25" value="${W[i]}"></label>`).join('')};
 
@@ -329,7 +360,7 @@ const drawRank=()=>{const st=$('fstat').value,sc2=$('fsec2').value,lim=$('flim')
  $('rank').innerHTML=ROWS.map((r,i)=>{const u=r.u,pr=D.prev_rank?.[u.name];const mv=pr?(pr>i+1?` <span class="pos small">▲${pr-i-1}</span>`:pr<i+1?` <span class="neg small">▼${i+1-pr}</span>`:''):'';
   return `<tr><td><span class="rk">${i+1}</span>${mv}</td><td><b>${esc(u.name)}</b><br><span class="small">${esc(u.ind)}</span></td><td>${esc(u.status)}<br><span class="small">${esc(u.open)} → ${esc(u.close)}${u.listing?' · lists '+esc(u.listing):''}<br>${esc(u.band)}${u.size?' · Rs '+u.size.toLocaleString('en-IN')+' cr':''}</span></td><td><b class="num">${r.s}</b><span class="small">/100</span><div class="sbar"><i style="width:${r.s}%;background:${scol(r.s)}"></i></div><span class="sd" style="margin-top:6px">${r.t.map(dot).join('')}</span></td><td class="num">${u.pe!=null?`${u.pe}x P/E`:'P/E n/a'}${u.pb!=null?`<br>${u.pb}x P/B`:''}<br><span class="small">${u.peer_pe!=null?`peer ${u.peer_pe}x`:esc(u.peer)}</span></td><td class="num">${u.sub!=null?u.sub+'x':'Not open'}${u.qib!=null?`<br><span class="small">QIB ${u.qib}x</span>`:''}<br><span class="small">GMP ${u.gmp!=null?u.gmp+'%':'n/a'}</span></td><td><span class="tag ${vtag(r.x.verdict)}">${r.x.verdict}</span><br><span class="small">Analysts: ${r.k.lab}${r.k.n?` (${r.k.n})`:''}</span></td><td><span class="tag ${r.g[1]}">${esc(r.g[0])}</span></td></tr>`}).join('')||'<tr><td colspan="8">No issues match these filters.</td></tr>';
  $('detail').innerHTML=ROWS.map(r=>`<details class="box"><summary>${esc(r.u.name)} <span class="small">· why it scores ${r.s}</span></summary><p>${esc(r.u.note)}</p><p class="small">${TN.map((n,j)=>`${n}: ${r.t[j]===1?'pass':r.t[j]?'partial':'fail'} (weight ${W[j]})`).join(' · ')}</p></details>`).join('');
- drawPicks()};
+ drawPicks();drawOutlook()};
 
 const drawPicks=()=>{const top=ROWS.slice(0,3);
  $('pickcards').innerHTML=top.map((r,i)=>{const u=r.u,x=r.x;return `<article class="card pick${i===0?' first':''}"><span class="rank">${i+1}</span><div class="top">${ring(r.s)}<div><h3>${esc(u.name)}</h3><div class="ind">${esc(u.ind)} · ${esc(u.sector)}</div></div></div>
