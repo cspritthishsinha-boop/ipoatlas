@@ -8,6 +8,14 @@ These rules are followed by every scheduled update of IPO Atlas (hourly monitor,
 - **Public website:** this repository (`cspritthishsinha-boop/ipoatlas`, branch `main`), served at https://ipoatlas.in. The public `data.json` here is the **free tier only**. Always regenerate it with `python3 tools/make_public.py <full data.json> data.json` and then `python3 tools/make_pages.py data.json` (rebuilds the per-IPO pages in `ipo/`, `sitemap.xml` and `robots.txt`); commit all of these. Never copy the full data into this repository, and never hand-edit `index.html`, `CNAME`, `.nojekyll` or `tools/` during an update.
 - Commit with `git -c user.name="IPO Atlas" -c user.email="ipoatlas@users.noreply.github.com" commit -m "<mode> update <date time IST>"` and push with `git -c push.negotiate=true push origin HEAD:main`. If a push is refused, report the error plainly; the artifact update still stands.
 
+## Premium data (Supabase)
+
+After the full data is published to the artifact, refresh the paid tier:
+1. `python3 tools/make_premium.py <full data.json> /tmp/premium.json` (numbers only; never commit this file).
+2. Load the Supabase tools with ToolSearch ("+Supabase") and run `mcp__Supabase__execute_sql` on project `ykxbypjgkrcfuddtkwks` with:
+   `insert into public.premium_data (id,data,updated_at) values ('current', $pd$<contents of /tmp/premium.json>$pd$::jsonb, now()) on conflict (id) do update set data=excluded.data, updated_at=now();`
+3. If the Supabase tools are not available in the run, skip this step and add "premium data not refreshed" to the log entry. Never change any other Supabase table, user, payment or setting.
+
 ## Wording rule
 
 The site is public and its owner is not SEBI-registered. All text written (take, note, gist, news effect, changes, log) is neutral analysis. Never write recommendations or first-person calls ("I rate", "buy", "apply", "subscribe", "avoid", "skip", "consider", "top pick", "should"). Describe what the data and news show. A brokerage's rating may be reported as that broker's own view in the `views` list.
