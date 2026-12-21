@@ -1,0 +1,1728 @@
+{
+"as_of": "2026-12-21",
+"updated_at": "2026-12-21T16:48+05:30",
+"market": {
+"nifty": 25563,
+"nifty_date": "2026-12-21",
+"fii_mtd": 27744,
+"fii_ytd": -110000,
+"crude": 90,
+"manual": [
+{
+"k": "Index trend",
+"read": "Nifty fell to ~25,563 on 21 Dec (PSU banks −4%; pharma, healthcare and chemicals lagged)",
+"v": 0.5
+},
+{
+"k": "Foreign flows",
+"read": "Dec net buying Rs 27,744 cr; 2026 net outflow >Rs 1.1 lakh cr",
+"v": 0.5
+},
+{
+"k": "Macro risk",
+"read": "Crude around/above $90",
+"v": 0
+},
+{
+"k": "New-issue pricing",
+"read": "Mixed: Carlsberg, Supreet, Ujin, Svatantra below peer P/E; Sagar (~233x), APPL (~78x), Krishna above",
+"v": 0.5
+},
+{
+"k": "Institutional appetite",
+"read": "Mixed: Carlsberg QIB ~6.2x, Svatantra 5.1x, APPL 10.7x vs Anjali 0.07x",
+"v": 0.5
+}
+],
+"gsec": 7.2,
+"gsec_date": "2026-12-16",
+"news": [
+{
+"date": "2026-12-21",
+"src": "Business Today / IPO Guru",
+"gist": "Carlsberg India's QIB portion went from ~0.3x to ~6.2x on the final day; overall ~10.8x by 1:22 pm. Anjali LabTech hit 10.3x on day 2 with QIBs at 0.07x.",
+"effect": "Institutions are buying the reasonably priced large issue and skipping the theme-priced one; price discipline is back in the QIB book.",
+"url": "https://www.businesstoday.in/markets/ipo-corner/story/carlsberg-india-ipo-subscribed-8-08-times-on-day-3-so-far-should-you-apply-574676-2026-12-21"
+},
+{
+"date": "2026-12-18",
+"src": "IPO Guru",
+"gist": "Svatantra Microfin's Rs 2,115 crore IPO closed 2.3x subscribed, QIBs 5.1x; listing on 23 Dec.",
+"effect": "Steady but not hot demand for lenders; supports a flat-to-modest listing.",
+"url": "https://www.ipoguru.in/ipo-subscription/svatantra-microfin-ipo"
+},
+{
+"date": "2026-12-21",
+"src": "Business Standard",
+"gist": "Sensex fell 377 points and the Nifty settled at 25,563. PSU banks dropped 4%; pharma, healthcare and chemical stocks also lagged.",
+"effect": "Slightly negative for chemical and pharma IPO listings this week.",
+"url": "https://www.business-standard.com/amp/markets/news/stock-market-live-december-21-nse-bse-sensex-today-nifty50-gift-nifty-crude-oil-prices-ipo-today-126122100053_1.html"
+},
+{
+"date": "2026-12-21",
+"src": "Free Press Journal / Bloomberg",
+"gist": "Indian IPOs raised Rs 1.97 lakh crore through 11 Dec, the third straight record year, alongside a run of disappointing debuts.",
+"effect": "Heavy supply means investors can be choosy: price matters more than the story.",
+"url": "https://www.freepressjournal.in/business/indias-197-lakh-crore-ipo-boom-in-2026-which-companies-struck-gold-which-left-investors-disappointed"
+},
+{
+"date": "2026-12-20",
+"src": "Business Today",
+"gist": "Nine issues worth about Rs 10,500 crore close this week, including Carlsberg and Sagar Defence.",
+"effect": "Money is spread thin across issues; expect selective demand.",
+"url": "https://www.businesstoday.in/markets/ipo-corner/story/ipos-this-week-9-issues-worth-rs-10500-crore-to-close-carlsberg-sagar-defence-among-key-names-574554-2026-12-20"
+},
+{
+"date": "2026-12-21",
+"src": "Zee Business",
+"gist": "Crude oil above $90–92 a barrel could cap the market's recovery; F&O data shows support near 25,500.",
+"effect": "Macro risk test stays at fail.",
+"url": "https://www.zeebiz.com/market-news/news-sensex-nifty-can-strong-fii-buying-push-markets-towards-26000-9-factors-to-watch-407386"
+},
+{
+"date": "2026-12-18",
+"src": "Univest",
+"gist": "FIIs net bought about Rs 27,744 crore in December, while 2026 outflows still exceed Rs 1.1 lakh crore.",
+"effect": "Foreign flows test stays partial.",
+"url": "https://univest.in/blogs/fii-buying-in-december-2026-rs-27744-crore-net-inflow-sensex-nifty-18-december"
+}
+]
+},
+"listed": [
+{
+"name": "Oravel Stays (OYO)",
+"sector": "Tech & internet",
+"date": "2026-12-18",
+"issue": 13.0,
+"lg": 3.8,
+"cmp": 14.68,
+"ret": 12.9
+},
+{
+"name": "Atomberg Technologies",
+"sector": "Consumer & retail",
+"date": "2026-12-18",
+"issue": 127.0,
+"lg": 30.7,
+"cmp": 178.07,
+"ret": 40.2
+},
+{
+"name": "Social Worth Tech (Fibe)",
+"sector": "Financial services",
+"date": "2026-12-17",
+"issue": 179.0,
+"lg": -0.6,
+"cmp": 191.24,
+"ret": 6.8
+},
+{
+"name": "Lalbaba Engineering",
+"sector": "Capital goods & electricals",
+"date": "2026-12-17",
+"issue": 422.0,
+"lg": 25.6,
+"cmp": 509.15,
+"ret": 20.7
+},
+{
+"name": "Veritas Finance",
+"sector": "Financial services",
+"date": "2026-12-16",
+"issue": 351.0,
+"lg": -7.4,
+"cmp": 305.15,
+"ret": -13.1
+},
+{
+"name": "InCred Holdings",
+"sector": "Financial services",
+"date": "2026-12-16",
+"issue": 130.0,
+"lg": -0.2,
+"cmp": 147.19,
+"ret": 13.2
+},
+{
+"name": "Mehta Hitech Industries",
+"sector": "Capital goods & electricals",
+"date": "2026-12-15",
+"issue": 240.0,
+"lg": 12.5,
+"cmp": 242.89,
+"ret": 1.2
+},
+{
+"name": "Milestone Gears",
+"sector": "Capital goods & electricals",
+"date": "2026-12-15",
+"issue": 222.0,
+"lg": 2.3,
+"cmp": 229.41,
+"ret": 3.3
+},
+{
+"name": "Gujarat Victory Forgings",
+"sector": "Capital goods & electricals",
+"date": "2026-12-14",
+"issue": 152.0,
+"lg": 0.0,
+"cmp": 163.84,
+"ret": 7.8
+},
+{
+"name": "TMC Transformers India",
+"sector": "Capital goods & electricals",
+"date": "2026-12-11",
+"issue": 642.0,
+"lg": 9.0,
+"cmp": 775.9,
+"ret": 20.9
+},
+{
+"name": "Travelstack Tech",
+"sector": "Tech & internet",
+"date": "2026-12-11",
+"issue": 175.0,
+"lg": -0.6,
+"cmp": 165.96,
+"ret": -5.2
+},
+{
+"name": "Integris Medtech",
+"sector": "Healthcare & pharma",
+"date": "2026-12-11",
+"issue": 473.0,
+"lg": 1.5,
+"cmp": 485.85,
+"ret": 2.7
+},
+{
+"name": "Encube Ethicals",
+"sector": "Healthcare & pharma",
+"date": "2026-12-10",
+"issue": 657.0,
+"lg": 43.8,
+"cmp": 994.35,
+"ret": 51.3
+},
+{
+"name": "Swara Baby Products",
+"sector": "Consumer & retail",
+"date": "2026-12-09",
+"issue": 111.0,
+"lg": 1.0,
+"cmp": 87.9,
+"ret": -20.8
+},
+{
+"name": "Monomark Engineering",
+"sector": "Capital goods & electricals",
+"date": "2026-12-09",
+"issue": 65.0,
+"lg": 18.5,
+"cmp": 82.88,
+"ret": 27.5
+},
+{
+"name": "Matangi Rubber",
+"sector": "Chemicals & materials",
+"date": "2026-12-08",
+"issue": 172.0,
+"lg": 0.0,
+"cmp": 146.26,
+"ret": -15.0
+},
+{
+"name": "Foodlink F&B Holdings",
+"sector": "Consumer & retail",
+"date": "2026-12-03",
+"issue": 191.0,
+"lg": 0.5,
+"cmp": 190.14,
+"ret": -0.5
+},
+{
+"name": "Mahanadi Coalfields",
+"sector": "Metals, mining & energy",
+"date": "2026-11-27",
+"issue": 136.0,
+"lg": -1.5,
+"cmp": 135.06,
+"ret": -0.7
+},
+{
+"name": "Crystal Crop Protection",
+"sector": "Chemicals & materials",
+"date": "2026-11-26",
+"issue": 272.0,
+"lg": 2.2,
+"cmp": 227.27,
+"ret": -16.4
+},
+{
+"name": "Bombay Coated & Special Steels",
+"sector": "Metals, mining & energy",
+"date": "2026-11-05",
+"issue": 82.0,
+"lg": 11.0,
+"cmp": 82.06,
+"ret": 0.1
+},
+{
+"name": "M.K.Sons Fine Jewels",
+"sector": "Jewellery",
+"date": "2026-11-04",
+"issue": 162.0,
+"lg": 5.6,
+"cmp": 162.98,
+"ret": 0.6
+},
+{
+"name": "SFC Environmental Tech",
+"sector": "Capital goods & electricals",
+"date": "2026-11-03",
+"issue": 330.0,
+"lg": 7.6,
+"cmp": 463.5,
+"ret": 40.5
+},
+{
+"name": "BLS Polymers",
+"sector": "Chemicals & materials",
+"date": "2026-11-03",
+"issue": 150.0,
+"lg": 65.3,
+"cmp": 331.55,
+"ret": 121.0
+},
+{
+"name": "EAAA India Alternatives",
+"sector": "Financial services",
+"date": "2026-11-02",
+"issue": 1665.0,
+"lg": 0.6,
+"cmp": 1868.0,
+"ret": 12.2
+},
+{
+"name": "Jio Platforms",
+"sector": "Tech & internet",
+"date": "2026-10-28",
+"issue": 1119.0,
+"lg": 21.4,
+"cmp": 1386.0,
+"ret": 23.8
+},
+{
+"name": "Paras Healthcare",
+"sector": "Healthcare & pharma",
+"date": "2026-10-28",
+"issue": 693.0,
+"lg": 3.9,
+"cmp": 923.25,
+"ret": 33.2
+},
+{
+"name": "Zetwerk Manufacturing",
+"sector": "Capital goods & electricals",
+"date": "2026-10-23",
+"issue": 151.0,
+"lg": 5.5,
+"cmp": 240.86,
+"ret": 59.5
+},
+{
+"name": "Sahajanand Medical Tech",
+"sector": "Healthcare & pharma",
+"date": "2026-10-23",
+"issue": 344.0,
+"lg": 7.9,
+"cmp": 530.75,
+"ret": 54.3
+},
+{
+"name": "Bonfiglioli Transmissions",
+"sector": "Capital goods & electricals",
+"date": "2026-10-23",
+"issue": 586.0,
+"lg": 0.0,
+"cmp": 725.4,
+"ret": 23.8
+},
+{
+"name": "Tonbo Imaging India",
+"sector": "Defence & precision",
+"date": "2026-10-23",
+"issue": 700.0,
+"lg": 65.7,
+"cmp": 1617.0,
+"ret": 131.0
+},
+{
+"name": "Fusion CX",
+"sector": "Tech & internet",
+"date": "2026-10-22",
+"issue": 289.0,
+"lg": 5.5,
+"cmp": 277.0,
+"ret": -4.2
+},
+{
+"name": "HD Fire Protect",
+"sector": "Capital goods & electricals",
+"date": "2026-10-21",
+"issue": 271.0,
+"lg": 23.6,
+"cmp": 314.95,
+"ret": 16.2
+},
+{
+"name": "Vishal Nirmiti",
+"sector": "Real estate & construction",
+"date": "2026-10-08",
+"issue": 220.0,
+"lg": -2.3,
+"cmp": 113.34,
+"ret": -48.5
+},
+{
+"name": "Nityas Gems & Jewellery",
+"sector": "Jewellery",
+"date": "2026-10-08",
+"issue": 75.0,
+"lg": 6.7,
+"cmp": 59.63,
+"ret": -20.5
+},
+{
+"name": "SRIT India",
+"sector": "Tech & internet",
+"date": "2026-10-06",
+"issue": 130.0,
+"lg": 13.8,
+"cmp": 102.02,
+"ret": -21.5
+},
+{
+"name": "Shah Investor's Home",
+"sector": "Financial services",
+"date": "2026-10-06",
+"issue": 167.0,
+"lg": 2.4,
+"cmp": 131.33,
+"ret": -21.4
+},
+{
+"name": "Orient Cables (India)",
+"sector": "Capital goods & electricals",
+"date": "2026-10-05",
+"issue": 272.0,
+"lg": 65.4,
+"cmp": 350.55,
+"ret": 28.9
+},
+{
+"name": "Runwal Enterprises",
+"sector": "Real estate & construction",
+"date": "2026-10-05",
+"issue": 305.0,
+"lg": 0.0,
+"cmp": 277.34,
+"ret": -9.1
+},
+{
+"name": "German Green Steel & Power",
+"sector": "Metals, mining & energy",
+"date": "2026-10-05",
+"issue": 139.0,
+"lg": 2.2,
+"cmp": 105.47,
+"ret": -24.1
+},
+{
+"name": "Acevector",
+"sector": "Tech & internet",
+"date": "2026-10-05",
+"issue": 32.0,
+"lg": -11.5,
+"cmp": 16.38,
+"ret": -48.8
+},
+{
+"name": "Moneyview",
+"sector": "Financial services",
+"date": "2026-10-01",
+"issue": 34.0,
+"lg": 61.8,
+"cmp": 48.98,
+"ret": 44.1
+},
+{
+"name": "A-One Steels India",
+"sector": "Metals, mining & energy",
+"date": "2026-10-01",
+"issue": 405.0,
+"lg": 12.3,
+"cmp": 570.9,
+"ret": 41.0
+},
+{
+"name": "Swastika Infra",
+"sector": "Real estate & construction",
+"date": "2026-09-30",
+"issue": 185.0,
+"lg": 8.1,
+"cmp": 191.28,
+"ret": 3.4
+},
+{
+"name": "Adroit Industries (India)",
+"sector": "Other",
+"date": "2026-09-30",
+"issue": 134.0,
+"lg": 75.4,
+"cmp": 158.18,
+"ret": 18.0
+},
+{
+"name": "Elevate Campuses",
+"sector": "Real estate & construction",
+"date": "2026-09-30",
+"issue": 362.0,
+"lg": -1.9,
+"cmp": 300.65,
+"ret": -16.9
+},
+{
+"name": "ArMee Infotech",
+"sector": "Tech & internet",
+"date": "2026-09-30",
+"issue": 375.0,
+"lg": 0.0,
+"cmp": 349.3,
+"ret": -6.9
+},
+{
+"name": "Varmora Granito",
+"sector": "Real estate & construction",
+"date": "2026-09-29",
+"issue": 148.0,
+"lg": 4.7,
+"cmp": 139.55,
+"ret": -5.7
+},
+{
+"name": "National Stock Exchange",
+"sector": "Financial services",
+"date": "2026-09-24",
+"issue": 1785.0,
+"lg": 0.8,
+"cmp": 2693.0,
+"ret": 50.9
+},
+{
+"name": "Sonaselection India",
+"sector": "Other",
+"date": "2026-09-24",
+"issue": 99.0,
+"lg": 3.3,
+"cmp": 134.03,
+"ret": 35.4
+},
+{
+"name": "Hero Motors",
+"sector": "Auto & auto components",
+"date": "2026-09-23",
+"issue": 84.0,
+"lg": -2.4,
+"cmp": 110.26,
+"ret": 31.3
+},
+{
+"name": "SS Retail",
+"sector": "Consumer & retail",
+"date": "2026-09-23",
+"issue": 424.0,
+"lg": 47.2,
+"cmp": 634.05,
+"ret": 49.5
+},
+{
+"name": "Jindal Supreme (India)",
+"sector": "Metals, mining & energy",
+"date": "2026-09-23",
+"issue": 93.0,
+"lg": 29.0,
+"cmp": 155.86,
+"ret": 67.6
+},
+{
+"name": "Manika Plastech",
+"sector": "Chemicals & materials",
+"date": "2026-09-21",
+"issue": 43.0,
+"lg": 0.0,
+"cmp": 45.14,
+"ret": 5.0
+},
+{
+"name": "Veegaland Developers",
+"sector": "Real estate & construction",
+"date": "2026-09-18",
+"issue": 140.0,
+"lg": 10.0,
+"cmp": 142.18,
+"ret": 1.6
+},
+{
+"name": "Karamtara Engineering",
+"sector": "Capital goods & electricals",
+"date": "2026-09-17",
+"issue": 254.0,
+"lg": 26.0,
+"cmp": 360.2,
+"ret": 41.8
+},
+{
+"name": "LCC Projects",
+"sector": "Real estate & construction",
+"date": "2026-09-17",
+"issue": 146.0,
+"lg": 29.5,
+"cmp": 118.71,
+"ret": -18.7
+},
+{
+"name": "Steamhouse India",
+"sector": "Capital goods & electricals",
+"date": "2026-09-17",
+"issue": 81.0,
+"lg": 16.7,
+"cmp": 153.43,
+"ret": 89.4
+},
+{
+"name": "Manipal Payment & Identity",
+"sector": "Financial services",
+"date": "2026-09-17",
+"issue": 339.0,
+"lg": -2.7,
+"cmp": 299.35,
+"ret": -11.7
+},
+{
+"name": "Asset Reconstruction Co.",
+"sector": "Financial services",
+"date": "2026-09-17",
+"issue": 139.0,
+"lg": 0.0,
+"cmp": 119.63,
+"ret": -13.9
+},
+{
+"name": "Rentomojo",
+"sector": "Tech & internet",
+"date": "2026-09-17",
+"issue": 404.0,
+"lg": 19.4,
+"cmp": 615.1,
+"ret": 52.3
+},
+{
+"name": "Glass Wall Systems",
+"sector": "Real estate & construction",
+"date": "2026-09-16",
+"issue": 182.0,
+"lg": 6.6,
+"cmp": 246.9,
+"ret": 35.7
+},
+{
+"name": "Prasol Chemicals",
+"sector": "Chemicals & materials",
+"date": "2026-09-16",
+"issue": 676.0,
+"lg": -9.8,
+"cmp": 700.0,
+"ret": 3.6
+},
+{
+"name": "Kanohar Electricals",
+"sector": "Capital goods & electricals",
+"date": "2026-09-16",
+"issue": 632.0,
+"lg": 8.5,
+"cmp": 912.6,
+"ret": 44.4
+},
+{
+"name": "Pranav Constructions",
+"sector": "Real estate & construction",
+"date": "2026-09-15",
+"issue": 124.0,
+"lg": 33.1,
+"cmp": 81.34,
+"ret": -34.4
+},
+{
+"name": "Deepa Jewellers",
+"sector": "Jewellery",
+"date": "2026-09-08",
+"issue": 177.0,
+"lg": 24.9,
+"cmp": 174.8,
+"ret": -1.2
+},
+{
+"name": "Rays of Belief",
+"sector": "Other",
+"date": "2026-09-08",
+"issue": 239.0,
+"lg": 0.0,
+"cmp": 290.75,
+"ret": 21.7
+},
+{
+"name": "Purple Style Labs",
+"sector": "Consumer & retail",
+"date": "2026-09-07",
+"issue": 575.0,
+"lg": -7.0,
+"cmp": 553.55,
+"ret": -3.7
+},
+{
+"name": "ESDS Software Solution",
+"sector": "Tech & internet",
+"date": "2026-09-04",
+"issue": 429.0,
+"lg": 76.5,
+"cmp": 1016.0,
+"ret": 137.0
+},
+{
+"name": "Priority Jewels",
+"sector": "Jewellery",
+"date": "2026-09-04",
+"issue": 200.0,
+"lg": 15.0,
+"cmp": 233.0,
+"ret": 16.5
+},
+{
+"name": "Lumino Industries",
+"sector": "Capital goods & electricals",
+"date": "2026-09-03",
+"issue": 82.0,
+"lg": 34.1,
+"cmp": 87.35,
+"ret": 6.5
+},
+{
+"name": "Annu Projects",
+"sector": "Real estate & construction",
+"date": "2026-09-02",
+"issue": 99.0,
+"lg": -27.3,
+"cmp": 35.17,
+"ret": -64.5
+},
+{
+"name": "Hy-Tech Engineers",
+"sector": "Capital goods & electricals",
+"date": "2026-09-01",
+"issue": 53.0,
+"lg": 41.5,
+"cmp": 78.11,
+"ret": 47.4
+},
+{
+"name": "Symbiotec Pharmalab",
+"sector": "Healthcare & pharma",
+"date": "2026-09-01",
+"issue": 988.0,
+"lg": 0.0,
+"cmp": 1751.0,
+"ret": 77.2
+},
+{
+"name": "Skyways Air Services",
+"sector": "Consumer & retail",
+"date": "2026-09-01",
+"issue": 138.0,
+"lg": -10.1,
+"cmp": 118.94,
+"ret": -13.8
+},
+{
+"name": "Augmont Enterprises",
+"sector": "Jewellery",
+"date": "2026-08-31",
+"issue": 788.0,
+"lg": 22.0,
+"cmp": 828.4,
+"ret": 5.1
+},
+{
+"name": "Tempsens Instruments",
+"sector": "Capital goods & electricals",
+"date": "2026-08-28",
+"issue": 300.0,
+"lg": 111.0,
+"cmp": 591.75,
+"ret": 97.3
+},
+{
+"name": "Gaja Alternative AM",
+"sector": "Financial services",
+"date": "2026-08-26",
+"issue": 160.0,
+"lg": 15.6,
+"cmp": 122.08,
+"ret": -23.7
+},
+{
+"name": "Sunshine Pictures",
+"sector": "Consumer & retail",
+"date": "2026-08-25",
+"issue": 360.0,
+"lg": 10.0,
+"cmp": 579.95,
+"ret": 61.1
+},
+{
+"name": "Shankesh Jewellers",
+"sector": "Jewellery",
+"date": "2026-08-25",
+"issue": 93.0,
+"lg": 11.1,
+"cmp": 70.51,
+"ret": -24.2
+},
+{
+"name": "Horizon Industrial Parks",
+"sector": "Real estate & construction",
+"date": "2026-08-24",
+"issue": 60.0,
+"lg": 0.4,
+"cmp": 45.44,
+"ret": -24.3
+},
+{
+"name": "Lalithaa Jewellery Mart",
+"sector": "Jewellery",
+"date": "2026-08-24",
+"issue": 201.0,
+"lg": 31.8,
+"cmp": 264.8,
+"ret": 31.7
+},
+{
+"name": "Behari Lal Engineering",
+"sector": "Capital goods & electricals",
+"date": "2026-08-19",
+"issue": 285.0,
+"lg": 63.2,
+"cmp": 383.15,
+"ret": 34.4
+},
+{
+"name": "Shiprocket",
+"sector": "Tech & internet",
+"date": "2026-08-19",
+"issue": 97.0,
+"lg": 35.1,
+"cmp": 115.1,
+"ret": 18.7
+},
+{
+"name": "Milky Mist Dairy Food",
+"sector": "Consumer & retail",
+"date": "2026-08-18",
+"issue": 140.0,
+"lg": 17.9,
+"cmp": 311.0,
+"ret": 122.0
+},
+{
+"name": "Molbio Diagnostics",
+"sector": "Healthcare & pharma",
+"date": "2026-08-17",
+"issue": 807.0,
+"lg": 21.4,
+"cmp": 1415.0,
+"ret": 75.3
+},
+{
+"name": "Dhoot Transmission",
+"sector": "Auto & auto components",
+"date": "2026-08-17",
+"issue": 871.0,
+"lg": 37.8,
+"cmp": 1878.0,
+"ret": 116.0
+},
+{
+"name": "LEAP India",
+"sector": "Consumer & retail",
+"date": "2026-08-14",
+"issue": 159.0,
+"lg": 4.3,
+"cmp": 152.55,
+"ret": -4.1
+},
+{
+"name": "Technocraft Ventures",
+"sector": "Other",
+"date": "2026-08-14",
+"issue": 212.0,
+"lg": 34.0,
+"cmp": 584.8,
+"ret": 176.0
+},
+{
+"name": "Ardee Industries",
+"sector": "Other",
+"date": "2026-08-12",
+"issue": 53.0,
+"lg": 35.8,
+"cmp": 37.84,
+"ret": -28.6
+},
+{
+"name": "MV Electrosystems",
+"sector": "Capital goods & electricals",
+"date": "2026-08-06",
+"issue": 425.0,
+"lg": 22.4,
+"cmp": 670.95,
+"ret": 57.9
+},
+{
+"name": "Juniper Green Energy",
+"sector": "Metals, mining & energy",
+"date": "2026-08-06",
+"issue": 225.0,
+"lg": 8.9,
+"cmp": 250.27,
+"ret": 11.2
+},
+{
+"name": "Manipal Health Enterprises",
+"sector": "Healthcare & pharma",
+"date": "2026-08-05",
+"issue": 590.0,
+"lg": 10.5,
+"cmp": 788.05,
+"ret": 33.6
+},
+{
+"name": "Indo-MIM",
+"sector": "Defence & precision",
+"date": "2026-07-30",
+"issue": 485.0,
+"lg": 44.3,
+"cmp": 1609.0,
+"ret": 232.0
+},
+{
+"name": "Lohia Corp",
+"sector": "Capital goods & electricals",
+"date": "2026-07-30",
+"issue": 425.0,
+"lg": 8.5,
+"cmp": 490.15,
+"ret": 15.3
+},
+{
+"name": "Xtranet Technologies",
+"sector": "Tech & internet",
+"date": "2026-07-30",
+"issue": 127.0,
+"lg": 7.1,
+"cmp": 215.1,
+"ret": 69.4
+},
+{
+"name": "Caliber Mining & Logistics",
+"sector": "Metals, mining & energy",
+"date": "2026-07-24",
+"issue": 424.0,
+"lg": 18.0,
+"cmp": 575.5,
+"ret": 35.7
+},
+{
+"name": "Alpine Texworld",
+"sector": "Textiles",
+"date": "2026-07-21",
+"issue": 105.0,
+"lg": 0.0,
+"cmp": 37.65,
+"ret": -64.1
+},
+{
+"name": "SBI Funds Management",
+"sector": "Financial services",
+"date": "2026-07-21",
+"issue": 574.0,
+"lg": 6.8,
+"cmp": 548.9,
+"ret": -4.4
+},
+{
+"name": "Laser Power & Infra",
+"sector": "Capital goods & electricals",
+"date": "2026-07-16",
+"issue": 214.0,
+"lg": 25.7,
+"cmp": 208.35,
+"ret": -2.6
+},
+{
+"name": "Kusumgar",
+"sector": "Textiles",
+"date": "2026-07-15",
+"issue": 419.0,
+"lg": 37.0,
+"cmp": 540.15,
+"ret": 28.9
+},
+{
+"name": "Knack Packaging",
+"sector": "Chemicals & materials",
+"date": "2026-07-08",
+"issue": 170.0,
+"lg": 9.4,
+"cmp": 193.25,
+"ret": 13.7
+},
+{
+"name": "Aastha Spintex",
+"sector": "Textiles",
+"date": "2026-07-06",
+"issue": 136.0,
+"lg": -4.4,
+"cmp": 21.43,
+"ret": -68.5
+},
+{
+"name": "CSM Technologies",
+"sector": "Tech & internet",
+"date": "2026-07-02",
+"issue": 113.0,
+"lg": 0.0,
+"cmp": 75.69,
+"ret": -33.0
+},
+{
+"name": "Waterways Leisure Tourism",
+"sector": "Consumer & retail",
+"date": "2026-07-01",
+"issue": 808.0,
+"lg": -14.6,
+"cmp": 90.15,
+"ret": 11.6
+},
+{
+"name": "Advit Jewels",
+"sector": "Jewellery",
+"date": "2026-07-01",
+"issue": 138.0,
+"lg": 36.9,
+"cmp": 294.0,
+"ret": 113.0
+},
+{
+"name": "Turtlemint Fintech",
+"sector": "Financial services",
+"date": "2026-06-29",
+"issue": 152.0,
+"lg": -10.4,
+"cmp": 56.17,
+"ret": -63.0
+}
+],
+"upcoming": [
+{
+"name": "Carlsberg India",
+"sector": "Consumer & retail",
+"ind": "Beer",
+"status": "Closed, awaiting listing",
+"open": "2026-12-17",
+"close": "2026-12-21",
+"listing": "2026-12-24",
+"band": "Rs 404–425",
+"size": 3673,
+"fresh_pct": 0,
+"pe": 63.0,
+"peer_pe": 83.3,
+"peer": "United Breweries",
+"roe": 24.9,
+"growth": 15,
+"de": 0.0,
+"sub": 10.81,
+"qib": 6.23,
+"gmp": 21.4,
+"eq": 1,
+"conc": 0.5,
+"limited": false,
+"note": "Debt-free; 13.7% PAT margin, 3x United Breweries. Pure OFS by parent; royalty to parent; state excise risk. QIBs came in on the last day (~6.2x by 1:22 pm).",
+"upper": 425,
+"mcap": 24485,
+"pb": 11.39,
+"peer_pb": 7.6,
+"sales": 3892,
+"pat": 535,
+"views": [
+{
+"src": "SBI Securities",
+"tier": "A",
+"stance": 1,
+"label": "Subscribe",
+"date": "2026-12-17",
+"gist": "Established market position; growth from greenfield and brownfield capacity.",
+"url": "https://www.businesstoday.in/markets/ipo-corner/story/carlsberg-india-ipo-opens-today-should-investors-subscribe-to-brewers-india-story-573853-2026-12-17"
+},
+{
+"src": "Anand Rathi",
+"tier": "A",
+"stance": 1,
+"label": "Subscribe (long term)",
+"date": "2026-12-17",
+"gist": "Long-term subscribe.",
+"url": "https://www.businesstoday.in/markets/ipo-corner/story/carlsberg-india-ipo-opens-today-should-investors-subscribe-to-brewers-india-story-573853-2026-12-17"
+},
+{
+"src": "Marwadi Financial",
+"tier": "A",
+"stance": 1,
+"label": "Subscribe (long term)",
+"date": "2026-12-17",
+"gist": "Long-term subscribe.",
+"url": "https://www.businesstoday.in/markets/ipo-corner/story/carlsberg-india-ipo-opens-today-should-investors-subscribe-to-brewers-india-story-573853-2026-12-17"
+},
+{
+"src": "Aditya Birla Capital",
+"tier": "A",
+"stance": 1,
+"label": "Subscribe",
+"date": "2026-12-17",
+"gist": "Attractive relative valuation, strong profitability, net-cash balance sheet.",
+"url": "https://freepressjournal.in/business/carlsberg-india-ipo-gets-42-subscription-on-day-1-can-the-beer-giant-deliver-long-term-gains"
+},
+{
+"src": "DSIJ",
+"tier": "B",
+"stance": 0,
+"label": "Listing only; long-term wait",
+"date": "2026-12-16",
+"gist": "Priced below peers, so it may suit listing-gain seekers; long-term investors may wait for margins to recover.",
+"url": "https://insights.dsij.in/dsijarticledetail/carlsberg-india-ipo-strong-brands-debt-free-balance-sheet-and-peer-discount-valuation-should-you-subscribe-61010"
+},
+{
+"src": "Chanakya Nipothi",
+"tier": "B",
+"stance": 0,
+"label": "Await price band",
+"date": "2026-12-13",
+"gist": "Flags recent pressure on operating margins; pricing vs United Breweries is key.",
+"url": "https://chanakyanipothi.com/carlsberg-india-ipo/"
+},
+{
+"src": "Nirmal Bang",
+"tier": "A",
+"stance": 1,
+"label": "Subscribe",
+"date": "2026-12-21",
+"gist": "P/E below listed alcobev peers, high return ratios, debt-free balance sheet.",
+"url": "https://www.businesstoday.in/markets/ipo-corner/story/carlsberg-india-ipo-subscribed-8-08-times-on-day-3-so-far-should-you-apply-574676-2026-12-21"
+},
+{
+"src": "Canara Bank Securities",
+"tier": "A",
+"stance": 1,
+"label": "Subscribe",
+"date": "2026-12-21",
+"gist": "Peer-relative valuation, revenue growth, ~21% EBITDA margin and improving cash flow.",
+"url": "https://www.businesstoday.in/markets/ipo-corner/story/carlsberg-india-ipo-subscribed-8-08-times-on-day-3-so-far-should-you-apply-574676-2026-12-21"
+}
+],
+"take": "Six brokerages rate it subscribe, mostly on the P/E discount to United Breweries. The key change is that institutions, absent for two days, bid about 6x on the final day, so institutional money now lines up with the analysts. At 11.4x book for ~15% profit growth the price remains full, but the QIB book and a ~21% GMP point to a solid listing. Long-term returns depend on margins holding."
+},
+{
+"name": "Svatantra Microfin",
+"sector": "Financial services",
+"ind": "Microfinance (NBFC-MFI)",
+"status": "Closed, awaiting listing",
+"open": "2026-12-16",
+"close": "2026-12-18",
+"listing": "2026-12-23",
+"band": "Rs 104–110",
+"upper": 110,
+"size": 2115,
+"mcap": null,
+"fresh_pct": 64.5,
+"pe": 12.05,
+"peer_pe": 20.07,
+"peer": "CreditAccess Grameen",
+"pb": 1.87,
+"peer_pb": 2.02,
+"roe": 15.63,
+"growth": 45.8,
+"de": 3.93,
+"sales": 4121,
+"pat": 649.4,
+"sub": 2.31,
+"qib": 5.06,
+"gmp": 1.4,
+"eq": 0.5,
+"conc": 0.5,
+"limited": false,
+"note": "Ananya Birla-promoted MFI. FY26 PAT Rs 649 cr (+46%); H1 FY27 PAT 4.4x a year ago on unusually low credit costs (0.86% vs 3.04% in FY26). Bihar + UP 36% of book; D/E ~3.9 (normal for a lender).",
+"views": [
+{
+"src": "IPO Central",
+"tier": "B",
+"stance": 0,
+"label": "Balanced, leaning cautious",
+"date": "2026-12-15",
+"gist": "Earnings multiple below peers, but recent profit jump rests on low credit costs and state-law exposure in Bihar/UP.",
+"url": "https://ipocentral.in/svatantra-microfin-ipo-review/"
+},
+{
+"src": "Investorgain team",
+"tier": "C",
+"stance": 0,
+"label": "Rated 3/5",
+"date": "2026-12-18",
+"gist": "Team rating 3/5, no explicit call.",
+"url": "https://www.investorgain.com/ipo/svatantra-microfin-ipo/2374/"
+}
+],
+"take": "This Rs 2,115 crore issue closed on 18 Dec and lists on 23 Dec. On paper it is cheap (12x earnings vs 20x for CreditAccess), and QIBs bid about 5x. But the profit surge rests on credit costs far below normal for microfinance, and the grey market (~1%) points to a flat listing. Fair price, with cyclical risk."
+},
+{
+"name": "Supreet Chemicals",
+"sector": "Chemicals & materials",
+"ind": "Specialty chemical intermediates",
+"status": "Upcoming",
+"open": "2026-12-22",
+"close": "2026-12-24",
+"listing": "2026-12-30",
+"band": "Rs 134–142",
+"size": 400,
+"fresh_pct": 100,
+"pe": 24.1,
+"peer_pe": 38.0,
+"peer": "Deepak Nitrite / Aarti",
+"roe": 21.9,
+"growth": 12.1,
+"de": 0.66,
+"sub": null,
+"qib": null,
+"gmp": 7.0,
+"eq": 0,
+"conc": 0.5,
+"limited": false,
+"note": "Highest margins in its peer group; capacity to nearly double. FCF −Rs 81 cr; Q1 FY27 helped by one-off income; top-10 customers 55.5%.",
+"upper": 142,
+"mcap": 1401,
+"pb": 3.07,
+"peer_pb": null,
+"sales": 407,
+"pat": 57,
+"views": [
+{
+"src": "Sushil Finance",
+"tier": "A",
+"stance": 0.5,
+"label": "Subscribe, moderate allocation",
+"date": "2026-12-18",
+"gist": "Subscribe with a moderate allocation.",
+"url": "https://www.sushilfinance.com/blogs/IPO-Note/Supreet-Chemicals-Limited-IPO"
+},
+{
+"src": "Chanakya Nipothi",
+"tier": "B",
+"stance": 0.5,
+"label": "Selective subscribe (3.5/5)",
+"date": "2026-12-17",
+"gist": "Business quality 7.5/10; pre-IPO placement of Rs 99 cr done at Rs 142, the upper band; adjusted P/E ~23x.",
+"url": "https://chanakyanipothi.com/supreet-chemicals-ipo/"
+},
+{
+"src": "IPO Central",
+"tier": "B",
+"stance": 0.5,
+"label": "Positive on margins",
+"date": "2026-12-16",
+"gist": "Smallest in its peer set but with the highest margin and RoNW; post-issue P/E in the lower half of peers.",
+"url": "https://ipocentral.in/supreet-chemicals-ipo-review/"
+}
+],
+"take": "Analyst views are mildly positive and match the numbers. Investors in the pre-IPO round paid the full upper band (Rs 142), which supports the price. The open risks are negative free cash flow and expansion that only starts producing in mid-2027. It scores well on fundamentals and price, with cash flow the main item to watch."
+},
+{
+"name": "Ujin Pharma",
+"sector": "Chemicals & materials",
+"ind": "Chemical & pharma distribution",
+"status": "Closed, awaiting listing",
+"open": "2026-12-17",
+"close": "2026-12-21",
+"listing": "2026-12-24",
+"band": "Rs 145–153",
+"size": 293,
+"fresh_pct": 62,
+"pe": 27.3,
+"peer_pe": 40.0,
+"peer": "Listed chemical peers",
+"roe": 17.1,
+"growth": 138,
+"de": null,
+"sub": 4.02,
+"qib": 6.68,
+"gmp": 4.6,
+"eq": 0,
+"conc": 0.5,
+"limited": false,
+"note": "FY26 revenue Rs 2,015 cr, PAT Rs 34 cr (+138%) on a 1.7% net margin. Cheaper than chemical peers; debt-funded working capital. 62% of the issue is fresh capital. Operating cash flow was negative in FY24 and barely positive in FY25.",
+"upper": 153,
+"mcap": 928,
+"pb": null,
+"peer_pb": null,
+"sales": 2015,
+"pat": 34,
+"views": [
+{
+"src": "Investorgain team",
+"tier": "C",
+"stance": 0.5,
+"label": "Rated 3.5/5",
+"date": "2026-12-21",
+"gist": "Team rating 3.5/5.",
+"url": "https://www.investorgain.com/allotment-status/ujin-pharma-ipo/2308/"
+},
+{
+"src": "IPO Central",
+"tier": "B",
+"stance": 0,
+"label": "Fair or expensive?",
+"date": "2026-12-15",
+"gist": "27x earnings for a chemical distributor; questions whether the multiple suits a trading business.",
+"url": "https://ipocentral.in/ujin-pharma-ipo-review/"
+}
+],
+"take": "Coverage is still thin. Profit more than doubled only because the net margin rose from 0.9% to 1.7%, and cash flow has been weak. QIBs bid about 6.7x on the final day and the price is below chemical peers, which points to a modest listing; a GMP under 5% suggests not a large one."
+},
+{
+"name": "Anjali LabTech",
+"sector": "Jewellery",
+"ind": "Lab-grown diamonds",
+"status": "Open",
+"open": "2026-12-18",
+"close": "2026-12-22",
+"listing": "2026-12-28",
+"band": "Rs 512–539",
+"size": 1100,
+"fresh_pct": 84,
+"pe": 44.8,
+"peer_pe": null,
+"peer": "No clean listed peer",
+"roe": null,
+"growth": null,
+"de": null,
+"sub": 10.33,
+"qib": 0.07,
+"gmp": 46.9,
+"eq": 0.5,
+"conc": 0,
+"limited": false,
+"note": "33% net margin on FY26 revenue Rs 616 cr. Top customer 38.8% of revenue; polished margin fell 21%→15.5%; LGD prices falling. Day 2: 10.3x overall driven by HNIs (28.7x) and retail (8.3x); QIBs 0.07x.",
+"upper": 539,
+"mcap": 9010,
+"pb": null,
+"peer_pb": null,
+"sales": 616,
+"pat": 201,
+"views": [
+{
+"src": "SBI Securities",
+"tier": "A",
+"stance": 1,
+"label": "Subscribe",
+"date": "2026-12-18",
+"gist": "Integrated LGD value chain and manufacturing capability.",
+"url": "https://www.indiaipo.in/news/detail/anjali-labtech-ipo-opens-today-why-brokerages-recommend-subscribing"
+},
+{
+"src": "Swastika Investmart",
+"tier": "A",
+"stance": 1,
+"label": "Subscribe",
+"date": "2026-12-18",
+"gist": "Growth opportunities in lab-grown diamonds.",
+"url": "https://www.indiaipo.in/news/detail/anjali-labtech-ipo-opens-today-why-brokerages-recommend-subscribing"
+},
+{
+"src": "Sushil Finance",
+"tier": "A",
+"stance": 1,
+"label": "Subscribe (medium–long term)",
+"date": "2026-12-16",
+"gist": "~36% global MPCVD machine share; vertically integrated.",
+"url": "https://www.sushilfinance.com/blogs/IPO-Note/Anjali-Labtech-Limited-IPO"
+},
+{
+"src": "Chanakya Nipothi",
+"tier": "B",
+"stance": -0.5,
+"label": "Caution on premium",
+"date": "2026-12-12",
+"gist": "Declining diamond realisations; avoid paying an excessive premium for the LGD theme.",
+"url": "https://chanakyanipothi.com/anjali-labtech-ipo-review/"
+},
+{
+"src": "IPO Central",
+"tier": "B",
+"stance": 0,
+"label": "Can the shine last?",
+"date": "2026-12-15",
+"gist": "Top customer 38.8% of revenue; polished margin fell from 21% to 15.5%.",
+"url": "https://ipocentral.in/anjali-labtech-ipo-review/"
+}
+],
+"take": "Brokerages like the integrated model, and HNIs and retail have bid heavily (10x by day 2), while institutions have bid almost nothing (0.07x). That split suggests demand is following the ~47% grey-market premium rather than the fundamentals. Falling lab-grown diamond prices and a 39% top customer are the main risks. Closes 22 Dec."
+},
+{
+"name": "Sagar Defence Engineering",
+"sector": "Defence & precision",
+"ind": "Autonomous defence systems",
+"status": "Upcoming",
+"open": "2026-12-22",
+"close": "2026-12-24",
+"listing": "2026-12-30",
+"band": "Rs 93–98",
+"size": 3409,
+"fresh_pct": 35,
+"pe": 233.0,
+"peer_pe": 79.0,
+"peer": "Tonbo Imaging (at issue)",
+"roe": 19.5,
+"growth": 120,
+"de": 0.18,
+"sub": null,
+"qib": null,
+"gmp": 4.0,
+"eq": 1,
+"conc": 0,
+"limited": false,
+"note": "Revenue more than doubling, 34.5% PAT margin. ~233x FY26 P/E (~100x annualised H1). Government 85.5% of revenue.",
+"upper": 98,
+"mcap": 21630,
+"pb": 31.21,
+"peer_pb": null,
+"sales": 265,
+"pat": 91.5,
+"views": [
+{
+"src": "Sushil Finance",
+"tier": "A",
+"stance": 1,
+"label": "Subscribe",
+"date": "2026-12-18",
+"gist": "Fast growth in a government-backed defence domain and in-house tech; notes cash-flow and order-flow risks.",
+"url": "https://www.sushilfinance.com/blogs/IPO-Note/Sagar-Defence-Engineering-Limited-IPO"
+},
+{
+"src": "Chanakya Nipothi",
+"tier": "B",
+"stance": 0,
+"label": "Await price band",
+"date": "2026-12-15",
+"gist": "Pre-IPO placement at Rs 97.27 already discounts considerable future growth; ~100x annualised P/E.",
+"url": "https://chanakyanipothi.com/sagar-defence-engineering-ipo/"
+},
+{
+"src": "Flattrade Kosh",
+"tier": "C",
+"stance": -0.5,
+"label": "Valuation aggressive",
+"date": "2026-12-20",
+"gist": "233x trailing P/E and 31x P/B, well above Tonbo (79x at issue).",
+"url": "https://flattrade.in/kosh/sagar-defence-engineering-ipo/"
+},
+{
+"src": "Anand Rathi",
+"tier": "A",
+"stance": 1,
+"label": "Apply",
+"date": "2026-12-20",
+"gist": "Apply rating (per Chittorgarh's broker round-up).",
+"url": "https://www.chittorgarh.com/ipo-recommendation/sagar-defence-engineering-ipo/3233/"
+},
+{
+"src": "Kantilal Chhaganlal Securities",
+"tier": "A",
+"stance": 1,
+"label": "Apply",
+"date": "2026-12-20",
+"gist": "Apply rating (per Chittorgarh's broker round-up).",
+"url": "https://www.chittorgarh.com/ipo-recommendation/sagar-defence-engineering-ipo/3233/"
+},
+{
+"src": "Swastika Investmart",
+"tier": "A",
+"stance": 0,
+"label": "Neutral",
+"date": "2026-12-20",
+"gist": "Neutral rating (per Chittorgarh's broker round-up).",
+"url": "https://www.chittorgarh.com/ipo-recommendation/sagar-defence-engineering-ipo/3233/"
+}
+],
+"take": "Three brokerages rate it apply and one is neutral, all leaning on the defence growth story. None addresses the price: about 233x trailing earnings and 31x book, roughly three times Tonbo's issue multiple, with 85% of revenue from government. The grey market (~4%) is also cool. On the valuation tests, brokerage optimism does not pass the price check."
+},
+{
+"name": "Transline Technologies",
+"sector": "Tech & internet",
+"ind": "Surveillance & IT systems integration",
+"status": "Upcoming",
+"open": "2026-12-28",
+"close": "2026-12-30",
+"listing": null,
+"band": "~Rs 265–280 (reported)",
+"size": 453,
+"fresh_pct": 0,
+"pe": 36.0,
+"peer_pe": null,
+"peer": "Peers range 16x–495x",
+"roe": 36.9,
+"growth": 45.4,
+"de": null,
+"sub": null,
+"qib": null,
+"gmp": 6.8,
+"eq": 0,
+"conc": 0.5,
+"limited": false,
+"note": "FY26 PAT +45%. Negative operating cash flow; loss in June 2026 quarter; all OFS. P/E is an estimate.",
+"upper": 280,
+"mcap": 2511,
+"pb": null,
+"peer_pb": null,
+"sales": 488,
+"pat": 70,
+"views": [
+{
+"src": "DSIJ",
+"tier": "B",
+"stance": 0,
+"label": "Growth vs cash flow",
+"date": "2026-12-18",
+"gist": "Profit CAGR ~41%, but a net loss of Rs 2.27 cr in the June 2026 quarter.",
+"url": "https://insights.dsij.in/dsijarticledetail/transline-technologies-ipo-opens-on-december-28-can-it-become-a-multibagger-61089"
+},
+{
+"src": "Swastika Investmart blog",
+"tier": "C",
+"stance": -0.5,
+"label": "Cash-flow concern",
+"date": "2026-12-19",
+"gist": "Negative operating cash flow and high working capital are key concerns.",
+"url": "https://www.swastika.co.in/blog/transline-technologies-ipo-2026-dates-issue-details-financials-and-review"
+}
+],
+"take": "No brokerage notes are out yet; the issue opens on 28 Dec. Early reviews agree that reported profit growth is not turning into cash. The final price relative to ~36x earnings will matter most."
+},
+{
+"name": "Krishna Buildspace",
+"sector": "Real estate & construction",
+"ind": "Civil EPC contractor",
+"status": "Upcoming",
+"open": "2026-12-22",
+"close": "2026-12-24",
+"listing": "2026-12-30",
+"band": "Rs 129–136",
+"size": 135,
+"fresh_pct": 91,
+"pe": 19.15,
+"peer_pe": 12.6,
+"peer": "Garuda / Ahluwalia",
+"roe": 30.7,
+"growth": 66,
+"de": 0.94,
+"sub": null,
+"qib": null,
+"gmp": null,
+"eq": 0.5,
+"conc": 0.5,
+"limited": false,
+"note": "Good returns and mostly fresh money, but priced above listed peers in the weakest IPO sector; D/E near 1.",
+"upper": 136,
+"mcap": 537,
+"pb": 4.92,
+"peer_pb": null,
+"sales": 257,
+"pat": 25.1,
+"views": [
+{
+"src": "Chanakya Nipothi",
+"tier": "B",
+"stance": -0.5,
+"label": "Priced above fair range",
+"date": "2026-12-17",
+"gist": "Suggests 14–16x annualised earnings as fair for EPC peers, which is below the band.",
+"url": "https://chanakyanipothi.com/krishna-buildspace-ipo/"
+}
+],
+"take": "Barely covered. The one detailed review places fair value below the band, and its sector has the weakest IPO record of the year."
+},
+{
+"name": "APPL Containers",
+"sector": "Capital goods & electricals",
+"ind": "Shipping containers",
+"status": "Closed, awaiting listing",
+"open": "2026-12-17",
+"close": "2026-12-21",
+"listing": "2026-12-24",
+"band": "Rs 774–819",
+"size": 307,
+"fresh_pct": 33,
+"pe": 77.8,
+"peer_pe": 45.0,
+"peer": "Bonfiglioli / Indo-MIM",
+"roe": 16.8,
+"growth": -70,
+"de": 0.26,
+"sub": 5.73,
+"qib": 10.71,
+"gmp": 3.5,
+"eq": 0,
+"conc": 0.5,
+"limited": false,
+"note": "FY26 PAT −70%; plant at ~21% utilisation; promoters sell two-thirds. Strong QIB demand.",
+"upper": 819,
+"mcap": 1225,
+"pb": 11.74,
+"peer_pb": null,
+"sales": 118,
+"pat": 15.7,
+"views": [
+{
+"src": "Marwadi Financial",
+"tier": "A",
+"stance": -1,
+"label": "Avoid",
+"date": "2026-12-17",
+"gist": "78x P/E vs peers ~50x; valuation not in investors' favour.",
+"url": "https://www.businesstoday.in/markets/ipo-corner/story/appl-containers-ipo-kicks-off-today-should-you-subscribe-or-skip-check-ratings-573882-2026-12-17"
+},
+{
+"src": "Chanakya Nipothi",
+"tier": "B",
+"stance": -1,
+"label": "Not attractive (2/5)",
+"date": "2026-12-11",
+"gist": "Avoid at Rs 819 until earnings recover; FY25 looks like a one-off peak.",
+"url": "https://chanakyanipothi.com/appl-containers-ipo-review/"
+},
+{
+"src": "IPO Central",
+"tier": "B",
+"stance": -1,
+"label": "Cautious",
+"date": "2026-12-12",
+"gist": "Band is 1.9x the 2025 private placement price; plant at ~1/5 capacity.",
+"url": "https://ipocentral.in/appl-containers-ipo-review/"
+}
+],
+"take": "Every source found agrees the price is stretched. The strong QIB book (10.7x) is the one outlier; that demand can support listing day, but it does not change a 70% fall in profit."
+},
+{
+"name": "Hotel Polo Towers",
+"sector": "Consumer & retail",
+"ind": "Hotels (Northeast India)",
+"status": "Closed, awaiting listing",
+"open": "2026-12-17",
+"close": "2026-12-21",
+"listing": "2026-12-24",
+"band": "Rs 255–268",
+"size": 299,
+"fresh_pct": null,
+"pe": null,
+"peer_pe": null,
+"peer": "",
+"roe": null,
+"growth": null,
+"de": null,
+"sub": 0.32,
+"qib": 0.33,
+"gmp": 2.8,
+"eq": 0.5,
+"conc": 0.5,
+"limited": true,
+"note": "Book only ~0.32x subscribed by 1:22 pm on the final day; size ~Rs 299 cr (1.12 cr shares x Rs 268). Financial data too thin to score fairly.",
+"upper": 268,
+"mcap": null,
+"pb": null,
+"peer_pb": null,
+"sales": null,
+"pat": null,
+"views": [],
+"take": "No meaningful coverage found, and the book was under one-third filled on the final day, so there is a real chance the issue does not fill."
+}
+],
+"watch": [
+{
+"name": "PhonePe",
+"sector": "Financial services",
+"timing": "Late Jan–Mar 2027",
+"note": "$12–15 bn reported valuation; 100% OFS; H1 FY27 profit Rs 201 cr."
+},
+{
+"name": "Zepto",
+"sector": "Tech & internet",
+"timing": "Feb–May 2027",
+"note": "SEBI approved May 2026; put on hold Aug 2026."
+},
+{
+"name": "Flipkart",
+"sector": "Tech & internet",
+"timing": "2028 or later",
+"note": "Reportedly deferred."
+}
+],
+"log": [
+{
+"date": "2026-12-21",
+"text": "Screener created: 106 listings (29 Jun–18 Dec 2026), 9 open/upcoming issues, 3 pipeline names."
+},
+{
+"date": "2026-12-21",
+"text": "Added valuation ratios (P/E, P/B, justified P/B, PEG, P/S, earnings yield, peer-based fair price); valuation now feeds test 2 and adjusts suggestions."
+},
+{
+"date": "2026-12-21",
+"text": "Added news and analyst layer: 22 views from brokerages, independent analysts and news sites, weighted by credibility. Ujin Pharma updated with FY26 results (PAT +138%) and 62% fresh issue. Nifty updated to 25,563."
+},
+{
+"date": "2026-12-21",
+"text": "On-demand update: final-day intraday subscription (IPO Guru, 1:22 pm) for Carlsberg (10.8x, QIB 6.2x, up from 0.3x), Ujin (4.0x, QIB 6.7x), APPL (5.7x, QIB 10.7x), Hotel Polo (0.32x); Anjali day 2 at 10.3x with QIB 0.07x. Added Svatantra Microfin (closed 18 Dec, lists 23 Dec; QIB 5.1x). New views: Nirmal Bang and Canara Bank Securities (Carlsberg, subscribe); Anand Rathi, Kantilal Chhaganlal (apply) and Swastika (neutral) on Sagar Defence. New-issue pricing and Institutional appetite tests raised 0 to 0.5. Listed-stock CMPs unchanged: the IPO Guru performance copy available was still the 18 Dec close. Market figures from the 16:40 run kept. Top 3: Carlsberg India (66.7), Supreet Chemicals (61.1), Krishna Buildspace (61.1)."
+},
+{
+"date": "2026-12-21",
+"text": "Write-ups reworded as neutral analysis (no recommendations) ahead of the public launch at ipoatlas.in."
+}
+],
+"prev_rank": {
+"Carlsberg India": 1,
+"Supreet Chemicals": 2,
+"Krishna Buildspace": 3,
+"Ujin Pharma": 4,
+"Sagar Defence Engineering": 5,
+"Anjali LabTech": 6,
+"Transline Technologies": 7,
+"APPL Containers": 8
+}
+}

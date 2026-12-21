@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>IPO Atlas: analysis of Indian IPOs</title>
+<meta name="description" content="IPO Atlas scores every open and upcoming Indian mainboard IPO on fundamentals, valuation (P/E, P/B, peer fair value), demand and analyst views, and tracks how every recent listing has performed. Information and education only.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230F2E2A'/%3E%3Cpath d='M7 23 L13 15 L18 19 L25 9' stroke='%233FA586' stroke-width='3' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<meta name="claude:search" content="A live screener for Indian mainboard IPOs. It ranks open and upcoming issues on nine tests, checks each price with P/E, P/B, justified P/B, PEG and earnings yield, weighs brokerage and analyst views by credibility, and tracks every recent listing by sector. Deep green and teal dashboard with a market-regime gauge, top-pick cards with score rings, fair-value bars, sliders, filters and a sortable table. Also called an IPO tracker, IPO scorecard or primary market screener.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f6f9f8,#0b1715);--paper:light-dark(#ffffff,#10201d);--ink:light-dark(#132320,#e4eeeb);--mute:light-dark(#5b6b66,#98ada7);--hd:#0F2E2A;--hd2:#143c36;--teal:#0F5C4E;--acc:light-dark(#0F5C4E,#4fbb98);--mint:#3FA586;--mintS:light-dark(#E2F0EA,#16352d);--amb:#D9962B;--ambS:light-dark(#FBEFD9,#382c15);--red:#c0493f;--redS:light-dark(#F8E2E0,#3a1d1a);--plain:light-dark(#EAF4F1,#122925);--line:light-dark(#dbe6e2,#22403a);--trk:light-dark(#e9f1ee,#17302b);--sh:light-dark(0 1px 2px rgba(15,46,42,.06),0 1px 2px rgba(0,0,0,.4))}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Source Serif 4",Georgia,serif;line-height:1.08;margin:0;font-weight:700}
+h2{font-size:clamp(24px,3vw,32px);margin-bottom:6px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+section{padding:40px 0 8px}
+.lede{color:var(--mute);max-width:72ch;margin:0 0 18px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:14px;box-shadow:var(--sh)}
+.plain{background:var(--plain);border-left:4px solid var(--mint);padding:12px 16px;border-radius:6px;margin:14px 0;font-size:15px}
+.g2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px}@media(max-width:880px){.g2{grid-template-columns:minmax(0,1fr)}}
+table{border-collapse:collapse;width:100%;font-size:14px}th{background:var(--teal);color:#fff;text-align:left;padding:9px 10px;font-weight:600;font-size:13px}td{padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+tbody tr:last-child td{border-bottom:0}
+.good{background:var(--mintS)}.warn{background:var(--ambS)}.bad{background:var(--redS)}
+.small{font-size:13px;color:var(--mute)}
+.scroll{overflow-x:auto}
+a{color:var(--acc)}
+.sd{display:inline-flex;gap:3px;flex-wrap:wrap}.sd i{width:10px;height:10px;border-radius:50%;background:var(--line);display:inline-block}.sd i.p{background:var(--mint)}.sd i.h{background:linear-gradient(90deg,var(--amb) 50%,var(--line) 50%)}
+.tag{display:inline-block;font-size:12px;padding:3px 9px;border-radius:20px;font-weight:600;white-space:nowrap}
+.t-g{background:var(--mintS);color:light-dark(#1d6a51,#8fd8bd)}.t-a{background:var(--ambS);color:light-dark(#8a5a10,#f0c27a)}.t-r{background:var(--redS);color:light-dark(#8f2c25,#f1a59e)}
+select,input,button{font:inherit;font-size:16px}
+select,input[type=search],input[type=number]{padding:8px 12px;border:1px solid var(--line);border-radius:8px;background:var(--paper);color:var(--ink);min-height:44px}
+button{min-height:44px;padding:8px 16px;border-radius:22px;border:1px solid var(--line);background:var(--paper);color:var(--ink);font-weight:600;cursor:pointer}
+button.on{background:var(--teal);border-color:var(--teal);color:#fff}
+:focus-visible{outline:2px solid var(--mint);outline-offset:2px}
+.pos{color:light-dark(#1d7656,#6fd3ac);font-weight:600}.neg{color:light-dark(#b23a30,#f1928a);font-weight:600}
+.num{font-variant-numeric:tabular-nums}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute);font-size:12px}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<style>
+header{background:radial-gradient(1200px 500px at 85% -10%,#1c5a4f 0%,transparent 60%),linear-gradient(160deg,var(--hd) 0%,#0c2622 100%);color:#fff}
+header .wrap{padding-top:26px;padding-bottom:30px}
+.brand{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;font-size:13px;color:#a9cdc1}
+.brand b{color:#fff;font-family:"Source Serif 4",serif;font-size:18px;letter-spacing:.01em}
+.live{display:inline-flex;align-items:center;gap:6px}.live i{width:8px;height:8px;border-radius:50%;background:#5fd3a6;box-shadow:0 0 0 4px rgba(95,211,166,.18)}
+.hero{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:30px;align-items:center;margin-top:22px}
+@media(max-width:900px){.hero{grid-template-columns:minmax(0,1fr)}}
+header h1{font-size:clamp(30px,4.3vw,50px);color:#fff}
+header p.sub{color:#cfe3dc;margin:14px 0 0;max-width:60ch;font-size:17px}
+.gauge{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:18px;padding:18px 20px;text-align:center}
+.gauge svg{width:100%;max-width:300px;height:auto;display:block;margin:0 auto}
+.gauge .rg{font-family:"Source Serif 4",serif;font-size:28px;font-weight:700;margin-top:-6px}
+.gauge .dots{display:flex;gap:6px;justify-content:center;margin:10px 0 8px;flex-wrap:wrap}.gauge .dots i{width:13px;height:13px;border-radius:50%;background:#2d5a52;display:inline-block}.gauge .dots i.p{background:var(--mint)}.gauge .dots i.h{background:linear-gradient(90deg,var(--amb) 50%,#2d5a52 50%)}
+.gauge p{font-size:14px;color:#cfe3dc;margin:0}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:1px;background:rgba(255,255,255,.12);border-radius:14px;overflow:hidden;margin-top:26px}
+.kpis div{background:#11332e;padding:14px 16px}
+.kpis b{display:block;font-family:"Source Serif 4",serif;font-size:26px;color:#fff;font-variant-numeric:tabular-nums}
+.kpis span{font-size:12.5px;color:#a9cdc1}
+nav.nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;gap:6px;overflow-x:auto;padding-top:8px;padding-bottom:8px}
+nav a{flex:none;text-decoration:none;color:var(--ink);font-size:14px;font-weight:600;padding:8px 12px;border-radius:20px}
+nav a:hover{background:var(--mintS)}
+@media(max-width:899px){nav.nav{position:static}}
+</style>
+<header><div class="wrap">
+ <div class="brand"><span><b>IPO Atlas</b> · Indian mainboard IPOs</span><span class="live"><i></i><span id="stamp">Loading data…</span></span></div>
+ <div class="hero">
+  <div>
+   <h1 id="headline">Ranking India's open and upcoming IPOs</h1>
+   <p class="sub" id="sub">Each issue is scored on nine tests and checked against its price and against what analysts say. Weights follow the market regime unless you set your own.</p>
+  </div>
+  <div class="gauge">
+   <svg viewBox="0 0 220 124" aria-hidden="true"><path d="M20 112 A90 90 0 0 1 200 112" fill="none" stroke="#2d5a52" stroke-width="16" stroke-linecap="round"/><path id="garc" d="M20 112 A90 90 0 0 1 200 112" fill="none" stroke="#3FA586" stroke-width="16" stroke-linecap="round" stroke-dasharray="0 400"/><text x="110" y="96" text-anchor="middle" fill="#fff" font-family="Source Serif 4,serif" font-size="34" font-weight="700" id="gnum">–</text><text x="110" y="116" text-anchor="middle" fill="#a9cdc1" font-family="Inter,sans-serif" font-size="11">market score out of 9</text></svg>
+   <div class="rg" id="regime">–</div>
+   <div class="dots" id="mdots"></div>
+   <p id="regtxt"></p>
+  </div>
+ </div>
+ <div class="kpis" id="kpis"></div>
+</div></header>
+<nav class="nav"><div class="wrap">
+ <a href="#picks">Highest scores</a><a href="#screen">Screener</a><a href="#ratios">Valuation</a><a href="#news">News &amp; analysts</a><a href="#sectors">Sectors</a><a href="#mkt">Market tests</a><a href="#listed">Listed tracker</a><a href="#log">Updates</a><a href="#about">About</a>
+</div></nav>
+
+<style>
+.picks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+@media(max-width:960px){.picks{grid-template-columns:minmax(0,1fr)}}
+.pick{padding:20px;display:flex;flex-direction:column;gap:12px;position:relative;overflow:hidden}
+.pick.first{border-color:var(--mint);box-shadow:0 0 0 1px var(--mint),var(--sh)}
+.pick .top{display:flex;gap:14px;align-items:center}
+.ring{flex:none;width:78px;height:78px}
+.pick h3{font-size:22px}
+.pick .ind{font-size:13px;color:var(--mute)}
+.rank{position:absolute;top:14px;right:16px;font-family:"Source Serif 4",serif;font-size:40px;font-weight:700;color:var(--line);line-height:1}
+.facts{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px 14px;font-size:13.5px}
+.facts span{display:block;color:var(--mute);font-size:12px}
+.facts b{font-variant-numeric:tabular-nums}
+.pick .take{font-size:14px;color:var(--ink);border-top:1px solid var(--line);padding-top:10px;margin:0}
+.avoidrow{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:16px}
+.sectorline{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;margin-top:18px}
+@media(max-width:700px){.sectorline{grid-template-columns:minmax(0,1fr)}}
+.sectorline .card{padding:14px 16px;font-size:14.5px}
+</style>
+<main>
+<section id="picks"><div class="wrap">
+ <h2>Highest-scoring issues right now</h2>
+ <p class="lede" id="pickslede">The highest-ranked issues once score, valuation and analyst views are combined.</p>
+ <div class="picks" id="pickcards"></div>
+ <div class="avoidrow" id="avoidrow"></div>
+ <div class="sectorline" id="sectorline"></div>
+</div></section>
+
+<style>
+.ctl{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.wts{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px 22px;margin-top:12px}
+.wts label{display:grid;grid-template-columns:minmax(0,1fr) 2.4em;gap:4px 8px;font-size:14px;align-items:center}
+.wts input{grid-column:1/-1;width:100%;accent-color:#3FA586;min-height:28px}
+details.box{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:10px 16px;margin-top:12px}
+details.box summary{cursor:pointer;font-weight:600;min-height:32px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.tbl{overflow:hidden;margin-top:14px}
+.sbar{height:6px;border-radius:3px;background:var(--trk);margin-top:6px;overflow:hidden}.sbar i{display:block;height:100%;border-radius:3px}
+.rk{font-family:"Source Serif 4",serif;font-size:22px;font-weight:700;color:var(--acc)}
+</style>
+<section id="screen"><div class="wrap">
+ <h2>The screener</h2>
+ <p class="lede">Every open and upcoming mainboard issue, ranked. The score is the weighted share of nine tests passed. Valuation and analyst consensus can move the assessment up or down one level.</p>
+ <div class="ctl"><span class="small">Weighting</span><span id="presets" class="ctl"></span></div>
+ <details class="box" id="wbox"><summary>Adjust the weight of each of the nine tests</summary><div class="wts" id="wts"></div></details>
+ <div class="ctl" style="margin-top:12px">
+  <select id="fstat" aria-label="Status"><option value="">All statuses</option></select>
+  <select id="fsec2" aria-label="Sector"><option value="">All sectors</option></select>
+  <label class="small" style="display:inline-flex;gap:6px;align-items:center;min-height:44px"><input type="checkbox" id="flim" style="width:18px;height:18px"> Include issues with thin data</label>
+ </div>
+ <div class="card tbl"><div class="scroll"><table class="stack"><thead><tr><th>#</th><th>Company</th><th>Status · dates</th><th>Score</th><th>P/E · P/B</th><th>Demand</th><th>Valuation · analysts</th><th>Assessment</th></tr></thead><tbody id="rank"></tbody></table></div></div>
+ <p class="small">Data missing for a test scores a partial. Subscription and GMP are intraday readings; GMP is unofficial.</p>
+ <div id="detail"></div>
+</div></section>
+
+<style>
+.vbars{display:grid;gap:10px}
+.vb{display:grid;grid-template-columns:minmax(0,12em) minmax(0,1fr) 5.5em;gap:10px;align-items:center;font-size:14px}
+.vb .trk{position:relative;height:22px;background:var(--trk);border-radius:4px}
+.vb .f{position:absolute;top:0;bottom:0;border-radius:4px}
+.vb .z{position:absolute;top:-4px;bottom:-4px;width:2px;background:var(--ink);opacity:.5}
+.vb .n{text-align:right;font-weight:700;font-variant-numeric:tabular-nums}
+@media(max-width:600px){.vb{grid-template-columns:minmax(0,1fr) 4.6em}.vb .lab{grid-column:1/-1}}
+</style>
+<section id="ratios"><div class="wrap">
+ <h2>Is the price right?</h2>
+ <p class="lede">Most of an IPO's outcome is set by its price. Over the last six months, listings that opened flat or lower are down a median 8%, while strong openers are up 40%. Here each band is checked against peers, net worth and the bond yield.</p>
+ <div class="g2">
+  <div class="card" style="padding:18px">
+   <h3 style="font-size:19px">Headroom: fair price at the peer P/E vs the upper band</h3>
+   <p class="small" style="margin:4px 0 14px">Right of the line means the peer multiple values the share above its band, which leaves room for a listing gain.</p>
+   <div class="vbars" id="headbars"></div>
+  </div>
+  <div class="card" style="padding:18px">
+   <h3 style="font-size:19px">P/B paid vs the P/B its return on equity justifies</h3>
+   <p class="small" style="margin:4px 0 14px">1× means fairly priced on net worth. Above 3× the price is paying for growth that hasn't arrived yet.</p>
+   <div class="vbars" id="pbbars"></div>
+   <div class="ctl" style="margin-top:14px"><label class="small" for="erp">Equity risk premium %</label><input id="erp" type="number" step="0.5" min="2" max="10" value="6" style="width:6em"><label class="small" for="gg">Long-term growth %</label><input id="gg" type="number" step="0.5" min="0" max="12" value="10" style="width:6em"></div>
+   <p class="small" id="ke"></p>
+  </div>
+ </div>
+ <div class="card tbl"><div class="scroll"><table class="stack"><thead><tr><th>Company</th><th>P/E · vs peer</th><th>P/B · justified</th><th>PEG</th><th>Earnings yield</th><th>P/S · PAT margin</th><th>Fair price at peer P/E</th><th>Verdict</th></tr></thead><tbody id="ratab"></tbody></table></div></div>
+ <div id="impl"></div>
+ <details class="box"><summary>Ratio guide: formula, benchmark, meaning</summary><div class="scroll"><table class="stack" style="margin-top:8px"><thead><tr><th>Ratio</th><th>Formula</th><th>Benchmark used</th><th>What it means for the listing price</th></tr></thead><tbody id="guide"></tbody></table></div></details>
+ <div class="plain"><b>How valuation moves the suggestion:</b> test 2 averages two checks: P/E against the listed peer, and P/B against the justified P/B. <b>Stretched</b> means at least two of these: PEG above 3 or falling profits, P/E above 1.5× the peer, P/B above 3× justified. A stretched issue drops one assessment level. <b>Cheap</b> means fair-price headroom of at least 20% and a P/B at or below justified, and it moves up one level.</div>
+</div></section>
+
+<style>
+.newsgrid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:22px}@media(max-width:880px){.newsgrid{grid-template-columns:minmax(0,1fr)}}
+.tl{position:relative;padding-left:18px}.tl:before{content:"";position:absolute;left:5px;top:6px;bottom:6px;width:2px;background:var(--line)}
+.tl .it{position:relative;padding:0 0 16px}.tl .it:before{content:"";position:absolute;left:-17px;top:6px;width:10px;height:10px;border-radius:50%;background:var(--mint);border:2px solid var(--paper)}
+.tl .eff{display:inline-block;margin-top:4px;font-size:13px;background:var(--plain);padding:2px 8px;border-radius:6px}
+.cbar{display:inline-block;width:70px;height:6px;background:var(--trk);border-radius:3px;position:relative;vertical-align:middle}.cbar i{position:absolute;top:0;bottom:0;border-radius:3px}
+</style>
+<section id="news"><div class="wrap">
+ <h2>What the market and the analysts are saying</h2>
+ <p class="lede">Brokerage notes, independent reviews and market news, each weighted by how credible its source is. Our read follows each issue's sources.</p>
+ <div class="newsgrid">
+  <div class="card" style="padding:18px"><h3 style="font-size:19px;margin-bottom:12px">Market news shaping the regime</h3><div class="tl" id="mnews"></div></div>
+  <div>
+   <div class="plain" style="margin-top:0"><b>How views are weighed:</b> <b>A</b> = a brokerage research note (weight 1), <b>B</b> = an independent analyst (0.8), <b>C</b> = a blog, broker info page or aggregator (0.4). Subscribe counts +1, selective +½, neutral 0, caution −½, avoid −1. Views move an assessment only when coverage reaches a total weight of 1.5. A consensus of −0.4 or lower moves it down one level. A consensus of +0.5 or higher moves it up one level only if the price checks out (Cheap or Fair) and the QIB book is at least 1x.</div>
+   <div id="views"></div>
+  </div>
+ </div>
+</div></section>
+
+<style>
+.bars .br{display:grid;grid-template-columns:minmax(0,12em) minmax(0,1fr) 4.6em;gap:10px;align-items:center;font-size:14px;margin:7px 0}
+.bars .trk{position:relative;height:20px;background:var(--trk);border-radius:4px}
+.bars .f{position:absolute;top:0;bottom:0;border-radius:4px}.bars .z{position:absolute;top:-3px;bottom:-3px;width:2px;background:var(--ink);opacity:.45}
+.bars b{text-align:right;font-variant-numeric:tabular-nums}
+@media(max-width:600px){.bars .br{grid-template-columns:minmax(0,1fr) 4.4em}.bars .br>span:first-child{grid-column:1/-1}}
+</style>
+<section id="sectors"><div class="wrap">
+ <h2>Which industries are working</h2>
+ <p class="lede">Median return from issue price for each sector's IPOs in the look-back window. This feeds the first of the nine tests.</p>
+ <div class="g2">
+  <div class="card" style="padding:18px"><div class="bars" id="secbars"></div>
+   <div class="ctl" style="margin-top:10px"><label class="small" for="look">Look-back window</label><select id="look"><option value="90">3 months</option><option value="183" selected>6 months</option><option value="365">12 months</option></select></div></div>
+  <div class="card tbl" style="margin-top:0"><div class="scroll"><table class="stack"><thead><tr><th>Sector</th><th>IPOs</th><th>Median</th><th>% above issue</th></tr></thead><tbody id="sectab"></tbody></table></div></div>
+ </div>
+</div></section>
+
+<section id="mkt"><div class="wrap">
+ <h2>Market tests behind the regime</h2>
+ <p class="lede">Four tests are computed from the listings themselves. Five are read from the wider market at each update.</p>
+ <div class="g2">
+  <div class="card tbl" style="margin-top:0"><div class="scroll"><table class="stack"><thead><tr><th>Test</th><th>Reading</th><th>Result</th></tr></thead><tbody id="mtests"></tbody></table></div></div>
+  <div>
+   <div class="plain" style="margin-top:0"><b>How the regime sets the weights:</b> in a <b>risk-on</b> market (score 6+), sector momentum, demand and growth carry the most weight. In a <b>selective</b> market (4–6), the weights balance momentum against price. In a <b>defensive</b> market (below 4), valuation, low debt, cash quality and fresh capital count most. You can pick a preset or set your own weights in the screener.</div>
+   <h3 style="font-size:19px;margin:16px 0 8px">Pipeline to watch</h3>
+   <div class="card tbl" style="margin-top:0"><table class="stack"><thead><tr><th>Company</th><th>Timing</th><th>Note</th></tr></thead><tbody id="watch"></tbody></table></div>
+  </div>
+ </div>
+</div></section>
+
+<style>
+.hist{display:flex;align-items:flex-end;gap:4px;height:120px;margin:8px 0 4px}
+.hist div{flex:1;border-radius:4px 4px 0 0;position:relative;min-height:2px}
+.hist div span{position:absolute;top:-18px;left:0;right:0;text-align:center;font-size:12px;font-weight:600}
+.hlab{display:flex;gap:4px}.hlab span{flex:1;text-align:center;font-size:11.5px;color:var(--mute)}
+#alltab th{cursor:pointer;user-select:none}
+</style>
+<section id="listed"><div class="wrap">
+ <h2>Listed IPO tracker</h2>
+ <p class="lede" id="lsub">Every mainboard IPO in the window, with its listing-day move and its return to date.</p>
+ <div class="g2">
+  <div class="card" style="padding:18px"><h3 style="font-size:19px">How returns are spread</h3><p class="small" style="margin:2px 0 22px">Number of IPOs in each band of return from issue price</p><div class="hist" id="hist"></div><div class="hlab" id="hlab"></div></div>
+  <div class="card" style="padding:18px"><h3 style="font-size:19px">Best and worst so far</h3><div id="bw" style="margin-top:10px"></div></div>
+ </div>
+ <div class="ctl" style="margin-top:18px">
+  <select id="fsec" aria-label="Filter by sector"><option value="">All sectors</option></select>
+  <select id="fret" aria-label="Return filter"><option value="">Any return</option><option value="50">Up 50% or more</option><option value="0">Above issue</option><option value="-0">Below issue</option><option value="-20">Down 20% or more</option></select>
+  <input id="fq" type="search" placeholder="Search company" aria-label="Search company">
+ </div>
+ <p class="small" id="lcount"></p>
+ <div class="card tbl"><div class="scroll"><table id="alltab"><thead><tr><th data-k="name">Company</th><th data-k="sector">Sector</th><th data-k="date">Listed</th><th data-k="issue">Issue Rs</th><th data-k="lg">Listing gain</th><th data-k="cmp">CMP Rs</th><th data-k="ret">Return</th></tr></thead><tbody id="allbody"></tbody></table></div></div>
+</div></section>
+
+<section id="log"><div class="wrap">
+ <h2>Updates</h2>
+ <div class="plain"><b>How IPO Atlas is updated:</b> data, news and analyst views are refreshed through each market day, and every update is reviewed before it goes live. The time of the last update is shown at the top of the page.</div>
+ <ul id="logl" style="padding-left:18px"></ul>
+ <div class="card" id="about" style="padding:18px;margin-top:18px"><h3 style="font-size:19px;margin-bottom:6px">About and disclaimer</h3><p style="font-size:14.5px;margin:0 0 8px">IPO Atlas is an independent analysis and education site about Indian mainboard IPOs. It collects public information (offer documents, exchange data as reported, news and published analyst views) and applies a transparent scoring method, which is set out on this page.</p><p style="font-size:14.5px;margin:0">IPO Atlas is <b>not registered with SEBI</b> as an investment adviser or research analyst. Nothing here is a recommendation to subscribe, buy, sell or hold any security. Scores and assessments describe how an issue compares on the stated tests; they are not advice. Data may be delayed, incomplete or wrong; always read the offer document (RHP) and consult a SEBI-registered professional before investing. Grey market premium (GMP) figures are unofficial. Past listing performance does not indicate future returns.</p></div>
+</div></section>
+</main>
+<footer style="background:var(--hd);color:#a9cdc1;margin-top:40px"><div class="wrap" style="padding:20px;font-size:13px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap"><span><b style="color:#fff">IPO Atlas</b> · ipoatlas.in</span><span>Information and education only · not investment advice · not SEBI registered · <a href="#about" style="color:#cfe3dc">disclaimer</a></span></div></footer>
+
+<script>
+{
+const $=i=>document.getElementById(i);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const dot=v=>`<i class="${v===1?'p':v===.5?'h':''}"></i>`;
+const med=a=>{if(!a.length)return 0;const s=[...a].sort((x,y)=>x-y),m=s.length>>1;return s.length%2?s[m]:(s[m-1]+s[m])/2};
+const r1=v=>Math.round(v*10)/10;
+const sg1=v=>`${v>0?'+':''}${v}`;
+const MO=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];const dm=s=>{const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(s||'');return m?`${+m[3]} ${MO[+m[2]-1]}`:esc(s)};
+const TN=['Sector momentum','Valuation (P/E and P/B)','Return on equity','Profit growth','Low debt','Money to company','Demand','Earnings quality','Concentration & governance'];
+const PRE={'Risk-on':[2,1,1,1.5,.5,.5,2,1,.5],'Selective':[1,1.5,1,1,1,1,1,1.25,1],'Defensive':[.5,2,1,.5,1.5,1.5,.5,2,1.5],'Equal':[1,1,1,1,1,1,1,1,1]};
+let ERP=6,GG=10;
+let D,mode='auto',W=[...PRE.Selective],look=183,regimeName='Selective',SS,ROWS=[];
+try{const s=JSON.parse(localStorage.getItem('iposcr')||'null');if(s){mode=s.mode||'auto';if(s.W?.length===9)W=s.W}}catch(e){}
+try{const s=JSON.parse(localStorage.getItem('iposcr_v')||'null');if(s){ERP=s.ERP??6;GG=s.GG??10;$('erp').value=ERP;$('gg').value=GG}}catch(_){}
+const save=()=>{try{localStorage.setItem('iposcr',JSON.stringify({mode,W}))}catch(e){}};
+
+const ratios=u=>{const ke=(D.market.gsec||7.2)+ERP;const x={};
+ x.pe=u.pe;x.prem=u.pe!=null&&u.peer_pe!=null?u.pe/u.peer_pe-1:null;
+ x.fair=u.upper&&x.prem!=null?u.upper*u.peer_pe/u.pe:null;x.head=x.fair!=null?x.fair/u.upper-1:null;
+ x.pb=u.pb;x.jpb=u.roe!=null&&ke-GG>0.5?Math.max((u.roe-GG)/(ke-GG),0.5):null;x.pbx=x.pb!=null&&x.jpb!=null?x.pb/x.jpb:null;
+ x.peg=u.pe!=null&&u.growth!=null&&u.growth>0?u.pe/u.growth:null;x.ey=u.pe?100/u.pe:null;x.gap=x.ey!=null?x.ey-(D.market.gsec||7.2):null;
+ x.ps=u.mcap&&u.sales?u.mcap/u.sales:null;x.pm=u.pat&&u.sales?100*u.pat/u.sales:null;
+ const fl=[(x.peg!=null&&x.peg>3)||(u.growth!=null&&u.growth<0),x.prem!=null&&x.prem>.5,x.pbx!=null&&x.pbx>3].filter(Boolean).length;
+ x.verdict=fl>=2?'Stretched':fl===1?'Full':(x.head!=null&&x.head>=.2&&x.pbx!=null&&x.pbx<=1)?'Cheap':(x.prem==null&&x.pbx==null)?'Not enough data':'Fair';
+ const a=[];if(x.prem!=null)a.push(x.prem<=-.1?1:x.prem<=.2?.5:0);if(x.pbx!=null)a.push(x.pbx<=1?1:x.pbx<=2?.5:0);
+ x.t2=a.length?Math.round(2*a.reduce((p,q)=>p+q,0)/a.length)/2:.5;return x};
+
+const sectorStats=()=>{const asOf=new Date(D.as_of+'T00:00:00'),cut=new Date(asOf-look*864e5);const g={};D.listed.filter(r=>new Date(r.date+'T00:00:00')>=cut).forEach(r=>(g[r.sector]??=[]).push(r));
+ return Object.entries(g).map(([s,v])=>({s,n:v.length,m:r1(med(v.map(x=>x.ret))),pos:Math.round(100*v.filter(x=>x.ret>0).length/v.length)})).sort((a,b)=>b.m-a.m)};
+
+const tests=u=>{const sec=SS.find(x=>x.s===u.sector);const t=[];
+ t.push(!sec?.5:sec.m>=10?1:sec.m>=0?.5:0);
+ t.push(ratios(u).t2);
+ t.push(u.roe==null?.5:u.roe>=20?1:u.roe>=15?.5:0);
+ {let g=u.growth==null?.5:u.growth>=20?1:u.growth>=0?.5:0;if(g===1&&u.pat&&u.sales&&u.pat/u.sales<.03)g=.5;t.push(g)}
+ t.push(u.de==null?.5:u.de<=.5?1:u.de<=1?.5:0);
+ t.push(u.fresh_pct==null?.5:u.fresh_pct>=50?1:u.fresh_pct>=20?.5:0);
+ t.push((u.qib??0)>=1&&(u.sub??0)>=3?1:((u.gmp??0)>=5||(u.sub??0)>=3)?.5:0);
+ t.push(u.eq??.5);t.push(u.conc??.5);return t};
+
+const sixStats=()=>{const asOf=new Date(D.as_of+'T00:00:00'),c6=new Date(asOf-183*864e5);const six=D.listed.filter(r=>new Date(r.date+'T00:00:00')>=c6);return{six,br:Math.round(100*six.filter(r=>r.ret>0).length/(six.length||1)),md:r1(med(six.map(r=>r.ret)))}};
+const market=()=>{const L=D.listed,asOf=new Date(D.as_of+'T00:00:00'),c2=new Date(asOf-60*864e5);const {six,br,md}=sixStats();
+ const rec=L.filter(r=>new Date(r.date+'T00:00:00')>=c2),rm=r1(med(rec.map(r=>r.ret)));
+ const S=sectorStats().filter(x=>x.n>=3&&x.s!=='Other');const lead=S.length?S[0].m-S[S.length-1].m:0;
+ return [["Breadth of returns",`${br}% of 6-month IPOs above issue`,br>=60?1:br>=45?.5:0],["Median return",`${sg1(md)}% from issue (6 months)`,md>=10?1:md>=0?.5:0],["Sector leadership",S.length?`${S[0].s} leads at ${sg1(S[0].m)}%`:'n/a',lead>=30&&S[0]?.m>=20?1:lead>=15?.5:0],["Recent cohort",`Last 60 days median ${sg1(rm)}% (${rec.length} IPOs)`,rm>=10?1:rm>=0?.5:0],...D.market.manual.map(m=>[m.k,m.read,m.v])]};
+
+const applyRegime=T=>{const s=T.reduce((a,t)=>a+t[2],0);regimeName=s>=6?'Risk-on':s>=4?'Selective':'Defensive';
+ const L=Math.PI*90;$('garc').setAttribute('stroke-dasharray',`${L*s/9} 400`);$('garc').setAttribute('stroke',s>=6?'#3FA586':s>=4?'#D9962B':'#c0493f');
+ $('gnum').textContent=s;$('regime').textContent=regimeName;$('mdots').innerHTML=T.map(t=>dot(t[2])).join('');
+ $('regtxt').textContent=regimeName==='Risk-on'?'Momentum and demand are being rewarded.':regimeName==='Selective'?'Some IPOs are working, but pricing is rich. Quality at a fair price wins.':'Losses are spreading. Price, cash and balance sheets matter most.';
+ $('mtests').innerHTML=T.map(t=>`<tr class="${t[2]===1?'good':t[2]?'warn':'bad'}"><td><b>${esc(t[0])}</b></td><td>${esc(t[1])}</td><td>${t[2]===1?'Pass':t[2]?'Partial':'Fail'}</td></tr>`).join('');
+ if(mode==='auto')W=[...PRE[regimeName]]};
+
+const LV=[['Stretched on price','t-r'],['Demand-led, thin fundamentals','t-a'],['Mixed: fundamentals vs price','t-a'],['Strong on fundamentals and price','t-g']];
+const TW={A:1,B:.8,C:.4};
+const cons=u=>{const v=u.views||[];const w=v.reduce((a,x)=>a+(TW[x.tier]||.4),0);const c=w?v.reduce((a,x)=>a+(TW[x.tier]||.4)*x.stance,0)/w:null;return{c,w,n:v.length,lab:c==null?'No coverage yet':c>=.5?'Positive':c>=.15?'Mildly positive':c>-.15?'Mixed':c>-.5?'Cautious':'Negative'}};
+const sug=(sc,v,u)=>{let l=sc>=65?3:sc>=55?2:sc>=45?1:0;let adj='';if(v==='Stretched'&&l>0){l--;adj+=' ↓ valuation'}else if(v==='Cheap'&&l<3){l++;adj+=' ↑ valuation'}
+ if(u){const k=cons(u);if(k.w>=1.5&&k.c<=-.4&&l>0){l--;adj+=' ↓ analysts'}else if(k.w>=1.5&&k.c>=.5&&(v==='Cheap'||v==='Fair')&&!(u.qib!=null&&u.qib<1)&&l<3){l++;adj+=' ↑ analysts'}}
+ return[LV[l][0]+adj,LV[l][1],l]};
+const vtag=v=>v==='Cheap'||v==='Fair'?'t-g':v==='Stretched'?'t-r':'t-a';
+const scol=s=>s>=65?'#3FA586':s>=55?'#7fb38a':s>=45?'#D9962B':'#c0493f';
+const ring=(s,big)=>{const r=32,c=2*Math.PI*r;return `<svg class="ring" viewBox="0 0 78 78" aria-label="Score ${s} of 100"><circle cx="39" cy="39" r="${r}" fill="none" stroke="var(--trk)" stroke-width="8"/><circle cx="39" cy="39" r="${r}" fill="none" stroke="${scol(s)}" stroke-width="8" stroke-linecap="round" stroke-dasharray="${c*s/100} ${c}" transform="rotate(-90 39 39)"/><text x="39" y="44" text-anchor="middle" font-family="Source Serif 4,serif" font-size="20" font-weight="700" fill="currentColor">${s}</text></svg>`};
+
+const drawPresets=()=>{$('presets').innerHTML=[['auto',`Follow market (${regimeName})`],...Object.keys(PRE).map(k=>[k,k]),['custom','Custom']].map(([k,l])=>`<button data-p="${k}" class="${mode===k?'on':''}">${esc(l)}</button>`).join('');
+ $('wts').innerHTML=TN.map((n,i)=>`<label for="w${i}">${n}<b id="wv${i}">${W[i]}</b><input id="w${i}" type="range" min="0" max="3" step="0.25" value="${W[i]}"></label>`).join('')};
+
+const drawRank=()=>{const st=$('fstat').value,sc2=$('fsec2').value,lim=$('flim').checked;
+ ROWS=D.upcoming.filter(u=>(lim||!u.limited)&&(!st||u.status===st)&&(!sc2||u.sector===sc2)).map(u=>{const t=tests(u),tw=W.reduce((a,b)=>a+b,0)||1;const s=Math.round(100*t.reduce((a,v,i)=>a+v*W[i],0)/tw);const fails=t.filter(v=>v===0).length;const x=ratios(u);const g=sug(s,x.verdict,u);return{u,t,s,fails,x,g,k:cons(u),lv:g[2]}}).sort((a,b)=>b.lv-a.lv||b.s-a.s||a.fails-b.fails);
+ $('rank').innerHTML=ROWS.map((r,i)=>{const u=r.u,pr=D.prev_rank?.[u.name];const mv=pr?(pr>i+1?` <span class="pos small">▲${pr-i-1}</span>`:pr<i+1?` <span class="neg small">▼${i+1-pr}</span>`:''):'';
+  return `<tr><td><span class="rk">${i+1}</span>${mv}</td><td><b>${esc(u.name)}</b><br><span class="small">${esc(u.ind)}</span></td><td>${esc(u.status)}<br><span class="small">${esc(u.open)} → ${esc(u.close)}${u.listing?' · lists '+esc(u.listing):''}<br>${esc(u.band)}${u.size?' · Rs '+u.size.toLocaleString('en-IN')+' cr':''}</span></td><td><b class="num">${r.s}</b><span class="small">/100</span><div class="sbar"><i style="width:${r.s}%;background:${scol(r.s)}"></i></div><span class="sd" style="margin-top:6px">${r.t.map(dot).join('')}</span></td><td class="num">${u.pe!=null?`${u.pe}x P/E`:'P/E n/a'}${u.pb!=null?`<br>${u.pb}x P/B`:''}<br><span class="small">${u.peer_pe!=null?`peer ${u.peer_pe}x`:esc(u.peer)}</span></td><td class="num">${u.sub!=null?u.sub+'x':'Not open'}${u.qib!=null?`<br><span class="small">QIB ${u.qib}x</span>`:''}<br><span class="small">GMP ${u.gmp!=null?u.gmp+'%':'n/a'}</span></td><td><span class="tag ${vtag(r.x.verdict)}">${r.x.verdict}</span><br><span class="small">Analysts: ${r.k.lab}${r.k.n?` (${r.k.n})`:''}</span></td><td><span class="tag ${r.g[1]}">${esc(r.g[0])}</span></td></tr>`}).join('')||'<tr><td colspan="8">No issues match these filters.</td></tr>';
+ $('detail').innerHTML=ROWS.map(r=>`<details class="box"><summary>${esc(r.u.name)} <span class="small">· why it scores ${r.s}</span></summary><p>${esc(r.u.note)}</p><p class="small">${TN.map((n,j)=>`${n}: ${r.t[j]===1?'pass':r.t[j]?'partial':'fail'} (weight ${W[j]})`).join(' · ')}</p></details>`).join('');
+ drawPicks()};
+
+const drawPicks=()=>{const top=ROWS.slice(0,3);
+ $('pickcards').innerHTML=top.map((r,i)=>{const u=r.u,x=r.x;return `<article class="card pick${i===0?' first':''}"><span class="rank">${i+1}</span><div class="top">${ring(r.s)}<div><h3>${esc(u.name)}</h3><div class="ind">${esc(u.ind)} · ${esc(u.sector)}</div></div></div>
+ <div><span class="tag ${r.g[1]}">${esc(r.g[0])}</span> <span class="tag ${vtag(x.verdict)}">${x.verdict}</span></div>
+ <div class="facts"><div><span>Price band</span><b>${esc(u.band)}</b></div><div><span>Dates</span><b>${dm(u.open)} → ${dm(u.close)}</b></div><div><span>P/E vs peer</span><b>${u.pe!=null?u.pe+'x':'n/a'}${x.prem!=null?` (${sg1(Math.round(x.prem*100))}%)`:''}</b></div><div><span>Fair price at peer P/E</span><b class="${x.head==null?'':x.head>=0?'pos':'neg'}">${x.fair!=null?'Rs '+Math.round(x.fair)+` (${sg1(Math.round(x.head*100))}%)`:'n/a'}</b></div><div><span>P/B vs justified</span><b>${x.pbx!=null?r1(x.pbx)+'×':'n/a'}</b></div><div><span>Analysts</span><b>${r.k.lab}${r.k.n?` (${r.k.n})`:''}</b></div></div>
+ <p class="take">${esc(u.take||u.note)}</p></article>`}).join('')||'<p>No issues match the current filters.</p>';
+ const av=ROWS.filter(r=>r.lv===0);$('avoidrow').innerHTML=av.length?`<span class="small"><b>Stretched on price:</b></span>${av.map(r=>`<span class="tag t-r">${esc(r.u.name)}</span>`).join('')}`:'';
+ const S=SS.filter(x=>x.n>=3&&x.s!=='Other');
+ $('sectorline').innerHTML=`<div class="card"><span class="small">Strongest IPO sectors</span><br>${S.slice(0,3).map(x=>`<b>${esc(x.s)}</b> <span class="pos">${sg1(x.m)}%</span>`).join(' · ')}</div><div class="card"><span class="small">Weakest IPO sectors</span><br>${S.slice(-3).reverse().map(x=>`<b>${esc(x.s)}</b> <span class="neg">${sg1(x.m)}%</span>`).join(' · ')}</div>`;
+ const t0=ROWS[0];$('pickslede').textContent=t0?`${t0.u.name} leads the ${ROWS.length} issues screened under ${mode==='auto'?regimeName.toLowerCase()+' market':'your'} weights.`:'';
+ if(t0)$('headline').textContent=`${t0.u.name} scores highest on the IPO calendar${av.length?`; ${av.length} ${av.length>1?'issues look':'issue looks'} stretched on price`:''}`};
+
+const pc=v=>v==null?'n/a':`${sg1(Math.round(v*100))}%`;const f1=v=>v==null?'n/a':String(r1(v));
+const vbar=(el,items,lo,hi,fmt,good)=>{const sp=hi-lo,z=(0-lo)/sp*100;$(el).innerHTML=items.map(([l,v,sub])=>{const vv=Math.max(lo,Math.min(hi,v));const a=Math.min(z,(vv-lo)/sp*100),w=Math.abs(vv)/sp*100;const c=good(v)?'var(--mint)':good(v)===null?'var(--amb)':'var(--red)';return `<div class="vb"><span class="lab">${esc(l)}${sub?`<br><span class="small">${esc(sub)}</span>`:''}</span><div class="trk"><div class="f" style="left:${a}%;width:${w}%;background:${c}"></div><div class="z" style="left:${z}%"></div></div><span class="n">${fmt(v)}</span></div>`}).join('')||'<p class="small">No issue has enough data.</p>'};
+
+const drawRatios=()=>{const ke=(D.market.gsec||7.2)+ERP;$('ke').textContent=`Cost of equity = G-sec ${D.market.gsec}% + ${ERP}% = ${f1(ke)}%. Justified P/B = (RoNW − ${GG}) ÷ (${f1(ke)} − ${GG}).`;
+ const U=ROWS.map(r=>r.u);
+ const H=U.map(u=>[u,ratios(u)]).filter(([,x])=>x.head!=null);
+ vbar('headbars',H.map(([u,x])=>[u.name,Math.round(x.head*100),`Rs ${Math.round(x.fair)} vs band Rs ${u.upper}`]),-80,80,v=>sg1(v)+'%',v=>v>=20?true:v>=-20?null:false);
+ const P=U.map(u=>[u,ratios(u)]).filter(([,x])=>x.pbx!=null);
+ const lp=v=>Math.log2(v);vbar('pbbars',P.map(([u,x])=>[u.name,r1(x.pbx),`${u.pb}x paid vs ${f1(x.jpb)}x justified`]).map(([a,b,c])=>[a,b,c]),0,12,v=>v+'×',v=>v<=1?true:v<=3?null:false);
+ $('ratab').innerHTML=U.map(u=>{const x=ratios(u);return `<tr><td><b>${esc(u.name)}</b><br><span class="small">${esc(u.band)}</span></td>
+ <td class="${x.prem==null?'':x.prem<=-.1?'good':x.prem<=.2?'warn':'bad'}">${u.pe!=null?u.pe+'x':'n/a'}<br><span class="small">${x.prem!=null?pc(x.prem)+' vs peer':'no clean peer'}</span></td>
+ <td class="${x.pbx==null?'':x.pbx<=1?'good':x.pbx<=2?'warn':'bad'}">${u.pb!=null?u.pb+'x':'n/a'}<br><span class="small">${x.jpb!=null?'justified '+f1(x.jpb)+'x':''}</span></td>
+ <td class="${x.peg==null?(u.growth!=null&&u.growth<0?'bad':''):x.peg<=1?'good':x.peg<=2?'warn':'bad'}">${x.peg!=null?f1(x.peg):(u.growth!=null&&u.growth<0?'profit falling':'n/a')}</td>
+ <td class="${x.ey==null?'':x.gap>=-2?'good':x.gap>=-5?'warn':'bad'}">${x.ey!=null?f1(x.ey)+'%':'n/a'}<br><span class="small">${x.gap!=null?'vs G-sec '+D.market.gsec+'%':''}</span></td>
+ <td>${x.ps!=null?f1(x.ps)+'x':'n/a'}<br><span class="small">${x.pm!=null?'margin '+f1(x.pm)+'%':''}</span></td>
+ <td class="${x.head==null?'':x.head>=.2?'good':x.head>=-.2?'warn':'bad'}">${x.fair!=null?'Rs '+Math.round(x.fair).toLocaleString('en-IN'):'n/a'}<br><span class="small">${x.head!=null?pc(x.head)+' vs band':''}</span></td>
+ <td><span class="tag ${vtag(x.verdict)}">${x.verdict}</span></td></tr>`}).join('');
+ $('impl').innerHTML=U.map(u=>{const x=ratios(u);const s=[];
+  if(x.prem!=null)s.push(x.prem<=0?`At ${u.pe}x earnings it is ${pc(-x.prem).replace('+','')} cheaper than ${esc(u.peer)} (${u.peer_pe}x). At the peer multiple the share would be worth about Rs ${Math.round(x.fair)}, leaving room for a listing gain if demand holds.`:`At ${u.pe}x earnings it costs ${pc(x.prem)} more than ${esc(u.peer)} (${u.peer_pe}x). Profits would need to grow about ${Math.round(x.prem*100)}% just to justify today's price at the peer multiple, which limits listing upside.`);
+  else if(u.pe!=null)s.push(`At ${u.pe}x earnings there is no clean listed peer, so the listing price will depend more on demand than on value.`);
+  if(x.pbx!=null)s.push(x.pbx<=1?`P/B of ${u.pb}x is at or below the ${f1(x.jpb)}x that its ${u.roe}% return on equity justifies, so net worth gives the price a cushion.`:`P/B of ${u.pb}x is ${f1(x.pbx)} times the ${f1(x.jpb)}x that a ${u.roe}% return on equity justifies, so the price is paying for growth that hasn't arrived yet.`);
+  if(x.ey!=null)s.push(`Its earnings yield of ${f1(x.ey)}% compares with ${D.market.gsec}% on a risk-free government bond.`);
+  if(x.peg!=null)s.push(`PEG ${f1(x.peg)}: ${x.peg<=1?'growth more than covers the P/E.':x.peg<=2?'growth partly covers the P/E.':'the P/E is far ahead of growth.'}`);
+  else if(u.growth!=null&&u.growth<0)s.push(`Profit fell ${Math.abs(u.growth)}% last year, so the P/E is inflated by depressed earnings.`);
+  return `<details class="box"><summary>${esc(u.name)} <span class="tag ${vtag(x.verdict)}">${x.verdict}</span> <span class="small">· what the ratios imply</span></summary><p>${s.join(' ')||'Not enough disclosed data to judge the price.'}</p></details>`}).join('');
+ $('guide').innerHTML=[
+ ['P/E (price to earnings)','Market cap ÷ net profit (post-issue)','Within ±10–20% of the closest listed peer','The number of years of current profit you pay for. Far above the peer means the price already includes years of growth, so day-one gains tend to be small and later corrections more likely.'],
+ ['P/B (price to book)','Market cap ÷ net worth (post-issue)','Compared with the justified P/B','The multiple of net worth you pay. It is fair when the company earns well above its cost of equity.'],
+ ['Justified P/B','(RoNW − growth) ÷ (G-sec + risk premium − growth)','Actual P/B ≤ 1× justified','The P/B that the company\'s return on equity can support. You can change the inputs above.'],
+ ['PEG','P/E ÷ profit growth %','≤1 cheap · 1–2 fair · >3 rich','Shows whether growth pays for the P/E. Growth on a net margin below 3% counts only half, because it is mostly a base effect.'],
+ ['Earnings yield','100 ÷ P/E','Compared with the 10-year G-sec','The profit return on your money. Well below the bond yield means you are relying on growth.'],
+ ['P/S (price to sales)','Market cap ÷ revenue','Read with the PAT margin','A high P/S makes sense only with high margins.'],
+ ['Fair price at peer P/E','Upper band × peer P/E ÷ issue P/E','≥ +20% headroom is a cushion','A rough anchor for the listing price.'],
+ ['RoNW / ROE','Net profit ÷ net worth','≥20% strong · 15–20% fair','The return on shareholders\' money. It drives the justified P/B.'],
+ ['Debt / equity','Total debt ÷ net worth','≤0.5 comfortable · >1 risky','Leverage. It makes the price more fragile in a defensive market.']
+ ].map(r=>`<tr>${r.map((c,i)=>`<td>${i===0?'<b>'+c+'</b>':c}</td>`).join('')}</tr>`).join('')};
+
+const drawNews=()=>{$('mnews').innerHTML=(D.market.news||[]).map(n=>`<div class="it"><span class="small">${esc(n.date)} · <a href="${esc(n.url)}">${esc(n.src)}</a></span><div>${esc(n.gist)}</div><span class="eff"><b>Effect:</b> ${esc(n.effect)}</span></div>`).join('');
+ $('views').innerHTML=ROWS.map(r=>{const u=r.u,k=r.k;const w=k.c==null?0:Math.abs(k.c)*50;const left=k.c==null?50:k.c>=0?50:50-w;return `<details class="box"><summary>${esc(u.name)} <span class="cbar" title="Consensus"><i style="left:${left}%;width:${w}%;background:${k.c==null?'var(--amb)':k.c>=0?'var(--mint)':'var(--red)'}"></i></span> <span class="tag ${k.c==null?'t-a':k.c>=.15?'t-g':k.c>-.15?'t-a':'t-r'}">${k.lab}${k.c!=null?` ${sg1(k.c.toFixed(2))}`:''}</span> <span class="small">${k.n} view${k.n===1?'':'s'} · weight ${k.w.toFixed(1)}</span></summary>
+ ${u.views?.length?`<div class="scroll"><table class="stack" style="margin-top:8px"><thead><tr><th>Source</th><th>Type</th><th>View</th><th>Date</th><th>Their reasoning</th></tr></thead><tbody>${u.views.map(x=>`<tr class="${x.stance>0?'good':x.stance<0?'bad':'warn'}"><td><a href="${esc(x.url)}">${esc(x.src)}</a></td><td>${esc(x.tier)}</td><td>${esc(x.label)}</td><td>${esc(x.date)}</td><td>${esc(x.gist)}</td></tr>`).join('')}</tbody></table></div>`:'<p class="small">No published views found yet.</p>'}
+ <div class="plain"><b>Our read:</b> ${esc(u.take||'')}<br><span class="small">Assessment: ${esc(r.g[0])}</span></div></details>`}).join('')};
+
+const drawSectors=()=>{SS=sectorStats();const lo=Math.min(-20,...SS.map(x=>x.m)),hi=Math.max(40,...SS.map(x=>x.m)),sp=hi-lo,z=-lo/sp*100;
+ $('secbars').innerHTML=SS.map(x=>{const a=Math.min(z,(x.m-lo)/sp*100),w=Math.abs(x.m)/sp*100,c=x.m>=10?'var(--mint)':x.m>=0?'var(--amb)':'var(--red)';return `<div class="br"><span>${esc(x.s)} <span class="small">(${x.n})</span></span><div class="trk"><div class="f" style="left:${a}%;width:${w}%;background:${c}"></div><div class="z" style="left:${z}%"></div></div><b>${sg1(x.m)}%</b></div>`}).join('');
+ $('sectab').innerHTML=SS.map(x=>`<tr class="${x.m>=10?'good':x.m>=0?'warn':'bad'}"><td>${esc(x.s)}</td><td>${x.n}</td><td class="num">${sg1(x.m)}%</td><td class="num">${x.pos}%</td></tr>`).join('')};
+
+const drawHero=()=>{const {six,br,md}=sixStats();const S=sectorStats().filter(x=>x.n>=3&&x.s!=='Other');
+ const open=D.upcoming.filter(u=>!u.limited).length;
+ $('kpis').innerHTML=[[D.market.nifty?.toLocaleString('en-IN'),`Nifty 50 · ${D.market.nifty_date}`],[sg1(md)+'%','Median return of 6-month IPOs'],[br+'%',`Trading above issue (${six.length} IPOs)`],[S[0]?sg1(S[0].m)+'%':'–',`Best sector: ${S[0]?.s||''}`],[D.market.gsec+'%','10-year G-sec yield'],[open,'Open and upcoming issues scored']].map(([b,s])=>`<div><b>${esc(b)}</b><span>${esc(s)}</span></div>`).join('');
+ // histogram
+ const bins=[[-1e9,-20,'< −20%'],[-20,0,'−20–0%'],[0,20,'0–20%'],[20,50,'20–50%'],[50,100,'50–100%'],[100,1e9,'> 100%']];
+ const cnt=bins.map(([a,b])=>six.filter(r=>r.ret>=a&&r.ret<b).length),mx=Math.max(...cnt,1);
+ $('hist').innerHTML=cnt.map((c,i)=>`<div style="height:${100*c/mx}%;background:${i<2?'var(--red)':i===2?'var(--amb)':'var(--mint)'}"><span>${c}</span></div>`).join('');
+ $('hlab').innerHTML=bins.map(b=>`<span>${b[2]}</span>`).join('');
+ const srt=[...six].sort((a,b)=>b.ret-a.ret);
+ const row=r=>`<div style="display:flex;justify-content:space-between;gap:10px;padding:6px 0;border-bottom:1px solid var(--line);font-size:14px"><span>${esc(r.name)} <span class="small">· ${esc(r.sector)}</span></span><b class="${r.ret>=0?'pos':'neg'} num">${sg1(r.ret)}%</b></div>`;
+ $('bw').innerHTML=`<div class="small" style="margin-bottom:2px">Best</div>${srt.slice(0,4).map(row).join('')}<div class="small" style="margin:12px 0 2px">Worst</div>${srt.slice(-4).reverse().map(row).join('')}`;
+ $('lsub').textContent=`${D.listed.length} mainboard IPOs, with each one's listing-day move and return to date. ${br}% trade above their issue price.`};
+
+let sk='date',sd=-1;
+const fmt=v=>`<span class="${v>=0?'pos':'neg'}">${sg1(v)}%</span>`;
+const drawListed=()=>{const q=$('fq').value.toLowerCase(),fs=$('fsec').value,fr=$('fret').value;
+ const rows=D.listed.filter(r=>(!fs||r.sector===fs)&&r.name.toLowerCase().includes(q)&&(fr===''||(fr==='-0'?r.ret<0:(+fr<0?r.ret<=+fr:r.ret>=+fr)))).sort((a,b)=>(a[sk]>b[sk]?1:a[sk]<b[sk]?-1:0)*sd);
+ $('lcount').textContent=`${rows.length} of ${D.listed.length} listings shown · tap a heading to sort`;
+ $('allbody').innerHTML=rows.map(r=>`<tr><td><b>${esc(r.name)}</b></td><td>${esc(r.sector)}</td><td>${esc(r.date)}</td><td class="num">${(+r.issue).toLocaleString('en-IN')}</td><td class="num">${fmt(r.lg)}</td><td class="num">${(+r.cmp).toLocaleString('en-IN')}</td><td class="num">${fmt(r.ret)}</td></tr>`).join('')};
+
+const all=()=>{drawSectors();applyRegime(market());drawPresets();drawRank();drawRatios();drawNews()};
+
+const boot=d=>{D=d;
+ $('stamp').textContent=`Data as of ${D.as_of} · updated ${D.updated_at.replace('T',' ').replace('+05:30',' IST')}`;
+ [...new Set(D.listed.map(r=>r.sector))].sort().forEach(s=>$('fsec').add(new Option(s,s)));
+ [...new Set(D.upcoming.map(u=>u.sector))].sort().forEach(s=>$('fsec2').add(new Option(s,s)));
+ [...new Set(D.upcoming.map(u=>u.status))].forEach(s=>$('fstat').add(new Option(s,s)));
+ $('watch').innerHTML=D.watch.map(w=>`<tr><td><b>${esc(w.name)}</b><br><span class="small">${esc(w.sector)}</span></td><td>${esc(w.timing)}</td><td>${esc(w.note)}</td></tr>`).join('');
+ $('logl').innerHTML=[...D.log].reverse().map(l=>`<li style="margin:4px 0"><b>${esc(l.date)}</b>: ${esc(l.text)}</li>`).join('');
+ all();drawHero();drawListed()};
+
+$('presets').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;mode=b.dataset.p;if(mode==='custom'){$('wbox').open=true}else if(mode!=='auto')W=[...PRE[mode]];save();all()});
+$('wts').addEventListener('input',e=>{const i=+e.target.id.slice(1);if(isNaN(i))return;W[i]=+e.target.value;$('wv'+i).textContent=W[i];mode='custom';save();document.querySelectorAll('#presets button').forEach(b=>b.classList.toggle('on',b.dataset.p==='custom'));drawRank();drawRatios();drawNews()});
+['fstat','fsec2','flim'].forEach(i=>$(i).addEventListener('change',()=>{drawRank();drawRatios();drawNews()}));
+['erp','gg'].forEach(i=>$(i).addEventListener('input',e=>{const v=parseFloat(e.target.value);if(isNaN(v))return;if(i==='erp')ERP=v;else GG=v;try{localStorage.setItem('iposcr_v',JSON.stringify({ERP,GG}))}catch(_){};drawRank();drawRatios();drawNews()}));
+$('look').addEventListener('change',e=>{look=+e.target.value;all()});
+['fsec','fret'].forEach(i=>$(i).addEventListener('change',drawListed));$('fq').addEventListener('input',drawListed);
+document.querySelectorAll('#alltab th').forEach(th=>th.addEventListener('click',()=>{const k=th.dataset.k;sd=k===sk?-sd:(k==='name'||k==='sector'?1:-1);sk=k;drawListed()}));
+addEventListener('claude:export',e=>{e.detail.setRows('#alltab',D.listed.map(r=>({Company:r.name,Sector:r.sector,Listed:r.date,'Issue Rs':r.issue,'Listing gain %':r.lg,'CMP Rs':r.cmp,'Return %':r.ret})))});
+fetch('data.json',{cache:'no-store'}).then(r=>r.json()).then(boot).catch(err=>{$('stamp').textContent='Could not load data: '+err.message});
+}
+</script>
+</body>
+</html>
