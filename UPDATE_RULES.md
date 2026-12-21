@@ -14,7 +14,8 @@ After the full data is published to the artifact, refresh the paid tier:
 1. `python3 tools/make_premium.py <full data.json> /tmp/premium.json` (numbers only; never commit this file).
 2. Load the Supabase tools with ToolSearch ("+Supabase") and run `mcp__Supabase__execute_sql` on project `ykxbypjgkrcfuddtkwks` with:
    `insert into public.premium_data (id,data,updated_at) values ('current', $pd$<contents of /tmp/premium.json>$pd$::jsonb, now()) on conflict (id) do update set data=excluded.data, updated_at=now();`
-3. If the Supabase tools are not available in the run, skip this step and add "premium data not refreshed" to the log entry. Never change any other Supabase table, user, payment or setting.
+3. Also upload the full analysis for the premium page (premium.html): take the full data, keep only the last 3 log entries, delete every sentence that mentions GMP or grey market from take, note, news_note and changes, then run the same insert with id 'full'.
+4. If the Supabase tools are not available in the run, skip this step and add "premium data not refreshed" to the log entry. Never change any other Supabase table, user, payment or setting.
 
 ## Wording rule
 

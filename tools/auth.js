@@ -58,6 +58,7 @@ const renderPremium=async()=>{
  <p class="small">Premium data as of ${esc(data.data.as_of)} · updated ${fmtD(data.updated_at)}. Figures from offer documents and exchange data as reported; P/E and P/B at the upper price band. "–" means not disclosed or not yet available. Information only; IPO Atlas does not rate or recommend IPOs. <button class="btn sm ghost" type="button" id="dl">Download as Excel (CSV)</button></p>`;
  $('dl').onclick=()=>{const rows=[cols.map(c=>c[0])].concat(I.map(u=>[u.name,u.band,u.size,u.mcap,u.fresh_pct,u.sales,u.pat,u.margin,u.growth,u.roe,u.de,u.pe,u.peer_pe,u.pb,u.peer_pb,u.ps,u.peer,u.sub,u.qib]));
   const csv=rows.map(r=>r.map(v=>v==null?'':`"${String(v).replace(/"/g,'""')}"`).join(',')).join('\n');const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+csv],{type:'text/csv'}));a.download='ipo-atlas-premium-data.csv';a.click()};
+ $('plive').insertAdjacentHTML('afterbegin','<p><a class="btn" href="/premium.html">Open full analysis: scores, valuation checks, listing outlook, analyst views</a></p>');
  $('plive').hidden=false;$('pwrap').hidden=true};
 const loadAdmin=async()=>{
  const {data}=await sb.from('payments').select('id,email,utr,amount,status,created_at').order('created_at',{ascending:false}).limit(100);
@@ -65,7 +66,7 @@ const loadAdmin=async()=>{
 let lastUid='__';let busy=false;
 const setCTAs=()=>{document.querySelectorAll('[data-open="signin"]').forEach(b=>{b.textContent=!user?'Sign in to subscribe':premium()?'View premium data':'Subscribe'});
  let bn=$('pbanner');if(!bn){document.querySelector('header .wrap').insertAdjacentHTML('beforeend','<div id="pbanner" class="plain" style="margin-top:14px;background:#11332e;color:#e8f4f0;border:1px solid var(--mint)" hidden></div>');bn=$('pbanner')}
- if(user&&premium()){bn.innerHTML=`${sub.is_owner?'<b>Owner account</b>: full premium access':'<b>Premium active</b> until '+fmtD(sub.paid_until)}. <a href="#premium" style="color:#f3c56b">Go to premium data</a>${sub.is_owner?' · <a href="#admin" style="color:#f3c56b">Payments panel</a>':''}`;bn.hidden=false}else bn.hidden=true};
+ if(user&&premium()){bn.innerHTML=`${sub.is_owner?'<b>Owner account</b>: full premium access':'<b>Premium active</b> until '+fmtD(sub.paid_until)}. <a href="/premium.html" style="color:#f3c56b"><b>Open full analysis</b></a> · <a href="#premium" style="color:#f3c56b">Premium data table</a>${sub.is_owner?' · <a href="#admin" style="color:#f3c56b">Payments panel</a>':''}`;bn.hidden=false}else bn.hidden=true};
 const refresh=async session=>{
  const uid=session?.user?.id||null;if(busy&&uid===lastUid)return;busy=true;lastUid=uid;try{await refresh2(session)}finally{busy=false}};
 const refresh2=async session=>{
