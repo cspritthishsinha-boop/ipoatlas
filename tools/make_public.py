@@ -4,7 +4,7 @@ Free tier = IPO calendar, pipeline, listed-IPO tracker and headline market figur
 Everything else (scores inputs, ratios, analyst views, takes, news, listing outlook, change feed) is premium and is NOT written here."""
 import json, sys
 full = json.load(open(sys.argv[1]))
-BASIC = ["name", "sector", "ind", "status", "open", "close", "listing", "band", "upper", "size", "sub", "limited"]
+BASIC = ["name", "sector", "ind", "status", "open", "close", "listing", "band", "upper", "lot", "size", "sub", "limited"]
 m = full.get("market", {})
 pub = {
     "as_of": full.get("as_of"), "updated_at": full.get("updated_at"),

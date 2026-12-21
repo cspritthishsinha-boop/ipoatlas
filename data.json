@@ -1002,6 +1002,7 @@
 "listing": "2026-12-24",
 "band": "Rs 404–425",
 "upper": 425,
+"lot": null,
 "size": 3673,
 "sub": 64.75,
 "limited": false
@@ -1016,6 +1017,7 @@
 "listing": "2026-12-23",
 "band": "Rs 104–110",
 "upper": 110,
+"lot": null,
 "size": 2115,
 "sub": 2.31,
 "limited": false
@@ -1030,6 +1032,7 @@
 "listing": "2026-12-30",
 "band": "Rs 134–142",
 "upper": 142,
+"lot": 105,
 "size": 400,
 "sub": null,
 "limited": false
@@ -1044,6 +1047,7 @@
 "listing": "2026-12-24",
 "band": "Rs 145–153",
 "upper": 153,
+"lot": null,
 "size": 293,
 "sub": 9.69,
 "limited": false
@@ -1058,6 +1062,7 @@
 "listing": "2026-12-28",
 "band": "Rs 512–539",
 "upper": 539,
+"lot": null,
 "size": 1100,
 "sub": 15.12,
 "limited": false
@@ -1072,6 +1077,7 @@
 "listing": "2026-12-30",
 "band": "Rs 93–98",
 "upper": 98,
+"lot": 152,
 "size": 3409,
 "sub": null,
 "limited": false
@@ -1086,6 +1092,7 @@
 "listing": null,
 "band": "~Rs 265–280 (reported)",
 "upper": 280,
+"lot": null,
 "size": 453,
 "sub": null,
 "limited": false
@@ -1100,6 +1107,7 @@
 "listing": "2026-12-30",
 "band": "Rs 129–136",
 "upper": 136,
+"lot": 110,
 "size": 135,
 "sub": null,
 "limited": false
@@ -1114,6 +1122,7 @@
 "listing": "2026-12-24",
 "band": "Rs 774–819",
 "upper": 819,
+"lot": null,
 "size": 307,
 "sub": 8.55,
 "limited": false
@@ -1128,6 +1137,7 @@
 "listing": "2026-12-24",
 "band": "Rs 255–268",
 "upper": 268,
+"lot": null,
 "size": 299,
 "sub": 1.09,
 "limited": true
@@ -1287,6 +1297,17 @@
 "expected": "2028 or later",
 "note": "Listing reportedly deferred.",
 "source": "https://ceoreviewmagazine.com/startups/upcoming-startup-ipos-india/"
+},
+{
+"name": "Hindustan Coca-Cola Holdings",
+"sector": "Consumer",
+"stage": "DRHP filed",
+"date": "2026-11-12",
+"size": null,
+"fresh_pct": 0,
+"expected": "2027",
+"note": "Coca-Cola's India bottler; entire issue is an offer for sale of up to about 15% (99.75 crore shares); size not yet set",
+"source": "Kotak Neo, ipoguru (DRHP reports)"
 }
 ],
 "changes": [],

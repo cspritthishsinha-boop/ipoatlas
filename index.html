@@ -87,7 +87,7 @@ nav a:hover{background:var(--mintS)}
  <div class="kpis" id="kpis"></div>
 </div></header>
 <nav class="nav"><div class="wrap">
- <a href="#calendar">Calendar</a><a href="#picks">Highest scores</a><a href="#outlook">Listing outlook</a><a href="#screen">Screener</a><a href="#ratios">Valuation</a><a href="#news">News &amp; analysts</a><a href="#sectors">Sectors</a><a href="#mkt">Market tests</a><a href="#listed">Listed tracker</a><a href="#log">Updates</a><a href="#about">About</a>
+ <a href="#calendar">Calendar</a><a href="#picks">Highest scores</a><a href="#outlook">Listing outlook</a><a href="#screen">Screener</a><a href="#ratios">Valuation</a><a href="#news">News &amp; analysts</a><a href="#sectors">Sectors</a><a href="#mkt">Market tests</a><a href="#listed">Listed tracker</a><a href="#allot">Allotment</a><a href="#faq">FAQ</a><a href="#log">Updates</a><a href="#about">About</a>
 </div></nav>
 
 <style>
@@ -129,6 +129,7 @@ nav a:hover{background:var(--mintS)}
  <h2>IPO calendar and pipeline</h2>
  <p class="lede">Every mainboard IPO from the day its draft is filed with SEBI through approval, price band, bidding and listing. This basic information is free.</p>
  <div class="stages" id="stages"></div>
+ <div class="ctl" style="margin:0 0 12px"><input id="cq" type="search" placeholder="Search any IPO: calendar, pipeline or listed" aria-label="Search IPOs" style="min-width:min(100%,360px)"><span class="small" id="cstamp"></span></div>
  <div class="g2">
   <div class="card tbl" style="margin-top:0"><div class="scroll"><table class="stack"><thead><tr><th>Company</th><th>Status</th><th>Dates</th><th>Price band · size</th><th>Subscription</th></tr></thead><tbody id="calbody"></tbody></table></div></div>
   <div class="card tbl" style="margin-top:0"><div class="scroll"><table class="stack"><thead><tr><th>Company</th><th>Stage</th><th>Size</th><th>Note</th></tr></thead><tbody id="pipebody"></tbody></table></div></div>
@@ -186,7 +187,7 @@ details.box summary{cursor:pointer;font-weight:600;min-height:32px;display:flex;
   <label class="small" style="display:inline-flex;gap:6px;align-items:center;min-height:44px"><input type="checkbox" id="flim" style="width:18px;height:18px"> Include issues with thin data</label>
  </div>
  <div class="card tbl"><div class="scroll"><table class="stack"><thead><tr><th>#</th><th>Company</th><th>Status · dates</th><th>Score</th><th>P/E · P/B</th><th>Demand</th><th>Valuation · analysts</th><th>Assessment</th></tr></thead><tbody id="rank"></tbody></table></div></div>
- <p class="small">Data missing for a test scores a partial. Subscription and GMP are intraday readings; GMP is unofficial.</p>
+ <p class="small">Data missing for a test scores a partial. Subscription figures are intraday readings until the issue closes. IPO Atlas does not use grey market premium (GMP).</p>
  <div id="detail"></div>
 </div></section>
 
@@ -293,11 +294,21 @@ details.box summary{cursor:pointer;font-weight:600;min-height:32px;display:flex;
  <div class="card tbl"><div class="scroll"><table id="alltab"><thead><tr><th data-k="name">Company</th><th data-k="sector">Sector</th><th data-k="date">Listed</th><th data-k="issue">Issue Rs</th><th data-k="lg">Listing gain</th><th data-k="cmp">CMP Rs</th><th data-k="ret">Return</th></tr></thead><tbody id="allbody"></tbody></table></div></div>
 </div></section>
 
+<section id="allot"><div class="wrap">
+ <h2>Check allotment and official sources</h2>
+ <p class="lede">Allotment status comes only from the registrar and the exchanges. These links open the official pages.</p>
+ <div class="g2"><div class="card" style="padding:18px"><h3 style="font-size:19px;margin-bottom:6px">Allotment status</h3><ul style="padding-left:18px;margin:0;line-height:1.9"><li><a href="https://ipostatus.kfintech.com/" target="_blank" rel="noopener">KFin Technologies</a></li><li><a href="https://in.mpms.mufg.com/Initial_Offer/public-issues.html" target="_blank" rel="noopener">MUFG Intime (formerly Link Intime)</a></li><li><a href="https://ipo.bigshareonline.com/IPO_Status.html" target="_blank" rel="noopener">Bigshare Services</a></li><li><a href="https://www.bseindia.com/investors/appli_check.aspx" target="_blank" rel="noopener">BSE application status</a></li><li><a href="https://www.nseindia.com/invest/check-trades-bids-verify-ipo-bids" target="_blank" rel="noopener">NSE bid verification</a></li></ul></div>
+ <div class="card" style="padding:18px"><h3 style="font-size:19px;margin-bottom:6px">Official documents and data</h3><ul style="padding-left:18px;margin:0;line-height:1.9"><li><a href="https://www.sebi.gov.in/sebiweb/home/HomeAction.do?doListing=yes&sid=3&ssid=15&smid=10" target="_blank" rel="noopener">SEBI: draft offer documents filed</a></li><li><a href="https://www.nseindia.com/market-data/all-upcoming-issues-ipo" target="_blank" rel="noopener">NSE: current and upcoming issues</a></li><li><a href="https://www.bseindia.com/publicissue.html" target="_blank" rel="noopener">BSE: public issues</a></li><li><a href="https://smartodr.in/" target="_blank" rel="noopener">SMART ODR: investor complaints</a></li></ul></div></div>
+</div></section>
+<section id="faq"><div class="wrap">
+ <h2>Questions investors ask</h2>
+ <details class="box"><summary>How do I apply for an IPO?</summary><p style="margin:8px 0 0;font-size:14.5px">Through your broker's app or your bank's net banking, using ASBA or UPI. The amount is only blocked in your account, and is debited only if shares are allotted.</p></details><details class="box"><summary>How is allotment decided for retail investors?</summary><p style="margin:8px 0 0;font-size:14.5px">When the retail portion is oversubscribed, the registrar runs a computerised lottery. Each successful applicant gets one minimum lot, as far as shares allow, so applying for more lots does not raise your chances much.</p></details><details class="box"><summary>How do I check my allotment?</summary><p style="margin:8px 0 0;font-size:14.5px">On the registrar's site for that IPO (named in the offer document) or on BSE and NSE, using your PAN or application number. Links are above.</p></details><details class="box"><summary>What do the pipeline stages mean?</summary><p style="margin:8px 0 0;font-size:14.5px">A company first files a draft offer document (DRHP) with SEBI. After SEBI's observations, often called approval, it has 12 months to launch. It then files the red herring prospectus (RHP) and announces the price band, bidding runs for three working days, and the shares list a few days after bidding closes.</p></details><details class="box"><summary>Why does IPO Atlas not show GMP?</summary><p style="margin:8px 0 0;font-size:14.5px">SEBI's advisories of 23 November and 16 December 2026 describe grey market premium figures as unofficial, unverified and unregulated. IPO Atlas uses official data instead: offer documents, exchange subscription figures and valuation against listed peers.</p></details><details class="box"><summary>What is free and what is premium?</summary><p style="margin:8px 0 0;font-size:14.5px">The calendar, pipeline, allotment links and listed-IPO tracker are free. The scorecard, valuation ratios, analyst views, news analysis, sector and market tests are premium at Rs 99 a month, launching soon.</p></details><details class="box"><summary>Is IPO Atlas registered with SEBI?</summary><p style="margin:8px 0 0;font-size:14.5px">No. IPO Atlas is an independent information and education site. Nothing on it is a recommendation to invest.</p></details>
+</div></section>
 <section id="log"><div class="wrap">
  <h2>Updates</h2>
  <div class="plain"><b>How IPO Atlas is updated:</b> data, news and analyst views are refreshed through each market day, and every update is reviewed before it goes live. The time of the last update is shown at the top of the page.</div>
  <ul id="logl" style="padding-left:18px"></ul>
- <div class="card" id="about" style="padding:18px;margin-top:18px"><h3 style="font-size:19px;margin-bottom:6px">About and disclaimer</h3><p style="font-size:14.5px;margin:0 0 8px">IPO Atlas is an independent analysis and education site about Indian mainboard IPOs. It collects public information (offer documents, exchange data as reported, news and published analyst views) and applies a transparent scoring method, which is set out on this page.</p><p style="font-size:14.5px;margin:0">IPO Atlas is <b>not registered with SEBI</b> as an investment adviser or research analyst. Nothing here is a recommendation to subscribe, buy, sell or hold any security. Scores and assessments describe how an issue compares on the stated tests; they are not advice. Data may be delayed, incomplete or wrong; always read the offer document (RHP) and consult a SEBI-registered professional before investing. Grey market premium (GMP) figures are unofficial. Past listing performance does not indicate future returns.</p></div>
+ <div class="card" id="about" style="padding:18px;margin-top:18px"><h3 style="font-size:19px;margin-bottom:6px">About and disclaimer</h3><p style="font-size:14.5px;margin:0 0 8px">IPO Atlas is an independent analysis and education site about Indian mainboard IPOs. It collects public information (offer documents, exchange data as reported, news and published analyst views) and applies a transparent scoring method, which is set out on this page.</p><p style="font-size:14.5px;margin:0">IPO Atlas is <b>not registered with SEBI</b> as an investment adviser or research analyst. Nothing here is a recommendation to subscribe, buy, sell or hold any security. Scores and assessments describe how an issue compares on the stated tests; they are not advice. Data may be delayed, incomplete or wrong; always read the offer document (RHP) and consult a SEBI-registered professional before investing. IPO Atlas does not publish grey market premium (GMP) figures, in line with SEBI's advisories of 23 November and 16 December 2026; it relies on offer documents, exchange subscription data and published research. Past listing performance does not indicate future returns.</p></div>
 </div></section>
 </main>
 <footer style="background:var(--hd);color:#a9cdc1;margin-top:40px"><div class="wrap" style="padding:20px;font-size:13px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap"><span><b style="color:#fff">IPO Atlas</b> · ipoatlas.in</span><span>Information and education only · not investment advice · not SEBI registered · <a href="#about" style="color:#cfe3dc">disclaimer</a></span></div></footer>
@@ -305,6 +316,7 @@ details.box summary{cursor:pointer;font-weight:600;min-height:32px;display:flex;
 <script>
 {
 const $=i=>document.getElementById(i);
+const slugify=s=>String(s).toLowerCase().replace(/&/g,' and ').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const dot=v=>`<i class="${v===1?'p':v===.5?'h':''}"></i>`;
 const med=a=>{if(!a.length)return 0;const s=[...a].sort((x,y)=>x-y),m=s.length>>1;return s.length%2?s[m]:(s[m-1]+s[m])/2};
@@ -340,7 +352,7 @@ const tests=u=>{const sec=SS.find(x=>x.s===u.sector);const t=[];
  {let g=u.growth==null?.5:u.growth>=20?1:u.growth>=0?.5:0;if(g===1&&u.pat&&u.sales&&u.pat/u.sales<.03)g=.5;t.push(g)}
  t.push(u.de==null?.5:u.de<=.5?1:u.de<=1?.5:0);
  t.push(u.fresh_pct==null?.5:u.fresh_pct>=50?1:u.fresh_pct>=20?.5:0);
- t.push((u.qib??0)>=1&&(u.sub??0)>=3?1:((u.gmp??0)>=5||(u.sub??0)>=3)?.5:0);
+ t.push((u.qib??0)>=1&&(u.sub??0)>=3?1:((u.sub??0)>=1)?.5:0);
  t.push(u.eq??.5);t.push(u.conc??.5);return t};
 
 const sixStats=()=>{const asOf=new Date(D.as_of+'T00:00:00'),c6=new Date(asOf-183*864e5);const six=D.listed.filter(r=>new Date(r.date+'T00:00:00')>=c6);return{six,br:Math.round(100*six.filter(r=>r.ret>0).length/(six.length||1)),md:r1(med(six.map(r=>r.ret)))}};
@@ -367,13 +379,13 @@ const scol=s=>s>=65?'#3FA586':s>=55?'#7fb38a':s>=45?'#D9962B':'#c0493f';
 const ring=(s,big)=>{const r=32,c=2*Math.PI*r;return `<svg class="ring" viewBox="0 0 78 78" aria-label="Score ${s} of 100"><circle cx="39" cy="39" r="${r}" fill="none" stroke="var(--trk)" stroke-width="8"/><circle cx="39" cy="39" r="${r}" fill="none" stroke="${scol(s)}" stroke-width="8" stroke-linecap="round" stroke-dasharray="${c*s/100} ${c}" transform="rotate(-90 39 39)"/><text x="39" y="44" text-anchor="middle" font-family="Source Serif 4,serif" font-size="20" font-weight="700" fill="currentColor">${s}</text></svg>`};
 
 const outlook=(u,x)=>{let p=0;const d=[];
- if(u.gmp!=null){const g=u.gmp>=15?2:u.gmp>=5?1:u.gmp>=0?0:-1;p+=g;d.push(`GMP ${u.gmp}% (${g>0?'+':''}${g})`)}
+ 
  if(u.qib!=null){const q=u.qib>=5?2:u.qib>=1?1:-1;p+=q;d.push(`QIB ${u.qib}x (${q>0?'+':''}${q})`)}
  if(u.sub!=null){const s=u.sub>=10?1:u.sub<1?-2:0;if(s){p+=s;d.push(`Subscription ${u.sub}x (${s>0?'+':''}${s})`)}}
  const v=x.verdict==='Cheap'?1:x.verdict==='Stretched'?-1:0;if(v){p+=v;d.push(`Valuation ${x.verdict.toLowerCase()} (${v>0?'+':''}${v})`)}
  const m=regimeName==='Risk-on'?1:regimeName==='Defensive'?-1:0;if(m){p+=m;d.push(`${regimeName} market (${m>0?'+':''}${m})`)}
  if(u.news_adj){p+=u.news_adj;d.push(`News: ${u.news_note||''} (${u.news_adj>0?'+':''}${u.news_adj})`)}
- const lab=p>=4?'Positive':p>=1?'Neutral':'Weak';return{p,lab,d}};
+ const lab=p>=3?'Positive':p>=1?'Neutral':'Weak';return{p,lab,d}};
 const drawOutlook=()=>{const R=ROWS;$('olk').innerHTML=R.map(r=>{const o=outlook(r.u,r.x);const lv=Math.max(0,Math.min(5,o.p));return `<div class="card"><h4>${esc(r.u.name)} <span class="tag ${o.lab==='Positive'?'t-g':o.lab==='Neutral'?'t-a':'t-r'}">${o.lab}</span></h4><span class="small">${esc(r.u.status)}${r.u.listing?' · lists '+dm(r.u.listing):''}</span><div class="meter">${[0,1,2,3,4].map(i=>`<i style="background:${i<lv?(o.lab==='Positive'?'var(--mint)':o.lab==='Neutral'?'var(--amb)':'var(--red)'):'var(--trk)'}"></i>`).join('')}</div><ul>${o.d.map(t=>`<li>${esc(t)}</li>`).join('')||'<li>No demand data yet</li>'}</ul></div>`}).join('');
  const C=(D.changes||[]).slice(-10).reverse();$('feed').innerHTML=C.length?C.map(c=>`<div class="it"><span class="small">${esc((c.time||'').replace('T',' ').replace('+05:30',''))}</span><div><b>${esc(c.name||'Market')}</b>: ${esc(c.text)}${c.effect?`<br><span class="small">Effect: ${esc(c.effect)}</span>`:''}</div></div>`).join(''):'<p class="small">No changes recorded yet.</p>'};
 const drawPresets=()=>{$('presets').innerHTML=[['auto',`Follow market (${regimeName})`],...Object.keys(PRE).map(k=>[k,k]),['custom','Custom']].map(([k,l])=>`<button data-p="${k}" class="${mode===k?'on':''}">${esc(l)}</button>`).join('');
@@ -382,7 +394,7 @@ const drawPresets=()=>{$('presets').innerHTML=[['auto',`Follow market (${regimeN
 const drawRank=()=>{const st=$('fstat').value,sc2=$('fsec2').value,lim=$('flim').checked;
  ROWS=D.upcoming.filter(u=>(lim||!u.limited)&&(!st||u.status===st)&&(!sc2||u.sector===sc2)).map(u=>{const t=tests(u),tw=W.reduce((a,b)=>a+b,0)||1;const s=Math.round(100*t.reduce((a,v,i)=>a+v*W[i],0)/tw);const fails=t.filter(v=>v===0).length;const x=ratios(u);const g=sug(s,x.verdict,u);return{u,t,s,fails,x,g,k:cons(u),lv:g[2]}}).sort((a,b)=>b.lv-a.lv||b.s-a.s||a.fails-b.fails);
  $('rank').innerHTML=ROWS.map((r,i)=>{const u=r.u,pr=D.prev_rank?.[u.name];const mv=pr?(pr>i+1?` <span class="pos small">▲${pr-i-1}</span>`:pr<i+1?` <span class="neg small">▼${i+1-pr}</span>`:''):'';
-  return `<tr><td><span class="rk">${i+1}</span>${mv}</td><td><b>${esc(u.name)}</b><br><span class="small">${esc(u.ind)}</span></td><td>${esc(u.status)}<br><span class="small">${esc(u.open)} → ${esc(u.close)}${u.listing?' · lists '+esc(u.listing):''}<br>${esc(u.band)}${u.size?' · Rs '+u.size.toLocaleString('en-IN')+' cr':''}</span></td><td><b class="num">${r.s}</b><span class="small">/100</span><div class="sbar"><i style="width:${r.s}%;background:${scol(r.s)}"></i></div><span class="sd" style="margin-top:6px">${r.t.map(dot).join('')}</span></td><td class="num">${u.pe!=null?`${u.pe}x P/E`:'P/E n/a'}${u.pb!=null?`<br>${u.pb}x P/B`:''}<br><span class="small">${u.peer_pe!=null?`peer ${u.peer_pe}x`:esc(u.peer)}</span></td><td class="num">${u.sub!=null?u.sub+'x':'Not open'}${u.qib!=null?`<br><span class="small">QIB ${u.qib}x</span>`:''}<br><span class="small">GMP ${u.gmp!=null?u.gmp+'%':'n/a'}</span></td><td><span class="tag ${vtag(r.x.verdict)}">${r.x.verdict}</span><br><span class="small">Analysts: ${r.k.lab}${r.k.n?` (${r.k.n})`:''}</span></td><td><span class="tag ${r.g[1]}">${esc(r.g[0])}</span></td></tr>`}).join('')||'<tr><td colspan="8">No issues match these filters.</td></tr>';
+  return `<tr><td><span class="rk">${i+1}</span>${mv}</td><td><b>${esc(u.name)}</b><br><span class="small">${esc(u.ind)}</span></td><td>${esc(u.status)}<br><span class="small">${esc(u.open)} → ${esc(u.close)}${u.listing?' · lists '+esc(u.listing):''}<br>${esc(u.band)}${u.size?' · Rs '+u.size.toLocaleString('en-IN')+' cr':''}</span></td><td><b class="num">${r.s}</b><span class="small">/100</span><div class="sbar"><i style="width:${r.s}%;background:${scol(r.s)}"></i></div><span class="sd" style="margin-top:6px">${r.t.map(dot).join('')}</span></td><td class="num">${u.pe!=null?`${u.pe}x P/E`:'P/E n/a'}${u.pb!=null?`<br>${u.pb}x P/B`:''}<br><span class="small">${u.peer_pe!=null?`peer ${u.peer_pe}x`:esc(u.peer)}</span></td><td class="num">${u.sub!=null?u.sub+'x':'Not open'}${u.qib!=null?`<br><span class="small">QIB ${u.qib}x</span>`:''}<br><span class="small">Retail-size lot ${u.lot?u.lot+' sh':'n/a'}</span></td><td><span class="tag ${vtag(r.x.verdict)}">${r.x.verdict}</span><br><span class="small">Analysts: ${r.k.lab}${r.k.n?` (${r.k.n})`:''}</span></td><td><span class="tag ${r.g[1]}">${esc(r.g[0])}</span></td></tr>`}).join('')||'<tr><td colspan="8">No issues match these filters.</td></tr>';
  $('detail').innerHTML=ROWS.map(r=>`<details class="box"><summary>${esc(r.u.name)} <span class="small">· why it scores ${r.s}</span></summary><p>${esc(r.u.note)}</p><p class="small">${TN.map((n,j)=>`${n}: ${r.t[j]===1?'pass':r.t[j]?'partial':'fail'} (weight ${W[j]})`).join(' · ')}</p></details>`).join('');
  drawPicks();drawOutlook()};
 
@@ -468,9 +480,9 @@ const drawCalendar=()=>{const U=D.upcoming,P=D.pipeline||[];
  const st=[['Draft filed',cnt('DRHP filed')],['SEBI approved',cnt('SEBI approved')],['Price band out',U.filter(u=>u.status==='Upcoming').length],['Bidding open',U.filter(u=>u.status==='Open').length],['Awaiting listing',U.filter(u=>/awaiting/i.test(u.status)).length]];
  $('stages').innerHTML=st.map(([l,n])=>`<div class="stg"><b>${n}</b><span>${l}</span></div>`).join('');
  const ord={'Open':0,'Upcoming':1,'Closed, awaiting listing':2};
- $('calbody').innerHTML=[...U].sort((a,b)=>(ord[a.status]??3)-(ord[b.status]??3)||String(a.open).localeCompare(String(b.open))).map(u=>`<tr><td><b>${esc(u.name)}</b><br><span class="small">${esc(u.sector)}</span></td><td>${esc(u.status)}</td><td>${dm(u.open)} → ${dm(u.close)}${u.listing?`<br><span class="small">lists ${dm(u.listing)}</span>`:''}</td><td>${esc(u.band)}${u.size?`<br><span class="small">Rs ${u.size.toLocaleString('en-IN')} cr</span>`:''}</td><td class="num">${u.sub!=null?u.sub+'x':'–'}</td></tr>`).join('');
+ $('calbody').innerHTML=[...U].sort((a,b)=>(ord[a.status]??3)-(ord[b.status]??3)||String(a.open).localeCompare(String(b.open))).map(u=>`<tr><td><b><a href="ipo/${slugify(u.name)}/">${esc(u.name)}</a></b><br><span class="small">${esc(u.sector)}</span></td><td>${esc(u.status)}</td><td>${dm(u.open)} → ${dm(u.close)}${u.listing?`<br><span class="small">lists ${dm(u.listing)}</span>`:''}</td><td>${esc(u.band)}${u.lot?`<br><span class="small">Lot ${u.lot} shares · min Rs ${Math.round(u.lot*(u.upper||0)).toLocaleString('en-IN')}</span>`:''}${u.size?`<br><span class="small">Rs ${u.size.toLocaleString('en-IN')} cr</span>`:''}</td><td class="num">${u.sub!=null?u.sub+'x':'–'}</td></tr>`).join('');
  const po={'SEBI approved':0,'DRHP filed':1,'Pre-filing':2};
- $('pipebody').innerHTML=[...P].sort((a,b)=>(po[a.stage]??3)-(po[b.stage]??3)||(b.size||0)-(a.size||0)).map(p=>`<tr><td><b>${esc(p.name)}</b><br><span class="small">${esc(p.sector)}</span></td><td>${esc(p.stage)}${p.date?`<br><span class="small">${dm(p.date)}</span>`:''}${p.expected?`<br><span class="small">expected ${esc(p.expected)}</span>`:''}</td><td class="num">${p.size?'Rs '+p.size.toLocaleString('en-IN')+' cr':'–'}</td><td class="small">${esc(p.note)} <a href="${esc(p.source)}">source</a></td></tr>`).join('')};
+ $('pipebody').innerHTML=[...P].sort((a,b)=>(po[a.stage]??3)-(po[b.stage]??3)||(b.size||0)-(a.size||0)).map(p=>`<tr><td><b><a href="ipo/${slugify(p.name)}/">${esc(p.name)}</a></b><br><span class="small">${esc(p.sector)}</span></td><td>${esc(p.stage)}${p.date?`<br><span class="small">${dm(p.date)}</span>`:''}${p.expected?`<br><span class="small">expected ${esc(p.expected)}</span>`:''}</td><td class="num">${p.size?'Rs '+p.size.toLocaleString('en-IN')+' cr':'–'}</td><td class="small">${esc(p.note)} <a href="${esc(p.source)}">source</a></td></tr>`).join('')};
 const LOCK=`<div class="lock" role="region" aria-label="Premium"><h3>Full analysis is premium</h3><p>Scores, rankings, valuation checks (P/E, P/B, fair value), listing outlook, analyst views, sector and market analytics.</p><div class="price">₹99<span class="small"> / month</span></div><p style="margin-top:8px">Premium is launching soon. The calendar, pipeline and listed tracker stay free.</p></div>`;
 const applyLocks=()=>{document.querySelectorAll('section.lockwrap>.wrap').forEach(w=>{if(!w.querySelector(':scope>.lock'))w.insertAdjacentHTML('beforeend',LOCK);w.querySelectorAll('a,button,input,select,summary').forEach(el=>{el.tabIndex=-1});w.setAttribute('aria-hidden','false')});
  const g=document.querySelector('.gauge');if(g&&!g.querySelector('.glock')){g.classList.add('locked');g.insertAdjacentHTML('beforeend','<div class="glock">Market regime and score: premium</div>')}};
@@ -495,6 +507,12 @@ document.querySelectorAll('#alltab th').forEach(th=>th.addEventListener('click',
 addEventListener('claude:export',e=>{e.detail.setRows('#alltab',D.listed.map(r=>({Company:r.name,Sector:r.sector,Listed:r.date,'Issue Rs':r.issue,'Listing gain %':r.lg,'CMP Rs':r.cmp,'Return %':r.ret})))});
 fetch('data.json',{cache:'no-store'}).then(r=>r.json()).then(boot).catch(err=>{$('stamp').textContent='Could not load data: '+err.message});
 }
+
+(function(){const q=document.getElementById('cq');if(!q)return;
+const run=()=>{const t=q.value.trim().toLowerCase();['calbody','pipebody','allbody'].forEach(id=>{const b=document.getElementById(id);if(!b)return;[...b.rows].forEach(r=>{r.style.display=!t||r.textContent.toLowerCase().includes(t)?'':'none'})});
+if(t){const a=document.getElementById('allbody');const fq=document.getElementById('fq');if(fq&&fq.value!==q.value){fq.value=q.value;fq.dispatchEvent(new Event('input'))}}};
+q.addEventListener('input',run);
+const st=document.getElementById('stamp'),cs=document.getElementById('cstamp');const sync=()=>{if(st&&cs)cs.textContent=' '+st.textContent};setTimeout(sync,1200);})();
 </script>
 </body>
 </html>
