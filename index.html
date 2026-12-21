@@ -87,7 +87,7 @@ nav a:hover{background:var(--mintS)}
  <div class="kpis" id="kpis"></div>
 </div></header>
 <nav class="nav"><div class="wrap">
- <a href="#picks">Highest scores</a><a href="#outlook">Listing outlook</a><a href="#screen">Screener</a><a href="#ratios">Valuation</a><a href="#news">News &amp; analysts</a><a href="#sectors">Sectors</a><a href="#mkt">Market tests</a><a href="#listed">Listed tracker</a><a href="#log">Updates</a><a href="#about">About</a>
+ <a href="#calendar">Calendar</a><a href="#picks">Highest scores</a><a href="#outlook">Listing outlook</a><a href="#screen">Screener</a><a href="#ratios">Valuation</a><a href="#news">News &amp; analysts</a><a href="#sectors">Sectors</a><a href="#mkt">Market tests</a><a href="#listed">Listed tracker</a><a href="#log">Updates</a><a href="#about">About</a>
 </div></nav>
 
 <style>
@@ -110,7 +110,32 @@ nav a:hover{background:var(--mintS)}
 .sectorline .card{padding:14px 16px;font-size:14.5px}
 </style>
 <main>
-<section id="picks"><div class="wrap">
+<style>
+.lockwrap{position:relative}
+.lockwrap>.wrap>*:not(.lock):not(h2){filter:blur(7px);pointer-events:none;user-select:none}
+.lockwrap>.wrap{max-height:560px;overflow:hidden}
+.lock{position:absolute;left:50%;top:150px;transform:translateX(-50%);z-index:3;width:min(460px,90%);background:var(--paper);border:1px solid var(--mint);border-radius:16px;padding:22px;text-align:center;box-shadow:0 10px 30px rgba(15,46,42,.18)}
+.lock h3{font-size:22px;margin-bottom:6px}.lock p{margin:0 0 12px;color:var(--mute);font-size:14.5px}
+.lock .price{font-family:"Source Serif 4",serif;font-size:30px;font-weight:700;color:var(--acc)}
+.gauge.locked>*:not(.glock){filter:blur(6px)}.gauge{position:relative}.glock{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-weight:600;color:#fff;text-align:center;padding:20px}
+</style>
+<style>
+.stages{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 14px}
+.stg{flex:1 1 120px;background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.stg b{display:block;font-family:"Source Serif 4",serif;font-size:24px}
+.stg span{font-size:12.5px;color:var(--mute)}
+</style>
+<section id="calendar"><div class="wrap">
+ <h2>IPO calendar and pipeline</h2>
+ <p class="lede">Every mainboard IPO from the day its draft is filed with SEBI through approval, price band, bidding and listing. This basic information is free.</p>
+ <div class="stages" id="stages"></div>
+ <div class="g2">
+  <div class="card tbl" style="margin-top:0"><div class="scroll"><table class="stack"><thead><tr><th>Company</th><th>Status</th><th>Dates</th><th>Price band · size</th><th>Subscription</th></tr></thead><tbody id="calbody"></tbody></table></div></div>
+  <div class="card tbl" style="margin-top:0"><div class="scroll"><table class="stack"><thead><tr><th>Company</th><th>Stage</th><th>Size</th><th>Note</th></tr></thead><tbody id="pipebody"></tbody></table></div></div>
+ </div>
+</div></section>
+
+<section id="picks" class="lockwrap"><div class="wrap">
  <h2>Highest-scoring issues right now</h2>
  <p class="lede" id="pickslede">The highest-ranked issues once score, valuation and analyst views are combined.</p>
  <div class="picks" id="pickcards"></div>
@@ -140,7 +165,7 @@ details.box summary{cursor:pointer;font-weight:600;min-height:32px;display:flex;
 .feed .it:last-child{border-bottom:0}
 @media(max-width:600px){.feed .it{grid-template-columns:minmax(0,1fr);gap:2px}}
 </style>
-<section id="outlook"><div class="wrap">
+<section id="outlook" class="lockwrap"><div class="wrap">
  <h2>Listing outlook and what changed</h2>
  <p class="lede">How the latest public news, demand and market mood shape the likely listing of each issue. This is checked every hour on market days and updated when something material changes.</p>
  <div class="g2">
@@ -150,7 +175,7 @@ details.box summary{cursor:pointer;font-weight:600;min-height:32px;display:flex;
  <p class="small">Listing outlook combines grey-market premium, institutional (QIB) and overall subscription, the valuation verdict, the market regime and a news adjustment. It describes sentiment, not a forecast or advice.</p>
 </div></section>
 
-<section id="screen"><div class="wrap">
+<section id="screen" class="lockwrap"><div class="wrap">
  <h2>The screener</h2>
  <p class="lede">Every open and upcoming mainboard issue, ranked. The score is the weighted share of nine tests passed. Valuation and analyst consensus can move the assessment up or down one level.</p>
  <div class="ctl"><span class="small">Weighting</span><span id="presets" class="ctl"></span></div>
@@ -174,7 +199,7 @@ details.box summary{cursor:pointer;font-weight:600;min-height:32px;display:flex;
 .vb .n{text-align:right;font-weight:700;font-variant-numeric:tabular-nums}
 @media(max-width:600px){.vb{grid-template-columns:minmax(0,1fr) 4.6em}.vb .lab{grid-column:1/-1}}
 </style>
-<section id="ratios"><div class="wrap">
+<section id="ratios" class="lockwrap"><div class="wrap">
  <h2>Is the price right?</h2>
  <p class="lede">Most of an IPO's outcome is set by its price. Over the last six months, listings that opened flat or lower are down a median 8%, while strong openers are up 40%. Here each band is checked against peers, net worth and the bond yield.</p>
  <div class="g2">
@@ -204,7 +229,7 @@ details.box summary{cursor:pointer;font-weight:600;min-height:32px;display:flex;
 .tl .eff{display:inline-block;margin-top:4px;font-size:13px;background:var(--plain);padding:2px 8px;border-radius:6px}
 .cbar{display:inline-block;width:70px;height:6px;background:var(--trk);border-radius:3px;position:relative;vertical-align:middle}.cbar i{position:absolute;top:0;bottom:0;border-radius:3px}
 </style>
-<section id="news"><div class="wrap">
+<section id="news" class="lockwrap"><div class="wrap">
  <h2>What the market and the analysts are saying</h2>
  <p class="lede">Brokerage notes, independent reviews and market news, each weighted by how credible its source is. Our read follows each issue's sources.</p>
  <div class="newsgrid">
@@ -223,7 +248,7 @@ details.box summary{cursor:pointer;font-weight:600;min-height:32px;display:flex;
 .bars b{text-align:right;font-variant-numeric:tabular-nums}
 @media(max-width:600px){.bars .br{grid-template-columns:minmax(0,1fr) 4.4em}.bars .br>span:first-child{grid-column:1/-1}}
 </style>
-<section id="sectors"><div class="wrap">
+<section id="sectors" class="lockwrap"><div class="wrap">
  <h2>Which industries are working</h2>
  <p class="lede">Median return from issue price for each sector's IPOs in the look-back window. This feeds the first of the nine tests.</p>
  <div class="g2">
@@ -233,15 +258,14 @@ details.box summary{cursor:pointer;font-weight:600;min-height:32px;display:flex;
  </div>
 </div></section>
 
-<section id="mkt"><div class="wrap">
+<section id="mkt" class="lockwrap"><div class="wrap">
  <h2>Market tests behind the regime</h2>
  <p class="lede">Four tests are computed from the listings themselves. Five are read from the wider market at each update.</p>
  <div class="g2">
   <div class="card tbl" style="margin-top:0"><div class="scroll"><table class="stack"><thead><tr><th>Test</th><th>Reading</th><th>Result</th></tr></thead><tbody id="mtests"></tbody></table></div></div>
   <div>
    <div class="plain" style="margin-top:0"><b>How the regime sets the weights:</b> in a <b>risk-on</b> market (score 6+), sector momentum, demand and growth carry the most weight. In a <b>selective</b> market (4–6), the weights balance momentum against price. In a <b>defensive</b> market (below 4), valuation, low debt, cash quality and fresh capital count most. You can pick a preset or set your own weights in the screener.</div>
-   <h3 style="font-size:19px;margin:16px 0 8px">Pipeline to watch</h3>
-   <div class="card tbl" style="margin-top:0"><table class="stack"><thead><tr><th>Company</th><th>Timing</th><th>Note</th></tr></thead><tbody id="watch"></tbody></table></div>
+
   </div>
  </div>
 </div></section>
@@ -371,7 +395,7 @@ const drawPicks=()=>{const top=ROWS.slice(0,3);
  const S=SS.filter(x=>x.n>=3&&x.s!=='Other');
  $('sectorline').innerHTML=`<div class="card"><span class="small">Strongest IPO sectors</span><br>${S.slice(0,3).map(x=>`<b>${esc(x.s)}</b> <span class="pos">${sg1(x.m)}%</span>`).join(' · ')}</div><div class="card"><span class="small">Weakest IPO sectors</span><br>${S.slice(-3).reverse().map(x=>`<b>${esc(x.s)}</b> <span class="neg">${sg1(x.m)}%</span>`).join(' · ')}</div>`;
  const t0=ROWS[0];$('pickslede').textContent=t0?`${t0.u.name} leads the ${ROWS.length} issues screened under ${mode==='auto'?regimeName.toLowerCase()+' market':'your'} weights.`:'';
- if(t0)$('headline').textContent=`${t0.u.name} scores highest on the IPO calendar${av.length?`; ${av.length} ${av.length>1?'issues look':'issue looks'} stretched on price`:''}`};
+ if(t0&&!document.querySelector('.lockwrap'))$('headline').textContent=`${t0.u.name} scores highest on the IPO calendar${av.length?`; ${av.length} ${av.length>1?'issues look':'issue looks'} stretched on price`:''}`};
 
 const pc=v=>v==null?'n/a':`${sg1(Math.round(v*100))}%`;const f1=v=>v==null?'n/a':String(r1(v));
 const vbar=(el,items,lo,hi,fmt,good)=>{const sp=hi-lo,z=(0-lo)/sp*100;$(el).innerHTML=items.map(([l,v,sub])=>{const vv=Math.max(lo,Math.min(hi,v));const a=Math.min(z,(vv-lo)/sp*100),w=Math.abs(vv)/sp*100;const c=good(v)?'var(--mint)':good(v)===null?'var(--amb)':'var(--red)';return `<div class="vb"><span class="lab">${esc(l)}${sub?`<br><span class="small">${esc(sub)}</span>`:''}</span><div class="trk"><div class="f" style="left:${a}%;width:${w}%;background:${c}"></div><div class="z" style="left:${z}%"></div></div><span class="n">${fmt(v)}</span></div>`}).join('')||'<p class="small">No issue has enough data.</p>'};
@@ -439,6 +463,17 @@ const drawListed=()=>{const q=$('fq').value.toLowerCase(),fs=$('fsec').value,fr=
  $('lcount').textContent=`${rows.length} of ${D.listed.length} listings shown · tap a heading to sort`;
  $('allbody').innerHTML=rows.map(r=>`<tr><td><b>${esc(r.name)}</b></td><td>${esc(r.sector)}</td><td>${esc(r.date)}</td><td class="num">${(+r.issue).toLocaleString('en-IN')}</td><td class="num">${fmt(r.lg)}</td><td class="num">${(+r.cmp).toLocaleString('en-IN')}</td><td class="num">${fmt(r.ret)}</td></tr>`).join('')};
 
+const drawCalendar=()=>{const U=D.upcoming,P=D.pipeline||[];
+ const cnt=k=>P.filter(p=>p.stage===k).length;
+ const st=[['Draft filed',cnt('DRHP filed')],['SEBI approved',cnt('SEBI approved')],['Price band out',U.filter(u=>u.status==='Upcoming').length],['Bidding open',U.filter(u=>u.status==='Open').length],['Awaiting listing',U.filter(u=>/awaiting/i.test(u.status)).length]];
+ $('stages').innerHTML=st.map(([l,n])=>`<div class="stg"><b>${n}</b><span>${l}</span></div>`).join('');
+ const ord={'Open':0,'Upcoming':1,'Closed, awaiting listing':2};
+ $('calbody').innerHTML=[...U].sort((a,b)=>(ord[a.status]??3)-(ord[b.status]??3)||String(a.open).localeCompare(String(b.open))).map(u=>`<tr><td><b>${esc(u.name)}</b><br><span class="small">${esc(u.sector)}</span></td><td>${esc(u.status)}</td><td>${dm(u.open)} → ${dm(u.close)}${u.listing?`<br><span class="small">lists ${dm(u.listing)}</span>`:''}</td><td>${esc(u.band)}${u.size?`<br><span class="small">Rs ${u.size.toLocaleString('en-IN')} cr</span>`:''}</td><td class="num">${u.sub!=null?u.sub+'x':'–'}</td></tr>`).join('');
+ const po={'SEBI approved':0,'DRHP filed':1,'Pre-filing':2};
+ $('pipebody').innerHTML=[...P].sort((a,b)=>(po[a.stage]??3)-(po[b.stage]??3)||(b.size||0)-(a.size||0)).map(p=>`<tr><td><b>${esc(p.name)}</b><br><span class="small">${esc(p.sector)}</span></td><td>${esc(p.stage)}${p.date?`<br><span class="small">${dm(p.date)}</span>`:''}${p.expected?`<br><span class="small">expected ${esc(p.expected)}</span>`:''}</td><td class="num">${p.size?'Rs '+p.size.toLocaleString('en-IN')+' cr':'–'}</td><td class="small">${esc(p.note)} <a href="${esc(p.source)}">source</a></td></tr>`).join('')};
+const LOCK=`<div class="lock" role="region" aria-label="Premium"><h3>Full analysis is premium</h3><p>Scores, rankings, valuation checks (P/E, P/B, fair value), listing outlook, analyst views, sector and market analytics.</p><div class="price">₹99<span class="small"> / month</span></div><p style="margin-top:8px">Premium is launching soon. The calendar, pipeline and listed tracker stay free.</p></div>`;
+const applyLocks=()=>{document.querySelectorAll('section.lockwrap>.wrap').forEach(w=>{if(!w.querySelector(':scope>.lock'))w.insertAdjacentHTML('beforeend',LOCK);w.querySelectorAll('a,button,input,select,summary').forEach(el=>{el.tabIndex=-1});w.setAttribute('aria-hidden','false')});
+ const g=document.querySelector('.gauge');if(g&&!g.querySelector('.glock')){g.classList.add('locked');g.insertAdjacentHTML('beforeend','<div class="glock">Market regime and score: premium</div>')}};
 const all=()=>{drawSectors();applyRegime(market());drawPresets();drawRank();drawRatios();drawNews()};
 
 const boot=d=>{D=d;
@@ -446,9 +481,9 @@ const boot=d=>{D=d;
  [...new Set(D.listed.map(r=>r.sector))].sort().forEach(s=>$('fsec').add(new Option(s,s)));
  [...new Set(D.upcoming.map(u=>u.sector))].sort().forEach(s=>$('fsec2').add(new Option(s,s)));
  [...new Set(D.upcoming.map(u=>u.status))].forEach(s=>$('fstat').add(new Option(s,s)));
- $('watch').innerHTML=D.watch.map(w=>`<tr><td><b>${esc(w.name)}</b><br><span class="small">${esc(w.sector)}</span></td><td>${esc(w.timing)}</td><td>${esc(w.note)}</td></tr>`).join('');
+ drawCalendar();
  $('logl').innerHTML=[...D.log].reverse().map(l=>`<li style="margin:4px 0"><b>${esc(l.date)}</b>: ${esc(l.text)}</li>`).join('');
- all();drawHero();drawListed()};
+ all();drawHero();drawListed();applyLocks();$('headline').textContent='Every Indian mainboard IPO, from draft filing to listing';$('sub').textContent='Free: the IPO calendar, the pipeline from SEBI filing to listing, and how every recent listing has performed. Premium (₹99/month, launching soon): scores, valuation checks, listing outlook and analyst views.'};
 
 $('presets').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;mode=b.dataset.p;if(mode==='custom'){$('wbox').open=true}else if(mode!=='auto')W=[...PRE[mode]];save();all()});
 $('wts').addEventListener('input',e=>{const i=+e.target.id.slice(1);if(isNaN(i))return;W[i]=+e.target.value;$('wv'+i).textContent=W[i];mode='custom';save();document.querySelectorAll('#presets button').forEach(b=>b.classList.toggle('on',b.dataset.p==='custom'));drawRank();drawRatios();drawNews()});

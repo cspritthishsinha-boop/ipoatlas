@@ -1,0 +1,57 @@
+# IPO Atlas update rules
+
+These rules are followed by every scheduled update of IPO Atlas (hourly monitor, 5:30 pm daily refresh, on-demand update). The task's own prompt says which mode it is in and whether it needs the owner's approval.
+
+## Where the data lives
+
+- **Full data (master copy):** `data.json` inside the private claude.ai artifact, slug `7147058b-fb54-4a70-96cb-f5a12ed85758`. Read it with `mcp__claude-artifacts__read_file` (path `data.json`), write it with `mcp__claude-artifacts__publish_files` (mode `patch`, files `[{as:"data.json", path:...}]`, base_version from `get_artifact`/`list_files`, `shared_live` if its read value is not `owner`). If it changed since you read it, re-read and merge; never overwrite newer entries.
+- **Public website:** this repository (`cspritthishsinha-boop/ipoatlas`, branch `main`), served at https://ipoatlas.in. The public `data.json` here is the **free tier only**. Always regenerate it with `python3 tools/make_public.py <full data.json> data.json`. Never copy the full data into this repository, and never change `index.html`, `CNAME`, `.nojekyll` or `tools/` during an update.
+- Commit with `git -c user.name="IPO Atlas" -c user.email="ipoatlas@users.noreply.github.com" commit -m "<mode> update <date time IST>"` and push with `git -c push.negotiate=true push origin HEAD:main`. If a push is refused, report the error plainly; the artifact update still stands.
+
+## Wording rule
+
+The site is public and its owner is not SEBI-registered. All text written (take, note, gist, news effect, changes, log) is neutral analysis. Never write recommendations or first-person calls ("I rate", "buy", "apply", "subscribe", "avoid", "skip", "consider", "top pick", "should"). Describe what the data and news show. A brokerage's rating may be reported as that broker's own view in the `views` list.
+
+## Schema of the full data.json (keep every field, add none)
+
+```
+{as_of, updated_at,
+ market:{nifty, nifty_date, fii_mtd, fii_ytd, crude, gsec, gsec_date, manual:[{k,read,v}], news:[{date,src,gist,effect,url}]},
+ listed:[{name,sector,date,issue,lg,cmp,ret}],
+ upcoming:[{name,sector,ind,status,open,close,listing,band,upper,size,mcap,fresh_pct,pe,peer_pe,peer,pb,peer_pb,roe,growth,de,sales,pat,sub,qib,gmp,eq,conc,limited,note,news_adj,news_note,views:[{src,tier,stance,label,date,gist,url}],take}],
+ pipeline:[{name,sector,stage,date,size,fresh_pct,expected,note,source}],
+ changes:[{time,name,text,effect}], log:[{date,text}], prev_rank:{name:rank}}
+```
+
+- Units: Rs crore for size, mcap, sales, pat; % for lg, ret, roe, growth, fresh_pct, gmp; x for pe, pb, sub, qib; ratio for de; unknown = null.
+- `status`: "Upcoming" (price band announced), "Open", "Closed, awaiting listing". When an issue lists, move it to `listed` with issue price, listing-day gain `lg`, `cmp` and `ret = (cmp/issue-1)*100` (1 decimal), and remove it from `upcoming`.
+- `pipeline.stage`: "Pre-filing", "DRHP filed", "SEBI approved". When a pipeline company announces its price band, move it to `upcoming` with every field you can fill, and remove it from `pipeline`. Drop pipeline entries whose SEBI approval has lapsed (12 months) or that are reported withdrawn.
+- `limited = true` when fewer than four of pe, roe, growth, de, fresh_pct are known.
+- `eq` (earnings quality): 1 clean operating cash flow and no recent loss, 0.5 mixed, 0 weak or negative cash flow. `conc` (concentration/governance): 1 low, 0.5 moderate, 0 if top customer > 30% or government > 70% of revenue.
+- `news_adj` (-2..+2) with a short `news_note` (under 8 words): only for news that shifts listing perception beyond demand data; reset to 0 when the effect has passed or is reflected in gmp, sub or qib. New issues start at 0 and "".
+- `views`: tier "A" brokerage research note, "B" independent analyst, "C" blog, broker info page or aggregator; stance 1 subscribe, 0.5 selective, 0 neutral or await, -0.5 caution, -1 avoid; one-line gist in your own words; url. No duplicates.
+- `take`: 2-4 neutral sentences weighing the views against valuation ratios, the QIB book and business facts.
+- `market.manual` tests (v 1 / 0.5 / 0): Index trend (1 within 2% of record high and rising, 0.5 within 7%, else 0); Foreign flows (1 MTD and YTD both positive, 0.5 mixed, 0 both negative); Macro risk (1 Brent < $75, 0.5 $75-90, 0 > $90); New-issue pricing (1 most issues at or below peer P/E, 0.5 mixed, 0 most well above); Institutional appetite (1 recent large issues QIB > 3x, 0.5 1-3x, 0 < 1x). Each with a short `read`.
+- `market.news`: the 8 most recent IPO-relevant items, each with an `effect` line.
+- `changes`: one entry per material change {time YYYY-MM-DDTHH:MM+05:30, name (company or "Market"), text (one sentence), effect (how it shifts listing outlook or assessment)}; keep the 30 most recent.
+- `log`: one entry per run that changed data; keep at most 60.
+- Before changing upcoming issues, set `prev_rank` from the OLD data: score each non-limited upcoming issue on 9 equal-weight tests (1 / 0.5 / 0; null = 0.5): sector median return of listings in the last 183 days (>=10 / >=0); valuation = mean of [pe/peer_pe <= 0.9 / <= 1.2] and [pb / justified P/B <= 1 / <= 2], justified P/B = (roe-10)/(gsec+6-10), minimum 0.5, rounded to the nearest 0.5; roe >= 20 / >= 15; growth >= 20 / >= 0 (at most 0.5 if pat/sales < 3%); de <= 0.5 / <= 1; fresh_pct >= 50 / >= 20; demand: qib >= 1 and sub >= 3 pass, gmp >= 5 or sub >= 3 partial; eq; conc. Rank by score, keyed by name.
+
+## Coverage
+
+Mainboard IPOs only (no SME), from the day the DRHP is filed. Sources, most credible first: SEBI filings and exchange notices as reported, Business Standard, Moneycontrol, Economic Times, Mint, Business Today, chittorgarh, ipoguru, investorgain, ipocentral, Chanakya Nipothi, Inc42 (startups), brokerage notes. Look for: new DRHP filings, SEBI approvals, price bands, RHP changes, withdrawals, subscription and QIB figures, GMP, listing results, company and sector news, and brokerage or analyst views.
+
+## Full refresh (daily 5:30 pm and on-demand)
+
+1. Prices: CMP for every listed row (ipoguru.in/ipo-performance pages 1-3, investorgain, chittorgarh); recompute ret.
+2. Listings, subscription, QIB, GMP for every upcoming issue; move listed issues.
+3. New mainboard price bands for the next ~3 weeks and new DRHP filings or SEBI approvals: add to `upcoming` or `pipeline`.
+4. New views and takes; review `news_adj`.
+5. Market figures (Nifty close and date, FII MTD and YTD, Brent, 10-year G-sec) and the five manual tests; market news.
+6. Changes, log, `as_of`, `updated_at`; validate with `python3 -c "import json;json.load(open('data.json'))"`.
+
+## Hourly monitor
+
+Look only for items published after `updated_at`: listings; subscription or QIB changing by 2x or more, or a final-day close; GMP moving 5 percentage points or more; new analyst views; new DRHP filings, SEBI approvals or price bands; RHP changes, withdrawals, SEBI actions, litigation, results, order wins, management news; sector news affecting a screened issue; Nifty moving 1% or more on the day, Brent crossing $75 or $90, a large FII swing, a G-sec move of 10 bp or more; a listed IPO moving 10% or more on news. If nothing is material: change nothing, publish nothing, send nothing. Otherwise update only the affected fields, add changes, and set the log entry to start with "Hourly:".
+
+Never invent figures. Label intraday numbers as intraday. If a source fails, keep old values and say so in the log.
