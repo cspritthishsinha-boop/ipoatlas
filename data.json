@@ -1,6 +1,6 @@
 {
 "as_of": "2026-12-21",
-"updated_at": "2026-12-21T16:48+05:30",
+"updated_at": "2026-12-21T20:10+05:30",
 "market": {
 "nifty": 25563,
 "nifty_date": "2026-12-21",
@@ -1003,7 +1003,7 @@
 "band": "Rs 404–425",
 "upper": 425,
 "size": 3673,
-"sub": 10.81,
+"sub": 64.75,
 "limited": false
 },
 {
@@ -1045,7 +1045,7 @@
 "band": "Rs 145–153",
 "upper": 153,
 "size": 293,
-"sub": 4.02,
+"sub": 9.69,
 "limited": false
 },
 {
@@ -1059,7 +1059,7 @@
 "band": "Rs 512–539",
 "upper": 539,
 "size": 1100,
-"sub": 10.33,
+"sub": 15.12,
 "limited": false
 },
 {
@@ -1115,7 +1115,7 @@
 "band": "Rs 774–819",
 "upper": 819,
 "size": 307,
-"sub": 5.73,
+"sub": 8.55,
 "limited": false
 },
 {
@@ -1129,7 +1129,7 @@
 "band": "Rs 255–268",
 "upper": 268,
 "size": 299,
-"sub": 0.32,
+"sub": 1.09,
 "limited": true
 }
 ],
@@ -1292,6 +1292,10 @@
 "changes": [],
 "prev_rank": {},
 "log": [
+{
+"date": "2026-12-21",
+"text": "Data updated."
+},
 {
 "date": "2026-12-21",
 "text": "Data updated."
