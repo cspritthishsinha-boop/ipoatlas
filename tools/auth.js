@@ -22,7 +22,14 @@ const signInBox=()=>open(`<h3 id="mt">Sign in to IPO Atlas</h3><p>Enter your ema
 document.addEventListener('submit',async e=>{
  if(e.target.id==='sf'){e.preventDefault();const em=$('se').value.trim();$('smsg').textContent='Sending…';
   const {error}=await sb.auth.signInWithOtp({email:em,options:{emailRedirectTo:location.origin+location.pathname}});
-  $('smsg').innerHTML=error?`<span class="err">${esc(error.message)}</span>`:`<span class="ok">Check ${esc(em)} and tap the link to sign in.</span> It can take a minute; check spam too.`}
+  if(error){$('smsg').innerHTML=`<span class="err">${esc(error.message)}</span>`;return}
+  open(`<h3 id="mt">Check your email</h3><p>We sent a sign-in email to <b>${esc(em)}</b>. It can take a minute; check spam too.</p>
+   <p><b>On this device?</b> Tap the link in the email.<br><b>Email on another device?</b> Type the code from the email here:</p>
+   <form id="cf" data-em="${esc(em)}"><label class="small" for="code">Sign-in code</label><input class="field" id="code" required inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6,10}" maxlength="10" placeholder="6-digit code"><button class="btn" type="submit" style="width:100%">Sign in</button><p class="small" id="cmsg" role="status" style="margin:10px 0 0"></p></form>`)}
+ if(e.target.id==='cf'){e.preventDefault();const em=e.target.dataset.em,tok=$('code').value.trim();$('cmsg').textContent='Checking…';
+  const {error}=await sb.auth.verifyOtp({email:em,token:tok,type:'email'});
+  if(error){$('cmsg').innerHTML=`<span class="err">That code didn't work (${esc(error.message)}). Use the newest email, or request a new code.</span>`;return}
+  close()}
  if(e.target.id==='pf'){e.preventDefault();const utr=$('utr').value.trim();$('pmsg').textContent='Submitting…';
   const {error}=await sb.from('payments').insert({utr,email:user.email,amount:99});
   $('pmsg').innerHTML=error?`<span class="err">${esc(error.message)}</span>`:'<span class="ok">Received.</span> Premium unlocks as soon as the payment is confirmed, usually within a few hours.'}
