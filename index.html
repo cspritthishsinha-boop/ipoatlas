@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>IPO Atlas: Indian IPO calendar, pipeline and listing tracker</title>
-<meta name="description" content="Every Indian mainboard IPO in one place: IPO calendar, price bands, lot sizes, the pipeline from SEBI draft filing to listing, and how every recent listing has performed. Premium data: financials, valuation ratios beside listed peers and subscription detail.">
+<title>IPO Atlas: scores, price checks and listing outlook for every Indian IPO</title>
+<meta name="description" content="Every Indian mainboard IPO: calendar, lot sizes, pipeline from SEBI filing to listing and listing returns. Free members get 9-test scores, price checks against peers, listing outlook and analyst consensus.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230F2E2A'/%3E%3Cpath d='M7 23 L13 15 L18 19 L25 9' stroke='%233FA586' stroke-width='3' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
 <meta name="claude:search" content="IPO Atlas: free calendar, pipeline and listing tracker for Indian mainboard IPOs, with premium financial and valuation data. Information only; no ratings or recommendations.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -74,21 +74,22 @@ nav a:hover{background:var(--mintS)}
  <div class="brand"><span><b>IPO Atlas</b> · Indian mainboard IPOs</span><span style="display:flex;gap:12px;align-items:center;flex-wrap:wrap"><span class="live"><i></i><span id="stamp">Loading data…</span></span><button class="signin" id="signin" type="button">Sign in</button></span></div>
  <div class="hero">
   <div>
-   <h1 id="headline">Every Indian mainboard IPO, from draft filing to listing</h1>
-   <p class="sub" id="sub">Free: the IPO calendar with lot sizes, the pipeline from SEBI filing to listing, and how every recent listing has performed. Premium adds the financials and valuation numbers behind each issue.</p>
+   <h1 id="headline">See what is really behind every IPO, before you bid.</h1>
+   <p class="sub" id="sub">Nine-test scores, valuation against listed peers, listing outlook, and what 20+ brokerages and analysts are saying, weighed by credibility. Free with an IPO Atlas account.</p>
+   <div class="herocta"><button class="btn big" type="button" data-open="signin">Unlock the full analysis, free</button><a class="btn ghostw big" href="#calendar">This week's IPOs</a></div>
+   <p class="small" style="color:#a9cdc1;margin-top:10px">No card, no password: sign in with your email in 30 seconds.</p>
   </div>
-  <div class="plan">
-   <div class="small" style="color:#a9cdc1;letter-spacing:.06em;text-transform:uppercase">Two ways to use IPO Atlas</div>
-   <div class="pl"><b>Free</b><span>Calendar, lot sizes, pipeline, listed-IPO tracker, sector returns, allotment links</span></div>
-   <div class="pl"><b>Premium · ₹99/month</b><span>Financials, P/E and P/B beside listed peers, subscription by category, Excel downloads</span></div>
-   <a class="btn" href="#pricing">See plans</a>
+  <div class="plan" id="teaser">
+   <div class="small" style="color:#a9cdc1;letter-spacing:.06em;text-transform:uppercase">This week's scoreboard</div>
+   <div id="tlist"></div>
+   <button class="btn" type="button" data-open="signin">Reveal the scores</button>
   </div>
  </div>
  </div>
  <div class="kpis" id="kpis"></div>
 </div></header>
 <nav class="nav"><div class="wrap">
- <a href="#calendar">Calendar</a><a href="#listed">Listed tracker</a><a href="#sectors">Sectors</a><a href="#premium">Premium data</a><a href="#pricing">Pricing</a><a href="#allot">Allotment</a><a href="#faq">FAQ</a><a href="#about">About</a>
+ <a href="#calendar">Calendar</a><a href="#listed">Listed tracker</a><a href="#sectors">Sectors</a><a href="#premium">Full analysis</a><a href="#pricing">Membership</a><a href="#allot">Allotment</a><a href="#faq">FAQ</a><a href="#about">About</a>
 </div></nav>
 
 <style>
@@ -144,6 +145,15 @@ nav a:hover{background:var(--mintS)}
 .field{width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:10px;font:15px Inter,sans-serif;margin:8px 0 12px;min-height:44px}
 .mbody p{font-size:14.5px}.ok{color:#1f7a63;font-weight:600}.err{color:#b4412f;font-weight:600}
 .plive td,.plive th{white-space:nowrap}.btn.sm{padding:6px 12px;min-height:34px;font-size:13px}.btn.red{background:#b4412f}
+</style>
+<style>
+.herocta{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}.btn.big{padding:14px 24px;font-size:16px}.btn.ghostw{background:transparent;border:1px solid rgba(255,255,255,.45);color:#fff}
+.tsr{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid rgba(255,255,255,.1)}.tsr b{color:#fff;font-size:15px}.tsr span{color:#a9cdc1;font-size:12.5px}
+.tsr .lockpill,.lockpill{flex:none;font:700 13px Inter,sans-serif;color:#0f2e2a;background:linear-gradient(90deg,#f3c56b,#e8a93a);border-radius:20px;padding:5px 11px;filter:none}
+.cd{display:inline-block;margin-top:4px;font-size:12px;font-weight:700;color:#b4412f;background:#fbe9e5;border-radius:10px;padding:2px 8px}
+.ico{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:8px;background:var(--mintS);color:#1f6b55;margin-right:6px;font-size:14px}
+.plans.three{max-width:none;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}.tagline{align-self:flex-start;font-size:12px;font-weight:700;color:#fff;background:var(--mint);border-radius:12px;padding:3px 10px}.tagline.amber{background:#d99a2b}
+.pwrap{min-height:330px}.pwrap .lock{top:30px}.fp{padding:18px;border:1px solid var(--line);border-radius:14px}.fp .rg2{font:700 30px "Source Serif 4",serif}
 </style>
 <section id="calendar"><div class="wrap">
  <h2>IPO calendar and pipeline</h2>
@@ -247,32 +257,30 @@ details.box summary{cursor:pointer;font-weight:600;min-height:32px;display:flex;
 </div></section>
 
 <section id="premium"><div class="wrap">
- <h2>Premium data: the numbers behind every IPO</h2>
- <p class="lede">Everything you need to judge an issue yourself, in one table, refreshed through each market day. IPO Atlas shows the data; it does not rate or recommend.</p>
+ <h2>What members see on every IPO</h2>
+ <p class="lede">The same deep-dive a full-time analyst would build, refreshed through every market day. Create a free account to open it.</p>
  <div class="feat">
-  <div class="card"><b>Financials</b><span>Revenue, net profit, margins, three-year growth, debt and return on equity, from the offer document.</span></div>
-  <div class="card"><b>Valuation beside peers</b><span>P/E, P/B and price-to-sales at the upper price band, shown next to the listed peers the company names.</span></div>
-  <div class="card"><b>Subscription detail</b><span>Day-by-day subscription for institutions (QIB), HNIs and retail investors.</span></div>
-  <div class="card"><b>Issue structure</b><span>Fresh issue versus offer for sale, market value at the price band, and objects of the issue.</span></div>
-  <div class="card"><b>Excel downloads</b><span>Every table, plus the full listed-IPO history, as a spreadsheet.</span></div>
-  <div class="card"><b>Pipeline alerts</b><span>A note when a company files a draft, gets SEBI approval or announces its price band.</span></div>
+  <div class="card"><b><span class="ico">◎</span> 9-test score</b><span>Fundamentals, valuation, demand, governance and sector momentum, combined into one score out of 100.</span></div>
+  <div class="card"><b><span class="ico">₹</span> Price check</b><span>P/E and P/B against listed peers, a fair price at the peer multiple, and how much headroom the band leaves.</span></div>
+  <div class="card"><b><span class="ico">↗</span> Listing outlook</b><span>Institutional demand, subscription and the market mood, rolled into a Positive, Neutral or Weak outlook.</span></div>
+  <div class="card"><b><span class="ico">✦</span> Analyst consensus</b><span>Every brokerage and independent view we can find, weighed by credibility, so the loudest voice is not the only one.</span></div>
+  <div class="card"><b><span class="ico">⚡</span> News impact</b><span>What changed since yesterday and why it matters, in one line per update.</span></div>
+  <div class="card"><b><span class="ico">◐</span> Market regime</b><span>Is the IPO market risk-on or defensive? Nine market tests decide how the scores are weighted.</span></div>
  </div>
- <div id="plive" hidden></div><div class="pwrap" id="pwrap"><div class="card tbl preview" aria-hidden="true"><div class="scroll"><table><thead><tr><th>Company</th><th>Revenue (Rs cr)</th><th>Net profit (Rs cr)</th><th>Profit margin</th><th>Return on equity</th><th>Debt to equity</th><th>P/E</th><th>Peer P/E</th><th>P/B</th><th>Peer P/B</th><th>QIB subscription</th></tr></thead><tbody id="prevbody"></tbody></table></div></div>
-  <div class="lock"><h3>Premium data</h3><p>Sign in and subscribe to unlock financials, valuation numbers and subscription detail for every issue.</p><div class="price">₹99<span class="small"> / month</span></div><button class="btn" type="button" data-open="signin">Sign in to subscribe</button></div></div>
+ <div class="pwrap" id="pwrap"><div class="card preview" aria-hidden="true"><div class="picks" id="fakepicks"></div></div>
+  <div class="lock"><h3>The full analysis is waiting</h3><p>Scores, price checks, listing outlook and analyst consensus for every open and upcoming IPO.</p><div class="price">Free<span class="small"> with an account</span></div><button class="btn" type="button" data-open="signin">Create free account</button></div></div>
+ <div id="plive" hidden></div>
 </div></section>
 <section id="pricing"><div class="wrap">
- <h2>Plans</h2>
- <div class="plans">
-  <div class="card pcard"><div class="small">Free</div><div class="price">₹0</div><ul><li>IPO calendar with price band, lot size and minimum investment</li><li>Pipeline from SEBI draft filing to listing</li><li>Listed-IPO tracker: listing gain and return to date</li><li>Sector-wise IPO returns</li><li>A page for every IPO and allotment links</li></ul><a class="btn ghost" href="#calendar">Use free</a></div>
-  <div class="card pcard pro"><div class="small">Premium</div><div class="price">₹99<span class="small"> / month</span></div><ul><li>Everything in Free</li><li>Financials for every open and upcoming IPO</li><li>P/E, P/B and price-to-sales beside listed peers</li><li>Subscription by investor category, day by day</li><li>Issue structure and use of funds</li><li>Excel downloads and pipeline alerts</li></ul><button class="btn" type="button" data-open="signin">Sign in to subscribe</button><p class="small" style="margin:8px 0 0">Cancel any time. Data and information only, not investment advice.</p></div>
+ <h2>Choose how deep you go</h2>
+ <div class="plans three">
+  <div class="card pcard"><div class="small">Visitor</div><div class="price">₹0</div><ul><li>IPO calendar, lot sizes and minimum investment</li><li>Pipeline from SEBI draft filing to listing</li><li>Listed-IPO tracker and sector returns</li><li>Allotment links</li></ul><a class="btn ghost" href="#calendar">Browse now</a></div>
+  <div class="card pcard pro"><div class="tagline">Most popular</div><div class="small">Member</div><div class="price">Free<span class="small"> with sign-in</span></div><ul><li>Everything for visitors</li><li><b>9-test score</b> for every open and upcoming IPO</li><li><b>Price check</b> against listed peers</li><li><b>Listing outlook</b> and what changed</li><li><b>Analyst consensus</b>, weighed by credibility</li><li>Market regime, sector and market tests</li></ul><button class="btn" type="button" data-open="signin">Join free</button></div>
+  <div class="card pcard"><div class="tagline amber">Coming soon</div><div class="small">Expert Panel</div><div class="price">Paid<span class="small"> · launching soon</span></div><ul><li>Everything for members</li><li>Expert panel <b>video breakdowns</b> of major IPOs</li><li>Live sessions and Q&amp;A</li><li>Priority alerts</li></ul><button class="btn ghost" type="button" id="wl">Join the waitlist</button><p class="small" id="wlmsg" role="status" style="margin:8px 0 0"></p></div>
  </div>
 </div></section>
 <div class="modal" id="mod" hidden><div class="mbox" role="dialog" aria-modal="true" aria-labelledby="mt"><button class="x" type="button" aria-label="Close" data-close>×</button><div id="mbody"></div></div></div>
-<section id="admin" hidden><div class="wrap">
- <h2>Owner: subscription payments</h2>
- <p class="lede">Check each UPI reference against your UPI app before approving. Approving gives that subscriber 30 days of premium.</p>
- <div class="card tbl"><div class="scroll"><table class="stack"><thead><tr><th>Submitted</th><th>Email</th><th>UPI reference</th><th>Amount</th><th>Status</th><th></th></tr></thead><tbody id="paybody"></tbody></table></div></div>
-</div></section>
+
 <section id="allot"><div class="wrap">
  <h2>Check allotment and official sources</h2>
  <p class="lede">Allotment status comes only from the registrar and the exchanges. These links open the official pages.</p>
@@ -281,13 +289,13 @@ details.box summary{cursor:pointer;font-weight:600;min-height:32px;display:flex;
 </div></section>
 <section id="faq"><div class="wrap">
  <h2>Questions investors ask</h2>
- <details class="box"><summary>How do I apply for an IPO?</summary><p style="margin:8px 0 0;font-size:14.5px">Through your broker's app or your bank's net banking, using ASBA or UPI. The amount is only blocked in your account, and is debited only if shares are allotted.</p></details><details class="box"><summary>How is allotment decided for retail investors?</summary><p style="margin:8px 0 0;font-size:14.5px">When the retail portion is oversubscribed, the registrar runs a computerised lottery. Each successful applicant gets one minimum lot, as far as shares allow, so applying for more lots does not raise your chances much.</p></details><details class="box"><summary>How do I check my allotment?</summary><p style="margin:8px 0 0;font-size:14.5px">On the registrar's site for that IPO (named in the offer document) or on BSE and NSE, using your PAN or application number. Links are above.</p></details><details class="box"><summary>What do the pipeline stages mean?</summary><p style="margin:8px 0 0;font-size:14.5px">A company first files a draft offer document (DRHP) with SEBI. After SEBI's observations, often called approval, it has 12 months to launch. It then files the red herring prospectus (RHP) and announces the price band, bidding runs for three working days, and the shares list a few days after bidding closes.</p></details><details class="box"><summary>Why does IPO Atlas not show GMP?</summary><p style="margin:8px 0 0;font-size:14.5px">SEBI's advisories of 23 November and 16 December 2026 describe grey market premium figures as unofficial, unverified and unregulated. IPO Atlas uses official data instead: offer documents, exchange subscription figures and valuation against listed peers.</p></details><details class="box"><summary>What is free and what is premium?</summary><p style="margin:8px 0 0;font-size:14.5px">The calendar, pipeline, lot sizes, listed-IPO tracker, sector returns, IPO pages and allotment links are free. Premium (Rs 99 a month, launching soon) adds financials, valuation ratios beside listed peers, subscription by investor category, issue structure, Excel downloads and pipeline alerts. IPO Atlas does not rate or recommend IPOs.</p></details><details class="box"><summary>Is IPO Atlas registered with SEBI?</summary><p style="margin:8px 0 0;font-size:14.5px">No. IPO Atlas is an independent information and education site. Nothing on it is a recommendation to invest.</p></details>
+ <details class="box"><summary>How do I apply for an IPO?</summary><p style="margin:8px 0 0;font-size:14.5px">Through your broker's app or your bank's net banking, using ASBA or UPI. The amount is only blocked in your account, and is debited only if shares are allotted.</p></details><details class="box"><summary>How is allotment decided for retail investors?</summary><p style="margin:8px 0 0;font-size:14.5px">When the retail portion is oversubscribed, the registrar runs a computerised lottery. Each successful applicant gets one minimum lot, as far as shares allow, so applying for more lots does not raise your chances much.</p></details><details class="box"><summary>How do I check my allotment?</summary><p style="margin:8px 0 0;font-size:14.5px">On the registrar's site for that IPO (named in the offer document) or on BSE and NSE, using your PAN or application number. Links are above.</p></details><details class="box"><summary>What do the pipeline stages mean?</summary><p style="margin:8px 0 0;font-size:14.5px">A company first files a draft offer document (DRHP) with SEBI. After SEBI's observations, often called approval, it has 12 months to launch. It then files the red herring prospectus (RHP) and announces the price band, bidding runs for three working days, and the shares list a few days after bidding closes.</p></details><details class="box"><summary>Why does IPO Atlas not show GMP?</summary><p style="margin:8px 0 0;font-size:14.5px">SEBI's advisories of 23 November and 16 December 2026 describe grey market premium figures as unofficial, unverified and unregulated. IPO Atlas uses official data instead: offer documents, exchange subscription figures and valuation against listed peers.</p></details><details class="box"><summary>What is free, and what needs an account?</summary><p style="margin:8px 0 0;font-size:14.5px">The calendar, pipeline, lot sizes, listed-IPO tracker, sector returns, IPO pages and allotment links are open to everyone. A free account unlocks the full analysis: 9-test scores, price checks against listed peers, listing outlook, analyst consensus and market tests. A paid Expert Panel with video breakdowns and live sessions is coming soon.</p></details><details class="box"><summary>Is IPO Atlas registered with SEBI?</summary><p style="margin:8px 0 0;font-size:14.5px">No. IPO Atlas is an independent information and education site. Nothing on it is a recommendation to invest.</p></details>
 </div></section>
 <section id="log"><div class="wrap">
  <h2>Updates</h2>
  <div class="plain"><b>How IPO Atlas is updated:</b> data is refreshed through each market day from offer documents, exchange data as reported and news. The time of the last update is shown at the top of the page.</div>
  <ul id="logl" style="padding-left:18px"></ul>
- <div class="card" id="about" style="padding:18px;margin-top:18px"><h3 style="font-size:19px;margin-bottom:6px">About and disclaimer</h3><p style="font-size:14.5px;margin:0 0 8px">IPO Atlas is an independent analysis and education site about Indian mainboard IPOs. It collects public information (offer documents, exchange data as reported and news) and presents it as data. IPO Atlas does not rate, rank or recommend any IPO.</p><p style="font-size:14.5px;margin:0">IPO Atlas is <b>not registered with SEBI</b> as an investment adviser or research analyst. Nothing here is a recommendation to subscribe, buy, sell or hold any security. Data may be delayed, incomplete or wrong; always read the offer document (RHP) and consult a SEBI-registered professional before investing. IPO Atlas does not publish grey market premium (GMP) figures, in line with SEBI's advisories of 23 November and 16 December 2026; it relies on offer documents, exchange subscription data and published research. Past listing performance does not indicate future returns.</p></div>
+ <div class="card" id="about" style="padding:18px;margin-top:18px"><h3 style="font-size:19px;margin-bottom:6px">About and disclaimer</h3><p style="font-size:14.5px;margin:0 0 8px">IPO Atlas is an independent analysis and education site about Indian mainboard IPOs. It collects public information (offer documents, exchange data as reported and news) and applies a transparent scoring method. Scores, assessments and outlooks shown to members are analysis for information and education, not a recommendation to subscribe, buy, sell or hold.</p><p style="font-size:14.5px;margin:0">IPO Atlas is <b>not registered with SEBI</b> as an investment adviser or research analyst. Nothing here is a recommendation to subscribe, buy, sell or hold any security. Data may be delayed, incomplete or wrong; always read the offer document (RHP) and consult a SEBI-registered professional before investing. IPO Atlas does not publish grey market premium (GMP) figures, in line with SEBI's advisories of 23 November and 16 December 2026; it relies on offer documents, exchange subscription data and published research. Past listing performance does not indicate future returns.</p></div>
 </div></section>
 </main>
 <footer style="background:var(--hd);color:#a9cdc1;margin-top:40px"><div class="wrap" style="padding:20px;font-size:13px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap"><span><b style="color:#fff">IPO Atlas</b> · ipoatlas.in</span><span>Information and education only · not investment advice · not SEBI registered · <a href="#about" style="color:#cfe3dc">disclaimer</a></span></div></footer>
@@ -330,15 +338,12 @@ const drawCalendar=()=>{const U=D.upcoming,P=D.pipeline||[];
  const ord={'Open':0,'Upcoming':1,'Closed, awaiting listing':2};
  $('calbody').innerHTML=[...U].sort((a,b)=>(ord[a.status]??3)-(ord[b.status]??3)||String(a.open).localeCompare(String(b.open))).map(u=>`<tr><td><b><a href="ipo/${slugify(u.name)}/">${esc(u.name)}</a></b><br><span class="small">${esc(u.sector)}</span></td><td>${esc(u.status)}</td><td>${dm(u.open)} → ${dm(u.close)}${u.listing?`<br><span class="small">lists ${dm(u.listing)}</span>`:''}</td><td>${esc(u.band)}${u.lot?`<br><span class="small">Lot ${u.lot} shares · min Rs ${Math.round(u.lot*(u.upper||0)).toLocaleString('en-IN')}</span>`:''}${u.size?`<br><span class="small">Rs ${u.size.toLocaleString('en-IN')} cr</span>`:''}</td><td class="num">${u.sub!=null?u.sub+'x':'–'}</td></tr>`).join('');
  const po={'SEBI approved':0,'DRHP filed':1,'Pre-filing':2};
- $('pipebody').innerHTML=[...P].sort((a,b)=>(po[a.stage]??3)-(po[b.stage]??3)||(b.size||0)-(a.size||0)).map(p=>`<tr><td><b><a href="ipo/${slugify(p.name)}/">${esc(p.name)}</a></b><br><span class="small">${esc(p.sector)}</span></td><td>${esc(p.stage)}${p.date?`<br><span class="small">${dm(p.date)}</span>`:''}${p.expected?`<br><span class="small">expected ${esc(p.expected)}</span>`:''}</td><td class="num">${p.size?'Rs '+p.size.toLocaleString('en-IN')+' cr':'–'}</td><td class="small">${esc(p.note)}${p.source?`<br>Reported by ${esc(p.source)}`:''}</td></tr>`).join('');
- $('prevbody').innerHTML=U.map(u=>`<tr><td><b>${esc(u.name)}</b></td>${'<td class="num">•••</td>'.repeat(10)}</tr>`).join('')};
-const boot=d=>{D=d;
+ $('pipebody').innerHTML=[...P].sort((a,b)=>(po[a.stage]??3)-(po[b.stage]??3)||(b.size||0)-(a.size||0)).map(p=>`<tr><td><b><a href="ipo/${slugify(p.name)}/">${esc(p.name)}</a></b><br><span class="small">${esc(p.sector)}</span></td><td>${esc(p.stage)}${p.date?`<br><span class="small">${dm(p.date)}</span>`:''}${p.expected?`<br><span class="small">expected ${esc(p.expected)}</span>`:''}</td><td class="num">${p.size?'Rs '+p.size.toLocaleString('en-IN')+' cr':'–'}</td><td class="small">${esc(p.note)}${p.source?`<br>Reported by ${esc(p.source)}`:''}</td></tr>`).join('');};
+const boot=d=>{D=d;window.__D=d;
  $('stamp').textContent=`Data as of ${D.as_of} · updated ${D.updated_at.replace('T',' ').replace('+05:30',' IST')}`;
  [...new Set(D.listed.map(r=>r.sector))].sort().forEach(s=>$('fsec').add(new Option(s,s)));
  drawCalendar();drawSectors();drawHero();drawListed();
- $('logl').innerHTML=[...D.log].reverse().slice(0,8).map(l=>`<li style="margin:4px 0"><b>${esc(l.date)}</b>: ${esc(l.text)}</li>`).join('');
- $('headline').textContent='Every Indian mainboard IPO, from draft filing to listing';
- $('sub').textContent='Free: the IPO calendar with lot sizes, the pipeline from SEBI filing to listing, and how every recent listing has performed. Premium adds the financials and valuation numbers behind each issue.'};
+ $('logl').innerHTML=[...D.log].reverse().slice(0,8).map(l=>`<li style="margin:4px 0"><b>${esc(l.date)}</b>: ${esc(l.text)}</li>`).join('');};
 $('look').addEventListener('change',e=>{look=+e.target.value;drawSectors()});
 ['fsec','fret'].forEach(i=>$(i).addEventListener('change',drawListed));$('fq').addEventListener('input',drawListed);
 document.querySelectorAll('#alltab th').forEach(th=>th.addEventListener('click',()=>{const k=th.dataset.k;sd=k===sk?-sd:(k==='name'||k==='sector'?1:-1);sk=k;drawListed()}));
@@ -357,24 +362,19 @@ const st=document.getElementById('stamp'),cs=document.getElementById('cstamp');c
 (function(){
 const SB_URL='https://ykxbypjgkrcfuddtkwks.supabase.co';
 const SB_KEY='sb_publishable_Hl1g73gVKz87w1tx9UCwag_LHuMW8UK';
-const UPI_ID='';            // set once the owner shares a merchant UPI ID
-const UPI_NAME='IPO Atlas';
 const $=i=>document.getElementById(i);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const mod=$('mod'),body=$('mbody');
-const open=html=>{body.innerHTML=html;mod.hidden=false;const f=body.querySelector('input,button');if(f)f.focus()};
+const open=html=>{body.innerHTML=html;mod.hidden=false;const f=body.querySelector('input,button:not(.x)');if(f)f.focus()};
 const close=()=>{mod.hidden=true};
 mod.addEventListener('click',e=>{if(e.target===mod||e.target.closest('[data-close]'))close()});
 addEventListener('keydown',e=>{if(e.key==='Escape')close()});
-if(!window.supabase){document.querySelectorAll('#signin,[data-open="signin"]').forEach(b=>b.addEventListener('click',()=>open('<h3 id="mt">Sign-in is unavailable</h3><p>Please reload the page and try again.</p>')));return}
+if(!window.supabase){document.addEventListener('click',e=>{if(e.target.closest('#signin,[data-open="signin"],#wl'))open('<h3 id="mt">Sign-in is unavailable</h3><p>Please reload the page and try again.</p>')});return}
 const sb=window.supabase.createClient(SB_URL,SB_KEY);
-let user=null,sub=null;
-const fmtD=s=>s?new Date(s).toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'}):'';
-const premium=()=>!!sub&&(sub.is_owner||(sub.paid_until&&new Date(sub.paid_until)>new Date()));
-const n=(v,suf='')=>v==null||v===''?'–':(typeof v==='number'?v.toLocaleString('en-IN',{maximumFractionDigits:2}):esc(v))+(v==null?'':suf);
-
-const signInBox=()=>open(`<h3 id="mt">Sign in to IPO Atlas</h3><p>Enter your email. We'll send a one-time sign-in link; no password needed.</p>
- <form id="sf"><label class="small" for="se">Email</label><input class="field" id="se" type="email" required autocomplete="email" placeholder="you@example.com"><button class="btn" type="submit" style="width:100%">Email me a sign-in link</button><p class="small" id="smsg" role="status" style="margin:10px 0 0"></p></form>`);
+let user=null,sub=null,pending=null;
+const signInBox=(why)=>open(`<h3 id="mt">${why||'Unlock the full analysis'}</h3><p>Create your free IPO Atlas account, or sign in. Enter your email and we will send a sign-in link and code. No password, no card.</p>
+ <form id="sf"><label class="small" for="se">Email</label><input class="field" id="se" type="email" required autocomplete="email" placeholder="you@example.com"><button class="btn" type="submit" style="width:100%">Continue</button><p class="small" id="smsg" role="status" style="margin:10px 0 0"></p></form>
+ <p class="small" style="margin-top:10px">By continuing you agree to receive sign-in emails from IPO Atlas. Information and education only; not investment advice.</p>`);
 document.addEventListener('submit',async e=>{
  if(e.target.id==='sf'){e.preventDefault();const em=$('se').value.trim();$('smsg').textContent='Sending…';
   const {error}=await sb.auth.signInWithOtp({email:em,options:{emailRedirectTo:location.origin+location.pathname}});
@@ -386,59 +386,46 @@ document.addEventListener('submit',async e=>{
   const {error}=await sb.auth.verifyOtp({email:em,token:tok,type:'email'});
   if(error){$('cmsg').innerHTML=`<span class="err">That code didn't work (${esc(error.message)}). Use the newest email, or request a new code.</span>`;return}
   close()}
- if(e.target.id==='pf'){e.preventDefault();const utr=$('utr').value.trim();$('pmsg').textContent='Submitting…';
-  const {error}=await sb.from('payments').insert({utr,email:user.email,amount:99});
-  $('pmsg').innerHTML=error?`<span class="err">${esc(error.message)}</span>`:'<span class="ok">Received.</span> Premium unlocks as soon as the payment is confirmed, usually within a few hours.'}
 });
-const subscribeBox=async()=>{
- const {data:pend}=await sb.from('payments').select('created_at,status').eq('status','pending').limit(1);
- const pay=UPI_ID?`<p>1. Pay <b>₹99</b> by UPI to <b>${esc(UPI_ID)}</b> (${esc(UPI_NAME)}). <a href="upi://pay?pa=${encodeURIComponent(UPI_ID)}&pn=${encodeURIComponent(UPI_NAME)}&am=99&cu=INR&tn=${encodeURIComponent('IPO Atlas premium '+user.email)}">Open UPI app</a></p>
-  <form id="pf"><label class="small" for="utr">2. Enter the UPI reference number (UTR) from your payment</label><input class="field" id="utr" required minlength="6" maxlength="40" inputmode="numeric" placeholder="12-digit UPI reference"><button class="btn" type="submit" style="width:100%">Submit payment</button><p class="small" id="pmsg" role="status" style="margin:10px 0 0"></p></form>`
-  :'<p><b>Payments open shortly.</b> You are signed in, so you will be able to subscribe from here as soon as payment is switched on.</p>';
- open(`<h3 id="mt">Premium · ₹99 / month</h3><p class="small">Signed in as ${esc(user.email)}</p>${pend&&pend.length?'<p class="ok">Your payment is being confirmed. Premium unlocks once it is approved.</p>':pay}<p class="small">Data and information only; not investment advice. 30 days of access per payment.</p><button class="btn ghost" type="button" id="so">Sign out</button>`)};
-const accountBox=()=>open(`<h3 id="mt">Your account</h3><p>${esc(user.email)}</p><p>${sub?.is_owner?'<b>Owner</b>: full access.':`Premium active until <b>${fmtD(sub.paid_until)}</b>.`}</p><button class="btn ghost" type="button" id="so">Sign out</button>`);
+const joinWaitlist=async()=>{const {error}=await sb.from('expert_waitlist').insert({email:user.email});const m=$('wlmsg');
+ if(m)m.innerHTML=error&&!/duplicate/i.test(error.message)?`<span class="err">${esc(error.message)}</span>`:'<span class="ok">You are on the Expert Panel waitlist.</span> We will email you when it opens.';
+ const b=$('wl');if(b){b.textContent='On the waitlist ✓';b.disabled=true}};
+const accountBox=()=>open(`<h3 id="mt">Your account</h3><p>${esc(user.email)}</p><p>${sub?.is_owner?'<b>Owner</b>: full access.':'<b>Member</b>: full analysis unlocked.'}</p><p><a class="btn" href="/premium.html">Open full analysis</a></p><button class="btn ghost" type="button" id="so">Sign out</button>`);
 document.addEventListener('click',async e=>{
  const t=e.target;
- if(t.closest('[data-open="signin"]')&&user&&premium()){e.preventDefault();$('premium').scrollIntoView({behavior:'smooth'});return}
- if(t.id==='signin'||t.closest('[data-open="signin"]')){e.preventDefault();if(!user)return signInBox();return premium()?accountBox():subscribeBox()}
+ if(t.closest('#wl')){e.preventDefault();if(!user){pending='wl';return signInBox('Join the Expert Panel waitlist')}return joinWaitlist()}
+ if(t.closest('[data-open="signin"]')&&user){e.preventDefault();location.href='/premium.html';return}
+ if(t.closest('#signin')||t.closest('[data-open="signin"]')){e.preventDefault();if(!user)return signInBox();return accountBox()}
  if(t.id==='so'){await sb.auth.signOut();close()}
- const a=t.closest('[data-pay]');if(a){a.disabled=true;const {error}=await sb.rpc('decide_payment',{p_id:+a.dataset.pay,p_approve:a.dataset.ok==='1',p_days:30});if(error)alertRow(a,error.message);await loadAdmin()}
 });
-const alertRow=(el,m)=>{el.closest('tr').insertAdjacentHTML('afterend',`<tr><td colspan="6" class="err">${esc(m)}</td></tr>`)};
-const renderPremium=async()=>{
- const {data,error}=await sb.from('premium_data').select('data,updated_at').eq('id','current').maybeSingle();
- if(error||!data){return}
- const I=data.data.issues||[];
- const cols=[['Company',u=>`<b>${esc(u.name)}</b><br><span class="small">${esc(u.status)}</span>`],['Price band',u=>esc(u.band)],['Issue size (Rs cr)',u=>n(u.size)],['Market value (Rs cr)',u=>n(u.mcap)],['Fresh issue',u=>n(u.fresh_pct,'%')],['Revenue (Rs cr)',u=>n(u.sales)],['Net profit (Rs cr)',u=>n(u.pat)],['Profit margin',u=>n(u.margin,'%')],['Profit growth',u=>n(u.growth,'%')],['Return on equity',u=>n(u.roe,'%')],['Debt to equity',u=>n(u.de)],['P/E',u=>n(u.pe)],['Peer P/E',u=>n(u.peer_pe)],['P/B',u=>n(u.pb)],['Peer P/B',u=>n(u.peer_pb)],['Price to sales',u=>n(u.ps)],['Peers named',u=>esc(u.peer||'–')],['Subscription',u=>n(u.sub,'x')],['QIB subscription',u=>n(u.qib,'x')]];
- $('plive').innerHTML=`<div class="card tbl plive"><div class="scroll"><table><thead><tr>${cols.map(c=>`<th>${c[0]}</th>`).join('')}</tr></thead><tbody>${I.map(u=>`<tr>${cols.map(c=>`<td>${c[1](u)}</td>`).join('')}</tr>`).join('')}</tbody></table></div></div>
- <p class="small">Premium data as of ${esc(data.data.as_of)} · updated ${fmtD(data.updated_at)}. Figures from offer documents and exchange data as reported; P/E and P/B at the upper price band. "–" means not disclosed or not yet available. Information only; IPO Atlas does not rate or recommend IPOs. <button class="btn sm ghost" type="button" id="dl">Download as Excel (CSV)</button></p>`;
- $('dl').onclick=()=>{const rows=[cols.map(c=>c[0])].concat(I.map(u=>[u.name,u.band,u.size,u.mcap,u.fresh_pct,u.sales,u.pat,u.margin,u.growth,u.roe,u.de,u.pe,u.peer_pe,u.pb,u.peer_pb,u.ps,u.peer,u.sub,u.qib]));
-  const csv=rows.map(r=>r.map(v=>v==null?'':`"${String(v).replace(/"/g,'""')}"`).join(',')).join('\n');const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+csv],{type:'text/csv'}));a.download='ipo-atlas-premium-data.csv';a.click()};
- $('plive').insertAdjacentHTML('afterbegin','<p><a class="btn" href="/premium.html">Open full analysis: scores, valuation checks, listing outlook, analyst views</a></p>');
- $('plive').hidden=false;$('pwrap').hidden=true};
-const loadAdmin=async()=>{
- const {data}=await sb.from('payments').select('id,email,utr,amount,status,created_at').order('created_at',{ascending:false}).limit(100);
- $('paybody').innerHTML=(data||[]).map(p=>`<tr><td>${fmtD(p.created_at)}</td><td>${esc(p.email)}</td><td>${esc(p.utr)}</td><td>₹${p.amount}</td><td>${esc(p.status)}</td><td>${p.status==='pending'?`<button class="btn sm" data-pay="${p.id}" data-ok="1">Approve 30 days</button> <button class="btn sm red" data-pay="${p.id}" data-ok="0">Reject</button>`:''}</td></tr>`).join('')||'<tr><td colspan="6">No payments yet.</td></tr>'};
-let lastUid='__';let busy=false;
-const setCTAs=()=>{document.querySelectorAll('[data-open="signin"]').forEach(b=>{b.textContent=!user?'Sign in to subscribe':premium()?'View premium data':'Subscribe'});
+const setUI=()=>{const b=$('signin');b.textContent=user?'My account':'Join free';
+ document.querySelectorAll('[data-open="signin"]').forEach(x=>{if(!x.dataset.label)x.dataset.label=x.textContent;x.textContent=user?'Open full analysis':x.dataset.label});
  let bn=$('pbanner');if(!bn){document.querySelector('header .wrap').insertAdjacentHTML('beforeend','<div id="pbanner" class="plain" style="margin-top:14px;background:#11332e;color:#e8f4f0;border:1px solid var(--mint)" hidden></div>');bn=$('pbanner')}
- if(user&&premium()){bn.innerHTML=`${sub.is_owner?'<b>Owner account</b>: full premium access':'<b>Premium active</b> until '+fmtD(sub.paid_until)}. <a href="/premium.html" style="color:#f3c56b"><b>Open full analysis</b></a> · <a href="#premium" style="color:#f3c56b">Premium data table</a>${sub.is_owner?' · <a href="#admin" style="color:#f3c56b">Payments panel</a>':''}`;bn.hidden=false}else bn.hidden=true};
-const refresh=async session=>{
- const uid=session?.user?.id||null;if(busy&&uid===lastUid)return;busy=true;lastUid=uid;try{await refresh2(session)}finally{busy=false}};
-const refresh2=async session=>{
- user=session?.user||null;sub=null;const b=$('signin');
- if(!user){b.textContent='Sign in';$('plive').hidden=true;$('pwrap').hidden=false;$('admin').hidden=true;setCTAs();return}
- const {data}=await sb.from('subscribers').select('paid_until,is_owner').eq('user_id',user.id).maybeSingle();sub=data;
- b.textContent=premium()?'My account':'Subscribe';
- if(premium())await renderPremium();else{$('plive').hidden=true;$('pwrap').hidden=false}
- if(sub?.is_owner){$('admin').hidden=false;await loadAdmin()}else $('admin').hidden=true;
- setCTAs();
- if(/[#&]access_token=|[?&]code=/.test(location.href))history.replaceState(null,'',location.pathname);
-};
+ if(user){bn.innerHTML=`${sub?.is_owner?'<b>Owner account</b>':'<b>Welcome, member</b>'}: the full analysis is unlocked. <a href="/premium.html" style="color:#f3c56b"><b>Open full analysis →</b></a>`;bn.hidden=false}else bn.hidden=true};
+let busy=false,lastUid='__';
+const refresh=async session=>{const uid=session?.user?.id||null;if(busy&&uid===lastUid)return;busy=true;lastUid=uid;
+ try{user=session?.user||null;sub=null;
+  if(user){const {data}=await sb.from('subscribers').select('paid_until,is_owner').eq('user_id',user.id).maybeSingle();sub=data;
+   const {data:w}=await sb.from('expert_waitlist').select('user_id').eq('user_id',user.id).maybeSingle();if(w){const b=$('wl');if(b){b.textContent='On the waitlist ✓';b.disabled=true}}
+   if(pending==='wl'){pending=null;await joinWaitlist()}}
+  setUI();
+  if(/[#&]access_token=|[?&]code=/.test(location.href))history.replaceState(null,'',location.pathname);
+ }finally{busy=false}};
 sb.auth.onAuthStateChange((_e,s)=>{setTimeout(()=>refresh(s),0)});
 sb.auth.getSession().then(({data})=>refresh(data.session));
 })();
 
+</script>
+
+<script>
+(function(){const run=()=>{if(!window.__D){return setTimeout(run,300)}const D=window.__D,U=D.upcoming||[];
+ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ const left=c=>{if(!c)return '';const t=new Date(c+'T17:00:00+05:30')-new Date();if(t<=0)return '';const d=Math.floor(t/864e5),hh=Math.floor(t%864e5/36e5),m=Math.floor(t%36e5/6e4);return d?`${d}d ${hh}h`:`${hh}h ${m}m`};
+ const act=U.filter(u=>u.status==='Open'||u.status==='Upcoming').concat(U.filter(u=>/awaiting/i.test(u.status))).slice(0,5);
+ const tl=document.getElementById('tlist');if(tl)tl.innerHTML=act.map(u=>`<div class="tsr"><div><b>${esc(u.name)}</b><br><span>${esc(u.status)}${u.status==='Open'&&left(u.close)?' · closes in '+left(u.close):u.status==='Upcoming'?' · opens '+esc(u.open):''}</span></div><span class="lockpill">Score 🔒</span></div>`).join('');
+ const fk=document.getElementById('fakepicks');if(fk)fk.innerHTML=act.slice(0,3).map((u,i)=>`<div class="fp"><div class="small">#${i+1}</div><div class="rg2">••</div><b>${esc(u.name)}</b><p class="small">Assessment ••••• · P/E vs peer ••% · Fair price Rs ••• · Analysts ••••</p><p class="small">••••• •••• ••• •••••• ••• ••••• •••• ••• •••••</p></div>`).join('');
+ document.querySelectorAll('#calbody tr').forEach((tr,k)=>{});
+ const tick=()=>{U.filter(u=>u.status==='Open').forEach(u=>{const row=[...document.querySelectorAll('#calbody tr')].find(r=>r.textContent.includes(u.name));if(!row)return;let el=row.querySelector('.cd');const l=left(u.close);if(!l)return;if(!el){row.cells[1].insertAdjacentHTML('beforeend','<br><span class="cd"></span>');el=row.querySelector('.cd')}el.textContent='Closes in '+l})};tick();setInterval(tick,30000)};run()})();
 </script>
 </body>
 </html>

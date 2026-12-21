@@ -37,9 +37,9 @@ def page(name, kind, rows, intro, extra=""):
 <header><div class="w"><a href="/">← IPO Atlas · all Indian mainboard IPOs</a><h1>{esc(name)} IPO</h1><p class="sub">{esc(intro)}</p></div></header>
 <main class="w"><p class="small">Last updated {esc(upd.replace('T',' ').split('+')[0])} IST · sources: offer documents, exchange data as reported, news.</p>
 <div class="card"><table>{trs}</table></div>{extra}
-<div class="lock"><b>Premium data</b><br>Financials, P/E and P/B beside listed peers, subscription by investor category and Excel downloads for this issue are part of IPO Atlas Premium (Rs 99 a month, launching soon). <a href="/#pricing">See plans</a></div>
+<div class="lock"><b>Score, price check and listing outlook: free for members</b><br>See this IPO's 9-test score, P/E and P/B against listed peers, listing outlook and analyst consensus with a free IPO Atlas account. <a href="/premium.html">Open the full analysis</a> · <a href="/#pricing">Join free</a></div>
 <div class="card"><b>Check allotment</b><p class="small" style="margin:4px 0 0">Use the registrar named in the offer document: <a href="https://ipostatus.kfintech.com/" rel="noopener">KFin Technologies</a> · <a href="https://in.mpms.mufg.com/Initial_Offer/public-issues.html" rel="noopener">MUFG Intime</a> · <a href="https://ipo.bigshareonline.com/IPO_Status.html" rel="noopener">Bigshare</a> · <a href="https://www.bseindia.com/investors/appli_check.aspx" rel="noopener">BSE</a></p></div>
-<p class="small">IPO Atlas is an independent information and education site and is not registered with SEBI. IPO Atlas does not rate or recommend IPOs; nothing here is investment advice. IPO Atlas does not publish grey market premium (GMP) figures. Read the offer document before investing.</p></main>
+<p class="small">IPO Atlas is an independent information and education site and is not registered with SEBI. Scores and assessments are analysis for information and education, not investment advice. IPO Atlas does not publish grey market premium (GMP) figures. Read the offer document before investing.</p></main>
 <footer><div class="w"><b style="color:#fff">IPO Atlas</b> · <a href="/" style="color:#a9cdc1">ipoatlas.in</a> · information and education only</div></footer></body></html>"""
 
 out = {}
