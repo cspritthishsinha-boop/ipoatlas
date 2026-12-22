@@ -1,0 +1,125 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Compare two IPOs side by side: financials, demand, returns | IPO Atlas</title><meta name="description" content="Compare any two Indian IPOs side by side: price, demand by investor category, listing gain, revenue and profit growth, margins, ROE, debt and financial health checks."><link rel="canonical" href="https://ipoatlas.in/compare/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230d2b27'/%3E%3Cpath d='M8 22l6-7 4 4 6-9' stroke='%233FA586' stroke-width='3' fill='none'/%3E%3C/svg%3E"><style>:root{--hd:#0d2b27;--ink:#12302b;--mute:#5b6f69;--mint:#3FA586;--mintS:#e4f3ee;--gold:#d9a441;--up:#1f9d6b;--dn:#d4553f;--line:#d9e4e0;--bg:#f6f9f8;--paper:#fff}
+*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,sans-serif;color:var(--ink);background:var(--bg);line-height:1.55;font-feature-settings:"tnum" 1}
+a{color:#1f7a63}
+.tick{position:sticky;top:0;z-index:40;display:flex;align-items:center;height:40px;background:#07201c;color:#d8ebe4;border-bottom:1px solid rgba(217,164,65,.35);font:500 13px Inter,sans-serif;overflow:hidden}
+.tlab{flex:none;display:flex;align-items:center;gap:7px;padding:0 14px;height:100%;background:#0b2d27;color:var(--gold);font-weight:700;letter-spacing:.12em;font-size:11.5px;border-right:1px solid rgba(217,164,65,.35)}
+.tlab i{width:7px;height:7px;border-radius:50%;background:var(--gold)}
+.tvp{flex:1;overflow:hidden;height:100%;mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent)}
+.ttrack{display:flex;width:max-content;height:100%;align-items:center;animation:tscroll 60s linear infinite}.tick:hover .ttrack{animation-play-state:paused}
+@keyframes tscroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.ti{display:flex;align-items:center;gap:8px;padding:0 22px;white-space:nowrap;border-right:1px solid rgba(255,255,255,.08);color:inherit;text-decoration:none}.ti b{color:#fff;font-weight:600}
+.ti .ch{font-weight:700;padding:2px 7px;border-radius:6px;font-size:12px}.ti .ch.u{color:#7fe0b5;background:rgba(31,157,107,.18)}.ti .ch.d{color:#ff9d8c;background:rgba(212,85,63,.18)}.ti .lg{color:#8fb3a8;font-size:12px}
+@media (prefers-reduced-motion:reduce){.ttrack{animation:none}.tvp{overflow-x:auto;mask-image:none}}
+.dd>summary:after{content:" ▾";color:#8fb3a8}.dd[open]>summary,.dd>summary:hover{background:rgba(255,255,255,.08)}
+header.ph{background:linear-gradient(135deg,#0d2b27,#143c36);color:#fff}header.ph .w{padding:26px 20px 30px}
+header.ph h1{font-family:"Source Serif 4",Georgia,serif;font-size:34px;margin:6px 0 6px;color:#fff}header.ph p{color:#cfe3dc;margin:0;max-width:760px}
+.crumb{color:#a9cdc1;font-size:13px}.crumb a{color:#a9cdc1}
+.w{max-width:1100px;margin:0 auto;padding:20px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:18px;margin:16px 0}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin:18px 0}.stats div{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:14px 16px}.stats b{display:block;font:700 26px "Source Serif 4",serif}.stats span{font-size:13px;color:var(--mute)}
+.scroll{overflow-x:auto}table{width:100%;border-collapse:collapse;font-size:14.5px}th{background:#0f5c4e;color:#fff;text-align:left;font-weight:600;padding:10px;white-space:nowrap}th:first-child{border-top-left-radius:10px}th:last-child{border-top-right-radius:10px}
+td{padding:10px;border-bottom:1px solid var(--line);vertical-align:top}td.num{white-space:nowrap}
+.spill{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:600;border-radius:20px;padding:3px 10px;white-space:nowrap}.spill.open{background:rgba(31,157,107,.12);color:var(--up)}.spill.open i{width:7px;height:7px;border-radius:50%;background:var(--up)}.spill.up{background:#fbefd9;color:#a8701a}.spill.closed{background:#eef1f0;color:var(--mute)}
+.small{font-size:13px;color:var(--mute)}h2{font-family:"Source Serif 4",Georgia,serif;font-size:26px;margin:28px 0 6px}h2:after{content:"";display:block;width:44px;height:3px;margin-top:8px;border-radius:2px;background:linear-gradient(90deg,var(--mint),var(--gold))}
+.tag{display:inline-block;background:var(--mintS);color:#1f6b55;border-radius:20px;padding:3px 10px;font-size:13px;font-weight:600}
+.lock{background:linear-gradient(135deg,#11332e,#1d4a42);color:#e8f4f0;border-radius:14px;padding:20px;margin:16px 0}.lock b{color:#fff}.lock a{color:#f3c56b}
+footer.ft{background:#0d2b27;color:#a9cdc1;font-size:13px;margin-top:40px}footer.ft .w{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:18px;padding:28px 20px}footer.ft a{color:#d8ebe4;text-decoration:none;display:block;margin:4px 0}footer.ft b{color:#fff}
+@media (max-width:640px){header.ph h1{font-size:27px}}
+.mbar{position:sticky;top:40px;z-index:45;background:#0d2b27;border-bottom:1px solid rgba(255,255,255,.08)}
+.mbar .w{max-width:1180px;margin:0 auto;display:flex;align-items:center;gap:8px;padding:8px 20px;flex-wrap:wrap}
+.mbar .brand{color:#fff;text-decoration:none;font:700 19px "Source Serif 4",Georgia,serif;margin-right:8px;white-space:nowrap;width:auto}.mbar .brand span{color:#d9a441}
+.mitems{display:flex;align-items:center;gap:2px;flex:1}
+.mbar .dd{position:relative}.mbar .dd>summary{list-style:none;cursor:pointer;color:#d8ebe4;font:600 14px Inter,sans-serif;padding:8px 10px;border-radius:8px;white-space:nowrap}.mbar .dd>summary::-webkit-details-marker{display:none}
+.mbar .dd>summary:after{content:" ▾";color:#8fb3a8}.mbar .dd[open]>summary,.mbar .dd>summary:hover{background:rgba(255,255,255,.08)}
+.mbar .dd .menu{position:absolute;left:0;top:100%;margin-top:6px;min-width:240px;background:#fff;border:1px solid #d9e4e0;border-radius:12px;box-shadow:0 14px 34px rgba(7,32,28,.18);padding:6px;z-index:60}
+.mbar .dd .menu a{display:block;padding:9px 12px;border-radius:8px;color:#12302b;text-decoration:none;font:500 14px Inter,sans-serif}.mbar .dd .menu a:hover{background:#e4f3ee}.mbar .dd .menu a small{display:block;color:#5b6f69;font-size:12px;font-weight:400}
+.mlink{color:#d8ebe4;text-decoration:none;font:600 14px Inter,sans-serif;padding:8px 10px;border-radius:8px;white-space:nowrap}.mlink:hover{background:rgba(255,255,255,.08)}
+.gs{position:relative;width:230px}.gs input{width:100%;padding:8px 12px 8px 34px;border-radius:20px;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.08) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%239fc2b7' stroke-width='2'%3E%3Ccircle cx='7' cy='7' r='5'/%3E%3Cpath d='M11 11l4 4'/%3E%3C/svg%3E") no-repeat 12px center;color:#fff;font:14px Inter,sans-serif;outline:none}
+.gs input:focus{border-color:#d9a441;background-color:rgba(255,255,255,.14)}.gs input::placeholder{color:#9fc2b7}
+.gsr{position:absolute;right:0;top:calc(100% + 6px);width:min(380px,92vw);background:#fff;border:1px solid #d9e4e0;border-radius:12px;box-shadow:0 14px 34px rgba(7,32,28,.22);padding:6px;z-index:70}
+.gsr a{display:block;padding:8px 10px;border-radius:8px;color:#12302b;text-decoration:none;font:600 14px Inter,sans-serif}.gsr a small{display:block;color:#5b6f69;font-size:12px;font-weight:400}.gsr a:hover,.gsr a.on{background:#e4f3ee}.gse{padding:10px;color:#5b6f69;font-size:14px}
+.mbar .join{margin-left:4px;background:#3FA586;color:#fff;border:0;cursor:pointer;text-decoration:none;font:600 14px Inter,sans-serif;padding:8px 16px;border-radius:20px;white-space:nowrap}.mbar .join:hover{background:#358f74}
+.mtog{display:none;background:transparent;border:1px solid rgba(255,255,255,.25);color:#fff;border-radius:8px;padding:6px 10px;font-size:16px;cursor:pointer}
+@media(max-width:960px){.mtog{display:inline-block}.mitems{display:none;order:9;flex-basis:100%;flex-direction:column;align-items:stretch;padding:6px 0}.mbar.mopen .mitems{display:flex}
+ .mitems .dd .menu{position:static;box-shadow:none;margin:4px 0 8px}.gs{flex:1;width:auto;min-width:0}.mbar .brand{font-size:17px;margin-right:2px}.mbar .join{padding:7px 12px;font-size:13px}.mbar .w{padding:8px 12px}}
+@media(max-width:1260px) and (min-width:961px){.gs{width:150px}.mlink,.mbar .dd>summary{padding:8px 7px}}
+.btab{display:none}
+@media(max-width:760px){.btab{position:fixed;left:0;right:0;bottom:0;z-index:50;display:grid;grid-template-columns:repeat(5,1fr);background:#0d2b27;border-top:1px solid rgba(217,164,65,.35);padding:6px 0 calc(6px + env(safe-area-inset-bottom))}
+ .btab a{color:#cfe3dc;text-decoration:none;font:600 11px Inter,sans-serif;display:flex;flex-direction:column;align-items:center;gap:2px}.btab a span{font-size:18px;line-height:1.1}.btab a.on{color:#d9a441}body{padding-bottom:66px}}
+</style><style>.cgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:16px}.calc{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px}
+.calc h3{margin:0 0 4px;font:700 19px "Source Serif 4",serif}.calc .f{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}.calc label{font-size:13px;color:var(--mute)}
+.calc .out{background:var(--mintS);border-radius:10px;padding:12px 14px;font-size:15px;line-height:1.6}.calc .out b{font-size:17px}.chips{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 4px}
+.chips a{background:#fff;border:1px solid var(--line);border-radius:20px;padding:6px 12px;text-decoration:none;color:var(--ink);font-size:14px}.chips a:hover{border-color:var(--mint)}
+.bars .r{display:grid;grid-template-columns:110px 1fr 70px;gap:10px;align-items:center;margin:6px 0;font-size:14px}.bars .t{background:#eef1f0;border-radius:6px;height:14px;position:relative}.bars .t i{position:absolute;top:0;height:14px;border-radius:6px}
+.rv{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px}.rv .card{margin:0}.btn{display:inline-block;background:var(--mint);color:#fff;text-decoration:none;padding:8px 14px;border-radius:20px;font-weight:600;font-size:14px}.btn.o{background:#fff;color:#1f7a63;border:1px solid var(--mint)}</style></head><body>
+<div class="tick" aria-label="Recent IPO prices"><div class="tlab"><i></i>IPO BOARD</div><div class="tvp"><div class="ttrack" id="ttrack"></div></div></div>
+<nav class="mbar" aria-label="Main"><div class="w">
+ <a class="brand" href="/">IPO <span>Atlas</span></a>
+ <div class="mitems">
+ <details class="dd"><summary>IPO</summary><div class="menu">
+  <a href="/#ipos">IPO calendar<small>Open, upcoming and closed issues</small></a>
+  <a href="/subscription/">Live subscription<small>Times subscribed, through the day</small></a>
+  <a href="/reviews/">IPO reviews<small>Every issue on the same nine tests</small></a>
+  <a href="/compare/">Compare two IPOs<small>Side by side: financials, demand, returns</small></a>
+  <a href="/#listed">Listed IPO tracker<small>Listing gain and return to date</small></a>
+  <a href="/lead-managers/">Lead manager track record<small>How each bank's IPOs performed</small></a>
+  <a href="/anchor-investors/">Anchor unlocks<small>When anchor lock-ins end</small></a>
+  <a href="/registrars/">Allotment status<small>Registrar links and timeline</small></a>
+  <a href="/brokers/">How to apply<small>Broker app vs bank ASBA</small></a>
+  <a href="/premium.html">Full analysis<small>Scores and outlook, free for members</small></a>
+ </div></details>
+ <details class="dd"><summary>Others</summary><div class="menu">
+  <a href="/buyback/">Buyback<small>Tender and open-market buybacks</small></a>
+  <a href="/rights-issue/">Rights issue<small>Price, ratio, dates, calculator</small></a>
+  <a href="/ncd/">NCD<small>Bond issues, yields and ratings</small></a>
+  <a href="/ofs/">OFS<small>Promoter and government stake sales</small></a>
+ </div></details>
+ <a class="mlink" href="/calculators/">Calculators</a>
+ <a class="mlink" href="/reports/">Reports</a>
+ <a class="mlink" href="/services/">Services</a>
+ <a class="mlink" href="/user-reviews/">Reviews</a>
+ <a class="mlink" href="/podcast/">Podcast</a>
+ <details class="dd"><summary>Company</summary><div class="menu">
+  <a href="/about/">About IPO Atlas</a><a href="/contact/">Contact us</a><a href="/disclaimer/">Disclaimer</a><a href="/privacy/">Privacy policy</a><a href="/terms/">Terms of use</a><a href="/#faq">FAQ</a>
+ </div></details>
+ </div>
+ <div class="gs" role="search"><input type="search" placeholder="Search IPOs or pages   /" aria-label="Search IPOs and pages" autocomplete="off"><div class="gsr" hidden></div></div>
+ <a class="join" href="/#pricing">Join free</a>
+ <button class="mtog" type="button" aria-label="Open menu" aria-expanded="false">☰</button>
+</div></nav>
+<header class="ph"><div class="w"><div class="crumb"><a href="/">Home</a> · Tools · Compare</div><h1>Compare two IPOs</h1><p>Pick any two IPOs, current, listed or in the pipeline, and see them side by side.</p></div></header>
+<main class="w"><div class="card cpick"><label>First IPO<select id="ca"></select></label><span class="vsb">vs</span><label>Second IPO<select id="cb"></select></label></div>
+<div id="cout"><p class="small">Loading…</p></div>
+<style>.cpick{display:grid;grid-template-columns:1fr auto 1fr;gap:14px;align-items:end}.cpick label{font-size:13px;color:var(--mute)}.cpick select{width:100%;margin-top:4px;padding:10px;border:1px solid #d9e4e0;border-radius:10px;font:600 15px Inter,sans-serif;color:var(--ink);background:#fff}
+.vsb{font:700 18px 'Source Serif 4',serif;color:#d9a441;padding-bottom:10px}@media(max-width:640px){.cpick{grid-template-columns:1fr}.vsb{text-align:center;padding:0}}
+.ce{text-align:center;padding:30px}.sug{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:10px}.sug a{border:1px solid var(--line);border-radius:18px;padding:6px 12px;text-decoration:none;color:#1f7a63;font-size:13.5px}.sug a:hover{border-color:var(--mint)}
+.csum{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;text-align:center;background:linear-gradient(135deg,#0d2b27,#16443d);color:#e8f4f0;border:0}.csum b{display:block;font:700 40px 'Source Serif 4',serif;color:#fff}.csum span:last-child{font-weight:600;color:#f3c56b}.csum .small{color:#a9cdc1!important}.vs{font:700 22px 'Source Serif 4',serif;color:#d9a441}
+table.ct{width:100%;border-collapse:collapse;font-size:14.5px}.ct th{background:#0f5c4e;color:#fff;padding:12px;text-align:left;width:36%}.ct th:first-child{width:28%}.ct th a{color:#fff}.ct td{padding:10px 12px;border-bottom:1px solid #eef1f0;vertical-align:top}.ct td:first-child{color:#5b6f69}
+.ct td.w{background:#fff7e6;font-weight:600;box-shadow:inset 3px 0 0 #d9a441}.ct tr.cs td{background:#f3f7f5;font-weight:700;color:#0f5c4e;font-size:12.5px;letter-spacing:.05em;text-transform:uppercase}
+.cdots{display:inline-flex;gap:3px;vertical-align:middle}.cdots i{width:10px;height:10px;border-radius:50%;background:#e3ece8}.cdots i.y{background:#3FA586}.cdots i.n{background:#e08a7a}
+.cbtn{display:inline-block;background:#fbefd9;color:#7a5410;border:1px solid #f1d9a6;border-radius:16px;padding:6px 12px;text-decoration:none;font-weight:600;font-size:13.5px}
+.clg{display:flex;gap:14px;font-size:13px;color:var(--mute);margin:6px 0}.clg i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:5px;vertical-align:-1px}.lnk{background:none;border:0;color:#1f7a63;text-decoration:underline;cursor:pointer;font:inherit;padding:0}
+@media(max-width:640px){.ct{font-size:13px}.ct td,.ct th{padding:8px}}</style>
+<script src="/js/supabase.js"></script><script src="/js/analysis.js"></script><script src="/js/compare.js" defer></script></main>
+<footer class="ft"><div class="w">
+ <div><b>IPO Atlas</b><p>Every Indian mainboard IPO, from SEBI draft filing to listing. Information and education only; not investment advice. Not registered with SEBI.</p><p>Operated by Sinha &amp; Sinha Associates · <a style="display:inline" href="mailto:snsassociates845@gmail.com">snsassociates845@gmail.com</a></p></div>
+ <div><b>IPO</b><a href="/#calendar">IPO calendar</a><a href="/subscription/">Live subscription</a><a href="/#listed">Listed tracker</a><a href="/registrars/">Allotment status</a><a href="/reviews/">IPO reviews</a><a href="/anchor-investors/">Anchor unlocks</a><a href="/brokers/">How to apply</a></div>
+ <div><b>Tools</b><a href="/compare/">Compare IPOs</a><a href="/services/">Services</a><a href="/user-reviews/">User reviews</a><a href="/calculators/">Calculators</a><a href="/reports/">IPO market report</a><a href="/podcast/">Briefings</a></div>
+ <div><b>Others</b><a href="/buyback/">Buyback</a><a href="/rights-issue/">Rights issue</a><a href="/ncd/">NCD</a><a href="/ofs/">OFS</a></div>
+ <div><b>Company</b><a href="/about/">About</a><a href="/contact/">Contact us</a><a href="/disclaimer/">Disclaimer</a><a href="/privacy/">Privacy policy</a><a href="/terms/">Terms of use</a><a href="/#faq">FAQ</a></div>
+</div></footer>
+<script>
+fetch('/data.json',{cache:'no-store'}).then(r=>r.json()).then(D=>{const e=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ const sl=s=>String(s).toLowerCase().replace(/&/g,' and ').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');const sg=v=>(v>0?'+':'')+(+v).toFixed(1)+'%';
+ const L=[...D.listed].sort((a,b)=>b.date.localeCompare(a.date)).slice(0,15);
+ const h=L.map(r=>`<a class="ti" href="/ipo/${sl(r.name)}/"><b>${e(r.name)}</b><span>₹${(+r.cmp).toLocaleString('en-IN',{maximumFractionDigits:2})}</span><span class="ch ${r.ret>=0?'u':'d'}">${r.ret>=0?'▲':'▼'} ${sg(r.ret)}</span><span class="lg">issue ₹${(+r.issue).toLocaleString('en-IN')}</span></a>`).join('');
+ const t=document.getElementById('ttrack');if(t)t.innerHTML=h+h;window.__D=D;document.dispatchEvent(new Event('ipodata'))}).catch(()=>{});
+</script>
+<script src="/js/nav.js" defer></script>
+<script>(function(){var t=new Date(Date.now()+5.5*3600e3).toISOString().slice(0,10),r=/^\d{4}-\d{2}-\d{2}$/;
+document.querySelectorAll('[data-open]').forEach(function(e){var o=e.dataset.open,c=e.dataset.close,s;
+ if(!r.test(o||'')&&!r.test(c||'')){s=e.dataset.def||'Announced';e.className='spill up';e.textContent=s;return}
+ if(r.test(o)&&t<o){e.className='spill up';e.textContent='Upcoming'}else if(!r.test(c)||t<=c){e.className='spill open';e.innerHTML='<i></i>Open'}else{e.className='spill closed';e.textContent='Closed'}})})();</script>
+</body></html>

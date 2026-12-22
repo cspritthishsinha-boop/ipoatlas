@@ -295,3 +295,22 @@ write("user-reviews/index.html", page("user-reviews/", "Reviews of IPO Atlas by 
  "What people who use IPO Atlas say about it. Read reviews or write your own.",
  "What our users say", "Honest reviews from people who use IPO Atlas, critical ones included. Every review is checked before it appears.", body, "Reviews", EXTRA))
 print("services + user reviews ok")
+
+# ---------------- Compare ----------------
+body = """<div class="card cpick"><label>First IPO<select id="ca"></select></label><span class="vsb">vs</span><label>Second IPO<select id="cb"></select></label></div>
+<div id="cout"><p class="small">Loading…</p></div>
+<style>.cpick{display:grid;grid-template-columns:1fr auto 1fr;gap:14px;align-items:end}.cpick label{font-size:13px;color:var(--mute)}.cpick select{width:100%;margin-top:4px;padding:10px;border:1px solid #d9e4e0;border-radius:10px;font:600 15px Inter,sans-serif;color:var(--ink);background:#fff}
+.vsb{font:700 18px 'Source Serif 4',serif;color:#d9a441;padding-bottom:10px}@media(max-width:640px){.cpick{grid-template-columns:1fr}.vsb{text-align:center;padding:0}}
+.ce{text-align:center;padding:30px}.sug{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:10px}.sug a{border:1px solid var(--line);border-radius:18px;padding:6px 12px;text-decoration:none;color:#1f7a63;font-size:13.5px}.sug a:hover{border-color:var(--mint)}
+.csum{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;text-align:center;background:linear-gradient(135deg,#0d2b27,#16443d);color:#e8f4f0;border:0}.csum b{display:block;font:700 40px 'Source Serif 4',serif;color:#fff}.csum span:last-child{font-weight:600;color:#f3c56b}.csum .small{color:#a9cdc1!important}.vs{font:700 22px 'Source Serif 4',serif;color:#d9a441}
+table.ct{width:100%;border-collapse:collapse;font-size:14.5px}.ct th{background:#0f5c4e;color:#fff;padding:12px;text-align:left;width:36%}.ct th:first-child{width:28%}.ct th a{color:#fff}.ct td{padding:10px 12px;border-bottom:1px solid #eef1f0;vertical-align:top}.ct td:first-child{color:#5b6f69}
+.ct td.w{background:#fff7e6;font-weight:600;box-shadow:inset 3px 0 0 #d9a441}.ct tr.cs td{background:#f3f7f5;font-weight:700;color:#0f5c4e;font-size:12.5px;letter-spacing:.05em;text-transform:uppercase}
+.cdots{display:inline-flex;gap:3px;vertical-align:middle}.cdots i{width:10px;height:10px;border-radius:50%;background:#e3ece8}.cdots i.y{background:#3FA586}.cdots i.n{background:#e08a7a}
+.cbtn{display:inline-block;background:#fbefd9;color:#7a5410;border:1px solid #f1d9a6;border-radius:16px;padding:6px 12px;text-decoration:none;font-weight:600;font-size:13.5px}
+.clg{display:flex;gap:14px;font-size:13px;color:var(--mute);margin:6px 0}.clg i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:5px;vertical-align:-1px}.lnk{background:none;border:0;color:#1f7a63;text-decoration:underline;cursor:pointer;font:inherit;padding:0}
+@media(max-width:640px){.ct{font-size:13px}.ct td,.ct th{padding:8px}}</style>
+<script src="/js/supabase.js"></script><script src="/js/analysis.js"></script><script src="/js/compare.js" defer></script>"""
+write("compare/index.html", page("compare/", "Compare two IPOs side by side: financials, demand, returns | IPO Atlas",
+ "Compare any two Indian IPOs side by side: price, demand by investor category, listing gain, revenue and profit growth, margins, ROE, debt and financial health checks.",
+ "Compare two IPOs", "Pick any two IPOs, current, listed or in the pipeline, and see them side by side.", body, "Tools · Compare", EXTRA))
+print("compare ok")

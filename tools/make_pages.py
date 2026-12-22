@@ -87,7 +87,7 @@ def page(name, kind, rows, intro, extra="", info=None):
 <style>{CSS}</style><style>{TICKCSS}{NAVCSS}</style></head><body>
 {TICKER}
 {MENU}
-<header><div class="w"><a href="/">← All IPOs</a><h1>{esc(name)} IPO</h1><p class="sub">{esc(intro)}</p></div></header>
+<header><div class="w"><a href="/">← All IPOs</a><h1>{esc(name)} IPO</h1><p class="sub">{esc(intro)}</p><a class="cmpb" href="/compare/?a={s}">⚖️ Compare with another IPO</a></div></header><style>.cmpb{{display:inline-block;margin-top:12px;border:1px solid rgba(217,164,65,.7);color:#f3c56b!important;border-radius:18px;padding:7px 14px;text-decoration:none;font-weight:600;font-size:14px}}.cmpb:hover{{background:rgba(217,164,65,.12)}}</style>
 <main class="w"><p class="small">Last updated {esc(upd.replace('T',' ').split('+')[0])} IST · sources: offer documents, exchange data as reported, news.</p>
 <div class="card"><table>{trs}</table></div>{extra}
 <section id="study"><p class="small">Loading the study…</p></section><script>window.__IPO={json.dumps(dict(info or {}, name=name, kind=kind))}</script><style>{STUDYCSS}</style><script src="/js/study.js" defer></script>
@@ -136,7 +136,7 @@ for s, h in out.items():
     open(f"ipo/{s}/index.html", "w").write(h)
 today = datetime.date.today().isoformat()
 urls = [f"{SITE}/"] + [f"{SITE}/ipo/{s}/" for s in sorted(out)]
-STATIC = ["subscription/","buyback/","rights-issue/","ncd/","ofs/","calculators/","reports/","reviews/","brokers/","registrars/","lead-managers/","anchor-investors/","podcast/","services/","user-reviews/","about/","contact/","disclaimer/","privacy/","terms/"]
+STATIC = ["subscription/","buyback/","rights-issue/","ncd/","ofs/","calculators/","reports/","reviews/","brokers/","registrars/","lead-managers/","anchor-investors/","podcast/","services/","user-reviews/","compare/","about/","contact/","disclaimer/","privacy/","terms/"]
 urls += [f"{SITE}/{u}" for u in STATIC if f"{SITE}/{u}" not in urls]
 open("sitemap.xml", "w").write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
     "".join(f"<url><loc>{u}</loc><lastmod>{today}</lastmod></url>\n" for u in urls) + "</urlset>\n")

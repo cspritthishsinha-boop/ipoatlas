@@ -2,8 +2,6 @@
    The scoring mirrors premium.html exactly (same tests, weights, regime, valuation, outlook). If you change one, change both. */
 (function () {
   var box = document.getElementById("ana");
-  if (!box) return;
-  var NAME = box.dataset.name;
   var $ = function (i) { return document.getElementById(i); };
   var esc = function (s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); };
   var med = function (a) { if (!a.length) return 0; var s = a.slice().sort(function (x, y) { return x - y; }), m = s.length >> 1; return s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2; };
@@ -114,7 +112,9 @@
     box.innerHTML = h; box.classList.add("on");
   }
 
-  if (!window.supabase) return;
+  window.__ipoScore = function (D, u) { var R = compute(D, u); return { score: R.score, lvl: R.l, lab: LV[R.l][0], val: R.x.verdict, cons: R.k.lab }; };
+  if (!box || !window.supabase) return;
+  var NAME = box.dataset.name;
   var sb = window.supabase.createClient("https://ykxbypjgkrcfuddtkwks.supabase.co", "sb_publishable_Hl1g73gVKz87w1tx9UCwag_LHuMW8UK");
   sb.auth.getSession().then(async function (s) {
     if (!s.data.session) return; /* visitors keep the preview */
