@@ -198,6 +198,13 @@ CO = {
 <p><b>Duplicate or failed payments.</b> If you are charged twice or a payment fails but money is debited, write to us with the transaction reference and we refund it within 7 working days.</p>
 <p><b>How refunds are paid.</b> To the original payment method, through our payment gateway. Banks may take 5–7 working days to show it.</p>
 <p>Contact: <a href="mailto:{EMAIL}">{EMAIL}</a></p></div>"""),
+ "delivery": ("Delivery policy", "How IPO Atlas delivers its digital services after payment.",
+  f"""<div class="card"><p class="small">Last updated 22 December 2026. Operator: {OPERATOR}, Kolkata, India.</p>
+<p><b>Nothing is shipped.</b> IPO Atlas sells digital services only. No physical goods are delivered.</p>
+<p><b>Instant access.</b> The ☕ Chai Pass, 🪪 Member Card and 🎟️ Founding / Atlas Pass are activated on your IPO Atlas account as soon as the payment is confirmed, usually within a minute. You sign in with the same email you paid with.</p>
+<p><b>📄 Study Packs</b> download in your browser immediately (Excel, plus a PDF from the print window).</p>
+<p><b>⚡ Allotment alerts</b> are emailed on the allotment date of the IPO you chose (after 6 pm IST), with a listing-day reminder on the listing morning.</p>
+<p><b>Didn't get access?</b> Write to <a href="mailto:{EMAIL}">{EMAIL}</a> with your payment reference and we will fix it within one working day, or refund you as set out in our <a href="/refund/">refund policy</a>.</p></div>"""),
  "privacy": ("Privacy policy", "How IPO Atlas handles your personal information.",
   f"""<div class="card"><p class="small">Last updated 22 December 2026. Operator: {OPERATOR}, Kolkata, India.</p>
 <p><b>What we collect.</b> If you join as a member, we store your email address so you can sign in. If you join the Expert Panel waitlist, we store that request. If you write a review, we store it with the name and city you choose to show. If you send a service enquiry, we store your name, contact details and message, and use them only to reply to that enquiry. We do not collect payment details on this site.</p>
