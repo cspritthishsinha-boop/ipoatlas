@@ -1,6 +1,6 @@
 {
-"as_of": "2026-12-21",
-"updated_at": "2026-12-21T20:10+05:30",
+"as_of": "2026-12-22",
+"updated_at": "2026-12-22T12:15+05:30",
 "market": {
 "nifty": 25563,
 "nifty_date": "2026-12-21",
@@ -1064,7 +1064,7 @@
 "upper": 539,
 "lot": null,
 "size": 1100,
-"sub": 15.12,
+"sub": 22.99,
 "limited": false
 },
 {
@@ -1313,6 +1313,10 @@
 "changes": [],
 "prev_rank": {},
 "log": [
+{
+"date": "2026-12-22",
+"text": "Data updated."
+},
 {
 "date": "2026-12-21",
 "text": "Data updated."
