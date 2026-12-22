@@ -1,4 +1,4 @@
-/* IPO Atlas "Join us": Founding Member reservations, referrals, ₹5 allotment alerts and ₹9 study packs (one free each while payments open). */
+/* IPO Atlas "Join us": Founding Member reservations, Member Card, referral wallet, ₹5 allotment alerts and ₹9 study packs. */
 (function () {
   var $ = function (i) { return document.getElementById(i); };
   var esc = function (s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); };
@@ -27,7 +27,7 @@
     var st = $("fstate"), ref = $("refbox");
     if (!user) {
       st.innerHTML = '<button class="jbtn big" id="freserve" type="button">Reserve my Founding spot, free</button><p class="small">Sign in with your email (no password). You pay ₹19 only when payments open, and the price stays locked for life.</p>';
-      ref.innerHTML = '<p class="small">Sign in to get your personal invite link.</p>'; return;
+      ref.innerHTML = '<p class="small">Sign in to get your invite link and wallet.</p>'; cardBox(null); return;
     }
     var s = await sb.from("subscribers").select("founding_no,plan").eq("user_id", user.id).maybeSingle();
     var n = s.data && s.data.founding_no;
@@ -35,11 +35,34 @@
       : '<button class="jbtn big" id="freserve" type="button">Reserve my Founding spot, free</button><p class="small">Signed in as ' + esc(user.email) + ". You pay ₹19 only when payments open.</p>";
     var r = await sb.rpc("my_referral");
     if (r.data) {
-      var link = "https://ipoatlas.in/?ref=" + r.data.code, k = r.data.joined || 0;
-      var msg = encodeURIComponent("I use IPO Atlas to study every IPO before I bid: scores, financials, timelines, all free. Join with my link: " + link);
-      ref.innerHTML = '<div class="refl"><input readonly value="' + link + '" id="reflink"><button class="jbtn" id="refcopy" type="button">Copy</button><a class="jbtn wa" target="_blank" rel="noopener" href="https://wa.me/?text=' + msg + '">WhatsApp</a></div>' +
-        '<div class="refp"><div class="rdots">' + [0, 1, 2].map(function (i) { return '<i class="' + (k > i ? "on" : "") + '"></i>'; }).join("") + "</div><b>" + k + " of 3</b> friends joined" + (k >= 3 ? " · 🎉 1 month free earned" : " · " + (3 - k) + " more for a free month") + "</div>";
+      var d = r.data, link = "https://ipoatlas.in/?ref=" + d.code, k = d.joined || 0, cr = d.credit || 0;
+      var msg = encodeURIComponent("I use IPO Atlas to study every IPO before I bid: scores, financials, timelines. Join with my link: " + link);
+      ref.innerHTML = '<div class="wal"><div><span class="small">Your wallet</span><b>₹' + cr + '</b></div><div><span class="small">Friends joined</span><b>' + k + '</b></div><div><span class="small">Next goal</span><b>' + (cr >= 20 ? "🎉 A Founding month covered" : "₹" + (20 - cr) + " to a free month") + '</b></div></div>' +
+        '<div class="refl"><input readonly value="' + link + '" id="reflink"><button class="jbtn" id="refcopy" type="button">Copy</button><a class="jbtn wa" target="_blank" rel="noopener" href="https://wa.me/?text=' + msg + '">WhatsApp</a></div>' +
+        '<p class="small" style="margin:10px 0 0">Spend your wallet on ⚡ alerts (₹5) and 📄 Study Packs (₹9) right now; later on the Pass. Credited when a new friend signs in with your link (up to 20 friends).</p>';
+      cardBox(d);
     }
+  }
+  function cardBox(d) {
+    var cb = $("cardbox"); if (!cb) return;
+    if (!d) { cb.innerHTML = '<button class="jbtn big" id="getcard" type="button">Get my Member Card, free at launch</button><p class="small">Sign in with your email. No password, no card details.</p>'; return; }
+    if (!d.card_no) { cb.innerHTML = '<button class="jbtn big" id="getcard" type="button">Get my Member Card, free at launch</button><p class="small">Signed in as ' + esc(user.email) + '.</p>'; return; }
+    var dm = document.querySelector(".mcard.demo"); if (dm) dm.style.display = "none";
+    var no = String(d.card_no).padStart(5, "0"), nm = (user.email || "").split("@")[0];
+    cb.innerHTML = '<div class="mcard" id="mcard"><div class="mc1"><span>IPO <i>Atlas</i></span><small>MEMBER</small></div><div class="mc2">No. ' + no + '</div><div class="mc3"><span>' + esc(nm) + '</span><span>Since ' + new Date().toLocaleDateString("en-IN", { month: "short", year: "numeric" }) + '</span></div>' + (d.founding_no ? '<div class="mc4">★ FOUNDING #' + d.founding_no + '</div>' : '') + '</div>' +
+      '<p style="margin:12px 0 6px"><button class="jbtn" id="dlcard" type="button">Download card</button> <a class="jbtn ghost" href="/services/">Use my ₹500 voucher</a></p><p class="small">Quote <b>Member No. ' + no + '</b> when you enquire about any Sinha &amp; Sinha service to get ₹500 off.</p>';
+    cb._d = { no: no, nm: nm, f: d.founding_no };
+  }
+  function drawCard(c) {
+    var cv = document.createElement("canvas"); cv.width = 1012; cv.height = 638; var x = cv.getContext("2d");
+    var g = x.createLinearGradient(0, 0, 1012, 638); g.addColorStop(0, "#0d2b27"); g.addColorStop(1, "#1d5a50"); x.fillStyle = g;
+    x.beginPath(); x.roundRect(0, 0, 1012, 638, 40); x.fill(); x.strokeStyle = "#d9a441"; x.lineWidth = 6; x.beginPath(); x.roundRect(14, 14, 984, 610, 30); x.stroke();
+    x.fillStyle = "#fff"; x.font = "700 56px Georgia,serif"; x.fillText("IPO", 60, 110); x.fillStyle = "#f3c56b"; x.fillText("Atlas", 175, 110);
+    x.fillStyle = "#d9a441"; x.font = "700 26px Arial"; x.fillText("M E M B E R", 760, 100);
+    x.fillStyle = "#fff"; x.font = "700 84px Georgia,serif"; x.fillText("No. " + c.no, 60, 360);
+    x.fillStyle = "#cfe3dc"; x.font = "30px Arial"; x.fillText(c.nm, 60, 540); x.fillText("ipoatlas.in", 760, 540);
+    if (c.f) { x.fillStyle = "#d9a441"; x.font = "700 28px Arial"; x.fillText("★ FOUNDING #" + c.f, 60, 440); }
+    var a = document.createElement("a"); a.download = "IPO-Atlas-Member-" + c.no + ".png"; a.href = cv.toDataURL("image/png"); a.click();
   }
 
   /* ---------- company-page buttons ---------- */
@@ -54,8 +77,9 @@
     var name = (window.__IPO || {}).name; if (!name) return;
     var r = await sb.rpc("claim_free", { item: item, ipo: name });
     if (r.error) return toast("Something went wrong. Please try again.", false);
-    if (!r.data.ok) return toast("You've used your free " + (item === "alert" ? "alert" : "Study Pack") + '. Paid ones open with payments in a few days. <a href="/join/">Reserve the ₹19 Founding Pass</a> to get them all.', false);
-    if (item === "alert") toast(r.data.already ? "You're already on the allotment alert for " + esc(name) + "." : "✓ Done. We'll email you when " + esc(name) + "'s allotment is out.");
+    if (!r.data.ok) return toast("You've used your free " + (item === "alert" ? "alert" : "Study Pack") + ' and your wallet is short. <a href="/join/#wallet">Invite friends: ₹5 each</a>, or <a href="/join/">reserve the ₹19 Founding Pass</a>.', false);
+    var paid = r.data.paid_with === "credit" ? " Paid ₹" + (item === "alert" ? 5 : 9) + " from your wallet; ₹" + r.data.credit + " left." : "";
+    if (item === "alert") toast(r.data.already ? "You're already on the allotment alert for " + esc(name) + "." : "✓ Done. We'll email you when " + esc(name) + "'s allotment is out." + paid);
     else makePack(name);
   }
   async function makePack(name) {
@@ -88,6 +112,13 @@
       if (r.error) return toast(esc(r.error.message), false);
       toast("🎉 You're Founding Member #" + r.data + ". Price locked at ₹19 a month for life."); joinPage();
     }
+    if (t.id === "getcard") {
+      if (!user) return signin();
+      t.disabled = true; var c = await sb.rpc("issue_card"); t.disabled = false;
+      if (c.error) return toast(esc(c.error.message), false);
+      toast("🪪 Welcome! You're IPO Atlas Member No. " + String(c.data).padStart(5, "0") + "."); joinPage();
+    }
+    if (t.id === "dlcard") { var cb = $("cardbox"); if (cb && cb._d) drawCard(cb._d); }
     if (t.id === "refcopy") { var i = $("reflink"); i.select(); try { navigator.clipboard.writeText(i.value); } catch (x) { document.execCommand("copy"); } t.textContent = "Copied ✓"; }
     if (t.closest("[data-jalert]")) claim("alert");
     if (t.closest("[data-jpack]")) claim("pack");

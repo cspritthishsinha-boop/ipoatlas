@@ -564,7 +564,7 @@ addEventListener('keydown',e=>{if(e.key==='Escape')close()});
 if(!window.supabase){document.addEventListener('click',e=>{if(e.target.closest('#signin,[data-open="signin"],#wl'))open('<h3 id="mt">Sign-in is unavailable</h3><p>Please reload the page and try again.</p>')});return}
 const sb=window.supabase.createClient(SB_URL,SB_KEY);
 let user=null,sub=null,pending=null;
-const signInBox=(why)=>open(`<h3 id="mt">${why||'Unlock the full analysis'}</h3><p>Create your IPO Atlas account, or sign in. <b>₹5 joining fee, waived during our launch.</b> Enter your email and we will send a sign-in code. No password, no card.</p>
+const signInBox=(why)=>open(`<h3 id="mt">${why||'Unlock the full analysis'}</h3><p>Create your free IPO Atlas account, or sign in. Enter your email and we will send a sign-in code. No password, no card.</p>
  <form id="sf"><label class="small" for="se">Email</label><input class="field" id="se" type="email" required autocomplete="email" placeholder="you@example.com"><button class="btn" type="submit" style="width:100%">Continue</button><p class="small" id="smsg" role="status" style="margin:10px 0 0"></p></form>
  <p class="small" style="margin-top:10px">By continuing you agree to receive sign-in emails from IPO Atlas. Information and education only; not investment advice.</p>`);
 document.addEventListener('submit',async e=>{

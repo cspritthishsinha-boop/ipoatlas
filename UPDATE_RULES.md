@@ -93,3 +93,10 @@ Never invent figures. Label intraday numbers as intraday. If a source fails, kee
 - `financials.json` maps each company's exact name to: `p` (period labels, newest first, e.g. "30-Sep-26,31-Mar-26,31-Mar-25"), and arrays in the same order: `R` revenue/total income, `P` profit after tax, `N` net worth, `B` total borrowing, `A` total assets (₹ crore, restated, from the RHP/DRHP); `t` timeline dates `{"O":open,"C":close,"A":allotment,"L":listing}` as "Dec 17 2026"; `d` final-day subscription [QIB, NII, Retail, Total]; `pe` peers [[name, P/E, RoNW%]].
 - When a new IPO enters the calendar or the pipeline with a DRHP, add its entry the same day from the offer document's restated financials table. After bidding closes, add `d` and the allotment/listing dates.
 - `js/study.js` draws the timeline, yearly table, ratios, charts, plain-language summary, health checks, subscription bars and peers on every /ipo/<slug>/ page. Rebuild pages with `python3 tools/make_pages.py data.json` after changes.
+
+## Member Card, 3-free meter and referral wallet (launched 22 Dec 2026)
+- Supabase: subscribers.card_no / card_paid / credit / unlimited; table analysis_views; site_config key 'paywall' = {"on":false,"free":3,"since":null}.
+- RPCs: record_view(slug), issue_card(), my_referral() (returns credit, card_no), set_referrer (+₹5 to the referrer for a NEW user, max 20 friends), claim_free (first alert/pack free, then paid from wallet: alert ₹5, pack ₹9).
+- Paywall is OFF until payments are live. To switch on: set paywall.on=true and paywall.since = the switch-on timestamp (everyone who joined before it keeps unlimited reading for life). ALSO gate premium.html the same way before switching on.
+- When payments go live: Chai Pass ₹5 sets unlimited=true; Member Card ₹15 sets card_paid=true, then issue_card(), then credit +15.
+- Member Card voucher: ₹500 off any Sinha & Sinha service when the member quotes their Member No.

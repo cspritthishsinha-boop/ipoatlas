@@ -124,6 +124,16 @@
     if (!D) { box.innerHTML = '<p class="small">The analysis could not load. Please refresh, or open <a href="/premium.html">the full analysis page</a>.</p>'; return; }
     var u = (D.upcoming || []).filter(function (z) { return z.name === NAME; })[0];
     if (!u) { box.innerHTML = '<p class="small">This company is not on the current IPO calendar, so there is no live score. <a href="/premium.html">See the IPOs being scored now →</a></p>'; return; }
+    try {
+      var slug = (location.pathname.match(/\/ipo\/([a-z0-9-]+)\//) || [])[1];
+      if (slug) {
+        var m = await sb.rpc("record_view", { slug: slug });
+        if (m.data && !m.data.unlocked) {
+          box.innerHTML = '<div class="wall"><b>You\'ve read your ' + m.data.free + ' free analyses.</b><p>Keep reading every IPO, for life:</p><p><a class="jbtn" href="/join/#plans">☕ Chai Pass · ₹5 once</a> <a class="jbtn" style="background:#d9a441;color:#0d2b27" href="/join/#card">🪪 Member Card · ₹15</a></p><p class="small">Or invite friends: every friend who joins adds ₹5 to your wallet.</p></div>';
+          return;
+        }
+      }
+    } catch (e) {}
     try { render(D, u); } catch (e) { box.innerHTML = '<p class="small">The analysis could not be shown. Please open <a href="/premium.html">the full analysis page</a>.</p>'; }
   });
 })();
