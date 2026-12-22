@@ -243,12 +243,48 @@ hubs["ipo-listing-performance/"] = cpage("ipo-listing-performance/", "IPO listin
     HUBCSS + f'<div class="kpis3"><div><span class="hint">IPOs tracked</span><b>{len(L)}</b></div><div><span class="hint">Average listing gain</span><b>{avg(lgs)}%</b></div><div><span class="hint">Average return since issue</span><b>{avg(rets)}%</b></div><div><span class="hint">Above issue price</span><b>{sum(1 for v in rets if v > 0)} of {len(rets)}</b></div></div>'
     + '<div class="card hub"><table><tr><th>Company</th><th>Listed</th><th>Issue price</th><th>Listing gain</th><th>Latest price</th><th>Return</th><th>Sector</th></tr>' + li_rows + '</table></div><p class="hint">Prices as reported, may be delayed. Past listing performance does not indicate future returns. Information and education, not investment advice.</p>',
     "IPO listing performance", itemlist([x["name"] for x in L]))
+
+# ---------------- IPOs this week (auto-written every run) ----------------
+_now = datetime.datetime.now(datetime.timezone.utc).replace(tzinfo=None) + datetime.timedelta(hours=5, minutes=30)
+_today = _now.date(); _mon = _today - datetime.timedelta(days=_today.weekday()); _sun = _mon + datetime.timedelta(days=6)
+inwk = lambda x: x is not None and _mon <= x <= _sun
+ev = {"opens": [], "closes": [], "allots": [], "lists": []}
+for u in d.get("upcoming", []):
+    n = u["name"]; o, c, l = iso(u.get("open")), iso(u.get("close")), iso(u.get("listing")); a = allot_date(n, u.get("close"))
+    if inwk(o): ev["opens"].append((o, u))
+    if inwk(c): ev["closes"].append((c, u))
+    if inwk(a): ev["allots"].append((a, u))
+    if inwk(l): ev["lists"].append((l, u))
+for l in d.get("listed", []):
+    x = iso(l.get("date"))
+    if inwk(x) and not any(v["name"] == l["name"] for _, v in ev["lists"]): ev["lists"].append((x, dict(name=l["name"], listed=l)))
+wd = lambda x: x.strftime("%a %d %b")
+def evli(items, fn):
+    return "".join(f"<li><b>{wd(dt)}</b>: {lnk(v['name'])}{fn(v)}</li>" for dt, v in sorted(items, key=lambda t: t[0])) or "<li>None this week.</li>"
+_lead = []
+if ev["opens"]: _lead.append(f"{len(ev['opens'])} mainboard IPO{'s' if len(ev['opens']) > 1 else ''} open{'s' if len(ev['opens']) == 1 else ''} for bidding")
+if ev["lists"]: _lead.append(f"{len(ev['lists'])} list{'s' if len(ev['lists']) == 1 else ''} on the exchanges")
+if ev["allots"]: _lead.append(f"{len(ev['allots'])} finalise{'s' if len(ev['allots']) == 1 else ''} allotment")
+lead = (f"This week ({_mon.strftime('%d %b')} to {_sun.strftime('%d %b %Y')}), " + ", ".join(_lead) + ".") if _lead else f"No mainboard IPO events are scheduled this week ({_mon.strftime('%d %b')} to {_sun.strftime('%d %b %Y')}). See the pipeline below for what is coming."
+wk_body = (HUBCSS + f'<div class="card"><p style="font-size:17px;margin:0">{lead}</p></div>'
+    + '<div class="grid2" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px">'
+    + '<div class="card"><h2 style="margin-top:0">🟢 Opening for bidding</h2><ul style="line-height:1.9;padding-left:18px">' + evli(ev["opens"], lambda v: f" · {esc(v.get('band'))}" + (f" · lot {v['lot']}" if v.get('lot') else "") + (f" · Rs {v['size']:,} cr" if v.get('size') else "")) + '</ul></div>'
+    + '<div class="card"><h2 style="margin-top:0">⏳ Closing</h2><ul style="line-height:1.9;padding-left:18px">' + evli(ev["closes"], lambda v: (f" · subscribed {v['sub']}x" if v.get('sub') is not None else "")) + '</ul></div>'
+    + '<div class="card"><h2 style="margin-top:0">✅ Allotment</h2><ul style="line-height:1.9;padding-left:18px">' + evli(ev["allots"], lambda v: "") + '</ul><p class="hint"><a href="/ipo-allotment-status/">Check allotment status →</a></p></div>'
+    + '<div class="card"><h2 style="margin-top:0">🔔 Listing</h2><ul style="line-height:1.9;padding-left:18px">' + evli(ev["lists"], lambda v: (f" · listing gain {sgn(v['listed'].get('lg'))}" if v.get('listed') else "")) + '</ul></div></div>'
+    + '<div class="card hub"><h2 style="margin-top:0">Coming up next: SEBI pipeline</h2><table><tr><th>Company</th><th>Stage</th><th>Date</th><th>Sector</th><th>Proposed size</th></tr>' + pipe_rows + '</table></div>'
+    + f'<p class="hint">Updated automatically, last on {esc(upd.replace("T", " ").split("+")[0])} IST. Official data only; IPO Atlas does not publish GMP. Information and education, not investment advice.</p>')
+_wk = [v["name"] for k in ev for _, v in ev[k]]
+hubs["ipos-this-week/"] = cpage("ipos-this-week/", f"IPOs this week ({_mon.strftime('%d %b')}–{_sun.strftime('%d %b %Y')}): open, closing, allotment, listing | IPO Atlas",
+    lead[:155], f"IPOs this week: {_mon.strftime('%d %b')} – {_sun.strftime('%d %b %Y')}", "Every mainboard IPO opening, closing, allotting and listing this week, updated through the week.",
+    wk_body, "IPOs this week", itemlist(list(dict.fromkeys(_wk))))
+
 for hp, hh in hubs.items():
     os.makedirs(hp, exist_ok=True)
     open(hp + "index.html", "w").write(hh)
 
 today = datetime.date.today().isoformat()
-urls = [f"{SITE}/", f"{SITE}/upcoming-ipo/", f"{SITE}/ipo-allotment-status/", f"{SITE}/ipo-listing-performance/"] + [f"{SITE}/ipo/{s}/" for s in sorted(out)]
+urls = [f"{SITE}/", f"{SITE}/upcoming-ipo/", f"{SITE}/ipo-allotment-status/", f"{SITE}/ipo-listing-performance/", f"{SITE}/ipos-this-week/"] + [f"{SITE}/ipo/{s}/" for s in sorted(out)]
 STATIC = ["subscription/","buyback/","rights-issue/","ncd/","ofs/","calculators/","reports/","reviews/","brokers/","registrars/","lead-managers/","anchor-investors/","podcast/","services/","user-reviews/","compare/","join/","refund/","delivery/","about/","contact/","disclaimer/","privacy/","terms/"]
 urls += [f"{SITE}/{u}" for u in STATIC if f"{SITE}/{u}" not in urls]
 open("sitemap.xml", "w").write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
