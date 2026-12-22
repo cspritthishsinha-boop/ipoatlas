@@ -1,0 +1,24 @@
+{
+  "name": "IPO Atlas",
+  "short_name": "IPO Atlas",
+  "description": "Every Indian IPO: dates, amounts, allotment odds, timeline and financial health. Official data only.",
+  "id": "/app/",
+  "start_url": "/app/?source=pwa",
+  "scope": "/app/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0d2b27",
+  "theme_color": "#0d2b27",
+  "lang": "en-IN",
+  "categories": ["finance", "education"],
+  "icons": [
+    { "src": "/app/icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/app/icons/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "/app/icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "Today", "url": "/app/#/today" },
+    { "name": "Check allotment", "url": "/app/#/allotment" },
+    { "name": "My IPOs", "url": "/app/#/my" }
+  ]
+}

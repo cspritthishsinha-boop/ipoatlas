@@ -289,7 +289,7 @@ STATIC = ["subscription/","buyback/","rights-issue/","ncd/","ofs/","calculators/
 urls += [f"{SITE}/{u}" for u in STATIC if f"{SITE}/{u}" not in urls]
 open("sitemap.xml", "w").write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
     "".join(f"<url><loc>{u}</loc><lastmod>{today}</lastmod></url>\n" for u in urls) + "</urlset>\n")
-open("robots.txt", "w").write(f"User-agent: *\nAllow: /\nDisallow: /admin/\nSitemap: {SITE}/sitemap.xml\n")
+open("robots.txt", "w").write(f"User-agent: *\nAllow: /\nDisallow: /admin/\nDisallow: /app/\nSitemap: {SITE}/sitemap.xml\n")
 print("pages:", len(out))
 
 # ---------------- IndexNow: list pages changed by this run (submitted to Bing by the Supabase 'indexnow' function) ----------------
