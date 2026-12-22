@@ -98,5 +98,5 @@ Never invent figures. Label intraday numbers as intraday. If a source fails, kee
 - Supabase: subscribers.card_no / card_paid / credit / unlimited; table analysis_views; site_config key 'paywall' = {"on":false,"free":3,"since":null}.
 - RPCs: record_view(slug), issue_card(), my_referral() (returns credit, card_no), set_referrer (+₹5 to the referrer for a NEW user, max 20 friends), claim_free (first alert/pack free, then paid from wallet: alert ₹5, pack ₹9).
 - Paywall is OFF until payments are live. To switch on: set paywall.on=true and paywall.since = the switch-on timestamp (everyone who joined before it keeps unlimited reading for life). ALSO gate premium.html the same way before switching on.
-- When payments go live: Chai Pass ₹5 sets unlimited=true; Member Card ₹15 sets card_paid=true, then issue_card(), then credit +15.
+- When payments go live: Chai Pass ₹5 sets unlimited=true; Member Card is ₹15 A MONTH (changed 22 Dec): each paid month sets card_paid=true (issue_card() on the first), and adds credit +15. If cancelled and lapsed, set card_paid=false (card_no is kept). Voucher: ₹500 off once a year.
 - Member Card voucher: ₹500 off any Sinha & Sinha service when the member quotes their Member No.

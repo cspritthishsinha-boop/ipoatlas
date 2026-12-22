@@ -327,8 +327,8 @@ body = """<div id="joinpage">
 
 <h2 id="card">🪪 The IPO Atlas Member Card</h2>
 <div class="cardsec"><div>
-<p class="pp" style="margin:0">₹15 <small>one time · free during launch</small></p>
-<ul class="ck"><li><b>Your own member number</b> on a card you can download and share</li><li><b>Unlimited analysis</b> of every IPO, for life</li><li><b>₹15 straight back</b> into your wallet for alerts and Study Packs (paid cards)</li><li><b>₹500 off</b> any Sinha &amp; Sinha service: GST, ROC compliance, audit, IPO readiness</li></ul>
+<p class="pp" style="margin:0">₹15 <small>a month · free during launch</small></p>
+<ul class="ck"><li><b>Your own member number</b> on a card you can download and share</li><li><b>Unlimited analysis</b> of every IPO, for life</li><li><b>Your ₹15 comes back every month</b> as wallet credit for alerts and Study Packs</li><li><b>₹500 off</b> a Sinha &amp; Sinha service each year: GST, ROC compliance, audit, IPO readiness</li></ul>
 <div id="cardbox"><p class="small">Loading…</p></div></div>
 <div class="mcard demo"><div class="mc1"><span>IPO <i>Atlas</i></span><small>MEMBER</small></div><div class="mc2">No. 00001</div><div class="mc3"><span>your name</span><span>ipoatlas.in</span></div></div></div>
 
@@ -337,7 +337,7 @@ body = """<div id="joinpage">
  <div class="pl"><div class="pn">Visitor</div><div class="pp">₹0</div><ul><li>IPO calendar &amp; live subscription</li><li>Complete study of every company</li><li>Compare, calculators, reports</li></ul><a class="jbtn ghost" href="/#ipos">Start exploring</a></div>
  <div class="pl"><div class="pn">Member</div><div class="pp">₹0 <small>email sign-in</small></div><ul><li>Everything for visitors</li><li><b>3 full analyses free</b>: score, nine tests, valuation, outlook</li><li>One free ⚡ alert, one free 📄 Study Pack</li><li>Your referral wallet</li></ul><a class="jbtn ghost" href="/?signin=1&amp;next=/join/">Join free</a></div>
  <div class="pl"><div class="pn">☕ Chai Pass</div><div class="pp">₹5 <small>once</small></div><ul><li><b>Unlimited analysis, for life</b></li><li>Every IPO, every score, every valuation</li><li>Less than a cutting chai</li></ul><a class="jbtn ghost" href="#cardbox">Free during launch</a></div>
- <div class="pl"><div class="pn">🪪 Member Card</div><div class="pp">₹15 <small>once</small></div><ul><li>Everything in the Chai Pass</li><li>Numbered card to download</li><li>₹15 back in your wallet</li><li>₹500 off our firm's services</li></ul><a class="jbtn ghost" href="#card">Get my card</a></div>
+ <div class="pl"><div class="pn">🪪 Member Card</div><div class="pp">₹15 <small>/month</small></div><ul><li>Everything in the Chai Pass</li><li>Numbered card to download</li><li>₹15 back in your wallet every month</li><li>₹500 off our firm's services each year</li><li>Cancel any time</li></ul><a class="jbtn ghost" href="#card">Get my card</a></div>
  <div class="pl gold"><div class="tagr">FIRST 1,000</div><div class="pn">🎟️ Founding Pass</div><div class="pp">₹19 <small>/month, for life</small></div><div class="fpp">Becomes ₹25/month after the first 1,000</div><ul><li>Unlimited ⚡ allotment alerts</li><li>Every 📄 Study Pack</li><li>Watchlist alerts: opens, closes, lists, anchor unlock</li><li>Compare 3 IPOs · Excel · no ads</li><li>★ Founding badge on your card</li></ul><a class="jbtn" href="#top" onclick="document.getElementById('freserve')&&document.getElementById('freserve').click();return false">Reserve, free today</a></div>
 </div>
 <p class="small" style="margin-top:10px">Pay as you go: ⚡ allotment alert ₹5 · 📄 Study Pack ₹9, straight from your wallet. Open any <a href="/#ipos">IPO page</a> to use them.</p>
@@ -348,7 +348,7 @@ body = """<div id="joinpage">
 <h2>Good to know</h2>
 <div class="card faq2">
 <details><summary>When do I pay?</summary><p>Not today. Payments open in a few days (UPI, cards and UPI Autopay via Razorpay). Reserved Founding Members get an email to confirm at ₹19, and the price is locked for life.</p></details>
-<details><summary>Is it all free right now?</summary><p>Yes. Until payments open, members read every analysis free, and everyone who joins in this period keeps unlimited reading for life. Member Cards are free during launch too. After launch, members get 3 analyses free, then the ₹5 Chai Pass or the ₹15 Member Card.</p></details>
+<details><summary>Is it all free right now?</summary><p>Yes. Until payments open, members read every analysis free, and everyone who joins in this period keeps unlimited reading for life. Member Cards are free during launch too. After launch, members get 3 analyses free, then the ₹5 Chai Pass (once) or the ₹15-a-month Member Card.</p></details>
 <details><summary>How does the wallet work?</summary><p>You get ₹5 for every new friend who signs in with your link (up to 20 friends). Use it for ⚡ alerts (₹5) and 📄 Study Packs (₹9) now, and for the Pass once payments open. Wallet credit is not cash and cannot be withdrawn.</p></details>
 <details><summary>What exactly am I paying for?</summary><p>Convenience and data: alerts, downloadable Study Packs, a watchlist, Excel and an ad-free view. The analysis itself (scores, tests, valuation) stays free for every member. IPO Atlas does not sell recommendations.</p></details>
 <details><summary>Can I cancel?</summary><p>Yes, any time, from your account. See our <a href="/refund/">refund and cancellation policy</a>.</p></details>
