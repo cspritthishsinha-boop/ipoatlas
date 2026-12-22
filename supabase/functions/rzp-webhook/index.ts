@@ -33,6 +33,13 @@ Deno.serve(async (req) => {
       const n = o.notes || {};
       if (n.user_id && n.item) { const g = await grant(n.user_id, n.item, n.ipo || null, pay.id, pay.amount, o.id, null); return Response.json({ ok: true, granted: g }); }
     }
+    if ((ev.event === "payment.captured" || ev.event === "payment.authorized") && pay?.invoice_id) {
+      const inv = await rzp(`invoices/${pay.invoice_id}`);
+      if (inv.subscription_id) {
+        const s = await rzp(`subscriptions/${inv.subscription_id}`); const n = s.notes || {};
+        if (n.user_id && n.plan) { const g = await grant(n.user_id, n.plan, null, pay.id, pay.amount, null, s.id); return Response.json({ ok: true, granted: g }); }
+      }
+    }
     if (ev.event === "subscription.charged" && pay) {
       const s = ev.payload?.subscription?.entity; const n = s?.notes || {};
       if (n.user_id && n.plan) { const g = await grant(n.user_id, n.plan, null, pay.id, pay.amount, null, s.id); return Response.json({ ok: true, granted: g }); }
