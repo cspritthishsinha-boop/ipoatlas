@@ -74,3 +74,8 @@ Never invent figures. Label intraday numbers as intraday. If a source fails, kee
 - Neutral wording only; no buy/sell words; never GMP.
 - Contact email shown on company pages: snsassociates845@gmail.com. Operator: Sinha & Sinha Associates (set in tools/make_others.py and tools/chrome.py).
 - After any data change, also run `python3 tools/make_more.py` (calculators, reports, reviews, brokers, registrars, anchor-investors, podcast). Reports, reviews and anchor unlocks read data.json live, so they stay current without edits.
+
+## Lead managers and registrars (lead-managers.json)
+- `lead-managers.json` maps each listed IPO's exact name (as in data.json `listed`) to `{"lm":[...book-running lead managers...],"reg":"registrar","src":"..."}`.
+- When a new IPO lists, add its entry the same day: take the lead managers and registrar from the RHP cover page or a public IPO detail page. Use the short standard names already in the file (e.g. "Axis Capital", "IIFL Capital Services", "Kotak Mahindra Capital", "MUFG Intime India", "KFin Technologies").
+- /lead-managers/ and the per-IPO pages read this file. After editing it, run `python3 tools/make_pages.py data.json` so each IPO page shows its lead managers and registrar.

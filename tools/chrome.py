@@ -52,6 +52,7 @@ MENU = """<nav class="mbar" aria-label="Main"><div class="w">
   <a href="/#allot">Allotment status<small>Registrar and exchange links</small></a>
   <a href="/reviews/">IPO reviews<small>Every issue on the same nine tests</small></a>
   <a href="/anchor-investors/">Anchor unlocks<small>When anchor lock-ins end</small></a>
+  <a href="/lead-managers/">Lead manager track record<small>How each bank's IPOs performed</small></a>
   <a href="/registrars/">Registrars<small>Allotment links and timeline</small></a>
   <a href="/brokers/">Brokers & how to apply<small>Broker app vs bank ASBA</small></a>
   <a href="/premium.html">Full analysis<small>Scores, price checks, outlook (members)</small></a>

@@ -150,7 +150,7 @@ body = f"""<div class="card"><p style="margin:0">The <b>registrar</b> processes 
 <p class="small">Allotment is usually finalised on the first working day after bidding closes. You need your PAN, application number or demat account number.</p></div>
 <h2>What happens after bidding closes</h2><div class="card"><ol style="line-height:1.9;margin:0;padding-left:18px"><li><b>Close + 1 working day:</b> basis of allotment finalised; status goes live on the registrar's site.</li><li><b>Close + 2:</b> shares credited to demat; money unblocked for those not allotted.</li><li><b>Close + 3:</b> listing on NSE and BSE.</li></ol>
 <p class="small">If money isn't unblocked by the second working day, contact the registrar first, then your bank. Complaints can go to SEBI's <a href="https://smartodr.in/" target="_blank" rel="noopener">SMART ODR</a>.</p></div>
-<div class="lock"><b>Coming next:</b> a lead manager track record showing how the IPOs each merchant banker brought to market have performed after listing. We're compiling it from offer documents.</div>"""
+<div class="lock"><b>New:</b> see how the IPOs each merchant banker brought to market have performed. <a href="/lead-managers/">Lead manager track record →</a></div>"""
 write("registrars/index.html", page("registrars/", "IPO registrars and allotment status links | IPO Atlas",
  "Official allotment status pages for KFin, MUFG Intime, Bigshare and other IPO registrars, plus what happens after bidding closes.",
  "Registrars and allotment", "Every registrar's official allotment page in one place, and what happens on each day after bidding closes.", body, "IPO · Registrars", EXTRA))
@@ -180,3 +180,35 @@ write("podcast/index.html", page("podcast/", "IPO Atlas Briefings: videos and po
  "Short videos and audio explaining each week's Indian IPOs in plain language. Coming soon.", "Briefings and podcast",
  "Short videos and audio on each week's IPOs. Launching soon.", body, "Podcast", EXTRA))
 print("ok")
+
+# ---------------- Lead managers ----------------
+body = FMT + """<div class="card"><p style="margin:0">Every IPO is run by one or more <b>book-running lead managers</b>: SEBI-registered merchant bankers who check the company, write the offer document, set the price band and market the issue. This table shows how the mainboard IPOs each bank brought to market have actually done, from listing day to today. When several banks run one IPO, each gets the credit.</p></div>
+<div class="stats" id="lmk"></div>
+<div class="card" style="display:flex;gap:12px;flex-wrap:wrap;align-items:center"><label class="small">Search a bank <input id="lmq" placeholder="e.g. Axis, Pantomath" style="padding:8px;border:1px solid #d9e4e0;border-radius:8px;min-width:200px"></label>
+<label class="small">Minimum IPOs <select id="lmmin" style="padding:8px;border:1px solid #d9e4e0;border-radius:8px"><option value="1">1+</option><option value="3" selected>3+</option><option value="5">5+</option><option value="10">10+</option></select></label>
+<label class="small">Sort by <select id="lmsort" style="padding:8px;border:1px solid #d9e4e0;border-radius:8px"><option value="n">Number of IPOs</option><option value="ret">Avg return to date</option><option value="lg">Avg listing gain</option><option value="up">% above issue today</option></select></label></div>
+<div class="card scroll"><table><thead><tr><th>Lead manager</th><th>IPOs</th><th>Avg listing gain</th><th>Listed above issue</th><th>Avg return to date</th><th>Above issue today</th><th>Best</th><th>Weakest</th></tr></thead><tbody id="lmb"></tbody></table>
+<p class="small">Click a bank to see its IPOs. Averages are simple averages of each IPO's percentage move from issue price. Covers mainboard listings from June 2026 onwards; small samples swing a lot, so look at the number of IPOs too.</p></div>
+<h2>Registrars</h2><p class="small">Which registrar handled allotment for these IPOs. <a href="/registrars/">Allotment links →</a></p><div class="card bars" id="rgb"></div>
+<p class="small">Lead managers and registrars are taken from each IPO's offer document as reported on public IPO detail pages. Spotted an error? <a href="/contact/">Tell us</a>.</p>
+<script>
+let LM=null;fetch('/lead-managers.json').then(r=>r.json()).then(j=>{LM=j;go()});document.addEventListener('ipodata',go);
+function go(){if(!LM||!window.__D)return;const D=window.__D,av=a=>a.reduce((s,x)=>s+x,0)/(a.length||1),sg=v=>(v>0?'+':'')+v.toFixed(1)+'%',cl=v=>v>=0?'pos':'neg';
+ const B={};D.listed.forEach(r=>{const m=LM[r.name];if(!m)return;m.lm.forEach(b=>{(B[b]??=[]).push(r)})});
+ const rows=Object.entries(B).map(([b,a])=>({b,a,n:a.length,lg:av(a.map(r=>r.lg)),ret:av(a.map(r=>r.ret)),lu:a.filter(r=>r.lg>0).length,up:a.filter(r=>r.ret>0).length}));
+ const cov=D.listed.filter(r=>LM[r.name]).length;
+ $('lmk').innerHTML=`<div><b>${rows.length}</b><span>lead managers tracked</span></div><div><b>${cov}</b><span>listed IPOs covered</span></div><div><b>${E(rows.sort((a,b)=>b.n-a.n)[0].b)}</b><span>busiest (${rows[0].n} IPOs)</span></div>`;
+ const draw=()=>{const q=$('lmq').value.toLowerCase(),mn=+$('lmmin').value,s=$('lmsort').value;
+  const R=rows.filter(r=>r.n>=mn&&r.b.toLowerCase().includes(q)).sort((a,b)=>s==='up'?(b.up/b.n-a.up/a.n):(b[s]-a[s])||b.n-a.n);
+  $('lmb').innerHTML=R.map((r,i)=>{const so=[...r.a].sort((x,y)=>y.ret-x.ret);return `<tr class="lmr" data-i="${i}" style="cursor:pointer"><td><b>${E(r.b)}</b> <span class="small">▸</span></td><td>${r.n}</td><td class="${cl(r.lg)}">${sg(r.lg)}</td><td>${r.lu} of ${r.n}</td><td class="${cl(r.ret)}"><b>${sg(r.ret)}</b></td><td>${Math.round(r.up/r.n*100)}%</td><td class="small">${E(so[0].name)} <span class="pos">${sg(so[0].ret)}</span></td><td class="small">${E(so.at(-1).name)} <span class="${cl(so.at(-1).ret)}">${sg(so.at(-1).ret)}</span></td></tr>
+  <tr class="lmd" id="lmd${i}" style="display:none"><td colspan="8" style="background:#f6f9f8"><div class="small" style="line-height:1.9">${[...r.a].sort((x,y)=>y.date.localeCompare(x.date)).map(x=>`<a href="/ipo/${SL(x.name)}/">${E(x.name)}</a> · listed ${x.date} · listing ${sg(x.lg)} · now <span class="${cl(x.ret)}">${sg(x.ret)}</span>${LM[x.name].lm.length>1?' · with '+LM[x.name].lm.length+' banks':' · sole manager'}`).join('<br>')}</div></td></tr>`}).join('')||'<tr><td colspan="8">No lead managers match.</td></tr>';
+  document.querySelectorAll('.lmr').forEach(t=>t.onclick=()=>{const d=$('lmd'+t.dataset.i);d.style.display=d.style.display==='none'?'':'none'})};
+ ['lmq','lmmin','lmsort'].forEach(i=>$(i).oninput=draw);draw();
+ const G={};D.listed.forEach(r=>{const m=LM[r.name];if(m)(G[m.reg]??=[]).push(r)});const gm=Math.max(...Object.values(G).map(a=>a.length));
+ $('rgb').innerHTML=Object.entries(G).sort((a,b)=>b[1].length-a[1].length).map(([g,a])=>`<div class="r"><span>${E(g)}</span><div class="t"><i style="left:0;width:${a.length/gm*100}%;background:linear-gradient(90deg,#3FA586,#d9a441)"></i></div><span>${a.length} IPOs</span></div>`).join('');
+}
+</script><style>.pos{color:#1f9d6b}.neg{color:#d4553f}.bars .r{grid-template-columns:190px 1fr 70px}</style>"""
+write("lead-managers/index.html", page("lead-managers/", "IPO lead manager track record: how each merchant banker's IPOs performed | IPO Atlas",
+ "Track record of every book-running lead manager on recent Indian mainboard IPOs: number of IPOs, average listing gain, return to date and share trading above issue price.",
+ "Lead manager track record", "How the IPOs each merchant banker brought to market have actually done, from listing day to today.", body, "IPO · Lead managers", EXTRA))
+print("lead managers ok")

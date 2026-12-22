@@ -10,6 +10,10 @@ d = json.load(open(sys.argv[1]))
 esc = lambda s: html.escape(str(s if s is not None else ""))
 slug = lambda s: re.sub(r"^-|-$", "", re.sub(r"[^a-z0-9]+", "-", str(s).lower().replace("&", " and ")))
 upd = d.get("updated_at") or ""
+try:
+    LM = json.load(open("lead-managers.json"))
+except Exception:
+    LM = {}
 
 def dm(s):
     try:
@@ -69,6 +73,8 @@ for l in d.get("listed", []):
     rows = [("Sector", esc(l.get("sector"))), ("Listed on", dm(l.get("date"))), ("Issue price", f"Rs {l['issue']}"),
             ("Listing-day gain", sg(l["lg"]) if l.get("lg") is not None else ""), ("Latest price", f"Rs {l['cmp']}" if l.get("cmp") else ""),
             ("Return from issue price", sg(l["ret"]) if l.get("ret") is not None else "")]
+    if l["name"] in LM:
+        rows += [("Lead managers", esc(", ".join(LM[l["name"]]["lm"])) + ' <a href="/lead-managers/">track record</a>'), ("Registrar", esc(LM[l["name"]]["reg"]) + ' <a href="/registrars/">allotment links</a>')]
     intro = f"Listed {dm(l.get('date'))} at an issue price of Rs {l.get('issue')}; return to date {sg(l['ret']) if l.get('ret') is not None else 'n/a'}."
     out.update([page(l["name"], "listed", rows, intro)])
 
@@ -78,7 +84,7 @@ for s, h in out.items():
     open(f"ipo/{s}/index.html", "w").write(h)
 today = datetime.date.today().isoformat()
 urls = [f"{SITE}/"] + [f"{SITE}/ipo/{s}/" for s in sorted(out)]
-STATIC = ["subscription/","buyback/","rights-issue/","ncd/","ofs/","calculators/","reports/","reviews/","brokers/","registrars/","anchor-investors/","podcast/","about/","contact/","disclaimer/","privacy/","terms/"]
+STATIC = ["subscription/","buyback/","rights-issue/","ncd/","ofs/","calculators/","reports/","reviews/","brokers/","registrars/","lead-managers/","anchor-investors/","podcast/","about/","contact/","disclaimer/","privacy/","terms/"]
 urls += [f"{SITE}/{u}" for u in STATIC if f"{SITE}/{u}" not in urls]
 open("sitemap.xml", "w").write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
     "".join(f"<url><loc>{u}</loc><lastmod>{today}</lastmod></url>\n" for u in urls) + "</urlset>\n")

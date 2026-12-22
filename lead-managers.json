@@ -1,0 +1,946 @@
+{
+"Oravel Stays (OYO)": {
+"lm": [
+"Axis Capital",
+"Citigroup Global Markets India",
+"Goldman Sachs (India) Securities",
+"ICICI Securities",
+"InCred Capital Wealth Portfolio Managers",
+"Intensive Fiscal Services",
+"JM Financial",
+"SBI Capital Markets"
+],
+"reg": "MUFG Intime India",
+"src": "Trade Brains / Groww (UDRHP)"
+},
+"Atomberg Technologies": {
+"lm": [
+"ICICI Securities",
+"Avendus Capital",
+"IIFL Capital Services"
+],
+"reg": "MUFG Intime India",
+"src": "Kotak Neo / Outlook Business"
+},
+"Social Worth Tech (Fibe)": {
+"lm": [
+"Kotak Mahindra Capital",
+"Axis Capital",
+"DAM Capital Advisors",
+"JM Financial"
+],
+"reg": "MUFG Intime India",
+"src": "Groww / YourStory"
+},
+"Lalbaba Engineering": {
+"lm": [
+"IIFL Capital Services",
+"Motilal Oswal Investment Advisors",
+"Nuvama Wealth Management"
+],
+"reg": "MUFG Intime India",
+"src": "IndiaIPO / Bar & Bench"
+},
+"Veritas Finance": {
+"lm": [
+"ICICI Securities",
+"IIFL Capital Services",
+"JM Financial",
+"SBI Capital Markets"
+],
+"reg": "KFin Technologies",
+"src": "Anand Rathi / Business Today"
+},
+"InCred Holdings": {
+"lm": [
+"IIFL Capital Services",
+"InCred Capital Wealth Portfolio Managers",
+"Kotak Mahindra Capital",
+"Nomura Financial Advisory",
+"UBS Securities India"
+],
+"reg": "MUFG Intime India",
+"src": "Anand Rathi / Outlook Money"
+},
+"Mehta Hitech Industries": {
+"lm": [
+"Beeline Capital Advisors"
+],
+"reg": "KFin Technologies",
+"src": "Anand Rathi / Kotak Neo"
+},
+"Milestone Gears": {
+"lm": [
+"JM Financial",
+"Axis Capital",
+"Motilal Oswal Investment Advisors"
+],
+"reg": "KFin Technologies",
+"src": "Anand Rathi / Moneyworks4me"
+},
+"Gujarat Victory Forgings": {
+"lm": [
+"Monarch Networth Capital",
+"Nirbhay Capital Services"
+],
+"reg": "KFin Technologies",
+"src": "IPO detail pages (ipoji, Anand Rathi), offer documents"
+},
+"TMC Transformers India": {
+"lm": [
+"Anand Rathi Advisors",
+"Intensive Fiscal Services"
+],
+"reg": "MUFG Intime India",
+"src": "IPO detail pages (ipoji, Anand Rathi), offer documents"
+},
+"Travelstack Tech": {
+"lm": [
+"Motilal Oswal Investment Advisors",
+"IIFL Capital Services",
+"Nuvama Wealth Management"
+],
+"reg": "MUFG Intime India",
+"src": "IPO detail pages (ipoji, Anand Rathi), offer documents"
+},
+"Integris Medtech": {
+"lm": [
+"ICICI Securities",
+"Axis Capital",
+"Citigroup Global Markets India",
+"IIFL Capital Services"
+],
+"reg": "KFin Technologies",
+"src": "IPO detail pages (ipoji, Anand Rathi), offer documents"
+},
+"Encube Ethicals": {
+"lm": [
+"JM Financial",
+"Axis Capital",
+"Kotak Mahindra Capital"
+],
+"reg": "MUFG Intime India",
+"src": "IPO detail pages (ipoji, Anand Rathi), offer documents"
+},
+"Swara Baby Products": {
+"lm": [
+"JM Financial",
+"Avendus Capital"
+],
+"reg": "MUFG Intime India",
+"src": "IPO detail pages (ipoji, Anand Rathi), offer documents"
+},
+"Monomark Engineering": {
+"lm": [
+"Holani Consultants"
+],
+"reg": "Bigshare Services",
+"src": "IPO detail pages (ipoji, Anand Rathi), offer documents"
+},
+"Matangi Rubber": {
+"lm": [
+"Sarthi Capital Advisors"
+],
+"reg": "Bigshare Services",
+"src": "IPO detail pages (ipoji, Anand Rathi), offer documents"
+},
+"Foodlink F&B Holdings": {
+"lm": [
+"Equirus Capital",
+"JM Financial"
+],
+"reg": "MUFG Intime India",
+"src": "IPO detail pages (ipoji, Anand Rathi), offer documents"
+},
+"Mahanadi Coalfields": {
+"lm": [
+"SBI Capital Markets",
+"Axis Capital",
+"BOB Capital Markets",
+"IDBI Capital Markets",
+"IIFL Capital Services"
+],
+"reg": "KFin Technologies",
+"src": "IPO detail pages (ipoji, Anand Rathi), offer documents"
+},
+"Crystal Crop Protection": {
+"lm": [
+"IIFL Capital Services",
+"DAM Capital Advisors",
+"Motilal Oswal Investment Advisors"
+],
+"reg": "MUFG Intime India",
+"src": "IPO detail pages (ipoji, Anand Rathi), offer documents"
+},
+"Bombay Coated & Special Steels": {
+"lm": [
+"Smart Horizon Capital Advisors"
+],
+"reg": "KFin Technologies",
+"src": "IPO detail pages (ipoji, Anand Rathi), offer documents"
+},
+"M.K.Sons Fine Jewels": {
+"lm": [
+"Aryaman Financial Services"
+],
+"reg": "Bigshare Services",
+"src": "IPO detail pages (ipoji, Anand Rathi), offer documents"
+},
+"SFC Environmental Tech": {
+"lm": [
+"IIFL Capital Services",
+"JM Financial",
+"Nuvama Wealth Management"
+],
+"reg": "MUFG Intime India",
+"src": "IPO detail pages (ipoji, Anand Rathi), offer documents"
+},
+"BLS Polymers": {
+"lm": [
+"Unicon Capital Services"
+],
+"reg": "KFin Technologies",
+"src": "IPO detail pages (ipoji, Anand Rathi), offer documents"
+},
+"EAAA India Alternatives": {
+"lm": [
+"Axis Capital",
+"Jefferies India",
+"Motilal Oswal Investment Advisors",
+"Nuvama Wealth Management"
+],
+"reg": "MUFG Intime India",
+"src": "IPO detail pages (ipoji, Anand Rathi), offer documents"
+},
+"Jio Platforms": {
+"lm": [
+"Kotak Mahindra Capital",
+"Morgan Stanley India",
+"BofA Securities India",
+"Axis Capital",
+"BNP Paribas",
+"Citigroup Global Markets India",
+"CLSA India",
+"DAM Capital Advisors",
+"Goldman Sachs (India) Securities",
+"HDFC Bank",
+"HSBC Securities & Capital Markets (India)",
+"ICICI Securities",
+"IIFL Capital Services",
+"Jefferies India",
+"JM Financial",
+"JP Morgan India",
+"SBI Capital Markets",
+"UBS Securities India",
+"360 ONE WAM"
+],
+"reg": "KFin Technologies",
+"src": "IPO detail pages (ipoji, Anand Rathi), offer documents"
+},
+"Paras Healthcare": {
+"lm": [
+"JM Financial",
+"BofA Securities India",
+"Nuvama Wealth Management"
+],
+"reg": "MUFG Intime India",
+"src": "IPO detail pages (ipoji, Anand Rathi), offer documents"
+},
+"Zetwerk Manufacturing": {
+"lm": [
+"Kotak Mahindra Capital",
+"Morgan Stanley India",
+"Goldman Sachs (India) Securities",
+"Avendus Capital",
+"JM Financial",
+"HSBC Securities & Capital Markets (India)",
+"Pantomath Capital Advisors"
+],
+"reg": "KFin Technologies",
+"src": "IPO detail pages (ipoji, Anand Rathi), offer documents"
+},
+"Sahajanand Medical Tech": {
+"lm": [
+"Motilal Oswal Investment Advisors",
+"Avendus Capital",
+"HSBC Securities & Capital Markets (India)",
+"Nuvama Wealth Management"
+],
+"reg": "MUFG Intime India",
+"src": "IPO detail pages (ipoji, Anand Rathi), offer documents"
+},
+"Bonfiglioli Transmissions": {
+"lm": [
+"Axis Capital",
+"BNP Paribas",
+"ICICI Securities",
+"Jefferies India"
+],
+"reg": "MUFG Intime India",
+"src": "IPO detail pages (ipoji, Anand Rathi), offer documents"
+},
+"Tonbo Imaging India": {
+"lm": [
+"JM Financial",
+"IIFL Capital Services"
+],
+"reg": "KFin Technologies",
+"src": "IPO detail pages (ipoji, Anand Rathi), offer documents"
+},
+"Fusion CX": {
+"lm": [
+"Nuvama Wealth Management",
+"IIFL Capital Services",
+"Motilal Oswal Investment Advisors"
+],
+"reg": "KFin Technologies",
+"src": "IPO detail pages (ipoji, Anand Rathi), offer documents"
+},
+"HD Fire Protect": {
+"lm": [
+"Ambit",
+"Anand Rathi Advisors",
+"IIFL Capital Services"
+],
+"reg": "MUFG Intime India",
+"src": "IPO detail pages (ipoji, Anand Rathi), offer documents"
+},
+"Vishal Nirmiti": {
+"lm": [
+"Saffron Capital Advisors"
+],
+"reg": "MUFG Intime India",
+"src": "IPO detail pages (ipoji, Anand Rathi), offer documents"
+},
+"Nityas Gems & Jewellery": {
+"lm": [
+"Choice Capital Advisors"
+],
+"reg": "Bigshare Services",
+"src": "IPO detail pages (ipoji, Anand Rathi), offer documents"
+},
+"SRIT India": {
+"lm": [
+"Choice Capital Advisors"
+],
+"reg": "KFin Technologies",
+"src": "IPO detail pages (ipoji, Anand Rathi), offer documents"
+},
+"Shah Investor's Home": {
+"lm": [
+"Beeline Capital Advisors"
+],
+"reg": "MUFG Intime India",
+"src": "IPO detail pages (ipoji, Anand Rathi), offer documents"
+},
+"Orient Cables (India)": {
+"lm": [
+"IIFL Capital Services",
+"JM Financial"
+],
+"reg": "KFin Technologies",
+"src": "IPO detail pages (ipoji, Anand Rathi), offer documents"
+},
+"Runwal Enterprises": {
+"lm": [
+"ICICI Securities",
+"Jefferies India"
+],
+"reg": "MUFG Intime India",
+"src": "IPO detail pages (ipoji, Anand Rathi), offer documents"
+},
+"German Green Steel & Power": {
+"lm": [
+"Systematix Corporate Services",
+"Emkay Global Financial Services",
+"Pantomath Capital Advisors"
+],
+"reg": "Bigshare Services",
+"src": "IPO detail pages (ipoji, Anand Rathi), offer documents"
+},
+"Acevector": {
+"lm": [
+"IIFL Capital Services",
+"CLSA India",
+"Systematix Corporate Services"
+],
+"reg": "MUFG Intime India",
+"src": "IPO detail pages (ipoji, Anand Rathi), offer documents"
+},
+"Moneyview": {
+"lm": [
+"Axis Capital",
+"BofA Securities India",
+"IIFL Capital Services",
+"Kotak Mahindra Capital"
+],
+"reg": "MUFG Intime India",
+"src": "IPO detail pages (ipoji, Anand Rathi), offer documents"
+},
+"A-One Steels India": {
+"lm": [
+"PL Capital Markets",
+"Khambatta Securities"
+],
+"reg": "Bigshare Services",
+"src": "IPO detail pages (ipoji, Anand Rathi), offer documents"
+},
+"Swastika Infra": {
+"lm": [
+"Srujan Alpha Capital Advisors",
+"PhillipCapital India"
+],
+"reg": "MUFG Intime India",
+"src": "IPO detail pages (ipoji, Anand Rathi), offer documents"
+},
+"Adroit Industries (India)": {
+"lm": [
+"Choice Capital Advisors"
+],
+"reg": "Bigshare Services",
+"src": "IPO detail pages (ipoji, Anand Rathi), offer documents"
+},
+"Elevate Campuses": {
+"lm": [
+"JM Financial",
+"IIFL Capital Services",
+"Morgan Stanley India"
+],
+"reg": "KFin Technologies",
+"src": "IPO detail pages (ipoji, Anand Rathi), offer documents"
+},
+"ArMee Infotech": {
+"lm": [
+"Khandwala Securities",
+"Saffron Capital Advisors"
+],
+"reg": "Cameo Corporate Services",
+"src": "IPO detail pages (ipoji, Anand Rathi), offer documents"
+},
+"Varmora Granito": {
+"lm": [
+"JM Financial",
+"Goldman Sachs (India) Securities",
+"SBI Capital Markets"
+],
+"reg": "KFin Technologies",
+"src": "IPO detail pages (ipoji, Anand Rathi), offer documents"
+},
+"National Stock Exchange": {
+"lm": [
+"Kotak Mahindra Capital",
+"Morgan Stanley India",
+"HSBC Securities & Capital Markets (India)",
+"SBI Capital Markets",
+"Avendus Capital",
+"DAM Capital Advisors",
+"HDFC Bank",
+"IDBI Capital Markets",
+"Motilal Oswal Investment Advisors",
+"Pantomath Capital Advisors",
+"JM Financial",
+"Citigroup Global Markets India",
+"JP Morgan India",
+"Anand Rathi Advisors",
+"Axis Capital",
+"Equirus Capital",
+"ICICI Securities",
+"IIFL Capital Services",
+"Nuvama Wealth Management",
+"360 ONE WAM"
+],
+"reg": "MUFG Intime India",
+"src": "IPO detail pages (ipoji, Anand Rathi), offer documents"
+},
+"Sonaselection India": {
+"lm": [
+"Choice Capital Advisors"
+],
+"reg": "KFin Technologies",
+"src": "IPO detail pages (ipoji, Anand Rathi), offer documents"
+},
+"Hero Motors": {
+"lm": [
+"ICICI Securities",
+"DAM Capital Advisors",
+"JM Financial"
+],
+"reg": "KFin Technologies",
+"src": "IPO detail pages (ipoji, Anand Rathi), offer documents"
+},
+"SS Retail": {
+"lm": [
+"Anand Rathi Advisors",
+"Emkay Global Financial Services"
+],
+"reg": "KFin Technologies",
+"src": "IPO detail pages (ipoji, Anand Rathi), offer documents"
+},
+"Jindal Supreme (India)": {
+"lm": [
+"Sarthi Capital Advisors"
+],
+"reg": "Bigshare Services",
+"src": "IPO detail pages (ipoji, Anand Rathi), offer documents"
+},
+"Manika Plastech": {
+"lm": [
+"Pantomath Capital Advisors"
+],
+"reg": "MUFG Intime India",
+"src": "IPO detail pages (ipoji, Anand Rathi), offer documents"
+},
+"Veegaland Developers": {
+"lm": [
+"Cumulative Capital"
+],
+"reg": "MUFG Intime India",
+"src": "IPO detail pages (ipoji, Anand Rathi), offer documents"
+},
+"Karamtara Engineering": {
+"lm": [
+"JM Financial",
+"ICICI Securities",
+"IIFL Capital Services"
+],
+"reg": "MUFG Intime India",
+"src": "IPO detail pages (ipoji, Anand Rathi), offer documents"
+},
+"LCC Projects": {
+"lm": [
+"Motilal Oswal Investment Advisors"
+],
+"reg": "KFin Technologies",
+"src": "IPO detail pages (ipoji, Anand Rathi), offer documents"
+},
+"Steamhouse India": {
+"lm": [
+"Equirus Capital"
+],
+"reg": "KFin Technologies",
+"src": "IPO detail pages (ipoji, Anand Rathi), offer documents"
+},
+"Manipal Payment & Identity": {
+"lm": [
+"Motilal Oswal Investment Advisors",
+"Axis Capital",
+"ICICI Securities",
+"IIFL Capital Services",
+"Nuvama Wealth Management"
+],
+"reg": "MUFG Intime India",
+"src": "IPO detail pages (ipoji, Anand Rathi), offer documents"
+},
+"Asset Reconstruction Co.": {
+"lm": [
+"IIFL Capital Services",
+"IDBI Capital Markets",
+"JM Financial"
+],
+"reg": "MUFG Intime India",
+"src": "IPO detail pages (ipoji, Anand Rathi), offer documents"
+},
+"Rentomojo": {
+"lm": [
+"Motilal Oswal Investment Advisors",
+"Axis Capital",
+"IIFL Capital Services"
+],
+"reg": "KFin Technologies",
+"src": "IPO detail pages (ipoji, Anand Rathi), offer documents"
+},
+"Glass Wall Systems": {
+"lm": [
+"IIFL Capital Services",
+"Motilal Oswal Investment Advisors"
+],
+"reg": "MUFG Intime India",
+"src": "IPO detail pages (ipoji, Anand Rathi), offer documents"
+},
+"Prasol Chemicals": {
+"lm": [
+"DAM Capital Advisors"
+],
+"reg": "KFin Technologies",
+"src": "IPO detail pages (ipoji, Anand Rathi), offer documents"
+},
+"Kanohar Electricals": {
+"lm": [
+"Nuvama Wealth Management",
+"IIFL Capital Services"
+],
+"reg": "MUFG Intime India",
+"src": "IPO detail pages (ipoji, Anand Rathi), offer documents"
+},
+"Pranav Constructions": {
+"lm": [
+"Centrum Capital",
+"PNB Investment Services"
+],
+"reg": "KFin Technologies",
+"src": "IPO detail pages (ipoji, Anand Rathi), offer documents"
+},
+"Deepa Jewellers": {
+"lm": [
+"Emkay Global Financial Services",
+"Valmiki Leela Capital"
+],
+"reg": "Bigshare Services",
+"src": "IPO detail pages (ipoji, Anand Rathi), offer documents"
+},
+"Rays of Belief": {
+"lm": [
+"Mefcom Capital Markets"
+],
+"reg": "KFin Technologies",
+"src": "IPO detail pages (ipoji, Anand Rathi), offer documents"
+},
+"Purple Style Labs": {
+"lm": [
+"Axis Capital",
+"IIFL Capital Services"
+],
+"reg": "KFin Technologies",
+"src": "IPO detail pages (ipoji, Anand Rathi), offer documents"
+},
+"ESDS Software Solution": {
+"lm": [
+"DAM Capital Advisors",
+"Systematix Corporate Services"
+],
+"reg": "MUFG Intime India",
+"src": "IPO detail pages (ipoji, Anand Rathi), offer documents"
+},
+"Priority Jewels": {
+"lm": [
+"Mefcom Capital Markets"
+],
+"reg": "MUFG Intime India",
+"src": "IPO detail pages (ipoji, Anand Rathi), offer documents"
+},
+"Lumino Industries": {
+"lm": [
+"Motilal Oswal Investment Advisors",
+"JM Financial",
+"Monarch Networth Capital"
+],
+"reg": "Bigshare Services",
+"src": "IPO detail pages (ipoji, Anand Rathi), offer documents"
+},
+"Annu Projects": {
+"lm": [
+"Mefcom Capital Markets"
+],
+"reg": "KFin Technologies",
+"src": "IPO detail pages (ipoji, Anand Rathi), offer documents"
+},
+"Hy-Tech Engineers": {
+"lm": [
+"New Berry Capitals"
+],
+"reg": "Bigshare Services",
+"src": "IPO detail pages (ipoji, Anand Rathi), offer documents"
+},
+"Symbiotec Pharmalab": {
+"lm": [
+"JM Financial",
+"Avendus Capital",
+"Motilal Oswal Investment Advisors",
+"Nomura Financial Advisory"
+],
+"reg": "MUFG Intime India",
+"src": "IPO detail pages (ipoji, Anand Rathi), offer documents"
+},
+"Skyways Air Services": {
+"lm": [
+"Holani Consultants",
+"Shannon Advisors",
+"Dolat Finserv"
+],
+"reg": "Bigshare Services",
+"src": "IPO detail pages (ipoji, Anand Rathi), offer documents"
+},
+"Augmont Enterprises": {
+"lm": [
+"Nuvama Wealth Management",
+"Intensive Fiscal Services",
+"JM Financial",
+"Motilal Oswal Investment Advisors"
+],
+"reg": "MUFG Intime India",
+"src": "IPO detail pages (ipoji, Anand Rathi), offer documents"
+},
+"Tempsens Instruments": {
+"lm": [
+"ICICI Securities",
+"JM Financial"
+],
+"reg": "KFin Technologies",
+"src": "IPO detail pages (ipoji, Anand Rathi), offer documents"
+},
+"Gaja Alternative AM": {
+"lm": [
+"JM Financial",
+"IIFL Capital Services"
+],
+"reg": "MUFG Intime India",
+"src": "IPO detail pages (ipoji, Anand Rathi), offer documents"
+},
+"Sunshine Pictures": {
+"lm": [
+"GYR Capital Advisors"
+],
+"reg": "Bigshare Services",
+"src": "IPO detail pages (ipoji, Anand Rathi), offer documents"
+},
+"Shankesh Jewellers": {
+"lm": [
+"Aryaman Financial Services",
+"Smart Horizon Capital Advisors"
+],
+"reg": "KFin Technologies",
+"src": "IPO detail pages (ipoji, Anand Rathi), offer documents"
+},
+"Horizon Industrial Parks": {
+"lm": [
+"JM Financial",
+"Axis Capital",
+"IIFL Capital Services",
+"SBI Capital Markets",
+"360 ONE WAM"
+],
+"reg": "KFin Technologies",
+"src": "IPO detail pages (ipoji, Anand Rathi), offer documents"
+},
+"Lalithaa Jewellery Mart": {
+"lm": [
+"Anand Rathi Advisors",
+"Equirus Capital"
+],
+"reg": "MUFG Intime India",
+"src": "IPO detail pages (ipoji, Anand Rathi), offer documents"
+},
+"Behari Lal Engineering": {
+"lm": [
+"Emkay Global Financial Services",
+"Systematix Corporate Services"
+],
+"reg": "MUFG Intime India",
+"src": "IPO detail pages (ipoji, Anand Rathi), offer documents"
+},
+"Shiprocket": {
+"lm": [
+"Axis Capital",
+"BofA Securities India",
+"JM Financial",
+"Kotak Mahindra Capital"
+],
+"reg": "KFin Technologies",
+"src": "IPO detail pages (ipoji, Anand Rathi), offer documents"
+},
+"Milky Mist Dairy Food": {
+"lm": [
+"JM Financial",
+"Axis Capital",
+"IIFL Capital Services"
+],
+"reg": "KFin Technologies",
+"src": "IPO detail pages (ipoji, Anand Rathi), offer documents"
+},
+"Molbio Diagnostics": {
+"lm": [
+"Kotak Mahindra Capital",
+"IIFL Capital Services",
+"Jefferies India",
+"Motilal Oswal Investment Advisors"
+],
+"reg": "KFin Technologies",
+"src": "IPO detail pages (ipoji, Anand Rathi), offer documents"
+},
+"Dhoot Transmission": {
+"lm": [
+"Axis Capital",
+"Jefferies India",
+"Kotak Mahindra Capital",
+"Nomura Financial Advisory",
+"SBI Capital Markets",
+"360 ONE WAM"
+],
+"reg": "KFin Technologies",
+"src": "IPO detail pages (ipoji, Anand Rathi), offer documents"
+},
+"LEAP India": {
+"lm": [
+"JM Financial",
+"Avendus Capital",
+"IIFL Capital Services",
+"UBS Securities India"
+],
+"reg": "MUFG Intime India",
+"src": "IPO detail pages (ipoji, Anand Rathi), offer documents"
+},
+"Technocraft Ventures": {
+"lm": [
+"Khambatta Securities"
+],
+"reg": "Bigshare Services",
+"src": "IPO detail pages (ipoji, Anand Rathi), offer documents"
+},
+"Ardee Industries": {
+"lm": [
+"Pantomath Capital Advisors"
+],
+"reg": "KFin Technologies",
+"src": "IPO detail pages (ipoji, Anand Rathi), offer documents"
+},
+"MV Electrosystems": {
+"lm": [
+"Sundae Capital Advisors"
+],
+"reg": "KFin Technologies",
+"src": "IPO detail pages (ipoji, Anand Rathi), offer documents"
+},
+"Juniper Green Energy": {
+"lm": [
+"ICICI Securities",
+"HSBC Securities & Capital Markets (India)",
+"JM Financial",
+"Kotak Mahindra Capital"
+],
+"reg": "KFin Technologies",
+"src": "IPO detail pages (ipoji, Anand Rathi), offer documents"
+},
+"Manipal Health Enterprises": {
+"lm": [
+"Kotak Mahindra Capital",
+"Axis Capital",
+"Goldman Sachs (India) Securities",
+"Jefferies India",
+"JP Morgan India",
+"UBS Securities India",
+"DBS Bank India"
+],
+"reg": "KFin Technologies",
+"src": "IPO detail pages (ipoji, Anand Rathi), offer documents"
+},
+"Indo-MIM": {
+"lm": [
+"HDFC Bank",
+"Axis Capital",
+"ICICI Securities",
+"Kotak Mahindra Capital",
+"SBI Capital Markets"
+],
+"reg": "MUFG Intime India",
+"src": "IPO detail pages (ipoji, Anand Rathi), offer documents"
+},
+"Lohia Corp": {
+"lm": [
+"Equirus Capital",
+"Motilal Oswal Investment Advisors"
+],
+"reg": "MUFG Intime India",
+"src": "IPO detail pages (ipoji, Anand Rathi), offer documents"
+},
+"Xtranet Technologies": {
+"lm": [
+"Share India Capital Services"
+],
+"reg": "KFin Technologies",
+"src": "IPO detail pages (ipoji, Anand Rathi), offer documents"
+},
+"Caliber Mining & Logistics": {
+"lm": [
+"DAM Capital Advisors"
+],
+"reg": "KFin Technologies",
+"src": "IPO detail pages (ipoji, Anand Rathi), offer documents"
+},
+"Alpine Texworld": {
+"lm": [
+"D&A Financial Services"
+],
+"reg": "KFin Technologies",
+"src": "IPO detail pages (ipoji, Anand Rathi), offer documents"
+},
+"SBI Funds Management": {
+"lm": [
+"Kotak Mahindra Capital",
+"Axis Capital",
+"BofA Securities India",
+"HSBC Securities & Capital Markets (India)",
+"ICICI Securities",
+"Jefferies India",
+"JM Financial",
+"Motilal Oswal Investment Advisors",
+"SBI Capital Markets"
+],
+"reg": "KFin Technologies",
+"src": "IPO detail pages (ipoji, Anand Rathi), offer documents"
+},
+"Laser Power & Infra": {
+"lm": [
+"IIFL Capital Services",
+"ICICI Securities"
+],
+"reg": "MUFG Intime India",
+"src": "IPO detail pages (ipoji, Anand Rathi), offer documents"
+},
+"Kusumgar": {
+"lm": [
+"Axis Capital",
+"IIFL Capital Services",
+"Motilal Oswal Investment Advisors"
+],
+"reg": "Bigshare Services",
+"src": "IPO detail pages (ipoji, Anand Rathi), offer documents"
+},
+"Knack Packaging": {
+"lm": [
+"Systematix Corporate Services",
+"IDBI Capital Markets",
+"Pantomath Capital Advisors"
+],
+"reg": "MUFG Intime India",
+"src": "IPO detail pages (ipoji, Anand Rathi), offer documents"
+},
+"Aastha Spintex": {
+"lm": [
+"BOI Merchant Bankers",
+"PNB Investment Services"
+],
+"reg": "Bigshare Services",
+"src": "IPO detail pages (ipoji, Anand Rathi), offer documents"
+},
+"CSM Technologies": {
+"lm": [
+"Keynote Financial Services"
+],
+"reg": "KFin Technologies",
+"src": "IPO detail pages (ipoji, Anand Rathi), offer documents"
+},
+"Waterways Leisure Tourism": {
+"lm": [
+"Centrum Capital"
+],
+"reg": "MUFG Intime India",
+"src": "IPO detail pages (ipoji, Anand Rathi), offer documents"
+},
+"Advit Jewels": {
+"lm": [
+"Holani Consultants"
+],
+"reg": "Bigshare Services",
+"src": "IPO detail pages (ipoji, Anand Rathi), offer documents"
+},
+"Turtlemint Fintech": {
+"lm": [
+"ICICI Securities",
+"Jefferies India",
+"JM Financial",
+"Motilal Oswal Investment Advisors"
+],
+"reg": "KFin Technologies",
+"src": "IPO detail pages (ipoji, Anand Rathi), offer documents"
+}
+}
