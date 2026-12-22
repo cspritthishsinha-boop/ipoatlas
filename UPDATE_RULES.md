@@ -130,3 +130,9 @@ Never invent figures. Label intraday numbers as intraday. If a source fails, kee
 - chrome.DEVCSS (in every page, also copied into index.html and premium.html): no blur/mask on phones, 44px+ tap targets, 16px inputs (no iOS zoom), no hover lifts on touch, lite = no ticker animation (swipe instead).
 - Homepage: below-the-fold sections use content-visibility:auto; supabase.js loads with defer and the auth block runs on DOMContentLoaded; the table-label MutationObserver is batched per frame; the ticker pulse uses transform/opacity, not box-shadow.
 - Pages built by make_pages / make_others / make_more get this automatically; index.html and premium.html are hand-edited copies, so keep them in step.
+
+## Owner dashboard & footfall (22 Dec 2026)
+- https://ipoatlas.in/admin/ (noindex, robots Disallow, not linked). Email-code sign-in; every RPC re-checks private.is_owner(), so only the firm account (snsassociates845@gmail.com) sees data.
+- Footfall: nav.js posts each page view to public.track() (only on ipoatlas.in; bots and the owner's browser skipped). Table page_views: path, ref_host, utm, device, random visitor id (localStorage ipoatlas_vid), session id. No cookies, no IP. Privacy policy has a "Visit counts" paragraph.
+- RPCs: admin_stats(days), admin_members(search, limit), admin_member_update(uid, 'extend'|'cancel'|'unlimited_on'|'unlimited_off', days).
+- Use ?utm_source=whatsapp (or instagram, telegram…) on shared links so the dashboard shows campaign sources.

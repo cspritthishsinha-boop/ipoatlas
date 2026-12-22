@@ -66,4 +66,22 @@
     nav.innerHTML = tabs.map(function (t) { var on = (t[2] === "/" && p === "/" && h !== "#ipos") || (t[2] !== "/" && t[2].indexOf("#") < 0 && p.indexOf(t[2]) === 0); return '<a href="' + t[2] + '"' + (on ? ' class="on"' : "") + "><span>" + t[0] + "</span>" + t[1] + "</a>"; }).join("");
     document.body.appendChild(nav);
   }
+  /* ---------- anonymous footfall counter (no cookies, no IP, no personal data) ---------- */
+  try {
+    var ua = navigator.userAgent || "";
+    if (location.hostname === "ipoatlas.in" && !navigator.webdriver && !/bot|crawl|spider|slurp|preview|lighthouse|headless/i.test(ua) && !localStorage.getItem("ipoatlas_owner")) {
+      var rnd = function () { return ((window.crypto && crypto.randomUUID) ? crypto.randomUUID() : String(Math.random()).slice(2) + Date.now()).replace(/[^a-z0-9]/gi, "").toLowerCase().slice(0, 32); };
+      var vid = localStorage.getItem("ipoatlas_vid"), isNew = !vid;
+      if (!vid) { vid = rnd(); localStorage.setItem("ipoatlas_vid", vid); }
+      var sid = sessionStorage.getItem("ipoatlas_sid");
+      if (!sid) { sid = rnd(); sessionStorage.setItem("ipoatlas_sid", sid); }
+      var ref = ""; try { var rh = new URL(document.referrer).hostname; if (rh && rh !== location.hostname) ref = rh.replace(/^www\./, ""); } catch (e) {}
+      var cl = document.documentElement.classList, dev = cl.contains("phone") ? "phone" : cl.contains("touch") ? "tablet" : "desktop";
+      var qs = new URLSearchParams(location.search), utm = qs.get("utm_source") || (qs.get("ref") ? "referral link" : "");
+      var K = "sb_publishable_Hl1g73gVKz87w1tx9UCwag_LHuMW8UK";
+      fetch("https://ykxbypjgkrcfuddtkwks.supabase.co/rest/v1/rpc/track", { method: "POST", keepalive: true,
+        headers: { "Content-Type": "application/json", apikey: K },
+        body: JSON.stringify({ p_path: location.pathname, p_ref: ref, p_utm: utm, p_device: dev, p_vid: vid, p_sid: sid, p_new: isNew }) }).catch(function () {});
+    }
+  } catch (e) {}
 })();

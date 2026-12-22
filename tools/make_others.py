@@ -213,6 +213,7 @@ CO = {
 <p><b>Who processes it.</b> Sign-in and member data are stored with Supabase (our database provider). The site is hosted on GitHub Pages. Sign-in emails are sent through our email provider. We do not sell your data or share it for advertising.</p>
 <p><b>Professional services.</b> Service enquiries go to Sinha &amp; Sinha Associates, the firm that runs IPO Atlas, and are handled under the firm's professional confidentiality obligations.</p>
 <p><b>Payments.</b> When paid features open, payments are handled by a regulated payment gateway. We receive a payment confirmation and reference, never your card number or UPI PIN.</p>
+<p><b>Visit counts.</b> To see how many people use IPO Atlas, each page view is counted anonymously: the page address, the referring website, the type of device (phone, tablet or desktop) and a random visitor number stored in your browser. We do not use advertising or tracking cookies, and we do not store IP addresses for this. You can clear the number any time by clearing your browser's site data.</p>
 <p><b>Your choices.</b> You can ask us to delete your account and email at any time by writing to <a href="mailto:{EMAIL}">{EMAIL}</a>. We'll confirm once it's done.</p>
 <p><b>Changes.</b> If this policy changes, we'll update the date above.</p></div>"""),
  "terms": ("Terms of use", "The terms for using IPO Atlas.",
