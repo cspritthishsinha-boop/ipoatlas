@@ -107,3 +107,9 @@ Never invent figures. Label intraday numbers as intraday. If a source fails, kee
 - KEEP financials.json t.A and t.L accurate for every IPO on the calendar: alerts depend on them.
 - Needs the RESEND_API_KEY secret in Supabase Edge Functions (the user adds it; never handle the key). Without it the function runs dry.
 - Same function also emails the OWNER for each new service enquiry (reply-to = enquirer) and each new review awaiting approval, and sends a welcome email to members who joined in the last 3 days. Insert triggers on service_enquiries, site_reviews and subscribers call it instantly; the 30-minute cron is the backstop. Columns: notified_at, welcomed_at.
+
+## Razorpay payments (22 Dec 2026, TEST MODE)
+- Edge Function `pay` (source supabase/functions/pay): actions order (chai ₹5 / alert ₹5 / pack ₹9), subscribe (card ₹15/mo, founding ₹19/mo; plans auto-created and cached in site_config rzp_plans_test / rzp_plans_live), verify (HMAC check, then public.admin_grant, service-role only).
+- Secrets RAZORPAY_KEY_ID / RAZORPAY_KEY_SECRET are set by the user in Supabase. Test Key ID: rzp_test_UF5Xt3co6tpfTN (public).
+- site_config 'payments' = {"live":false,"testers":[owner emails]}. In test mode only testers can pay. To go live: user swaps in rzp_live keys, then set payments.live=true and paywall.on=true with paywall.since=now (gate premium.html first).
+- Renewals need the Razorpay webhook (subscription.charged) — see rzp-webhook function.

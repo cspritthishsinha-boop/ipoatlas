@@ -14,6 +14,38 @@
     el.className = ok === false ? "bad" : ""; el.innerHTML = t; el.style.display = "block"; clearTimeout(el._t); el._t = setTimeout(function () { el.style.display = "none"; }, 6000);
   }
 
+  /* ---------- payments (Razorpay) ---------- */
+  var payOn = false, me = {};
+  async function loadPayCfg() {
+    try { var c = await sb.from("site_config").select("value").eq("key", "payments").maybeSingle(); var v = (c.data && c.data.value) || {};
+      payOn = !!user && (v.live || (v.testers || []).indexOf(user.email) >= 0); } catch (e) { payOn = false; }
+  }
+  function loadRzp() {
+    return new Promise(function (ok, bad) { if (window.Razorpay) return ok(); var sc = document.createElement("script"); sc.src = "https://checkout.razorpay.com/v1/checkout.js"; sc.onload = ok; sc.onerror = bad; document.head.appendChild(sc); });
+  }
+  async function pay(body, done) {
+    if (!user) return signin();
+    toast("Opening secure payment…");
+    try {
+      await loadRzp();
+      var r = await sb.functions.invoke("pay", { body: body });
+      var d = r.data; if (r.error || !d || d.error) { var msg = (d && d.error) || "Payment could not start."; try { var j = await r.error.context.json(); msg = j.error || msg; } catch (x) {} return toast(esc(msg), false); }
+      var o = { key: d.key, name: "IPO Atlas", description: d.description, prefill: { email: d.email }, theme: { color: "#0d2b27" },
+        notes: {}, modal: { ondismiss: function () { toast("Payment cancelled. Nothing was charged.", false); } },
+        handler: async function (resp) {
+          toast("Confirming your payment…");
+          var v = await sb.functions.invoke("pay", { body: Object.assign({ action: "verify" }, resp) });
+          if (v.error || !v.data || !v.data.ok) return toast("We received the payment but couldn't confirm it yet. It will be activated shortly; if not, write to us with the payment ID " + esc(resp.razorpay_payment_id) + ".", false);
+          done && done(v.data);
+        } };
+      if (d.order_id) { o.order_id = d.order_id; o.amount = d.amount; o.currency = "INR"; } else o.subscription_id = d.subscription_id;
+      var rz = new window.Razorpay(o);
+      rz.on("payment.failed", function (e) { toast("Payment failed: " + esc((e.error && e.error.description) || "please try again") + ". Nothing was charged.", false); });
+      rz.open();
+    } catch (e) { toast("Payment could not start. Please try again.", false); }
+  }
+  window.__atlasPay = pay;
+
   /* ---------- /join/ page ---------- */
   async function counter() {
     var el = $("fcount"); if (!el) return;
@@ -29,8 +61,13 @@
       st.innerHTML = '<button class="jbtn big" id="freserve" type="button">Reserve my Founding spot, free</button><p class="small">Sign in with your email (no password). You pay ₹19 only when payments open, and the price stays locked for life.</p>';
       ref.innerHTML = '<p class="small">Sign in to get your invite link and wallet.</p>'; cardBox(null); return;
     }
-    var s = await sb.from("subscribers").select("founding_no,plan").eq("user_id", user.id).maybeSingle();
+    var s = await sb.from("subscribers").select("founding_no,plan,sub_plan,paid_until,unlimited,card_paid").eq("user_id", user.id).maybeSingle();
+    me = s.data || {}; var active = me.paid_until && new Date(me.paid_until) > new Date();
     var n = s.data && s.data.founding_no;
+    if (payOn) {
+      st.innerHTML = (me.sub_plan === "founding" && active) ? '<div class="fdone"><span class="badge">★ Founding Member #' + n + ' · Active</span><p>₹19 a month, locked for life. Paid up to ' + new Date(me.paid_until).toLocaleDateString("en-IN") + '.</p></div>'
+        : '<button class="jbtn big" data-sub="founding" type="button">' + (n ? "Confirm Founding #" + n + " · ₹19/month" : "Become a Founding Member · ₹19/month") + '</button><p class="small">UPI Autopay or card. Cancel any time. Price locked for life.</p>';
+    } else
     st.innerHTML = n ? '<div class="fdone"><span class="badge">★ Founding Member #' + n + '</span><p>Your spot is reserved at <b>₹19 a month, for life</b>. We\'ll email you the day payments open; until then everything stays free.</p></div>'
       : '<button class="jbtn big" id="freserve" type="button">Reserve my Founding spot, free</button><p class="small">Signed in as ' + esc(user.email) + ". You pay ₹19 only when payments open.</p>";
     var r = await sb.rpc("my_referral");
@@ -46,6 +83,10 @@
   function cardBox(d) {
     var cb = $("cardbox"); if (!cb) return;
     if (!d) { cb.innerHTML = '<button class="jbtn big" id="getcard" type="button">Get my Member Card, free at launch</button><p class="small">Sign in with your email. No password, no card details.</p>'; return; }
+    if (payOn && !d.card_no) {
+      cb.innerHTML = '<button class="jbtn big" data-sub="card" type="button">Get my Member Card · ₹15/month</button><p class="small">Signed in as ' + esc(user.email) + '. UPI Autopay or card; cancel any time. ₹15 comes back as wallet credit every month.</p>' + (me.unlimited ? "" : '<p style="margin-top:10px"><button class="jbtn ghost" data-pay="chai" type="button">Or just the ☕ Chai Pass · ₹5 once</button></p>');
+      return;
+    }
     if (!d.card_no) { cb.innerHTML = '<button class="jbtn big" id="getcard" type="button">Get my Member Card, free at launch</button><p class="small">Signed in as ' + esc(user.email) + '.</p>'; return; }
     var dm = document.querySelector(".mcard.demo"); if (dm) dm.style.display = "none";
     var no = String(d.card_no).padStart(5, "0"), nm = (user.email || "").split("@")[0];
@@ -77,6 +118,7 @@
     var name = (window.__IPO || {}).name; if (!name) return;
     var r = await sb.rpc("claim_free", { item: item, ipo: name });
     if (r.error) return toast("Something went wrong. Please try again.", false);
+    if (!r.data.ok && payOn) return toast("You've used your free " + (item === "alert" ? "alert" : "Study Pack") + '. <button class="jbtn" data-pay="' + item + '" type="button" style="margin-left:6px">Pay ₹' + (item === "alert" ? 5 : 9) + '</button>', false);
     if (!r.data.ok) return toast("You've used your free " + (item === "alert" ? "alert" : "Study Pack") + ' and your wallet is short. <a href="/join/#wallet">Invite friends: ₹5 each</a>, or <a href="/join/">reserve the ₹19 Founding Pass</a>.', false);
     var paid = r.data.paid_with === "credit" ? " Paid ₹" + (item === "alert" ? 5 : 9) + " from your wallet; ₹" + r.data.credit + " left." : "";
     if (item === "alert") toast(r.data.already ? "You're already on the allotment alert for " + esc(name) + "." : "✓ Done. We'll email you when " + esc(name) + "'s allotment is out." + paid);
@@ -118,6 +160,15 @@
       if (c.error) return toast(esc(c.error.message), false);
       toast("🪪 Welcome! You're IPO Atlas Member No. " + String(c.data).padStart(5, "0") + "."); joinPage();
     }
+    var ps = t.closest("[data-pay]"), ss = t.closest("[data-sub]");
+    if (ps) { var it = ps.getAttribute("data-pay"); pay({ action: "order", item: it, ipo: (window.__IPO || {}).name || "" }, function (d) {
+      if (it === "chai") toast("☕ Done! Unlimited analysis is yours for life.");
+      else if (it === "alert") toast("⚡ Paid. We'll email you when " + esc(d.ipo) + "'s allotment is out.");
+      else if (it === "pack") { toast("📄 Paid. Building your Study Pack…"); makePack(d.ipo); }
+      joinPage(); }); }
+    if (ss) { var pl = ss.getAttribute("data-sub"); pay({ action: "subscribe", plan: pl }, function (d) {
+      toast(pl === "card" ? "🪪 Welcome! You're Member No. " + String(d.card_no).padStart(5, "0") + ". ₹15 added to your wallet." : "★ You're Founding Member #" + d.founding_no + ". ₹19 a month, locked for life.");
+      joinPage(); }); }
     if (t.id === "dlcard") { var cb = $("cardbox"); if (cb && cb._d) drawCard(cb._d); }
     if (t.id === "refcopy") { var i = $("reflink"); i.select(); try { navigator.clipboard.writeText(i.value); } catch (x) { document.execCommand("copy"); } t.textContent = "Copied ✓"; }
     if (t.closest("[data-jalert]")) claim("alert");
@@ -128,6 +179,7 @@
   sb.auth.getSession().then(async function (s) {
     user = s.data.session ? s.data.session.user : null;
     if (user) { var c = null; try { c = localStorage.getItem("ipoatlas_ref"); } catch (e) {} if (c) { await sb.rpc("set_referrer", { code: c }); try { localStorage.removeItem("ipoatlas_ref"); } catch (e) {} } }
+    await loadPayCfg();
     joinPage();
     var tb = document.querySelector(".mbar .join");
     if (tb && $("joinpage")) {
