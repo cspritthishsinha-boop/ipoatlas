@@ -111,7 +111,7 @@ table.ilist tr:hover td{background:#f7fbf9}
  .ilist-wrap .card{padding:0}
 }
 </style>
-</head>
+<script>window.__cl=function(n){var s=String(n).toLowerCase().replace(/&/g," and ").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");var e=String(n).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c]});return '<a class="cl" href="/ipo/'+s+'/">'+e+'</a>'};</script><style>a.cl{color:inherit;text-decoration:none;border-bottom:1px dotted currentColor}a.cl:hover{color:#1f7a63;border-bottom-style:solid}</style></head>
 <body>
 
 <style>
@@ -510,7 +510,7 @@ const drawHero=()=>{const {six,br,md}=sixStats();const P=D.pipeline||[];
  $('hist').innerHTML=cnt.map((c,i)=>`<div style="height:${100*c/mx}%;background:${i<2?'var(--red)':'var(--mint)'}"><span>${c}</span></div>`).join('');
  $('hlab').innerHTML=bins.map(b=>`<span>${b[2]}</span>`).join('');
  const srt=[...six].sort((a,b)=>b.ret-a.ret);
- const row=r=>`<div style="display:flex;justify-content:space-between;gap:10px;padding:6px 0;border-bottom:1px solid var(--line);font-size:14px"><span>${esc(r.name)} <span class="small">· ${esc(r.sector)}</span></span><b class="${r.ret>=0?'pos':'neg'} num">${sg1(r.ret)}%</b></div>`;
+ const row=r=>`<div style="display:flex;justify-content:space-between;gap:10px;padding:6px 0;border-bottom:1px solid var(--line);font-size:14px"><span>${__cl(r.name)} <span class="small">· ${esc(r.sector)}</span></span><b class="${r.ret>=0?'pos':'neg'} num">${sg1(r.ret)}%</b></div>`;
  $('bw').innerHTML=`<div class="small" style="margin-bottom:2px">Highest return</div>${srt.slice(0,4).map(row).join('')}<div class="small" style="margin:12px 0 2px">Lowest return</div>${srt.slice(-4).reverse().map(row).join('')}`;
  $('lsub').textContent=`${D.listed.length} mainboard IPOs, with each one's listing-day move and return to date. ${br}% trade above their issue price.`};
 let sk='date',sd=-1;
@@ -613,7 +613,7 @@ sb.auth.getSession().then(({data})=>refresh(data.session));
  const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
  const left=c=>{if(!c)return '';const t=new Date(c+'T17:00:00+05:30')-new Date();if(t<=0)return '';const d=Math.floor(t/864e5),hh=Math.floor(t%864e5/36e5),m=Math.floor(t%36e5/6e4);return d?`${d}d ${hh}h`:`${hh}h ${m}m`};
  const act=U.filter(u=>u.status==='Open'||u.status==='Upcoming').concat(U.filter(u=>/awaiting/i.test(u.status))).slice(0,5);
- const tl=document.getElementById('tlist');if(tl)tl.innerHTML=act.map(u=>`<div class="tsr"><div><b>${esc(u.name)}</b><br><span>${esc(u.status)}${u.status==='Open'&&left(u.close)?' · closes in '+left(u.close):u.status==='Upcoming'?' · opens '+esc(u.open):''}</span></div><span class="lockpill">Score 🔒</span></div>`).join('');
+ const tl=document.getElementById('tlist');if(tl)tl.innerHTML=act.map(u=>`<div class="tsr"><div><b>${__cl(u.name)}</b><br><span>${esc(u.status)}${u.status==='Open'&&left(u.close)?' · closes in '+left(u.close):u.status==='Upcoming'?' · opens '+esc(u.open):''}</span></div><span class="lockpill">Score 🔒</span></div>`).join('');
  const fk=document.getElementById('fakepicks');if(fk)fk.innerHTML=act.slice(0,3).map((u,i)=>`<div class="fp"><div class="small">#${i+1}</div><div class="rg2">••</div><b>${esc(u.name)}</b><p class="small">Assessment ••••• · P/E vs peer ••% · Fair price Rs ••• · Analysts ••••</p><p class="small">••••• •••• ••• •••••• ••• ••••• •••• ••• •••••</p></div>`).join('');
  document.querySelectorAll('#calbody tr').forEach((tr,k)=>{});
  const tick=()=>{U.filter(u=>u.status==='Open').forEach(u=>{const row=[...document.querySelectorAll('#calbody tr')].find(r=>r.textContent.includes(u.name));if(!row)return;let el=row.querySelector('.cd');const l=left(u.close);if(!l)return;if(!el){row.cells[1].insertAdjacentHTML('beforeend','<br><span class="cd"></span>');el=row.querySelector('.cd')}el.textContent='Closes in '+l})};tick();setInterval(tick,30000)};run()})();
@@ -630,7 +630,7 @@ sb.auth.getSession().then(({data})=>refresh(data.session));
  // lock-in
  const add=(d,n)=>{const x=new Date(d+'T00:00:00Z');x.setUTCDate(x.getUTCDate()+n);return x};const fd=x=>x.toLocaleDateString('en-IN',{day:'numeric',month:'short',timeZone:'UTC'});
  const today=new Date(new Date(Date.now()+5.5*3600e3).toISOString().slice(0,10)+'T00:00:00Z');const rows=L.map(r=>{const allot=add(r.date,-2);return{r,a:add(allot.toISOString().slice(0,10),30),b:add(allot.toISOString().slice(0,10),90)}}).filter(x=>x.b>=today).slice(0,12);
- const lb=document.getElementById('lockbody');if(lb)lb.innerHTML=rows.map(({r,a,b})=>`<tr><td><b>${esc(r.name)}</b></td><td>${fd(new Date(r.date+'T00:00:00Z'))}</td><td${a<today?' class="small"':''}>${a<today?'Passed ('+fd(a)+')':fd(a)}</td><td>${fd(b)}</td></tr>`).join('')||'<tr><td colspan="4">No lock-ins ending in the next 90 days.</td></tr>';
+ const lb=document.getElementById('lockbody');if(lb)lb.innerHTML=rows.map(({r,a,b})=>`<tr><td><b>${__cl(r.name)}</b></td><td>${fd(new Date(r.date+'T00:00:00Z'))}</td><td${a<today?' class="small"':''}>${a<today?'Passed ('+fd(a)+')':fd(a)}</td><td>${fd(b)}</td></tr>`).join('')||'<tr><td colspan="4">No lock-ins ending in the next 90 days.</td></tr>';
  // calculator
  const sel=document.getElementById('cipo'),pr=document.getElementById('cprice'),lt=document.getElementById('clot'),out=document.getElementById('cout');
  if(sel){(D.upcoming||[]).filter(u=>u.lot&&u.upper).forEach(u=>sel.add(new Option(`${u.name} (Rs ${u.upper} × ${u.lot})`,u.name)));
@@ -719,5 +719,15 @@ sb.auth.getSession().then(({data})=>refresh(data.session));
 })();
 </script>
 <script src="/js/nav.js" defer></script>
+<script>
+(function(){var P=new URLSearchParams(location.search),nx=P.get('next'),K='ipoatlas_next';
+ if(nx&&/^\/ipo\/[a-z0-9-]+\/$|^\/[a-z0-9-]+\/$|^\/premium\.html$/.test(nx)){try{localStorage.setItem(K,JSON.stringify({u:nx,t:Date.now()}))}catch(e){}}
+ var go=function(){try{var v=JSON.parse(localStorage.getItem(K)||'null');if(v&&Date.now()-v.t<30*60e3){localStorage.removeItem(K);location.href=v.u;return true}if(v)localStorage.removeItem(K)}catch(e){}return false};
+ var isMem=function(){var b=document.getElementById('signin');return b&&b.textContent.trim()==='My account'};
+ var b=document.getElementById('signin');
+ if(b)new MutationObserver(function(){if(isMem())go()}).observe(b,{childList:true,characterData:true,subtree:true});
+ if(P.get('signin')){history.replaceState(null,'',location.pathname+location.hash);setTimeout(function(){if(isMem()){go()}else if(b){b.click()}},1200)}
+})();
+</script>
 </body>
 </html>

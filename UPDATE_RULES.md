@@ -83,3 +83,8 @@ Never invent figures. Label intraday numbers as intraday. If a source fails, kee
 ## Freshness on bidding days (added 22 Dec)
 - While any mainboard IPO is open for bidding, its subscription figure (`sub`, total times) counts as a material change: update it on EVERY hourly run from the exchange or a reliable live-subscription page, even if nothing else changed. Users compare it with other sites.
 - Fill any missing `lot` (shares per lot) as soon as the price band is announced. Anjali LabTech's lot is 27 shares.
+
+## Company analysis pages (js/analysis.js)
+- Each calendar IPO's page (/ipo/<slug>/) shows members the full analysis, computed in the browser by `js/analysis.js` from `premium_data` id 'full'.
+- `js/analysis.js` copies the scoring in `premium.html` (nine tests, regime weights, valuation verdict, analyst consensus, assessment, listing outlook). If you change scoring in one, change the other the same way, then check one IPO shows the same score on both pages.
+- Company names anywhere on the site should link to /ipo/<slug>/ (slug = lower-case, "&" → "and", non-alphanumerics → "-").

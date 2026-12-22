@@ -36,6 +36,31 @@ table{width:100%;border-collapse:collapse;font-size:15px}td{padding:9px 6px;bord
 import re as _re
 TICKCSS = "".join(l+"\n" for l in CCSS.splitlines() if l.startswith((".tick",".tlab",".tvp",".ttrack","@keyframes tscroll",".ti",".ti ","@media (prefers-reduced")))
 
+
+TN9 = ["Sector momentum","Valuation (P/E and P/B)","Return on equity","Profit growth","Low debt","Money to company","Demand","Earnings quality","Concentration & governance"]
+ANACSS = """.ana{background:#fff;border:1px solid #d9e4e0;border-radius:16px;padding:20px;margin:18px 0;position:relative}.ana h3{font-family:"Source Serif 4",Georgia,serif;font-size:21px;margin:22px 0 8px}
+.ahero{display:flex;gap:18px;align-items:center;flex-wrap:wrap;background:linear-gradient(135deg,#f3faf7,#fffaf0);border-radius:14px;padding:16px}.ah{font-family:"Source Serif 4",Georgia,serif;font-size:26px;margin:2px 0}
+.lockring{width:118px;height:118px;border-radius:50%;border:10px solid #e3ece8;display:grid;place-items:center;font-size:34px}
+.atags{display:flex;gap:8px;flex-wrap:wrap}.atag{display:inline-block;border-radius:16px;padding:4px 11px;font-size:13px;font-weight:600}.atag.g{background:#e4f3ee;color:#1f6b55}.atag.a{background:#fbefd9;color:#7a5410}.atag.r{background:#fbe5e1;color:#a63b2c}
+.atests{display:grid;gap:0;border:1px solid #e3ece8;border-radius:12px;overflow:hidden}.at{display:flex;justify-content:space-between;gap:14px;padding:12px 14px;border-bottom:1px solid #eef1f0}.at:last-child{border-bottom:0}.at b{display:block}.at .small{display:block}.ard{display:block;margin-top:4px;font-size:14px;color:#12302b}
+.tdot{display:inline-block;border-radius:14px;padding:3px 10px;font-size:12.5px;font-weight:700}.tdot.p{background:#e4f3ee;color:#1f6b55}.tdot.h{background:#fbefd9;color:#7a5410}.tdot.f{background:#fbe5e1;color:#a63b2c}
+.agrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px}.ac{border:1px solid #e3ece8;border-radius:12px;padding:10px 12px}.ac b{display:block;font:700 20px "Source Serif 4",Georgia,serif;margin:2px 0}
+.adl{margin:6px 0 0;padding-left:20px;line-height:1.8}.aviews{display:grid;gap:8px}.av{display:flex;justify-content:space-between;gap:12px;border:1px solid #e3ece8;border-radius:12px;padding:10px 12px}.av p{margin:4px 0 0;font-size:14px}
+.anote{background:#f6f9f8;border-left:3px solid #d9a441;border-radius:8px;padding:10px 14px;line-height:1.6}
+.blur .at>div:first-child .ard{filter:blur(5px);user-select:none}.blur .tdot{filter:blur(4px)}
+.abtn{display:inline-block;background:#3FA586;color:#fff;text-decoration:none;border-radius:22px;padding:10px 18px;font-weight:600;margin-top:6px}.abtn:hover{background:#358f74}
+@media(max-width:600px){.at{flex-direction:column;gap:6px}.at>div:last-child{text-align:left!important}.ahero{flex-direction:column;align-items:flex-start}}"""
+
+def ana_html(name, kind, s):
+    if kind != "calendar":
+        return ""
+    rows = "".join(f'<div class="at"><div><b>{t}</b><span class="ard">•••••• ••• ••••</span></div><div style="text-align:right"><span class="tdot h">•••</span></div></div>' for t in TN9)
+    return f"""<section class="ana" id="ana" data-name="{esc(name)}"><div class="ahero"><div class="lockring">🔒</div><div style="flex:1;min-width:240px"><div class="small" style="letter-spacing:.06em;text-transform:uppercase">IPO Atlas analysis</div>
+<h2 class="ah">See how {esc(name)} scores</h2><p class="small" style="margin:4px 0 8px">Score out of 100, the result of each of the nine tests in plain words, whether the price is fair against listed peers, the listing outlook and what brokerages say. Free with an IPO Atlas account.</p>
+<a class="abtn" href="/?signin=1&amp;next=/ipo/{s}/">Join free to see the analysis</a> <span class="small">&nbsp;No card, no password. Already a member? <a href="/?signin=1&amp;next=/ipo/{s}/">Sign in</a></span></div></div>
+<h3>The nine tests</h3><div class="atests blur">{rows}</div></section>
+<style>{ANACSS}</style><script src="/js/supabase.js"></script><script src="/js/analysis.js" defer></script>"""
+
 def page(name, kind, rows, intro, extra=""):
     title = f"{name} IPO: {'listing gain and return' if kind=='listed' else 'dates, price band, lot size, subscription' if kind=='calendar' else 'DRHP status, issue size, expected timing'} | IPO Atlas"
     desc = f"{name} IPO: {intro}"[:158]
@@ -50,7 +75,7 @@ def page(name, kind, rows, intro, extra=""):
 <header><div class="w"><a href="/">← All IPOs</a><h1>{esc(name)} IPO</h1><p class="sub">{esc(intro)}</p></div></header>
 <main class="w"><p class="small">Last updated {esc(upd.replace('T',' ').split('+')[0])} IST · sources: offer documents, exchange data as reported, news.</p>
 <div class="card"><table>{trs}</table></div>{extra}
-<div class="lock"><b>Score, price check and listing outlook: free for members</b><br>See this IPO's 9-test score, P/E and P/B against listed peers, listing outlook and analyst consensus with a free IPO Atlas account. <a href="/premium.html">Open the full analysis</a> · <a href="/#pricing">Join free</a></div>
+{ana_html(name, kind, s)}
 <div class="card"><b>Check allotment</b><p class="small" style="margin:4px 0 0">Use the registrar named in the offer document: <a href="https://ipostatus.kfintech.com/" rel="noopener">KFin Technologies</a> · <a href="https://in.mpms.mufg.com/Initial_Offer/public-issues.html" rel="noopener">MUFG Intime</a> · <a href="https://ipo.bigshareonline.com/IPO_Status.html" rel="noopener">Bigshare</a> · <a href="https://www.bseindia.com/investors/appli_check.aspx" rel="noopener">BSE</a></p></div>
 <p class="small">IPO Atlas is an independent information and education site and is not registered with SEBI. Scores and assessments are analysis for information and education, not investment advice. IPO Atlas does not publish grey market premium (GMP) figures. Read the offer document before investing.</p></main>
 {STATUS_JS}<footer><div class="w"><b style="color:#fff">IPO Atlas</b> · <a href="/" style="color:#a9cdc1">ipoatlas.in</a> · information and education only</div></footer>{TICKER_JS}</body></html>"""
@@ -80,6 +105,10 @@ for l in d.get("listed", []):
     rows = [("Sector", esc(l.get("sector"))), ("Listed on", dm(l.get("date"))), ("Issue price", f"Rs {l['issue']}"),
             ("Listing-day gain", sg(l["lg"]) if l.get("lg") is not None else ""), ("Latest price", f"Rs {l['cmp']}" if l.get("cmp") else ""),
             ("Return from issue price", sg(l["ret"]) if l.get("ret") is not None else "")]
+    _sec = [x["ret"] for x in d.get("listed", []) if x.get("sector") == l.get("sector") and x.get("ret") is not None]
+    if len(_sec) >= 3:
+        _s = sorted(_sec); _m = (_s[len(_s)//2] if len(_s) % 2 else (_s[len(_s)//2-1] + _s[len(_s)//2]) / 2)
+        rows += [("Sector comparison", f"Median return of {len(_sec)} recent {esc(l.get('sector'))} IPOs: {sg(round(_m,1))} · this IPO: {sg(l['ret'])}" + (" (ahead of its sector)" if l['ret'] > _m else " (behind its sector)"))]
     if l["name"] in LM:
         rows += [("Lead managers", esc(", ".join(LM[l["name"]]["lm"])) + ' <a href="/lead-managers/">track record</a>'), ("Registrar", esc(LM[l["name"]]["reg"]) + ' <a href="/registrars/">allotment links</a>')]
     intro = f"Listed {dm(l.get('date'))} at an issue price of Rs {l.get('issue')}; return to date {sg(l['ret']) if l.get('ret') is not None else 'n/a'}."
