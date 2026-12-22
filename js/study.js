@@ -1,0 +1,164 @@
+/* IPO Atlas company study: IPO timeline (line graph), yearly financials with ratios, charts, plain-language summary,
+   subscription by category and peers. Reads window.__IPO (set by the page) and /financials.json. Free for everyone. */
+(function () {
+  var I = window.__IPO, box = document.getElementById("study");
+  if (!I || !box) return;
+  var esc = function (s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); };
+  var MO = { Jan: 0, Feb: 1, Mar: 2, Apr: 3, May: 4, Jun: 5, Jul: 6, Aug: 7, Sep: 8, Oct: 9, Nov: 10, Dec: 11 };
+  var MN = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+  var iso = function (s) { /* "Dec 17 2026" | "Dec 17, 2026" | "2026-12-17" -> Date (UTC) */
+    if (!s) return null; var m = /^(\d{4})-(\d{2})-(\d{2})/.exec(s); if (m) return new Date(Date.UTC(+m[1], +m[2] - 1, +m[3]));
+    m = /([A-Z][a-z]{2}) (\d{1,2}),? (\d{4})/.exec(s); return m ? new Date(Date.UTC(+m[3], MO[m[1]], +m[2])) : null; };
+  var today = new Date(new Date(Date.now() + 5.5 * 36e5).toISOString().slice(0, 10) + "T00:00:00Z");
+  var fd = function (d) { return d ? d.getUTCDate() + " " + MN[d.getUTCMonth()] + " " + String(d.getUTCFullYear()).slice(2) : "TBA"; };
+  var wday = function (d, n) { var x = new Date(d); var s = n > 0 ? 1 : -1; n = Math.abs(n); while (n > 0) { x.setUTCDate(x.getUTCDate() + s); var w = x.getUTCDay(); if (w !== 0 && w !== 6) n--; } return x; };
+  var cr = function (v) { if (v == null) return "–"; var a = Math.abs(v); return (v < 0 ? "−" : "") + "₹" + (a >= 100 ? Math.round(a).toLocaleString("en-IN") : a.toLocaleString("en-IN", { maximumFractionDigits: 1 })); };
+  var pc = function (v, d) { return v == null || !isFinite(v) ? "–" : (v > 0 ? "+" : v < 0 ? "−" : "") + Math.abs(v).toFixed(d == null ? 1 : d) + "%"; };
+  var pl = function (v, d) { return v == null || !isFinite(v) ? "–" : v.toFixed(d == null ? 1 : d) + "%"; };
+
+  /* ---------- 1. IPO timeline ---------- */
+  function timeline(F) {
+    var t = (F && F.t) || {}, st = [];
+    if (I.kind === "pipeline") {
+      var fil = iso(I.date), stg = String(I.stage || "").toLowerCase(), appr = /approv|observ/.test(stg), rhp = /(^|[^d])rhp|price band/.test(stg);
+      st = [["Draft filed with SEBI", fil, true], ["SEBI approval", appr ? null : null, appr], ["Price band & RHP", null, rhp], ["Bidding", null, false], ["Listing", null, false]];
+      st = st.map(function (s, i) { return { l: s[0], d: s[1], done: i === 0 ? true : s[2], est: !s[1] && i > 0 }; });
+    } else {
+      var O = iso(t.O) || iso(I.open), C = iso(t.C) || iso(I.close), L = iso(t.L) || iso(I.listing) || iso(I.date), A = iso(t.A) || (C ? wday(C, 1) : null);
+      var est = function (x, base, n) { return x || (base ? wday(base, n) : null); };
+      var anc = O ? wday(O, -1) : null, cred = A ? wday(A, 1) : null;
+      if (!L && C) L = wday(C, 3);
+      var guessOC = false; if (!C && L) { C = wday(L, -3); guessOC = true; } if (!O && C) { O = wday(C, -2); guessOC = true; } if (!A && C) A = wday(C, 1); if (!anc && O) anc = wday(O, -1); if (!cred && A) cred = wday(A, 1);
+      st = [{ l: "Anchor bidding", d: anc, e: true }, { l: "Opens", d: O, e: guessOC }, { l: "Closes", d: C, e: guessOC }, { l: "Allotment", d: A, e: !t.A }, { l: "Refunds & demat credit", d: cred, e: true }, { l: "Listing", d: L, e: !(t.L || I.listing || I.date) }];
+      st.forEach(function (s) { s.done = s.d && s.d <= today; s.est = s.e; });
+    }
+    var n = st.length, W = 800, H = 150, x0 = 70, x1 = W - 70, step = (x1 - x0) / (n - 1), y = 64;
+    var lastDone = -1; st.forEach(function (s, i) { if (s.done) lastDone = i; });
+    var g = '<svg viewBox="0 0 ' + W + " " + H + '" class="tlsvg" role="img" aria-label="IPO timeline">';
+    g += '<line x1="' + x0 + '" y1="' + y + '" x2="' + x1 + '" y2="' + y + '" stroke="#d9e4e0" stroke-width="6" stroke-linecap="round"/>';
+    if (lastDone >= 0) g += '<line x1="' + x0 + '" y1="' + y + '" x2="' + (x0 + step * lastDone + (lastDone < n - 1 ? step * .5 : 0)) + '" y2="' + y + '" stroke="url(#tlg)" stroke-width="6" stroke-linecap="round"/>';
+    g += '<defs><linearGradient id="tlg"><stop offset="0" stop-color="#3FA586"/><stop offset="1" stop-color="#d9a441"/></linearGradient></defs>';
+    st.forEach(function (s, i) {
+      var cx = x0 + step * i, cur = i === lastDone + 1;
+      g += '<circle cx="' + cx + '" cy="' + y + '" r="' + (cur ? 11 : 9) + '" fill="' + (s.done ? "#3FA586" : "#fff") + '" stroke="' + (s.done ? "#3FA586" : cur ? "#d9a441" : "#b9cbc5") + '" stroke-width="3"/>';
+      if (s.done) g += '<path d="M' + (cx - 4) + " " + y + "l3 3 5-6" + '" stroke="#fff" stroke-width="2.4" fill="none" stroke-linecap="round"/>';
+      if (cur) g += '<circle cx="' + cx + '" cy="' + y + '" r="16" fill="none" stroke="#d9a441" stroke-opacity=".45" stroke-width="2"><animate attributeName="r" values="12;19;12" dur="2.4s" repeatCount="indefinite"/></circle>';
+      g += '<text x="' + cx + '" y="' + (y - 26) + '" text-anchor="middle" class="tll">' + esc(s.l) + "</text>";
+      g += '<text x="' + cx + '" y="' + (y + 34) + '" text-anchor="middle" class="tld' + (s.done ? " on" : "") + '">' + (s.d ? (s.est && !s.done ? "~" : "") + fd(s.d) : I.kind === "pipeline" && i > 0 ? "Awaited" : "TBA") + "</text>";
+    });
+    g += "</svg>";
+    var stage = lastDone === n - 1 ? (I.kind === "listed" ? "Listed" : "Listing done") : lastDone < 0 ? "Not started" : "Now: " + st[Math.min(lastDone + 1, n - 1)].l;
+    var h = '<div class="sc"><div class="sch"><h3>IPO timeline</h3><span class="pill">' + esc(I.kind === "pipeline" ? (I.stage || "In the pipeline") : stage) + "</span></div><div class='tlwrap'>" + g + "</div>";
+    h += '<p class="small">Green = done, gold ring = next step. "~" marks a date worked out from the standard SEBI timetable (T+3 listing); the offer document has the exact dates.' + (I.kind === "pipeline" && I.expected ? " Expected: " + esc(I.expected) + "." : "") + "</p>";
+    if (I.kind === "listed" && I.issue && I.cmp) {
+      var lp = I.issue * (1 + (I.lg || 0) / 100), pts = [["Issue price", I.issue], ["Listing day close", lp], ["Today", I.cmp]], mx = Math.max.apply(0, pts.map(function (p) { return p[1]; })) * 1.08, mn = Math.min.apply(0, pts.map(function (p) { return p[1]; })) * .9;
+      var PW = 760, PH = 170, px = function (i) { return 70 + i * (PW - 140) / 2; }, py = function (v) { return 20 + (PH - 50) * (1 - (v - mn) / (mx - mn)); };
+      var sv = '<svg viewBox="0 0 ' + PW + " " + PH + '" class="tlsvg" role="img" aria-label="Price since IPO"><line x1="40" x2="' + (PW - 40) + '" y1="' + py(I.issue) + '" y2="' + py(I.issue) + '" stroke="#c7d6d1" stroke-dasharray="5 5"/>';
+      sv += '<polyline fill="none" stroke="' + (I.cmp >= I.issue ? "#1f9d6b" : "#d4553f") + '" stroke-width="4" stroke-linejoin="round" points="' + pts.map(function (p, i) { return px(i) + "," + py(p[1]); }).join(" ") + '"/>';
+      pts.forEach(function (p, i) { sv += '<circle cx="' + px(i) + '" cy="' + py(p[1]) + '" r="7" fill="#fff" stroke="#0f5c4e" stroke-width="3"/><text x="' + px(i) + '" y="' + (py(p[1]) - 14) + '" text-anchor="middle" class="tll">₹' + (+p[1]).toLocaleString("en-IN", { maximumFractionDigits: 2 }) + '</text><text x="' + px(i) + '" y="' + (PH - 8) + '" text-anchor="middle" class="tld">' + p[0] + "</text>"; });
+      sv += "</svg>";
+      h += '<h4 style="margin:14px 0 4px">Price since the IPO</h4><div class="tlwrap">' + sv + '</div><p class="small">Listing gain ' + pc(I.lg) + " · return to date " + pc(I.ret) + ". Dashed line = issue price.</p>";
+    }
+    return h + "</div>";
+  }
+
+  /* ---------- 2. Financials ---------- */
+  function finance(F) {
+    if (!F || !F.p || !F.R) return '<div class="sc"><h3>Financial study</h3><p class="small">Restated financials for this company are not available yet. They appear here once the offer document is filed with SEBI.</p></div>';
+    var P = F.p.split(","), N = P.length;
+    var per = P.map(function (s) { var m = /(\d{2})-([A-Z][a-z]{2})-(\d{2})/.exec(s) || []; return { d: +m[1], m: MO[m[2]], y: 2000 + (+m[3]), raw: s, st: /ST/.test(s) }; });
+    var cnt = {}; per.forEach(function (p) { cnt[p.m] = (cnt[p.m] || 0) + 1; });
+    var fyM = cnt[2] >= 2 || per.filter(function (p) { return p.m === 2; }).length ? 2 : +Object.keys(cnt).sort(function (a, b) { return cnt[b] - cnt[a]; })[0];
+    per.forEach(function (p) { p.full = p.m === fyM; p.months = ((p.m - fyM + 12) % 12) || 12;
+      p.lab = p.full ? (fyM === 2 ? "FY" + String(p.y).slice(2) : "CY" + String(p.y).slice(2)) : MN[p.m] + "-" + String(p.y).slice(2) + " (" + p.months + "m)"; });
+    var v = function (k, i) { return F[k] && F[k][i] != null ? F[k][i] : null; };
+    var rows = [], full = []; per.forEach(function (p, i) { if (p.full) full.push(i); });
+    var yo = function (k, i) { var j = full[full.indexOf(i) + 1]; if (!per[i].full || j == null) return null; var a = v(k, i), b = v(k, j); return a != null && b != null && b > 0 ? (a / b - 1) * 100 : null; };
+    var ratio = function (i) { var R = v("R", i), Pt = v("P", i), Nw = v("N", i), B = v("B", i), A = v("A", i), ann = 12 / per[i].months;
+      return { pm: R ? Pt / R * 100 : null, roe: Nw > 0 && Pt != null ? Pt * ann / Nw * 100 : null, de: Nw > 0 && B != null ? B / Nw : null, roa: A && Pt != null ? Pt * ann / A * 100 : null }; };
+    var R_ = per.map(function (p, i) { return ratio(i); });
+    var th = '<tr><th>₹ crore</th>' + per.map(function (p) { return "<th>" + esc(p.lab) + "</th>"; }).join("") + "</tr>";
+    var line = function (lab, k, tip) { if (!F[k]) return ""; return '<tr><td title="' + esc(tip) + '">' + lab + "</td>" + per.map(function (p, i) { var x = v(k, i), g = yo(k, i); return "<td>" + cr(x) + (g != null ? '<small class="' + (g >= 0 ? "pos" : "neg") + '">' + pc(g, 0) + "</small>" : "") + "</td>"; }).join("") + "</tr>"; };
+    var rline = function (lab, f, fmt, tip) { return '<tr class="rr"><td title="' + esc(tip) + '">' + lab + "</td>" + R_.map(function (r) { return "<td>" + fmt(r[f]) + "</td>"; }).join("") + "</tr>"; };
+    var tbl = '<div class="scroll"><table class="ft"><thead>' + th + "</thead><tbody>" +
+      line("Revenue / total income", "R", "Money earned from operations and other income") + line("Profit after tax (PAT)", "P", "What is left after all costs and tax") + line("Net worth", "N", "Shareholders' own money in the business") + line("Total borrowing", "B", "Loans the company owes") + line("Total assets", "A", "Everything the company owns") +
+      '<tr class="sep"><td colspan="' + (N + 1) + '">Key ratios</td></tr>' +
+      rline("Profit margin", "pm", function (x) { return pl(x); }, "PAT ÷ revenue") + rline("Return on equity (ROE)", "roe", function (x) { return pl(x); }, "PAT ÷ net worth, annualised for part years") +
+      rline("Debt to equity", "de", function (x) { return x == null ? "–" : x.toFixed(2) + "×"; }, "Borrowing ÷ net worth") + rline("Return on assets", "roa", function (x) { return pl(x); }, "PAT ÷ total assets, annualised") +
+      "</tbody></table></div><p class='small'>Restated figures from the offer document. Small green/red numbers are growth over the previous full year. Part-year columns (e.g. 3m, 6m) are not comparable with full years for revenue and profit; their ROE and ROA are annualised.</p>";
+
+    /* summary + checklist from full years */
+    var fy = full.slice().reverse(); /* oldest -> newest */
+    var first = fy[0], last = fy[fy.length - 1], yrs = fy.length - 1;
+    var cagr = function (k) { var a = v(k, first), b = v(k, last); return yrs > 0 && a > 0 && b > 0 ? (Math.pow(b / a, 1 / yrs) - 1) * 100 : null; };
+    var rc = cagr("R"), pcg = cagr("P"), lr = R_[last] || {}, fr = R_[first] || {};
+    var allProfit = fy.every(function (i) { return v("P", i) > 0; }), lossAll = fy.every(function (i) { return v("P", i) < 0; });
+    var sum = [];
+    if (rc != null) sum.push("Revenue grew <b>" + pc(rc, 0).replace("+", "") + " a year</b> from " + per[first].lab + " to " + per[last].lab + ".");
+    else if (yrs > 0 && v("R", first) && v("R", last)) sum.push("Revenue moved from " + cr(v("R", first)) + " cr to " + cr(v("R", last)) + " cr.");
+    if (pcg != null) sum.push("Profit grew <b>" + pc(pcg, 0).replace("+", "") + " a year</b>" + (pcg > (rc || 0) ? ", faster than revenue, so margins widened." : (rc != null ? ", slower than revenue, so margins narrowed." : ".")));
+    else if (lossAll) sum.push("The company made a <b>loss in every year</b> shown" + (v("P", last) > v("P", first) ? ", though losses are narrowing." : "."));
+    else if (!allProfit) sum.push("Profits have been <b>uneven</b>, with at least one loss year.");
+    var mw = function (m) { return m >= 0 ? "keeps about <b>₹" + m.toFixed(0) + "</b>" : "loses about <b>₹" + (-m).toFixed(0) + "</b>"; };
+    if (lr.pm != null) sum.push("For every ₹100 of revenue it " + mw(lr.pm).replace("</b>", " as profit</b>").replace("loses about <b>₹" + (-lr.pm).toFixed(0) + " as profit</b>", "loses about <b>₹" + (-lr.pm).toFixed(0) + "</b>") + (fr.pm != null && yrs > 0 ? " (" + per[first].lab + ": " + (fr.pm >= 0 ? "kept ₹" + fr.pm.toFixed(0) : "lost ₹" + (-fr.pm).toFixed(0)) + ")." : "."));
+    if (lr.de != null) sum.push("Borrowing is <b>" + lr.de.toFixed(2) + "×</b> its own funds" + (lr.de > 2 ? ", which is high unless it is a lender." : lr.de > 1 ? ", moderate." : ", comfortable."));
+    var ck = [["Revenue growing", rc != null ? rc > 0 : null], ["Profitable in every year shown", allProfit], ["Profit growing faster than revenue", pcg != null && rc != null ? pcg > rc : null],
+      ["Return on equity 15% or more", lr.roe != null ? lr.roe >= 15 : null], ["Borrowing below 1× own funds", lr.de != null ? lr.de < 1 : null], ["Profit margin improving", lr.pm != null && fr.pm != null && yrs > 0 ? lr.pm > fr.pm : null]];
+    var score = ck.filter(function (c) { return c[1] === true; }).length, known = ck.filter(function (c) { return c[1] !== null; }).length;
+    var head = '<div class="fhero"><div class="fdots">' + ck.map(function (c) { return '<i class="' + (c[1] === true ? "y" : c[1] === false ? "n" : "") + '"></i>'; }).join("") + '</div><div><b>' + score + " of " + known + "</b> financial health checks passed</div></div>";
+    var checks = '<ul class="fck">' + ck.map(function (c) { return '<li class="' + (c[1] === true ? "y" : c[1] === false ? "n" : "u") + '">' + (c[1] === true ? "✓" : c[1] === false ? "✗" : "–") + " " + c[0] + "</li>"; }).join("") + "</ul>";
+
+    /* charts (full years, oldest -> newest) */
+    var labs = fy.map(function (i) { return per[i].lab; });
+    var bars = function (title, series, cols, unit) {
+      var W = 360, H = 210, pad = 34, all = []; series.forEach(function (s) { s.v.forEach(function (x) { if (x != null) all.push(x); }); });
+      if (!all.length) return "";
+      var mx = Math.max(0, Math.max.apply(0, all)), mn = Math.min(0, Math.min.apply(0, all)), rng = (mx - mn) || 1, y = function (x) { return 18 + (H - pad - 18) * (1 - (x - mn) / rng); };
+      var gw = (W - 30) / labs.length, bw = Math.min(26, (gw - 14) / series.length);
+      var s = '<svg viewBox="0 0 ' + W + " " + H + '" class="fch"><line x1="20" x2="' + (W - 6) + '" y1="' + y(0) + '" y2="' + y(0) + '" stroke="#c7d6d1"/>';
+      labs.forEach(function (l, i) { var gx = 24 + gw * i + (gw - bw * series.length) / 2;
+        series.forEach(function (se, k) { var x = se.v[i]; if (x == null) return; var yy = y(Math.max(x, 0)), hh = Math.abs(y(x) - y(0));
+          s += '<rect x="' + (gx + k * bw) + '" y="' + yy + '" width="' + (bw - 3) + '" height="' + Math.max(1, hh) + '" rx="3" fill="' + (x < 0 ? "#d4553f" : cols[k]) + '"><title>' + esc(se.n + " " + l + ": " + (unit === "%" ? pl(x) : cr(x) + " cr")) + "</title></rect>"; });
+        s += '<text x="' + (24 + gw * i + gw / 2) + '" y="' + (H - 12) + '" text-anchor="middle" class="tld">' + esc(l) + "</text>"; });
+      s += "</svg>";
+      return '<div class="fc"><b>' + title + '</b><div class="lg">' + series.map(function (se, k) { return '<span><i style="background:' + cols[k] + '"></i>' + se.n + "</span>"; }).join("") + "</div>" + s + "</div>";
+    };
+    var lines = function (title, series, cols) {
+      var W = 360, H = 210, all = []; series.forEach(function (s) { s.v.forEach(function (x) { if (x != null && isFinite(x)) all.push(x); }); }); if (all.length < 2) return "";
+      var mx = Math.max(0, Math.max.apply(0, all)) * 1.15, mn = Math.min(0, Math.min.apply(0, all)), rng = (mx - mn) || 1, y = function (x) { return 18 + (H - 52) * (1 - (x - mn) / rng); }, xs = function (i) { return labs.length < 2 ? W / 2 : 40 + i * (W - 70) / (labs.length - 1); };
+      var s = '<svg viewBox="0 0 ' + W + " " + H + '" class="fch"><line x1="20" x2="' + (W - 6) + '" y1="' + y(0) + '" y2="' + y(0) + '" stroke="#c7d6d1"/>';
+      series.forEach(function (se, k) { var p = se.v.map(function (x, i) { return x == null || !isFinite(x) ? null : xs(i) + "," + y(x); }).filter(Boolean);
+        s += '<polyline fill="none" stroke="' + cols[k] + '" stroke-width="3" points="' + p.join(" ") + '"/>';
+        se.v.forEach(function (x, i) { if (x == null || !isFinite(x)) return; s += '<circle cx="' + xs(i) + '" cy="' + y(x) + '" r="4.5" fill="#fff" stroke="' + cols[k] + '" stroke-width="2.5"><title>' + esc(se.n + " " + labs[i] + ": " + pl(x)) + '</title></circle><text x="' + xs(i) + '" y="' + (y(x) - 9) + '" text-anchor="middle" class="tlv">' + x.toFixed(0) + "%</text>"; }); });
+      labs.forEach(function (l, i) { s += '<text x="' + xs(i) + '" y="' + (H - 12) + '" text-anchor="middle" class="tld">' + esc(l) + "</text>"; });
+      return '<div class="fc"><b>' + title + '</b><div class="lg">' + series.map(function (se, k) { return '<span><i style="background:' + cols[k] + '"></i>' + se.n + "</span>"; }).join("") + "</div>" + s + "</div>";
+    };
+    var charts = '<div class="fgrid">' + bars("Revenue and profit", [{ n: "Revenue", v: fy.map(function (i) { return v("R", i); }) }, { n: "Profit", v: fy.map(function (i) { return v("P", i); }) }], ["#0f5c4e", "#d9a441"]) +
+      lines("Margin and return on equity", [{ n: "Profit margin", v: fy.map(function (i) { return R_[i].pm; }) }, { n: "ROE", v: fy.map(function (i) { return R_[i].roe; }) }], ["#3FA586", "#d9a441"]) +
+      (F.N || F.B ? bars("Own funds vs borrowing", [{ n: "Net worth", v: fy.map(function (i) { return v("N", i); }) }, { n: "Borrowing", v: fy.map(function (i) { return v("B", i); }) }], ["#3FA586", "#b9c7c2"]) : "") + "</div>";
+    return '<div class="sc"><div class="sch"><h3>Financial study</h3><span class="pill">' + full.length + " full year" + (full.length === 1 ? "" : "s") + (N > full.length ? " + latest part year" : "") + "</span></div>" + head +
+      '<div class="fsum"><div><h4>In plain words</h4><p>' + sum.join(" ") + "</p></div><div><h4>Health checks</h4>" + checks + "</div></div>" + charts + "<h4>Year by year</h4>" + tbl + "</div>";
+  }
+
+  /* ---------- 3. Subscription & peers ---------- */
+  function demand(F) {
+    var h = "";
+    if (F && F.d && F.d.length === 4) {
+      var c = [["QIB (institutions)", F.d[0]], ["NII (HNI)", F.d[1]], ["Retail", F.d[2]], ["Overall", F.d[3]]], mx = Math.max.apply(0, c.map(function (x) { return x[1] || 0; })) || 1;
+      h += '<div class="sc"><h3>How strongly it was bid for</h3><p class="small">Times subscribed on the final day, by investor category. Bar length uses a log scale so small and huge numbers both read clearly.</p><div class="sbars">' +
+        c.map(function (x) { var w = x[1] ? Math.max(3, Math.log10(1 + x[1]) / Math.log10(1 + mx) * 100) : 0; return '<div class="sb"><span>' + x[0] + '</span><div class="t"><i style="width:' + w + '%"></i></div><b>' + (x[1] == null || isNaN(x[1]) ? "–" : x[1].toLocaleString("en-IN", { maximumFractionDigits: 2 }) + "×") + "</b></div>"; }).join("") + "</div>" +
+        '<p class="small">Strong QIB demand usually matters most: these are professional investors who have studied the offer document.</p></div>';
+    }
+    if (F && F.pe && F.pe.length) {
+      h += '<div class="sc"><h3>Listed peers</h3><div class="scroll"><table class="ft"><thead><tr><th>Company</th><th>P/E</th><th>Return on net worth</th></tr></thead><tbody>' +
+        F.pe.map(function (r) { return "<tr><td>" + esc(r[0]) + "</td><td>" + esc(r[1]) + "</td><td>" + (r[2] && r[2] !== "N/A" ? esc(r[2]) + "%" : "–") + "</td></tr>"; }).join("") +
+        "</tbody></table></div><p class='small'>As listed in the offer document. Members see this IPO's own valuation against these peers in the analysis below.</p></div>";
+    }
+    return h;
+  }
+
+  fetch("/financials.json").then(function (r) { return r.json(); }).catch(function () { return {}; }).then(function (all) {
+    var F = all[I.name];
+    box.innerHTML = '<h2 class="sth">Complete study: ' + esc(I.name) + "</h2>" + timeline(F) + finance(F) + demand(F);
+  });
+})();
