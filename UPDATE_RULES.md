@@ -100,3 +100,9 @@ Never invent figures. Label intraday numbers as intraday. If a source fails, kee
 - Paywall is OFF until payments are live. To switch on: set paywall.on=true and paywall.since = the switch-on timestamp (everyone who joined before it keeps unlimited reading for life). ALSO gate premium.html the same way before switching on.
 - When payments go live: Chai Pass ₹5 sets unlimited=true; Member Card is ₹15 A MONTH (changed 22 Dec): each paid month sets card_paid=true (issue_card() on the first), and adds credit +15. If cancelled and lapsed, set card_paid=false (card_no is kept). Voucher: ₹500 off once a year.
 - Member Card voucher: ₹500 off any Sinha & Sinha service when the member quotes their Member No.
+
+## Allotment & listing alert emails (22 Dec 2026)
+- Supabase Edge Function `send-alerts` (source in supabase/functions/send-alerts). pg_cron job 'send-alerts-every-30-min' calls it.
+- Reads alert_requests (kind 'allotment'); dates come from financials.json `t.A` (allotment) and `t.L` (listing). Allotment email from 6 pm IST on A; listing email from 8 am IST on L. Missed windows are skipped, never sent late.
+- KEEP financials.json t.A and t.L accurate for every IPO on the calendar: alerts depend on them.
+- Needs the RESEND_API_KEY secret in Supabase Edge Functions (the user adds it; never handle the key). Without it the function runs dry.
