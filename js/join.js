@@ -98,5 +98,10 @@
     user = s.data.session ? s.data.session.user : null;
     if (user) { var c = null; try { c = localStorage.getItem("ipoatlas_ref"); } catch (e) {} if (c) { await sb.rpc("set_referrer", { code: c }); try { localStorage.removeItem("ipoatlas_ref"); } catch (e) {} } }
     joinPage();
+    var tb = document.querySelector(".mbar .join");
+    if (tb && $("joinpage")) {
+      if (user) { tb.textContent = "Signed in"; tb.title = user.email; tb.href = "/premium.html"; }
+      else { tb.textContent = "Sign in"; tb.addEventListener("click", function (e) { e.preventDefault(); signin(); }); }
+    }
   });
 })();
