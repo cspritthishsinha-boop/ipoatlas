@@ -317,6 +317,7 @@ print("compare ok")
 
 # ---------------- Join (pricing) ----------------
 body = """<div id="joinpage">
+<div class="paynote"><b>🛠️ Payments are being set up.</b> We are completing verification with our payment partner, Razorpay. Until it is done, nothing on IPO Atlas will charge you: Founding spots, Member Cards and your free alert and Study Pack are yours at no cost. Thank you for bearing with us.</div>
 <div class="fhero2"><div><span class="fl">FOUNDING MEMBERS · FIRST 1,000 ONLY</span><h2>₹19 a month. <span>For life.</span></h2>
 <p>Less than a cutting chai, locked forever. Founding Members get every alert, every Study Pack and every tool IPO Atlas adds, at ₹19 a month for as long as they stay.</p>
 <div class="fbarw"><div class="fbar"><i id="fbar"></i></div><span><b id="fcount">1,000</b> of 1,000 spots left · <span id="ftaken">0</span> reserved</span></div>
@@ -367,6 +368,7 @@ body = """<div id="joinpage">
 .plans{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-top:12px}.pl{position:relative;background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px;display:flex;flex-direction:column}.pl ul{padding-left:18px;margin:10px 0 14px;flex:1;font-size:14px;line-height:1.7;color:#3d5a53}
 .pn{font-weight:700}.pp{font:700 30px 'Source Serif 4',serif;margin:4px 0}.pp small{font:500 13px Inter,sans-serif;color:var(--mute)}.pl.gold{border:2px solid #d9a441;box-shadow:0 12px 30px rgba(217,164,65,.18)}.tagr{position:absolute;top:-11px;right:14px;background:#d9a441;color:#0d2b27;font-size:11px;font-weight:800;border-radius:10px;padding:3px 9px;letter-spacing:.06em}.fpp{background:#fff7e6;border-radius:8px;padding:6px 10px;font-size:13px}
 .refl{display:flex;gap:8px;flex-wrap:wrap}.refl input{flex:1;min-width:220px;padding:10px;border:1px solid #d9e4e0;border-radius:10px;font:600 14px Inter,sans-serif}.refp{display:flex;gap:10px;align-items:center;margin-top:12px}.rdots{display:flex;gap:5px}.rdots i{width:16px;height:16px;border-radius:50%;background:#e3ece8}.rdots i.on{background:#3FA586}
+.paynote{background:#fff7e6;border:1px solid #f0d49a;border-left:4px solid #d9a441;border-radius:12px;padding:12px 16px;margin:0 0 16px;font-size:14px;line-height:1.6;color:#5a4a26}.paynote b{color:#0d2b27}
 .launch{background:#fff7e6;border:1px solid #f0d49a;border-radius:12px;padding:12px 16px;margin:18px 0 0}
 .cardsec{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:24px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:16px;padding:22px}
 .ck{padding-left:20px;line-height:1.8;color:#3d5a53}@media(max-width:760px){.cardsec{grid-template-columns:1fr}}
