@@ -733,9 +733,9 @@ sb.auth.getSession().then(({data})=>refresh(data.session));
 .gp-ok{margin-top:6px;background:#0d2b27;color:#fff;border:0;border-radius:22px;padding:10px 22px;font:600 15px Inter,sans-serif;cursor:pointer}.gp-ok:hover{background:#16443d}
 @keyframes gpf{from{opacity:0}}@keyframes gpu{from{transform:translateY(16px);opacity:0}}</style>
 <script>(function(){var K="ipoatlas_gmp_seen",w=document.getElementById("gmppop");if(!w)return;
-try{var v=+localStorage.getItem(K);if(v&&Date.now()-v<30*864e5)return}catch(e){}
+try{if(sessionStorage.getItem(K))return}catch(e){}
 if(/[?&]signin=/.test(location.search))return;
-var close=function(){w.hidden=true;try{localStorage.setItem(K,Date.now())}catch(e){}document.removeEventListener("keydown",esc)};
+var close=function(){w.hidden=true;try{sessionStorage.setItem(K,"1")}catch(e){}document.removeEventListener("keydown",esc)};
 var esc=function(e){if(e.key==="Escape")close()};
 w.addEventListener("click",function(e){if(e.target===w||e.target.closest(".gp-x,.gp-ok"))close()});
 setTimeout(function(){var m=document.getElementById("mod");if(m&&!m.hidden)return;w.hidden=false;document.addEventListener("keydown",esc);w.querySelector(".gp-ok").focus()},1500)})();</script>
