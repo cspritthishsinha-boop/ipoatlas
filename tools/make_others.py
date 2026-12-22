@@ -164,9 +164,10 @@ CO = {
 <p>Questions: <a href="mailto:{EMAIL}">{EMAIL}</a></p></div>"""),
  "privacy": ("Privacy policy", "How IPO Atlas handles your personal information.",
   f"""<div class="card"><p class="small">Last updated 22 December 2026. Operator: {OPERATOR}, Kolkata, India.</p>
-<p><b>What we collect.</b> If you join as a member, we store your email address so you can sign in. If you join the Expert Panel waitlist, we store that request. We do not collect payment details on this site.</p>
+<p><b>What we collect.</b> If you join as a member, we store your email address so you can sign in. If you join the Expert Panel waitlist, we store that request. If you write a review, we store it with the name and city you choose to show. If you send a service enquiry, we store your name, contact details and message, and use them only to reply to that enquiry. We do not collect payment details on this site.</p>
 <p><b>What your browser keeps.</b> The site stores small items in your browser (for example the date of your last visit, so we can show what changed). These stay on your device.</p>
 <p><b>Who processes it.</b> Sign-in and member data are stored with Supabase (our database provider). The site is hosted on GitHub Pages. Sign-in emails are sent through our email provider. We do not sell your data or share it for advertising.</p>
+<p><b>Professional services.</b> Service enquiries go to Sinha &amp; Sinha Associates, the firm that runs IPO Atlas, and are handled under the firm's professional confidentiality obligations.</p>
 <p><b>Your choices.</b> You can ask us to delete your account and email at any time by writing to <a href="mailto:{EMAIL}">{EMAIL}</a>. We'll confirm once it's done.</p>
 <p><b>Changes.</b> If this policy changes, we'll update the date above.</p></div>"""),
  "terms": ("Terms of use", "The terms for using IPO Atlas.",

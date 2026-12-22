@@ -230,16 +230,49 @@ SV = [("Free for everyone", "", [
         ("🎓", "Expert Panel (paid)", "Video and written reviews by a SEBI-registered research analyst. Join the waitlist for launch pricing.", "/#pricing"),
         ("🔔", "IPO alerts", "Email (and later WhatsApp and Telegram) when an IPO opens, closes, or allotment is out.", "/#pricing"),
         ("🎬", "Briefings", "Short weekly videos and audio on the week's IPOs.", "/podcast/")])]
-body = ""
+body = '<div class="card" style="display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap;border-color:#d9a441;background:#fffaf0"><span><b>Need professional help?</b> IPO readiness, company secretarial, audit, tax and financial planning from Sinha &amp; Sinha Associates.</span><a class="eqb" style="margin:0" href="#firm">See professional services ↓</a></div>'
 for h, sub, items in SV:
     body += f'<h2>{h}</h2>' + (f'<p class="small">{sub}</p>' if sub else "") + '<div class="svg">' + "".join(
         f'<a class="sv" href="{u}"><span>{i}</span><b>{t}</b><small>{d}</small><em>Open →</em></a>' for i, t, d, u in items) + "</div>"
+FIRM = [("🚀", "IPO readiness", "SME & mainboard", ["Eligibility check against SEBI and exchange criteria", "Conversion to public limited, capital and board restructuring", "Independent directors, committees and governance set-up", "Support on DRHP / RHP with your merchant banker", "Post-listing SEBI LODR compliance"]),
+        ("📑", "Company secretarial & ROC", "Companies and LLPs", ["Company and LLP incorporation", "Annual ROC filings and event-based forms", "Board and general meetings, minutes and registers", "Secretarial audit and compliance certificates", "SEBI LODR and insider-trading compliance for listed companies"]),
+        ("🔎", "Audit & assurance", "By our Chartered Accountant partner", ["Statutory audit", "Tax audit", "Internal audit", "Net worth, turnover and fund-use certificates with UDIN"]),
+        ("🧾", "Tax & GST", "Individuals and businesses", ["Income tax returns, including capital gains from IPOs and shares", "Tax planning", "GST registration and returns", "Replies to tax and GST notices"]),
+        ("🌱", "Financial planning & wealth management", "Individuals and families", ["Goal-based plans: retirement, children's education, home", "Review of insurance cover", "Tax-efficient way to structure your savings", "Periodic review of your plan"])]
+fh = '<h2 id="firm">Professional services from Sinha & Sinha Associates</h2><p class="small" style="max-width:760px">IPO Atlas is run by Sinha & Sinha Associates, a Kolkata firm of a Company Secretary and a Chartered Accountant. If you or your company need help, you can engage us directly.</p><div class="svg">'
+for ic, t, who, pts in FIRM:
+    fh += f'<div class="sv fs"><span>{ic}</span><b>{t}</b><small class="who">{who}</small><ul>' + "".join(f"<li>{x}</li>" for x in pts) + f'</ul><a class="eqb" href="#enquire" data-svc="{"Financial planning & wealth management" if t.startswith("Financial") else t}">Enquire →</a></div>'
+fh += """</div>
+<p class="small" style="margin-top:10px">Personalised investment advice is given only where the applicable SEBI / AMFI registration is in place; registration details are shared before you engage us. Using IPO Atlas never requires these services, and our IPO analysis is independent of any client work. If the firm has worked for a company whose IPO appears on IPO Atlas, we will say so on that IPO's page.</p>
+<div class="card eqwrap" id="enquire"><div><h3>Enquire about a service</h3><p class="small">Tell us briefly what you need. We usually reply within one working day. Prefer email? <a href="mailto:snsassociates845@gmail.com?subject=Service%20enquiry%20via%20IPO%20Atlas">snsassociates845@gmail.com</a></p>
+<a class="mailb" href="mailto:snsassociates845@gmail.com?subject=Service%20enquiry%20via%20IPO%20Atlas">✉️ Email us instead</a></div>
+<form id="eqform" novalidate>
+ <div class="eg"><label>Your name*<input id="eqn" maxlength="80" autocomplete="name"></label><label>Company (optional)<input id="eqc" maxlength="120" autocomplete="organization"></label>
+ <label>Email<input id="eqe" type="email" maxlength="120" autocomplete="email"></label><label>Phone<input id="eqp" type="tel" maxlength="20" autocomplete="tel" placeholder="+91"></label></div>
+ <label>Service*<select id="eqs"><option>IPO readiness</option><option>Company secretarial &amp; ROC</option><option>Audit &amp; assurance</option><option>Tax &amp; GST</option><option>Financial planning &amp; wealth management</option><option>Other</option></select></label>
+ <label>How can we help? (optional)<textarea id="eqm" rows="4" maxlength="1500"></textarea></label>
+ <input id="eqhp" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px">
+ <label class="chk"><input type="checkbox" id="eqok"> I agree to be contacted by Sinha &amp; Sinha Associates about this enquiry. My details won't be used for anything else.</label>
+ <div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap"><button class="eqsend" id="eqsend" type="submit">Send enquiry</button><span class="small" id="eqmsg"></span></div>
+ <p class="small">Give an email or a phone number (or both). See our <a href="/privacy/">privacy policy</a>.</p>
+</form></div>
+<div class="card" id="eqinbox" hidden style="border-color:#d9a441"><h3 style="margin:0 0 8px">Service enquiries (owner only) · <span id="eqcount"></span></h3><div id="eqlist"></div></div>
+<style>.fs ul{margin:8px 0 0;padding-left:18px;font-size:13.5px;color:var(--mute);line-height:1.6}.fs .who{color:#a8701a!important;font-weight:600}
+.eqb{display:inline-block;margin-top:12px;background:var(--mint);color:#fff;text-decoration:none;border-radius:18px;padding:7px 14px;font:600 13px Inter,sans-serif}.eqb:hover{background:#358f74}
+.eqwrap{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.4fr);gap:24px;margin-top:20px;border-color:var(--mint)}@media(max-width:820px){.eqwrap{grid-template-columns:minmax(0,1fr)}}
+.eqwrap h3{margin:0 0 6px;font:700 21px 'Source Serif 4',serif}.mailb{display:inline-block;margin-top:10px;border:1px solid var(--mint);color:#1f7a63;border-radius:18px;padding:8px 14px;text-decoration:none;font-weight:600;font-size:14px}
+.eg{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}@media(max-width:560px){.eg{grid-template-columns:1fr}}
+#eqform label{display:block;font-size:13px;color:var(--mute);margin:0 0 10px}#eqform input:not([type=checkbox]),#eqform select,#eqform textarea{width:100%;margin-top:4px;padding:9px;border:1px solid #d9e4e0;border-radius:8px;font:inherit;color:var(--ink);background:#fff}
+#eqform .chk{display:flex;gap:8px;align-items:flex-start;color:var(--ink)}.eqsend{background:var(--mint);color:#fff;border:0;border-radius:20px;padding:10px 20px;font:600 14px Inter,sans-serif;cursor:pointer}.eqsend:disabled{opacity:.6}
+.eqi{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid var(--line);padding:10px 0}.eqi p{margin:6px 0 0;font-size:14px}.eqi.new{background:#fffaf0}.eqi select{height:34px}</style>
+<script src="/js/supabase.js"></script><script src="/js/enquiry.js" defer></script>"""
+body += fh
 body += """<h2>For companies and partners</h2><div class="card"><p style="margin:0">Advertising, data partnerships or a correction to report? Write to <a href="mailto:snsassociates845@gmail.com">snsassociates845@gmail.com</a>. We never sell placement inside our analysis or scores.</p></div>
 <style>.svg{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin-top:12px}.sv{display:block;background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px 18px;text-decoration:none;color:var(--ink);transition:transform .12s,box-shadow .12s,border-color .12s}
 .sv:hover{transform:translateY(-2px);border-color:var(--mint);box-shadow:0 8px 20px rgba(15,92,78,.12)}.sv span{font-size:24px}.sv b{display:block;margin:6px 0 4px;font-size:16px}.sv small{display:block;color:var(--mute);font-size:13.5px;line-height:1.5}.sv em{display:block;margin-top:10px;font-style:normal;color:#1f7a63;font-weight:600;font-size:13px}</style>"""
 write("services/index.html", page("services/", "Services: free IPO tools, member analysis and Expert Panel | IPO Atlas",
  "Everything IPO Atlas offers: free IPO calendar, live subscription, allotment help and calculators; free member analysis; and the upcoming Expert Panel and alerts.",
- "Services", "Everything IPO Atlas offers, what's free, what needs a free account, and what's coming next.", body, "Services", EXTRA))
+ "Services", "Everything IPO Atlas offers, from free tools to professional help from Sinha & Sinha Associates.", body, "Services", EXTRA))
 
 # ---------------- User reviews ----------------
 body = """<div class="rvwrap"><aside><div class="card" id="rvsum"><p class="small">Loading…</p></div>
