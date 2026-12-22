@@ -42,6 +42,75 @@ button.on{background:var(--teal);border-color:var(--teal);color:#fff}
 @media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute);font-size:12px}.stack td:empty{display:none}}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+<style>
+.mbar{position:sticky;top:40px;z-index:45;background:#0d2b27;border-bottom:1px solid rgba(255,255,255,.08)}
+.mbar .w{max-width:1180px;margin:0 auto;display:flex;align-items:center;gap:8px;padding:8px 20px;flex-wrap:wrap}
+.mbar .brand{color:#fff;text-decoration:none;font:700 19px "Source Serif 4",Georgia,serif;margin-right:8px;white-space:nowrap;width:auto}.mbar .brand span{color:#d9a441}
+.mitems{display:flex;align-items:center;gap:2px;flex:1}
+.mbar .dd{position:relative}.mbar .dd>summary{list-style:none;cursor:pointer;color:#d8ebe4;font:600 14px Inter,sans-serif;padding:8px 10px;border-radius:8px;white-space:nowrap}.mbar .dd>summary::-webkit-details-marker{display:none}
+.mbar .dd>summary:after{content:" ▾";color:#8fb3a8}.mbar .dd[open]>summary,.mbar .dd>summary:hover{background:rgba(255,255,255,.08)}
+.mbar .dd .menu{position:absolute;left:0;top:100%;margin-top:6px;min-width:240px;background:#fff;border:1px solid #d9e4e0;border-radius:12px;box-shadow:0 14px 34px rgba(7,32,28,.18);padding:6px;z-index:60}
+.mbar .dd .menu a{display:block;padding:9px 12px;border-radius:8px;color:#12302b;text-decoration:none;font:500 14px Inter,sans-serif}.mbar .dd .menu a:hover{background:#e4f3ee}.mbar .dd .menu a small{display:block;color:#5b6f69;font-size:12px;font-weight:400}
+.mlink{color:#d8ebe4;text-decoration:none;font:600 14px Inter,sans-serif;padding:8px 10px;border-radius:8px;white-space:nowrap}.mlink:hover{background:rgba(255,255,255,.08)}
+.gs{position:relative;width:230px}.gs input{width:100%;padding:8px 12px 8px 34px;border-radius:20px;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.08) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%239fc2b7' stroke-width='2'%3E%3Ccircle cx='7' cy='7' r='5'/%3E%3Cpath d='M11 11l4 4'/%3E%3C/svg%3E") no-repeat 12px center;color:#fff;font:14px Inter,sans-serif;outline:none}
+.gs input:focus{border-color:#d9a441;background-color:rgba(255,255,255,.14)}.gs input::placeholder{color:#9fc2b7}
+.gsr{position:absolute;right:0;top:calc(100% + 6px);width:min(380px,92vw);background:#fff;border:1px solid #d9e4e0;border-radius:12px;box-shadow:0 14px 34px rgba(7,32,28,.22);padding:6px;z-index:70}
+.gsr a{display:block;padding:8px 10px;border-radius:8px;color:#12302b;text-decoration:none;font:600 14px Inter,sans-serif}.gsr a small{display:block;color:#5b6f69;font-size:12px;font-weight:400}.gsr a:hover,.gsr a.on{background:#e4f3ee}.gse{padding:10px;color:#5b6f69;font-size:14px}
+.mbar .join{margin-left:4px;background:#3FA586;color:#fff;border:0;cursor:pointer;text-decoration:none;font:600 14px Inter,sans-serif;padding:8px 16px;border-radius:20px;white-space:nowrap}.mbar .join:hover{background:#358f74}
+.mtog{display:none;background:transparent;border:1px solid rgba(255,255,255,.25);color:#fff;border-radius:8px;padding:6px 10px;font-size:16px;cursor:pointer}
+@media(max-width:960px){.mtog{display:inline-block}.mitems{display:none;order:9;flex-basis:100%;flex-direction:column;align-items:stretch;padding:6px 0}.mbar.mopen .mitems{display:flex}
+ .mitems .dd .menu{position:static;box-shadow:none;margin:4px 0 8px}.gs{flex:1;width:auto;min-width:0}.mbar .brand{font-size:17px;margin-right:2px}.mbar .join{padding:7px 12px;font-size:13px}.mbar .w{padding:8px 12px}}
+.btab{display:none}
+@media(max-width:760px){.btab{position:fixed;left:0;right:0;bottom:0;z-index:50;display:grid;grid-template-columns:repeat(5,1fr);background:#0d2b27;border-top:1px solid rgba(217,164,65,.35);padding:6px 0 calc(6px + env(safe-area-inset-bottom))}
+ .btab a{color:#cfe3dc;text-decoration:none;font:600 11px Inter,sans-serif;display:flex;flex-direction:column;align-items:center;gap:2px}.btab a span{font-size:18px;line-height:1.1}.btab a.on{color:#d9a441}body{padding-bottom:66px}}
+
+/* compact hero */
+.mbar a.brand{display:inline-block!important;font-size:19px!important;color:#fff!important}
+@media(max-width:760px){#teaser,header .herocta+.small,.hbar .small{display:none!important}header .sub{font-size:14.5px}header h1{font-size:25px!important}
+ .kpis{grid-template-columns:repeat(3,1fr)!important}.kpis>*:nth-child(n+4){display:none}.hbar{font-size:12px}}
+header .wrap{padding-top:16px!important;padding-bottom:22px!important}
+.hbar{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center}
+.hero{margin-top:10px!important;gap:26px!important}
+header h1{font-size:clamp(26px,3.3vw,40px)!important;line-height:1.12}
+header .sub{font-size:16px;max-width:620px}
+.herocta{margin-top:16px!important}.btn.big{padding:12px 20px!important;font-size:15px!important}
+#tlist>*:nth-child(n+5){display:none}
+.kpis{margin-top:18px!important}
+/* IPO list */
+.ipos{padding-top:26px!important}
+.ihead{display:flex;justify-content:space-between;align-items:end;gap:14px;flex-wrap:wrap}
+.itabs{display:flex;gap:6px;flex-wrap:wrap;background:#eef3f1;border-radius:24px;padding:4px}
+.itabs button{border:0;background:transparent;font:600 14px Inter,sans-serif;color:#3d5a53;padding:8px 14px;border-radius:20px;cursor:pointer}
+.itabs button b{display:inline-block;min-width:20px;margin-left:4px;padding:1px 6px;border-radius:10px;background:#dfe9e5;font-size:12px}
+.itabs button.on{background:#0f5c4e;color:#fff;box-shadow:0 2px 8px rgba(15,92,78,.25)}.itabs button.on b{background:#d9a441;color:#0d2b27}
+table.ilist{width:100%;border-collapse:collapse;font-size:14.5px}
+table.ilist th{text-align:left;font-size:12px;letter-spacing:.05em;text-transform:uppercase;color:#5b6f69;font-weight:600;padding:10px 12px;border-bottom:2px solid #e3ece8;background:#fafcfb;white-space:nowrap}
+table.ilist td{padding:12px;border-bottom:1px solid #eef1f0;vertical-align:middle}
+table.ilist tr:hover td{background:#f7fbf9}
+.coi{display:flex;gap:10px;align-items:center}.coi i{flex:none;width:34px;height:34px;border-radius:9px;display:grid;place-items:center;font:700 14px "Source Serif 4",serif;color:#fff;background:linear-gradient(135deg,#0f5c4e,#3FA586)}
+.coi a{color:#12302b;font-weight:600;text-decoration:none}.coi a:hover{color:#1f7a63;text-decoration:underline}.coi small{display:block;color:#5b6f69;font-size:12.5px}
+.num{white-space:nowrap;font-variant-numeric:tabular-nums}
+.cdn{display:block;font-size:12px;color:#a8701a;font-weight:600}
+.subx{font-weight:700}.subx.hot{color:#1f9d6b}
+.scb{display:inline-block;white-space:nowrap;background:#fbefd9;color:#7a5410;border:1px solid #f1d9a6;border-radius:16px;padding:5px 11px;font:600 13px Inter,sans-serif;text-decoration:none}.scb:hover{background:#f6e2bb}
+.rmd{color:#1f7a63;font-size:13px;white-space:nowrap;text-decoration:none}.rmd:hover{text-decoration:underline}
+.pos{color:#1f9d6b}.neg{color:#d4553f}
+/* quick actions */
+.qa{padding-top:10px!important}
+.qgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
+.qgrid a{display:block;background:#fff;border:1px solid #d9e4e0;border-radius:14px;padding:14px 16px;text-decoration:none;color:#12302b;transition:transform .12s,border-color .12s,box-shadow .12s}
+.qgrid a:hover{transform:translateY(-2px);border-color:#3FA586;box-shadow:0 8px 20px rgba(15,92,78,.12)}
+.qgrid span{font-size:22px}.qgrid b{display:block;margin-top:6px;font-size:15px}.qgrid small{display:block;color:#5b6f69;font-size:12.5px;margin-top:2px}
+@media(max-width:760px){
+ table.ilist thead{display:none}table.ilist,table.ilist tbody,table.ilist tr,table.ilist td{display:block;width:100%}
+ table.ilist tr{border:1px solid #e3ece8;border-radius:12px;margin:0 0 10px;padding:6px 4px;background:#fff}
+ table.ilist td{border:0;padding:5px 10px;display:flex;justify-content:space-between;gap:10px;align-items:center}
+ table.ilist td:first-child{display:block;padding-bottom:8px;border-bottom:1px solid #eef1f0}
+ table.ilist td[data-l]:before{content:attr(data-l);color:#5b6f69;font-size:12.5px;font-weight:500}
+ .itabs{width:100%;display:grid!important;grid-template-columns:1fr 1fr;border-radius:14px}.itabs button{padding:8px 6px;font-size:13px;min-height:0}
+ .ilist-wrap .card{padding:0}
+}
+</style>
 </head>
 <body>
 
@@ -71,13 +140,44 @@ nav a:hover{background:var(--mintS)}
 @media(max-width:899px){nav.nav{position:static}}
 </style>
 <div class="tick" id="tick" aria-label="Recent IPO prices"><div class="tlab"><i></i>IPO BOARD</div><div class="tvp"><div class="ttrack" id="ttrack"></div></div><div class="tasof" id="tasof"></div></div>
+<nav class="mbar" aria-label="Main"><div class="w">
+ <a class="brand" href="/">IPO <span>Atlas</span></a>
+ <div class="mitems">
+ <details class="dd"><summary>IPO</summary><div class="menu">
+  <a href="#ipos">IPO calendar<small>Open, upcoming and closed issues</small></a>
+  <a href="/subscription/">Live subscription<small>Times subscribed, through the day</small></a>
+  <a href="/reviews/">IPO reviews<small>Every issue on the same nine tests</small></a>
+  <a href="#listed">Listed IPO tracker<small>Listing gain and return to date</small></a>
+  <a href="/lead-managers/">Lead manager track record<small>How each bank's IPOs performed</small></a>
+  <a href="/anchor-investors/">Anchor unlocks<small>When anchor lock-ins end</small></a>
+  <a href="/registrars/">Allotment status<small>Registrar links and timeline</small></a>
+  <a href="/brokers/">How to apply<small>Broker app vs bank ASBA</small></a>
+  <a href="/premium.html">Full analysis<small>Scores and outlook, free for members</small></a>
+ </div></details>
+ <details class="dd"><summary>Others</summary><div class="menu">
+  <a href="/buyback/">Buyback<small>Tender and open-market buybacks</small></a>
+  <a href="/rights-issue/">Rights issue<small>Price, ratio, dates, calculator</small></a>
+  <a href="/ncd/">NCD<small>Bond issues, yields and ratings</small></a>
+  <a href="/ofs/">OFS<small>Promoter and government stake sales</small></a>
+ </div></details>
+ <a class="mlink" href="/calculators/">Calculators</a>
+ <a class="mlink" href="/reports/">Reports</a>
+ <a class="mlink" href="/podcast/">Podcast</a>
+ <details class="dd"><summary>Company</summary><div class="menu">
+  <a href="/about/">About IPO Atlas</a><a href="/contact/">Contact us</a><a href="/disclaimer/">Disclaimer</a><a href="/privacy/">Privacy policy</a><a href="/terms/">Terms of use</a><a href="#faq">FAQ</a>
+ </div></details>
+ </div>
+ <div class="gs" role="search"><input type="search" placeholder="Search IPOs or pages   /" aria-label="Search IPOs and pages" autocomplete="off"><div class="gsr" hidden></div></div>
+ <button class="join" id="signin" type="button">Join free</button>
+ <button class="mtog" type="button" aria-label="Open menu" aria-expanded="false">☰</button>
+</div></nav>
 <header><div class="wrap">
- <div class="brand"><span><b>IPO Atlas</b> · Indian mainboard IPOs</span><span style="display:flex;gap:12px;align-items:center;flex-wrap:wrap"><span class="live"><i></i><span id="stamp">Loading data…</span></span><button class="signin" id="signin" type="button">Sign in</button></span></div>
+ <div class="hbar"><span class="live"><i></i><span id="stamp">Loading data…</span></span><span class="small" style="color:#a9cdc1">Indian mainboard IPOs · free to use</span></div>
  <div class="hero">
   <div>
    <h1 id="headline">See what is really behind every IPO, before you bid.</h1>
    <p class="sub" id="sub">Nine-test scores, valuation against listed peers, listing outlook, and what 20+ brokerages and analysts are saying, weighed by credibility. Free with an IPO Atlas account.</p>
-   <div class="herocta"><button class="btn big" type="button" data-open="signin">Unlock the full analysis, free</button><a class="btn ghostw big" href="#calendar">This week's IPOs</a></div>
+   <div class="herocta"><button class="btn big" type="button" data-open="signin">Unlock the full analysis, free</button><a class="btn ghostw big" href="#ipos">See this week's IPOs</a></div>
    <p class="small" style="color:#a9cdc1;margin-top:10px">No card, no password: sign in with your email in 30 seconds.</p>
   </div>
   <div class="plan" id="teaser">
@@ -89,41 +189,25 @@ nav a:hover{background:var(--mintS)}
  </div>
  <div class="kpis" id="kpis"></div>
 </div></header>
-<nav class="nav"><div class="wrap">
- <details class="dd"><summary>IPO</summary><div class="menu">
-  <a href="#calendar">IPO calendar<small>Open, upcoming and closing issues</small></a>
-  <a href="/subscription/">Live subscription<small>Times subscribed, through the day</small></a>
-  <a href="#listed">Listed IPO tracker<small>Listing gain and return to date</small></a>
-  <a href="#sectors">Sectors<small>Which sectors are coming to market</small></a>
-  <a href="#allot">Allotment status<small>Registrar and exchange links</small></a>
-  <a href="/reviews/">IPO reviews<small>Every issue on the same nine tests</small></a>
-  <a href="/anchor-investors/">Anchor unlocks<small>When anchor lock-ins end</small></a>
-  <a href="/lead-managers/">Lead manager track record<small>How each bank's IPOs performed</small></a>
-  <a href="/registrars/">Registrars<small>Allotment links and timeline</small></a>
-  <a href="/brokers/">Brokers & how to apply<small>Broker app vs bank ASBA</small></a>
-  <a href="#premium">Full analysis<small>Scores and outlook, free for members</small></a>
- </div></details>
- <details class="dd"><summary>Others</summary><div class="menu">
-  <a href="/buyback/">Buyback<small>Tender and open-market buybacks</small></a>
-  <a href="/rights-issue/">Rights issue<small>Price, ratio, dates, calculator</small></a>
-  <a href="/ncd/">NCD<small>Bond issues, yields and ratings</small></a>
-  <a href="/ofs/">OFS<small>Promoter and government stake sales</small></a>
- </div></details>
- <a href="/calculators/">Calculators</a><a href="/reports/">Reports</a><a href="/podcast/">Podcast</a><a href="#pricing">Membership</a>
- <details class="dd"><summary>Company</summary><div class="menu">
-  <a href="/about/">About IPO Atlas</a><a href="/contact/">Contact us</a><a href="/disclaimer/">Disclaimer</a><a href="/privacy/">Privacy policy</a><a href="/terms/">Terms of use</a>
- </div></details>
-</div></nav>
-<style>
-nav.nav .dd{position:relative;display:inline-block}nav.nav .dd>summary{list-style:none;cursor:pointer}nav.nav .dd>summary::-webkit-details-marker{display:none}
-nav.nav .dd>summary{font-size:14px;font-weight:600;padding:8px 12px;border-radius:20px;color:var(--ink)}nav.nav .dd>summary:hover,nav.nav .dd[open]>summary{background:var(--mintS)}nav.nav .dd>summary:after{content:" ▾";opacity:.6}
-nav.nav .dd .menu{position:absolute;left:0;top:100%;margin-top:6px;min-width:230px;background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:0 14px 34px rgba(7,32,28,.18);padding:6px;z-index:60}
-nav.nav .dd .menu a{display:block!important;padding:9px 12px!important;border-radius:8px;color:var(--ink)!important;white-space:normal;font-size:14px}
-nav.nav .dd .menu a:hover{background:var(--mintS,#e4f3ee)}nav.nav .dd .menu a small{display:block;color:var(--mute);font-size:12px;font-weight:400}
-nav.nav .wrap{overflow:visible!important;flex-wrap:wrap}
-footer.ft{background:#0d2b27;color:#a9cdc1;font-size:13px;margin-top:40px}footer.ft .w{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:18px;padding:28px 20px}footer.ft a{color:#d8ebe4;text-decoration:none;display:block;margin:4px 0}footer.ft b{color:#fff}
-</style>
-<script>document.addEventListener('click',e=>{document.querySelectorAll('details.dd[open]').forEach(d=>{if(!d.contains(e.target))d.removeAttribute('open')})});</script>
+<section id="ipos" class="ipos"><div class="wrap">
+ <div class="ihead"><div><h2>IPO calendar</h2><p class="lede" style="margin:4px 0 0">Every mainboard IPO this week and next. Tap a name for its key facts.</p></div>
+ <div class="itabs" role="tablist" id="itabs"></div></div>
+ <div class="card tbl" style="margin-top:12px"><div class="scroll"><table class="ilist"><thead id="ithead"></thead><tbody id="ibody"><tr><td>Loading…</td></tr></tbody></table></div></div>
+ <p class="small" id="ifoot" style="margin-top:8px"></p>
+</div></section>
+<section class="qa"><div class="wrap">
+ <h2 style="margin-bottom:12px">What would you like to do?</h2>
+ <div class="qgrid">
+  <a href="/registrars/"><span>✅</span><b>Check my allotment</b><small>Registrar links and what happens next</small></a>
+  <a href="/subscription/"><span>📈</span><b>Live subscription</b><small>How many times each IPO is booked</small></a>
+  <a href="/calculators/#app"><span>🧮</span><b>How much to apply</b><small>Lot cost, limits, allotment odds</small></a>
+  <a href="/reviews/"><span>🔍</span><b>Compare IPOs</b><small>Every issue on the same nine tests</small></a>
+  <a href="/anchor-investors/"><span>🔓</span><b>Anchor unlocks</b><small>When big holders can sell</small></a>
+  <a href="/lead-managers/"><span>🏦</span><b>Lead manager record</b><small>How each bank's IPOs did</small></a>
+ </div>
+</div></section>
+
+
 
 <style>
 .picks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
@@ -231,12 +315,12 @@ h2{position:relative}h2:after{content:"";display:block;width:44px;height:3px;mar
 .calx{font-size:12px;white-space:nowrap;text-decoration:none;margin-left:4px}
 </style>
 <section id="calendar"><div class="wrap">
- <h2>IPO calendar and pipeline</h2>
- <p class="lede">Every mainboard IPO from the day its draft is filed with SEBI through approval, price band, bidding and listing. This basic information is free.</p>
+ <h2>Pipeline: from SEBI filing to listing</h2>
+ <p class="lede">Companies preparing to list, from the day their draft is filed with SEBI through approval and price band. Free to everyone.</p>
  <div class="stages" id="stages"></div>
  <div class="ctl" style="margin:0 0 12px"><input id="cq" type="search" placeholder="Search any IPO: calendar, pipeline or listed" aria-label="Search IPOs" style="min-width:min(100%,360px)"><span class="small" id="cstamp"></span></div>
- <div class="g2">
-  <div class="card tbl" style="margin-top:0"><div class="scroll"><table class="stack"><thead><tr><th>Company</th><th>Status</th><th>Dates</th><th>Price band · size</th><th>Subscription</th></tr></thead><tbody id="calbody"></tbody></table></div></div>
+ <div>
+  <div class="card tbl" style="margin-top:0;display:none"><div class="scroll"><table class="stack"><thead><tr><th>Company</th><th>Status</th><th>Dates</th><th>Price band · size</th><th>Subscription</th></tr></thead><tbody id="calbody"></tbody></table></div></div>
   <div class="card tbl" style="margin-top:0"><div class="scroll"><table class="stack"><thead><tr><th>Company</th><th>Stage</th><th>Size</th><th>Note</th></tr></thead><tbody id="pipebody"></tbody></table></div></div>
  </div>
 </div></section>
@@ -588,5 +672,50 @@ sb.auth.getSession().then(({data})=>refresh(data.session));
  const a=document.getElementById('tasof');if(a)a.textContent='Last 15 listings · prices as of '+D.as_of;
 };go()})();
 </script>
+<script>
+(function(){
+ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ const sl=s=>String(s).toLowerCase().replace(/&/g,' and ').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+ const today=()=>new Date(Date.now()+5.5*3600e3).toISOString().slice(0,10);
+ const fd=s=>s?new Date(s+'T00:00:00Z').toLocaleDateString('en-IN',{day:'numeric',month:'short',timeZone:'UTC'}):'TBA';
+ const inr=v=>'₹'+Math.round(v).toLocaleString('en-IN');
+ const st=u=>{const t=today();if(!u.open)return 'ann';if(t<u.open)return 'up';if(!u.close||t<=u.close)return 'open';if(u.listing&&t>=u.listing)return 'listed';return 'closed'};
+ const left=u=>{const end=new Date(u.close+'T11:30:00Z'),ms=end-Date.now();if(ms<=0)return 'Closing today';const h=Math.floor(ms/36e5),d=Math.floor(h/24);return d>=1?`Closes in ${d}d ${h%24}h`:`Closes in ${h}h ${Math.floor(ms%36e5/6e4)}m`};
+ const opens=u=>{const n=Math.round((new Date(u.open+'T00:00:00Z')-new Date(today()+'T00:00:00Z'))/864e5);return n<=1?'Opens tomorrow':`Opens in ${n} days`};
+ const gcal=(u,k)=>{const d=(k==='open'?u.open:u.close).replace(/-/g,'');const n=new Date(Date.UTC(+d.slice(0,4),+d.slice(4,6)-1,+d.slice(6,8)+1)).toISOString().slice(0,10).replace(/-/g,'');const t=encodeURIComponent((k==='open'?'IPO opens: ':'Last day to bid: ')+u.name);return `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${t}&dates=${d}/${n}&details=${encodeURIComponent('IPO Atlas: https://ipoatlas.in/ipo/'+sl(u.name)+'/')}`};
+ const member=()=>{const b=document.getElementById('signin');return b&&b.textContent.trim()==='My account'};
+ window.__scoreClick=e=>{if(!member()){e.preventDefault();document.getElementById('signin').click()}};
+ let tab=null;
+ function render(){const D=window.__D;if(!D)return;
+  const U=D.upcoming.map(u=>({...u,_s:st(u)}));
+  const G={open:U.filter(u=>u._s==='open').sort((a,b)=>a.close.localeCompare(b.close)),up:U.filter(u=>u._s==='up').sort((a,b)=>a.open.localeCompare(b.open)),closed:U.filter(u=>u._s==='closed'),
+   listed:[...D.listed].sort((a,b)=>b.date.localeCompare(a.date)).slice(0,15)};
+  if(!tab)tab=G.open.length?'open':G.up.length?'up':'listed';
+  const T=[['open','🟢 Open'],['up','📅 Upcoming'],['closed','⏳ Closed'],['listed','🔔 Recently listed']];
+  document.getElementById('itabs').innerHTML=T.map(([k,l])=>`<button type="button" role="tab" data-t="${k}" class="${k===tab?'on':''}" aria-selected="${k===tab}">${l}<b>${G[k].length}</b></button>`).join('');
+  const ini=n=>esc(n.replace(/[^A-Za-z ]/g,'').split(' ').filter(Boolean).slice(0,2).map(w=>w[0]).join('').toUpperCase());
+  const co=(n,sub)=>`<div class="coi"><i>${ini(n)}</i><div><a href="/ipo/${sl(n)}/">${esc(n)}</a><small>${esc(sub||'')}</small></div></div>`;
+  const H=document.getElementById('ithead'),B=document.getElementById('ibody'),F=document.getElementById('ifoot');
+  if(tab==='listed'){
+   H.innerHTML='<tr><th>Company</th><th>Listed on</th><th>Issue price</th><th>Listing-day gain</th><th>Price now</th><th>Return so far</th></tr>';
+   const sg=v=>`<span class="${v>=0?'pos':'neg'}">${v>0?'+':''}${(+v).toFixed(1)}%</span>`;
+   B.innerHTML=G.listed.map(r=>`<tr><td>${co(r.name,r.sector)}</td><td data-l="Listed on" class="num">${fd(r.date)}</td><td data-l="Issue price" class="num">₹${(+r.issue).toLocaleString('en-IN')}</td><td data-l="Listing-day gain" class="num">${sg(r.lg)}</td><td data-l="Price now" class="num">₹${(+r.cmp).toLocaleString('en-IN',{maximumFractionDigits:2})}</td><td data-l="Return so far" class="num"><b>${sg(r.ret)}</b></td></tr>`).join('');
+   F.innerHTML='Prices as of '+esc(D.as_of||'')+'. <a href="#listed">Full listed-IPO tracker →</a>';return}
+  H.innerHTML='<tr><th>Company</th><th>Bidding dates</th><th>Price band</th><th>Lot · minimum</th><th>Subscribed</th><th>Score</th><th></th></tr>';
+  const L=G[tab];
+  B.innerHTML=L.length?L.map(u=>{const lot=u.lot&&u.upper?`${u.lot} sh · ${inr(u.lot*u.upper)}`:'TBA';
+   const when=tab==='open'?`<span class="cdn">${left(u)}</span>`:tab==='up'?`<span class="cdn" style="color:#1f7a63">${opens(u)}</span>`:`<span class="cdn" style="color:#5b6f69">${u.listing?'Lists '+fd(u.listing):'Awaiting listing'}</span>`;
+   const sub=u.sub!=null?`<span class="subx ${u.sub>=10?'hot':''}">${(+u.sub).toFixed(2)}×</span>`:'<span class="small">—</span>';
+   const rem=tab==='closed'?'':`<a class="rmd" target="_blank" rel="noopener" href="${gcal(u,tab==='up'?'open':'close')}">📅 Remind me</a>`;
+   return `<tr><td>${co(u.name,u.sector)}</td><td data-l="Bidding" class="num">${fd(u.open)} – ${fd(u.close)}${when}</td><td data-l="Price band" class="num">${esc(String(u.band||'TBA').replace(/^Rs /,'₹'))}</td><td data-l="Lot · minimum" class="num">${lot}</td><td data-l="Subscribed" class="num">${sub}</td><td data-l="Score"><a class="scb" href="/premium.html" onclick="__scoreClick(event)">${member()?'View score →':'🔒 Score'}</a></td><td data-l="${rem?'Reminder':''}">${rem}</td></tr>`}).join('')
+   :`<tr><td colspan="7" style="padding:22px;text-align:center;color:#5b6f69">No IPOs in this list right now. ${G.up.length?'See the <b>Upcoming</b> tab.':''}</td></tr>`;
+  const ua=String(D.updated_at||D.as_of||'');F.innerHTML=`Data as of ${esc(ua.length>10?new Date(ua).toLocaleString('en-IN',{day:'numeric',month:'short',hour:'numeric',minute:'2-digit',timeZone:'Asia/Kolkata'})+' IST':ua)}. Minimum = one lot at the upper price band. <a href="/subscription/">Live subscription →</a> · <a href="#calendar">Pipeline →</a>`;
+ }
+ document.addEventListener('click',e=>{const b=e.target.closest('#itabs button');if(b){tab=b.dataset.t;render()}});
+ const wait=setInterval(()=>{if(window.__D){clearInterval(wait);render();setInterval(render,60000);
+   const sb=document.getElementById('signin');if(sb)new MutationObserver(render).observe(sb,{childList:true,characterData:true,subtree:true})}},150);
+})();
+</script>
+<script src="/js/nav.js" defer></script>
 </body>
 </html>

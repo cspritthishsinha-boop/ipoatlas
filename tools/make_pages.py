@@ -2,6 +2,8 @@
 Usage (from the repository root): python3 tools/make_pages.py data.json
 Reads only the public (free-tier) data.json. Pages hold basic facts; analysis stays premium."""
 import json, re, sys, html, os, shutil, datetime
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from chrome import MENU, NAVCSS, TICKER, TICKER_JS, CSS as CCSS
 
 SITE = "https://ipoatlas.in"
 STATUS_JS = r"""<script>(function(){var t=new Date(Date.now()+5.5*3600e3).toISOString().slice(0,10),r=/^\d{4}-\d{2}-\d{2}$/;document.querySelectorAll('.tag[data-open]').forEach(function(e){var o=e.dataset.open,c=e.dataset.close,l=e.dataset.listing;if(!r.test(o)||!r.test(c))return;e.textContent=t<o?'Upcoming':t<=c?'Open for bidding':(!r.test(l)||t<l)?'Closed, awaiting listing':'Listed'})})();</script>
@@ -31,6 +33,9 @@ table{width:100%;border-collapse:collapse;font-size:15px}td{padding:9px 6px;bord
 .lock{background:linear-gradient(135deg,#11332e,#1d4a42);color:#e8f4f0;border-radius:14px;padding:20px;margin:16px 0}.lock b{color:#fff}.lock a{color:#f3c56b}
 .small{font-size:13px;color:var(--mute)}footer{background:var(--hd);color:#a9cdc1;font-size:13px;margin-top:30px}footer .w{padding:18px 20px}"""
 
+import re as _re
+TICKCSS = "".join(l+"\n" for l in CCSS.splitlines() if l.startswith((".tick",".tlab",".tvp",".ttrack","@keyframes tscroll",".ti",".ti ","@media (prefers-reduced")))
+
 def page(name, kind, rows, intro, extra=""):
     title = f"{name} IPO: {'listing gain and return' if kind=='listed' else 'dates, price band, lot size, subscription' if kind=='calendar' else 'DRHP status, issue size, expected timing'} | IPO Atlas"
     desc = f"{name} IPO: {intro}"[:158]
@@ -39,14 +44,16 @@ def page(name, kind, rows, intro, extra=""):
     return s, f"""<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{esc(title)}</title><meta name="description" content="{esc(desc)}"><link rel="canonical" href="{SITE}/ipo/{s}/">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230d2b27'/%3E%3Cpath d='M8 22l6-7 4 4 6-9' stroke='%233FA586' stroke-width='3' fill='none'/%3E%3C/svg%3E">
-<style>{CSS}</style></head><body>
-<header><div class="w"><a href="/">← IPO Atlas · all Indian mainboard IPOs</a><h1>{esc(name)} IPO</h1><p class="sub">{esc(intro)}</p></div></header>
+<style>{CSS}</style><style>{TICKCSS}{NAVCSS}</style></head><body>
+{TICKER}
+{MENU}
+<header><div class="w"><a href="/">← All IPOs</a><h1>{esc(name)} IPO</h1><p class="sub">{esc(intro)}</p></div></header>
 <main class="w"><p class="small">Last updated {esc(upd.replace('T',' ').split('+')[0])} IST · sources: offer documents, exchange data as reported, news.</p>
 <div class="card"><table>{trs}</table></div>{extra}
 <div class="lock"><b>Score, price check and listing outlook: free for members</b><br>See this IPO's 9-test score, P/E and P/B against listed peers, listing outlook and analyst consensus with a free IPO Atlas account. <a href="/premium.html">Open the full analysis</a> · <a href="/#pricing">Join free</a></div>
 <div class="card"><b>Check allotment</b><p class="small" style="margin:4px 0 0">Use the registrar named in the offer document: <a href="https://ipostatus.kfintech.com/" rel="noopener">KFin Technologies</a> · <a href="https://in.mpms.mufg.com/Initial_Offer/public-issues.html" rel="noopener">MUFG Intime</a> · <a href="https://ipo.bigshareonline.com/IPO_Status.html" rel="noopener">Bigshare</a> · <a href="https://www.bseindia.com/investors/appli_check.aspx" rel="noopener">BSE</a></p></div>
 <p class="small">IPO Atlas is an independent information and education site and is not registered with SEBI. Scores and assessments are analysis for information and education, not investment advice. IPO Atlas does not publish grey market premium (GMP) figures. Read the offer document before investing.</p></main>
-{STATUS_JS}<footer><div class="w"><b style="color:#fff">IPO Atlas</b> · <a href="/" style="color:#a9cdc1">ipoatlas.in</a> · information and education only</div></footer></body></html>"""
+{STATUS_JS}<footer><div class="w"><b style="color:#fff">IPO Atlas</b> · <a href="/" style="color:#a9cdc1">ipoatlas.in</a> · information and education only</div></footer>{TICKER_JS}</body></html>"""
 
 out = {}
 for u in d.get("upcoming", []):

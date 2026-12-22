@@ -9,12 +9,81 @@ a{color:#1f7a63}header{background:var(--hd);color:#fff}header .w{padding:18px 20
 table{width:100%;border-collapse:collapse;font-size:15px}td{padding:9px 6px;border-bottom:1px solid var(--line);vertical-align:top}td:first-child{color:var(--mute);width:42%}
 .tag{display:inline-block;background:var(--mintS);color:#1f6b55;border-radius:20px;padding:3px 10px;font-size:13px;font-weight:600}
 .lock{background:linear-gradient(135deg,#11332e,#1d4a42);color:#e8f4f0;border-radius:14px;padding:20px;margin:16px 0}.lock b{color:#fff}.lock a{color:#f3c56b}
-.small{font-size:13px;color:var(--mute)}footer{background:var(--hd);color:#a9cdc1;font-size:13px;margin-top:30px}footer .w{padding:18px 20px}</style></head><body>
-<header><div class="w"><a href="/">← IPO Atlas · all Indian mainboard IPOs</a><h1>Jindal Supreme (India) IPO</h1><p class="sub">Listed 23 Sep 2026 at an issue price of Rs 93.0; return to date +67.6%.</p></div></header>
+.small{font-size:13px;color:var(--mute)}footer{background:var(--hd);color:#a9cdc1;font-size:13px;margin-top:30px}footer .w{padding:18px 20px}</style><style>.tick{position:sticky;top:0;z-index:40;display:flex;align-items:center;height:40px;background:#07201c;color:#d8ebe4;border-bottom:1px solid rgba(217,164,65,.35);font:500 13px Inter,sans-serif;overflow:hidden}
+.tlab{flex:none;display:flex;align-items:center;gap:7px;padding:0 14px;height:100%;background:#0b2d27;color:var(--gold);font-weight:700;letter-spacing:.12em;font-size:11.5px;border-right:1px solid rgba(217,164,65,.35)}
+.tlab i{width:7px;height:7px;border-radius:50%;background:var(--gold)}
+.tvp{flex:1;overflow:hidden;height:100%;mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent)}
+.ttrack{display:flex;width:max-content;height:100%;align-items:center;animation:tscroll 60s linear infinite}.tick:hover .ttrack{animation-play-state:paused}
+@keyframes tscroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.ti{display:flex;align-items:center;gap:8px;padding:0 22px;white-space:nowrap;border-right:1px solid rgba(255,255,255,.08);color:inherit;text-decoration:none}.ti b{color:#fff;font-weight:600}
+.ti .ch{font-weight:700;padding:2px 7px;border-radius:6px;font-size:12px}.ti .ch.u{color:#7fe0b5;background:rgba(31,157,107,.18)}.ti .ch.d{color:#ff9d8c;background:rgba(212,85,63,.18)}.ti .lg{color:#8fb3a8;font-size:12px}
+@media (prefers-reduced-motion:reduce){.ttrack{animation:none}.tvp{overflow-x:auto;mask-image:none}}
+
+.mbar{position:sticky;top:40px;z-index:45;background:#0d2b27;border-bottom:1px solid rgba(255,255,255,.08)}
+.mbar .w{max-width:1180px;margin:0 auto;display:flex;align-items:center;gap:8px;padding:8px 20px;flex-wrap:wrap}
+.mbar .brand{color:#fff;text-decoration:none;font:700 19px "Source Serif 4",Georgia,serif;margin-right:8px;white-space:nowrap;width:auto}.mbar .brand span{color:#d9a441}
+.mitems{display:flex;align-items:center;gap:2px;flex:1}
+.mbar .dd{position:relative}.mbar .dd>summary{list-style:none;cursor:pointer;color:#d8ebe4;font:600 14px Inter,sans-serif;padding:8px 10px;border-radius:8px;white-space:nowrap}.mbar .dd>summary::-webkit-details-marker{display:none}
+.mbar .dd>summary:after{content:" ▾";color:#8fb3a8}.mbar .dd[open]>summary,.mbar .dd>summary:hover{background:rgba(255,255,255,.08)}
+.mbar .dd .menu{position:absolute;left:0;top:100%;margin-top:6px;min-width:240px;background:#fff;border:1px solid #d9e4e0;border-radius:12px;box-shadow:0 14px 34px rgba(7,32,28,.18);padding:6px;z-index:60}
+.mbar .dd .menu a{display:block;padding:9px 12px;border-radius:8px;color:#12302b;text-decoration:none;font:500 14px Inter,sans-serif}.mbar .dd .menu a:hover{background:#e4f3ee}.mbar .dd .menu a small{display:block;color:#5b6f69;font-size:12px;font-weight:400}
+.mlink{color:#d8ebe4;text-decoration:none;font:600 14px Inter,sans-serif;padding:8px 10px;border-radius:8px;white-space:nowrap}.mlink:hover{background:rgba(255,255,255,.08)}
+.gs{position:relative;width:230px}.gs input{width:100%;padding:8px 12px 8px 34px;border-radius:20px;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.08) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%239fc2b7' stroke-width='2'%3E%3Ccircle cx='7' cy='7' r='5'/%3E%3Cpath d='M11 11l4 4'/%3E%3C/svg%3E") no-repeat 12px center;color:#fff;font:14px Inter,sans-serif;outline:none}
+.gs input:focus{border-color:#d9a441;background-color:rgba(255,255,255,.14)}.gs input::placeholder{color:#9fc2b7}
+.gsr{position:absolute;right:0;top:calc(100% + 6px);width:min(380px,92vw);background:#fff;border:1px solid #d9e4e0;border-radius:12px;box-shadow:0 14px 34px rgba(7,32,28,.22);padding:6px;z-index:70}
+.gsr a{display:block;padding:8px 10px;border-radius:8px;color:#12302b;text-decoration:none;font:600 14px Inter,sans-serif}.gsr a small{display:block;color:#5b6f69;font-size:12px;font-weight:400}.gsr a:hover,.gsr a.on{background:#e4f3ee}.gse{padding:10px;color:#5b6f69;font-size:14px}
+.mbar .join{margin-left:4px;background:#3FA586;color:#fff;border:0;cursor:pointer;text-decoration:none;font:600 14px Inter,sans-serif;padding:8px 16px;border-radius:20px;white-space:nowrap}.mbar .join:hover{background:#358f74}
+.mtog{display:none;background:transparent;border:1px solid rgba(255,255,255,.25);color:#fff;border-radius:8px;padding:6px 10px;font-size:16px;cursor:pointer}
+@media(max-width:960px){.mtog{display:inline-block}.mitems{display:none;order:9;flex-basis:100%;flex-direction:column;align-items:stretch;padding:6px 0}.mbar.mopen .mitems{display:flex}
+ .mitems .dd .menu{position:static;box-shadow:none;margin:4px 0 8px}.gs{flex:1;width:auto;min-width:0}.mbar .brand{font-size:17px;margin-right:2px}.mbar .join{padding:7px 12px;font-size:13px}.mbar .w{padding:8px 12px}}
+.btab{display:none}
+@media(max-width:760px){.btab{position:fixed;left:0;right:0;bottom:0;z-index:50;display:grid;grid-template-columns:repeat(5,1fr);background:#0d2b27;border-top:1px solid rgba(217,164,65,.35);padding:6px 0 calc(6px + env(safe-area-inset-bottom))}
+ .btab a{color:#cfe3dc;text-decoration:none;font:600 11px Inter,sans-serif;display:flex;flex-direction:column;align-items:center;gap:2px}.btab a span{font-size:18px;line-height:1.1}.btab a.on{color:#d9a441}body{padding-bottom:66px}}
+</style></head><body>
+<div class="tick" aria-label="Recent IPO prices"><div class="tlab"><i></i>IPO BOARD</div><div class="tvp"><div class="ttrack" id="ttrack"></div></div></div>
+<nav class="mbar" aria-label="Main"><div class="w">
+ <a class="brand" href="/">IPO <span>Atlas</span></a>
+ <div class="mitems">
+ <details class="dd"><summary>IPO</summary><div class="menu">
+  <a href="/#ipos">IPO calendar<small>Open, upcoming and closed issues</small></a>
+  <a href="/subscription/">Live subscription<small>Times subscribed, through the day</small></a>
+  <a href="/reviews/">IPO reviews<small>Every issue on the same nine tests</small></a>
+  <a href="/#listed">Listed IPO tracker<small>Listing gain and return to date</small></a>
+  <a href="/lead-managers/">Lead manager track record<small>How each bank's IPOs performed</small></a>
+  <a href="/anchor-investors/">Anchor unlocks<small>When anchor lock-ins end</small></a>
+  <a href="/registrars/">Allotment status<small>Registrar links and timeline</small></a>
+  <a href="/brokers/">How to apply<small>Broker app vs bank ASBA</small></a>
+  <a href="/premium.html">Full analysis<small>Scores and outlook, free for members</small></a>
+ </div></details>
+ <details class="dd"><summary>Others</summary><div class="menu">
+  <a href="/buyback/">Buyback<small>Tender and open-market buybacks</small></a>
+  <a href="/rights-issue/">Rights issue<small>Price, ratio, dates, calculator</small></a>
+  <a href="/ncd/">NCD<small>Bond issues, yields and ratings</small></a>
+  <a href="/ofs/">OFS<small>Promoter and government stake sales</small></a>
+ </div></details>
+ <a class="mlink" href="/calculators/">Calculators</a>
+ <a class="mlink" href="/reports/">Reports</a>
+ <a class="mlink" href="/podcast/">Podcast</a>
+ <details class="dd"><summary>Company</summary><div class="menu">
+  <a href="/about/">About IPO Atlas</a><a href="/contact/">Contact us</a><a href="/disclaimer/">Disclaimer</a><a href="/privacy/">Privacy policy</a><a href="/terms/">Terms of use</a><a href="/#faq">FAQ</a>
+ </div></details>
+ </div>
+ <div class="gs" role="search"><input type="search" placeholder="Search IPOs or pages   /" aria-label="Search IPOs and pages" autocomplete="off"><div class="gsr" hidden></div></div>
+ <a class="join" href="/#pricing">Join free</a>
+ <button class="mtog" type="button" aria-label="Open menu" aria-expanded="false">☰</button>
+</div></nav>
+<header><div class="w"><a href="/">← All IPOs</a><h1>Jindal Supreme (India) IPO</h1><p class="sub">Listed 23 Sep 2026 at an issue price of Rs 93.0; return to date +67.6%.</p></div></header>
 <main class="w"><p class="small">Last updated 2026-12-22 12:15 IST · sources: offer documents, exchange data as reported, news.</p>
 <div class="card"><table><tr><td>Sector</td><td>Metals, mining &amp; energy</td></tr><tr><td>Listed on</td><td>23 Sep 2026</td></tr><tr><td>Issue price</td><td>Rs 93.0</td></tr><tr><td>Listing-day gain</td><td>+29.0%</td></tr><tr><td>Latest price</td><td>Rs 155.86</td></tr><tr><td>Return from issue price</td><td>+67.6%</td></tr><tr><td>Lead managers</td><td>Sarthi Capital Advisors <a href="/lead-managers/">track record</a></td></tr><tr><td>Registrar</td><td>Bigshare Services <a href="/registrars/">allotment links</a></td></tr></table></div>
 <div class="lock"><b>Score, price check and listing outlook: free for members</b><br>See this IPO's 9-test score, P/E and P/B against listed peers, listing outlook and analyst consensus with a free IPO Atlas account. <a href="/premium.html">Open the full analysis</a> · <a href="/#pricing">Join free</a></div>
 <div class="card"><b>Check allotment</b><p class="small" style="margin:4px 0 0">Use the registrar named in the offer document: <a href="https://ipostatus.kfintech.com/" rel="noopener">KFin Technologies</a> · <a href="https://in.mpms.mufg.com/Initial_Offer/public-issues.html" rel="noopener">MUFG Intime</a> · <a href="https://ipo.bigshareonline.com/IPO_Status.html" rel="noopener">Bigshare</a> · <a href="https://www.bseindia.com/investors/appli_check.aspx" rel="noopener">BSE</a></p></div>
 <p class="small">IPO Atlas is an independent information and education site and is not registered with SEBI. Scores and assessments are analysis for information and education, not investment advice. IPO Atlas does not publish grey market premium (GMP) figures. Read the offer document before investing.</p></main>
 <script>(function(){var t=new Date(Date.now()+5.5*3600e3).toISOString().slice(0,10),r=/^\d{4}-\d{2}-\d{2}$/;document.querySelectorAll('.tag[data-open]').forEach(function(e){var o=e.dataset.open,c=e.dataset.close,l=e.dataset.listing;if(!r.test(o)||!r.test(c))return;e.textContent=t<o?'Upcoming':t<=c?'Open for bidding':(!r.test(l)||t<l)?'Closed, awaiting listing':'Listed'})})();</script>
-<footer><div class="w"><b style="color:#fff">IPO Atlas</b> · <a href="/" style="color:#a9cdc1">ipoatlas.in</a> · information and education only</div></footer></body></html>
+<footer><div class="w"><b style="color:#fff">IPO Atlas</b> · <a href="/" style="color:#a9cdc1">ipoatlas.in</a> · information and education only</div></footer><script>
+fetch('/data.json',{cache:'no-store'}).then(r=>r.json()).then(D=>{const e=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ const sl=s=>String(s).toLowerCase().replace(/&/g,' and ').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');const sg=v=>(v>0?'+':'')+(+v).toFixed(1)+'%';
+ const L=[...D.listed].sort((a,b)=>b.date.localeCompare(a.date)).slice(0,15);
+ const h=L.map(r=>`<a class="ti" href="/ipo/${sl(r.name)}/"><b>${e(r.name)}</b><span>₹${(+r.cmp).toLocaleString('en-IN',{maximumFractionDigits:2})}</span><span class="ch ${r.ret>=0?'u':'d'}">${r.ret>=0?'▲':'▼'} ${sg(r.ret)}</span><span class="lg">issue ₹${(+r.issue).toLocaleString('en-IN')}</span></a>`).join('');
+ const t=document.getElementById('ttrack');if(t)t.innerHTML=h+h;window.__D=D;document.dispatchEvent(new Event('ipodata'))}).catch(()=>{});
+</script>
+<script src="/js/nav.js" defer></script></body></html>

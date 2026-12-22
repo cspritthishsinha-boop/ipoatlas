@@ -79,3 +79,7 @@ Never invent figures. Label intraday numbers as intraday. If a source fails, kee
 - `lead-managers.json` maps each listed IPO's exact name (as in data.json `listed`) to `{"lm":[...book-running lead managers...],"reg":"registrar","src":"..."}`.
 - When a new IPO lists, add its entry the same day: take the lead managers and registrar from the RHP cover page or a public IPO detail page. Use the short standard names already in the file (e.g. "Axis Capital", "IIFL Capital Services", "Kotak Mahindra Capital", "MUFG Intime India", "KFin Technologies").
 - /lead-managers/ and the per-IPO pages read this file. After editing it, run `python3 tools/make_pages.py data.json` so each IPO page shows its lead managers and registrar.
+
+## Freshness on bidding days (added 22 Dec)
+- While any mainboard IPO is open for bidding, its subscription figure (`sub`, total times) counts as a material change: update it on EVERY hourly run from the exchange or a reliable live-subscription page, even if nothing else changed. Users compare it with other sites.
+- Fill any missing `lot` (shares per lot) as soon as the price band is announced. Anjali LabTech's lot is 27 shares.
