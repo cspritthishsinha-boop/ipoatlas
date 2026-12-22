@@ -149,3 +149,8 @@ Never invent figures. Label intraday numbers as intraday. If a source fails, kee
 - WHAT TO COMMIT after make_pages.py: everything it writes (ipo/, upcoming-ipo/, ipo-allotment-status/, ipo-listing-performance/, ipos-this-week/, sitemap.xml, robots.txt) plus financials.json and data.json. Use `git add -A` but never add full or premium data.
 - Supabase Edge Function `digest` (source supabase/functions/digest), pg_cron 'digest-daily-post' (14:11 UTC = 7:41 pm IST daily) and 'digest-weekly-report' (Mon 03:11 UTC = 8:41 am IST). Daily: emails the owner a WhatsApp-ready post and auto-posts to Telegram once secrets TELEGRAM_BOT_TOKEN and TELEGRAM_CHAT_ID exist. Weekly: owner report from public.service_stats (service-role only).
 - Weekly site health check: separate scheduled task (Sunday) — see its prompt.
+
+## IndexNow (Bing instant indexing, 22 Dec 2026)
+- Key file /cc41c4609c612b17639304c178c2caff.txt must stay at the site root.
+- make_pages.py writes indexnow.json (pages changed by that run, from git status). Commit it with the other generated files.
+- Supabase Edge Function `indexnow` (pg_cron 'indexnow-hourly', every hour at :20 UTC) submits new lists to api.indexnow.org; {"mode":"full"} submits the whole sitemap.

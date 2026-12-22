@@ -291,3 +291,15 @@ open("sitemap.xml", "w").write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset 
     "".join(f"<url><loc>{u}</loc><lastmod>{today}</lastmod></url>\n" for u in urls) + "</urlset>\n")
 open("robots.txt", "w").write(f"User-agent: *\nAllow: /\nDisallow: /admin/\nSitemap: {SITE}/sitemap.xml\n")
 print("pages:", len(out))
+
+# ---------------- IndexNow: list pages changed by this run (submitted to Bing by the Supabase 'indexnow' function) ----------------
+try:
+    import subprocess, time
+    ch = subprocess.run(["git", "status", "--porcelain", "--untracked-files=all"], capture_output=True, text=True).stdout.splitlines()
+    paths = sorted({l[3:].strip().strip('"') for l in ch if l[3:].strip().endswith("index.html")})
+    urls = [SITE + "/" + (p[:-len("index.html")] if p != "index.html" else "") for p in paths if not p.startswith(("admin/",))]
+    if urls:
+        json.dump({"id": int(time.time()), "urls": urls[:10000]}, open("indexnow.json", "w"))
+        print("indexnow:", len(urls), "changed pages listed")
+except Exception as _e:
+    print("indexnow list skipped:", _e)
