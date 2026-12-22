@@ -314,3 +314,51 @@ write("compare/index.html", page("compare/", "Compare two IPOs side by side: fin
  "Compare any two Indian IPOs side by side: price, demand by investor category, listing gain, revenue and profit growth, margins, ROE, debt and financial health checks.",
  "Compare two IPOs", "Pick any two IPOs, current, listed or in the pipeline, and see them side by side.", body, "Tools · Compare", EXTRA))
 print("compare ok")
+
+# ---------------- Join (pricing) ----------------
+body = """<div id="joinpage">
+<div class="fhero2"><div><span class="fl">FOUNDING MEMBERS · FIRST 1,000 ONLY</span><h2>₹19 a month. <span>For life.</span></h2>
+<p>Less than a cutting chai, locked forever. Founding Members get every alert, every Study Pack and every tool IPO Atlas adds, at ₹19 a month for as long as they stay.</p>
+<div class="fbarw"><div class="fbar"><i id="fbar"></i></div><span><b id="fcount">1,000</b> of 1,000 spots left · <span id="ftaken">0</span> reserved</span></div>
+<div id="fstate"><p class="small">Loading…</p></div></div>
+<div class="fbadge"><div class="fb-ring"><span>★</span><b>FOUNDING</b><small>MEMBER</small></div></div></div>
+
+<h2>Choose how you join</h2>
+<div class="plans">
+ <div class="pl"><div class="pn">Visitor</div><div class="pp">₹0</div><ul><li>IPO calendar &amp; live subscription</li><li>Complete study of every company</li><li>Compare, calculators, reports</li></ul><a class="jbtn ghost" href="/#ipos">Start exploring</a></div>
+ <div class="pl"><div class="pn">Member</div><div class="pp">₹0 <small>email sign-in</small></div><ul><li>Everything for visitors</li><li><b>Full analysis</b>: score, nine tests, valuation, outlook</li><li>One free ⚡ alert and one free 📄 Study Pack</li></ul><a class="jbtn ghost" href="/?signin=1&amp;next=/join/">Join free</a></div>
+ <div class="pl"><div class="pn">⚡ Allotment Alert</div><div class="pp">₹5 <small>per IPO</small></div><ul><li>Email the moment allotment is out</li><li>Direct registrar link</li><li>Listing-morning reminder</li></ul><a class="jbtn ghost" href="/#ipos">Pick an IPO</a></div>
+ <div class="pl"><div class="pn">📄 Study Pack</div><div class="pp">₹9 <small>per IPO</small></div><ul><li>Company study as PDF + Excel</li><li>Financials, ratios, timeline, peers</li><li>Keep it, share it with family</li></ul><a class="jbtn ghost" href="/#ipos">Pick an IPO</a></div>
+ <div class="pl gold"><div class="tagr">BEST VALUE</div><div class="pn">🎟️ Atlas Pass</div><div class="pp">₹25 <small>/month · ₹249/year</small></div><div class="fpp">Founding Members: <b>₹19/month for life</b></div><ul><li>Unlimited allotment alerts</li><li>Every Study Pack</li><li>Watchlist alerts: opens, closes, lists, anchor unlock</li><li>Compare 3 IPOs · Excel downloads · no ads</li><li>★ Founding badge</li></ul><a class="jbtn" href="#top" onclick="document.getElementById('freserve')&&document.getElementById('freserve').click();return false">Reserve Founding spot</a></div>
+</div>
+
+<h2>Invite 3 friends, get a month free</h2>
+<div class="card"><p style="margin:0 0 10px">Share your personal link. When 3 friends join IPO Atlas with it, you get a month of the Pass free.</p><div id="refbox"><p class="small">Loading…</p></div></div>
+
+<h2>Good to know</h2>
+<div class="card faq2">
+<details><summary>When do I pay?</summary><p>Not today. Payments open in a few days (UPI, cards and UPI Autopay via Razorpay). Reserved Founding Members get an email to confirm at ₹19, and the price is locked for life.</p></details>
+<details><summary>What exactly am I paying for?</summary><p>Convenience and data: alerts, downloadable Study Packs, a watchlist, Excel and an ad-free view. The analysis itself (scores, tests, valuation) stays free for every member. IPO Atlas does not sell recommendations.</p></details>
+<details><summary>Can I cancel?</summary><p>Yes, any time, from your account. See our <a href="/refund/">refund and cancellation policy</a>.</p></details>
+<details><summary>Is my payment safe?</summary><p>Payments will run through a regulated payment gateway. IPO Atlas never sees or stores your card or UPI PIN.</p></details>
+</div>
+<p class="small">IPO Atlas is information and education, not investment advice. Operated by Sinha &amp; Sinha Associates, Kolkata.</p>
+</div>
+<style>.fhero2{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:24px;align-items:center;background:linear-gradient(135deg,#0d2b27,#16443d);color:#e8f4f0;border-radius:20px;padding:30px;margin-top:4px}
+.fhero2 h2{font:700 clamp(30px,4vw,44px) 'Source Serif 4',Georgia,serif;color:#fff;margin:6px 0 8px}.fhero2 h2:after{display:none}.fhero2 h2 span{color:#f3c56b}.fl{letter-spacing:.14em;font-size:12px;color:#d9a441;font-weight:700}
+.fbarw{margin:16px 0}.fbar{height:10px;background:rgba(255,255,255,.12);border-radius:6px;overflow:hidden;margin-bottom:6px}.fbar i{display:block;height:10px;width:0;background:linear-gradient(90deg,#3FA586,#d9a441);border-radius:6px;transition:width .8s}.fbarw span{font-size:14px;color:#cfe3dc}.fbarw b{color:#f3c56b;font-size:18px}
+.fhero2 .small{color:#a9cdc1!important}.fbadge{display:grid;place-items:center}.fb-ring{width:200px;height:200px;border-radius:50%;display:grid;place-items:center;align-content:center;background:radial-gradient(circle at 35% 30%,#1d4a42,#0b2420);box-shadow:0 0 0 4px #0d2b27,0 0 0 7px #d9a441,0 20px 50px rgba(0,0,0,.35);text-align:center}
+.fb-ring span{color:#d9a441;font-size:40px;line-height:1}.fb-ring b{color:#fff;font:700 22px 'Source Serif 4',serif;letter-spacing:.12em}.fb-ring small{color:#f3c56b;letter-spacing:.3em;font-size:12px}
+@media(max-width:760px){.fhero2{grid-template-columns:1fr;padding:22px}.fb-ring{width:140px;height:140px}.fb-ring b{font-size:16px}}
+.jbtn{display:inline-block;background:#3FA586;color:#fff;border:0;border-radius:22px;padding:9px 16px;font:600 14px Inter,sans-serif;cursor:pointer;text-decoration:none;white-space:nowrap}.jbtn:hover{background:#358f74}.jbtn.big{padding:13px 24px;font-size:16px;background:#d9a441;color:#0d2b27}.jbtn.big:hover{background:#e6b65a}.jbtn.ghost{background:#fff;color:#1f7a63;border:1px solid #3FA586}.jbtn.wa{background:#25D366}
+.fdone .badge{display:inline-block;background:#d9a441;color:#0d2b27;font-weight:800;border-radius:20px;padding:7px 14px;letter-spacing:.04em}.fdone p{margin:10px 0 0}
+.plans{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-top:12px}.pl{position:relative;background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px;display:flex;flex-direction:column}.pl ul{padding-left:18px;margin:10px 0 14px;flex:1;font-size:14px;line-height:1.7;color:#3d5a53}
+.pn{font-weight:700}.pp{font:700 30px 'Source Serif 4',serif;margin:4px 0}.pp small{font:500 13px Inter,sans-serif;color:var(--mute)}.pl.gold{border:2px solid #d9a441;box-shadow:0 12px 30px rgba(217,164,65,.18)}.tagr{position:absolute;top:-11px;right:14px;background:#d9a441;color:#0d2b27;font-size:11px;font-weight:800;border-radius:10px;padding:3px 9px;letter-spacing:.06em}.fpp{background:#fff7e6;border-radius:8px;padding:6px 10px;font-size:13px}
+.refl{display:flex;gap:8px;flex-wrap:wrap}.refl input{flex:1;min-width:220px;padding:10px;border:1px solid #d9e4e0;border-radius:10px;font:600 14px Inter,sans-serif}.refp{display:flex;gap:10px;align-items:center;margin-top:12px}.rdots{display:flex;gap:5px}.rdots i{width:16px;height:16px;border-radius:50%;background:#e3ece8}.rdots i.on{background:#3FA586}
+.faq2 details{border-bottom:1px solid var(--line);padding:10px 0}.faq2 details:last-child{border-bottom:0}.faq2 summary{cursor:pointer;font-weight:600}.faq2 p{margin:8px 0 0;color:#3d5a53}
+#jtoast{display:none;position:fixed;left:50%;bottom:84px;transform:translateX(-50%);background:#0d2b27;color:#fff;border:1px solid #d9a441;border-radius:12px;padding:12px 16px;z-index:90;max-width:min(520px,92vw);box-shadow:0 12px 30px rgba(0,0,0,.25)}#jtoast.bad{border-color:#e08a7a}#jtoast a{color:#f3c56b}</style>
+<script src="/js/supabase.js"></script><script src="/js/join.js" defer></script>"""
+write("join/index.html", page("join/", "Join IPO Atlas: Founding Members ₹19 a month for life | IPO Atlas",
+ "Join IPO Atlas free, or become one of the first 1,000 Founding Members at ₹19 a month for life: allotment alerts, Study Packs, watchlist and more.",
+ "Join IPO Atlas", "Free to explore, free to join, and less than a chai for everything else.", body, "Join", EXTRA))
+print("join ok")

@@ -88,14 +88,14 @@ MENU_T = """<nav class="mbar" aria-label="Main"><div class="w">
  <a class="mlink" href="/user-reviews/">Reviews</a>
  <a class="mlink" href="/podcast/">Podcast</a>
  <details class="dd"><summary>Company</summary><div class="menu">
-  <a href="/about/">About IPO Atlas</a><a href="/contact/">Contact us</a><a href="/disclaimer/">Disclaimer</a><a href="/privacy/">Privacy policy</a><a href="/terms/">Terms of use</a><a href="/#faq">FAQ</a>
+  <a href="/about/">About IPO Atlas</a><a href="/contact/">Contact us</a><a href="/disclaimer/">Disclaimer</a><a href="/privacy/">Privacy policy</a><a href="/terms/">Terms of use</a><a href="/refund/">Refund policy</a><a href="/#faq">FAQ</a>
  </div></details>
  </div>
  <div class="gs" role="search"><input type="search" placeholder="Search IPOs or pages   /" aria-label="Search IPOs and pages" autocomplete="off"><div class="gsr" hidden></div></div>
  %JOIN%
  <button class="mtog" type="button" aria-label="Open menu" aria-expanded="false">☰</button>
 </div></nav>"""
-MENU = menu('<a class="join" href="/#pricing">Join free</a>')
+MENU = menu('<a class="join" href="/join/">Join</a>')
 
 TICKER = """<div class="tick" aria-label="Recent IPO prices"><div class="tlab"><i></i>IPO BOARD</div><div class="tvp"><div class="ttrack" id="ttrack"></div></div></div>"""
 
@@ -118,7 +118,7 @@ FOOT = """<footer class="ft"><div class="w">
  <div><b>IPO</b><a href="/#calendar">IPO calendar</a><a href="/subscription/">Live subscription</a><a href="/#listed">Listed tracker</a><a href="/registrars/">Allotment status</a><a href="/reviews/">IPO reviews</a><a href="/anchor-investors/">Anchor unlocks</a><a href="/brokers/">How to apply</a></div>
  <div><b>Tools</b><a href="/compare/">Compare IPOs</a><a href="/services/">Services</a><a href="/user-reviews/">User reviews</a><a href="/calculators/">Calculators</a><a href="/reports/">IPO market report</a><a href="/podcast/">Briefings</a></div>
  <div><b>Others</b><a href="/buyback/">Buyback</a><a href="/rights-issue/">Rights issue</a><a href="/ncd/">NCD</a><a href="/ofs/">OFS</a></div>
- <div><b>Company</b><a href="/about/">About</a><a href="/contact/">Contact us</a><a href="/disclaimer/">Disclaimer</a><a href="/privacy/">Privacy policy</a><a href="/terms/">Terms of use</a><a href="/#faq">FAQ</a></div>
+ <div><b>Company</b><a href="/about/">About</a><a href="/contact/">Contact us</a><a href="/disclaimer/">Disclaimer</a><a href="/privacy/">Privacy policy</a><a href="/terms/">Terms of use</a><a href="/refund/">Refund policy</a><a href="/#faq">FAQ</a></div>
 </div></footer>"""
 
 

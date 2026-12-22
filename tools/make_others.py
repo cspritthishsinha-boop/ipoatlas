@@ -187,12 +187,21 @@ CO = {
 <p><b>Risk.</b> Investing in securities involves risk, including the loss of capital. Past listing performance does not predict future results.</p>
 <p><b>No GMP.</b> We do not publish or use grey market premium figures.</p>
 <p>Questions: <a href="mailto:{EMAIL}">{EMAIL}</a></p></div>"""),
+ "refund": ("Refund and cancellation policy", "How cancellations and refunds work for IPO Atlas paid features.",
+  f"""<div class="card"><p class="small">Last updated 22 December 2026. Operator: {OPERATOR}, Kolkata, India.</p>
+<p><b>Free features.</b> Browsing, member sign-up and the full analysis are free. Nothing is charged without your clear confirmation at checkout.</p>
+<p><b>One-time purchases (₹5 Allotment Alert, ₹9 Study Pack).</b> These are delivered instantly or on the event (allotment), so they are not refundable once delivered. If an alert you paid for is not sent because of our error, or an IPO is withdrawn before allotment, we refund it in full.</p>
+<p><b>Atlas Pass and Founding Member Pass (monthly or yearly).</b> You can cancel any time from your account or by writing to us. Cancelling stops the next renewal; you keep access until the end of the period already paid. Yearly plans cancelled within 7 days of the first payment are refunded in full; after that, no partial refunds.</p>
+<p><b>Duplicate or failed payments.</b> If you are charged twice or a payment fails but money is debited, write to us with the transaction reference and we refund it within 7 working days.</p>
+<p><b>How refunds are paid.</b> To the original payment method, through our payment gateway. Banks may take 5–7 working days to show it.</p>
+<p>Contact: <a href="mailto:{EMAIL}">{EMAIL}</a></p></div>"""),
  "privacy": ("Privacy policy", "How IPO Atlas handles your personal information.",
   f"""<div class="card"><p class="small">Last updated 22 December 2026. Operator: {OPERATOR}, Kolkata, India.</p>
 <p><b>What we collect.</b> If you join as a member, we store your email address so you can sign in. If you join the Expert Panel waitlist, we store that request. If you write a review, we store it with the name and city you choose to show. If you send a service enquiry, we store your name, contact details and message, and use them only to reply to that enquiry. We do not collect payment details on this site.</p>
 <p><b>What your browser keeps.</b> The site stores small items in your browser (for example the date of your last visit, so we can show what changed). These stay on your device.</p>
 <p><b>Who processes it.</b> Sign-in and member data are stored with Supabase (our database provider). The site is hosted on GitHub Pages. Sign-in emails are sent through our email provider. We do not sell your data or share it for advertising.</p>
 <p><b>Professional services.</b> Service enquiries go to Sinha &amp; Sinha Associates, the firm that runs IPO Atlas, and are handled under the firm's professional confidentiality obligations.</p>
+<p><b>Payments.</b> When paid features open, payments are handled by a regulated payment gateway. We receive a payment confirmation and reference, never your card number or UPI PIN.</p>
 <p><b>Your choices.</b> You can ask us to delete your account and email at any time by writing to <a href="mailto:{EMAIL}">{EMAIL}</a>. We'll confirm once it's done.</p>
 <p><b>Changes.</b> If this policy changes, we'll update the date above.</p></div>"""),
  "terms": ("Terms of use", "The terms for using IPO Atlas.",
