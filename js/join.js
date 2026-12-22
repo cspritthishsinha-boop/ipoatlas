@@ -65,8 +65,10 @@
     me = s.data || {}; var active = me.paid_until && new Date(me.paid_until) > new Date();
     var n = s.data && s.data.founding_no;
     if (payOn) {
-      st.innerHTML = (me.sub_plan === "founding" && active) ? '<div class="fdone"><span class="badge">★ Founding Member #' + n + ' · Active</span><p>₹19 a month, locked for life. Paid up to ' + new Date(me.paid_until).toLocaleDateString("en-IN") + '.</p></div>'
-        : '<button class="jbtn big" data-sub="founding" type="button">' + (n ? "Confirm Founding #" + n + " · ₹19/month" : "Become a Founding Member · ₹19/month") + '</button><p class="small">UPI Autopay or card. Cancel any time. Price locked for life.</p>';
+      var paidPlan = active && ["founding", "founding_y", "plus"].indexOf(me.sub_plan) >= 0;
+      st.innerHTML = paidPlan ? '<div class="fdone"><span class="badge">★ Founding Member #' + n + (me.sub_plan === "plus" ? " · Plus" : "") + ' · Active</span><p>Price locked for life. Paid up to ' + new Date(me.paid_until).toLocaleDateString("en-IN") + '.</p></div>'
+        : '<button class="jbtn big" data-sub="founding" type="button">' + (n ? "Confirm Founding #" + n + " · ₹19/month" : "Become a Founding Member · ₹19/month") + '</button> <button class="jbtn ghost" data-sub="founding_y" type="button" style="background:transparent;color:#f3c56b;border-color:#d9a441">or ₹190/year</button><p class="small">UPI Autopay, card or netbanking. Cancel any time. Price locked for life.</p>';
+      var pb = $("plusbtn"); if (pb) pb.innerHTML = (active && me.sub_plan === "plus") ? '<span class="jbtn ghost">⭐ Active</span>' : '<button class="jbtn" data-sub="plus" type="button">Get Founding Plus</button>';
     } else
     st.innerHTML = n ? '<div class="fdone"><span class="badge">★ Founding Member #' + n + '</span><p>Your spot is reserved at <b>₹19 a month, for life</b>. We\'ll email you the day payments open; until then everything stays free.</p></div>'
       : '<button class="jbtn big" id="freserve" type="button">Reserve my Founding spot, free</button><p class="small">Signed in as ' + esc(user.email) + ". You pay ₹19 only when payments open.</p>";
@@ -84,7 +86,7 @@
     var cb = $("cardbox"); if (!cb) return;
     if (!d) { cb.innerHTML = '<button class="jbtn big" id="getcard" type="button">Get my Member Card, free at launch</button><p class="small">Sign in with your email. No password, no card details.</p>'; return; }
     if (payOn && !d.card_no) {
-      cb.innerHTML = '<button class="jbtn big" data-sub="card" type="button">Get my Member Card · ₹15/month</button><p class="small">Signed in as ' + esc(user.email) + '. UPI Autopay or card; cancel any time. ₹15 comes back as wallet credit every month.</p>' + (me.unlimited ? "" : '<p style="margin-top:10px"><button class="jbtn ghost" data-pay="chai" type="button">Or just the ☕ Chai Pass · ₹5 once</button></p>');
+      cb.innerHTML = '<p style="margin:0 0 10px">Your numbered card comes with the <b>Founding Pass</b>.</p><button class="jbtn big" data-sub="founding" type="button">Founding Pass · ₹19/month</button> <button class="jbtn ghost" data-sub="founding_y" type="button">or ₹190/year</button>' + (me.unlimited ? "" : '<p style="margin-top:10px"><button class="jbtn ghost" data-pay="chai" type="button">Just reading? ☕ Chai Pass · ₹5 once</button></p>');
       return;
     }
     if (!d.card_no) { cb.innerHTML = '<button class="jbtn big" id="getcard" type="button">Get my Member Card, free at launch</button><p class="small">Signed in as ' + esc(user.email) + '.</p>'; return; }
@@ -167,7 +169,7 @@
       else if (it === "pack") { toast("📄 Paid. Building your Study Pack…"); makePack(d.ipo); }
       joinPage(); }); }
     if (ss) { var pl = ss.getAttribute("data-sub"); pay({ action: "subscribe", plan: pl }, function (d) {
-      toast(pl === "card" ? "🪪 Welcome! You're Member No. " + String(d.card_no).padStart(5, "0") + ". ₹15 added to your wallet." : "★ You're Founding Member #" + d.founding_no + ". ₹19 a month, locked for life.");
+      toast((pl === "plus" ? "⭐ Founding Plus is active. " : "★ You're Founding Member #" + d.founding_no + ". ") + "Your Member Card is No. " + String(d.card_no || "").padStart(5, "0") + "." + (pl === "plus" ? " Quote it for ₹500 off a Sinha & Sinha service." : ""));
       joinPage(); }); }
     if (t.id === "dlcard") { var cb = $("cardbox"); if (cb && cb._d) drawCard(cb._d); }
     if (t.id === "refcopy") { var i = $("reflink"); i.select(); try { navigator.clipboard.writeText(i.value); } catch (x) { document.execCommand("copy"); } t.textContent = "Copied ✓"; }

@@ -191,17 +191,18 @@ CO = {
   f"""<div class="card"><p class="small">Last updated 22 December 2026. Operator: {OPERATOR}, Kolkata, India.</p>
 <p><b>Free features.</b> Browsing and member sign-up are free, and members get 3 full analyses free. Everyone who joins before payments open keeps unlimited reading for life. Nothing is charged without your clear confirmation at checkout.</p>
 <p><b>☕ Chai Pass (₹5, one time).</b> Unlocks unlimited reading immediately, so it is not refundable once active, except for a duplicate or failed payment.</p>
-<p><b>🪪 Member Card (₹15 a month).</b> Cancel any time; cancelling stops the next renewal and you keep the card benefits until the end of the month already paid. No partial refunds. Wallet credit already added stays usable until the paid month ends.</p>
-<p><b>Wallet credit.</b> Referral and card credit is a promotional balance for IPO Atlas features. It is not cash, cannot be withdrawn or transferred, and is not refundable.</p>
+
+<p><b>₹500 service voucher (Founding Plus).</b> Usable once per paid year on a Sinha &amp; Sinha professional service; not cash, not transferable, and lapses if unused.</p>
+<p><b>Wallet credit.</b> Referral credit is a promotional balance for IPO Atlas features. It is not cash, cannot be withdrawn or transferred, and is not refundable.</p>
 <p><b>One-time purchases (₹5 Allotment Alert, ₹9 Study Pack).</b> These are delivered instantly or on the event (allotment), so they are not refundable once delivered. If an alert you paid for is not sent because of our error, or an IPO is withdrawn before allotment, we refund it in full.</p>
-<p><b>Atlas Pass and Founding Member Pass (monthly or yearly).</b> You can cancel any time from your account or by writing to us. Cancelling stops the next renewal; you keep access until the end of the period already paid. Yearly plans cancelled within 7 days of the first payment are refunded in full; after that, no partial refunds.</p>
+<p><b>🎟️ Founding Pass (₹19/month or ₹190/year), Atlas Pass (₹25/month or ₹249/year) and ⭐ Founding Plus (₹59/month).</b> You can cancel any time from your account or by writing to us. Cancelling stops the next renewal; you keep access until the end of the period already paid. Yearly plans cancelled within 7 days of the first payment are refunded in full; after that, no partial refunds.</p>
 <p><b>Duplicate or failed payments.</b> If you are charged twice or a payment fails but money is debited, write to us with the transaction reference and we refund it within 7 working days.</p>
 <p><b>How refunds are paid.</b> To the original payment method, through our payment gateway. Banks may take 5–7 working days to show it.</p>
 <p>Contact: <a href="mailto:{EMAIL}">{EMAIL}</a></p></div>"""),
  "delivery": ("Delivery policy", "How IPO Atlas delivers its digital services after payment.",
   f"""<div class="card"><p class="small">Last updated 22 December 2026. Operator: {OPERATOR}, Kolkata, India.</p>
 <p><b>Nothing is shipped.</b> IPO Atlas sells digital services only. No physical goods are delivered.</p>
-<p><b>Instant access.</b> The ☕ Chai Pass, 🪪 Member Card and 🎟️ Founding / Atlas Pass are activated on your IPO Atlas account as soon as the payment is confirmed, usually within a minute. You sign in with the same email you paid with.</p>
+<p><b>Instant access.</b> The ☕ Chai Pass, 🎟️ Founding / Atlas Pass and ⭐ Founding Plus (with its numbered Member Card) are activated on your IPO Atlas account as soon as the payment is confirmed, usually within a minute. You sign in with the same email you paid with.</p>
 <p><b>📄 Study Packs</b> download in your browser immediately (Excel, plus a PDF from the print window).</p>
 <p><b>⚡ Allotment alerts</b> are emailed on the allotment date of the IPO you chose (after 6 pm IST), with a listing-day reminder on the listing morning.</p>
 <p><b>Didn't get access?</b> Write to <a href="mailto:{EMAIL}">{EMAIL}</a> with your payment reference and we will fix it within one working day, or refund you as set out in our <a href="/refund/">refund policy</a>.</p></div>"""),

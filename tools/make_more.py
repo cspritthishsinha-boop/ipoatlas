@@ -319,7 +319,7 @@ print("compare ok")
 body = """<div id="joinpage">
 <div class="paynote"><b>🛠️ Payments are being set up.</b> We are completing verification with our payment partner, Razorpay. Until it is done, nothing on IPO Atlas will charge you: Founding spots, Member Cards and your free alert and Study Pack are yours at no cost. Thank you for bearing with us.</div>
 <div class="fhero2"><div><span class="fl">FOUNDING MEMBERS · FIRST 1,000 ONLY</span><h2>₹19 a month. <span>For life.</span></h2>
-<p>Less than a cutting chai, locked forever. Founding Members get every alert, every Study Pack and every tool IPO Atlas adds, at ₹19 a month for as long as they stay.</p>
+<p>Less than a cutting chai, locked forever. Founding Members get every alert, every Study Pack, a gold numbered Member Card and every tool IPO Atlas adds, at ₹19 a month (or ₹190 a year) for as long as they stay.</p>
 <div class="fbarw"><div class="fbar"><i id="fbar"></i></div><span><b id="fcount">1,000</b> of 1,000 spots left · <span id="ftaken">0</span> reserved</span></div>
 <div id="fstate"><p class="small">Loading…</p></div></div>
 <div class="fbadge"><div class="fb-ring"><span>★</span><b>FOUNDING</b><small>MEMBER</small></div></div></div>
@@ -328,8 +328,8 @@ body = """<div id="joinpage">
 
 <h2 id="card">🪪 The IPO Atlas Member Card</h2>
 <div class="cardsec"><div>
-<p class="pp" style="margin:0">₹15 <small>a month · free during launch</small></p>
-<ul class="ck"><li><b>Your own member number</b> on a card you can download and share</li><li><b>Unlimited analysis</b> of every IPO, for life</li><li><b>Your ₹15 comes back every month</b> as wallet credit for alerts and Study Packs</li><li><b>₹500 off</b> a Sinha &amp; Sinha service each year: GST, ROC compliance, audit, IPO readiness</li></ul>
+<p class="pp" style="margin:0">Free <small>during launch · included in the Founding Pass</small></p>
+<ul class="ck"><li><b>Your own member number</b> on a card you can download and share</li><li><b>Unlimited analysis</b> of every IPO</li><li><b>Gold Founding edition</b> for Founding Members</li><li>With <b>⭐ Founding Plus</b>: ₹500 off a Sinha &amp; Sinha service every year</li></ul>
 <div id="cardbox"><p class="small">Loading…</p></div></div>
 <div class="mcard demo"><div class="mc1"><span>IPO <i>Atlas</i></span><small>MEMBER</small></div><div class="mc2">No. 00001</div><div class="mc3"><span>your name</span><span>ipoatlas.in</span></div></div></div>
 
@@ -338,20 +338,21 @@ body = """<div id="joinpage">
  <div class="pl"><div class="pn">Visitor</div><div class="pp">₹0</div><ul><li>IPO calendar &amp; live subscription</li><li>Complete study of every company</li><li>Compare, calculators, reports</li></ul><a class="jbtn ghost" href="/#ipos">Start exploring</a></div>
  <div class="pl"><div class="pn">Member</div><div class="pp">₹0 <small>email sign-in</small></div><ul><li>Everything for visitors</li><li><b>3 full analyses free</b>: score, nine tests, valuation, outlook</li><li>One free ⚡ alert, one free 📄 Study Pack</li><li>Your referral wallet</li></ul><a class="jbtn ghost" href="/?signin=1&amp;next=/join/">Join free</a></div>
  <div class="pl"><div class="pn">☕ Chai Pass</div><div class="pp">₹5 <small>once</small></div><ul><li><b>Unlimited analysis, for life</b></li><li>Every IPO, every score, every valuation</li><li>Less than a cutting chai</li></ul><a class="jbtn ghost" href="#cardbox">Free during launch</a></div>
- <div class="pl"><div class="pn">🪪 Member Card</div><div class="pp">₹15 <small>/month</small></div><ul><li>Everything in the Chai Pass</li><li>Numbered card to download</li><li>₹15 back in your wallet every month</li><li>₹500 off our firm's services each year</li><li>Cancel any time</li></ul><a class="jbtn ghost" href="#card">Get my card</a></div>
- <div class="pl gold"><div class="tagr">FIRST 1,000</div><div class="pn">🎟️ Founding Pass</div><div class="pp">₹19 <small>/month, for life</small></div><div class="fpp">Becomes ₹25/month after the first 1,000</div><ul><li>Unlimited ⚡ allotment alerts</li><li>Every 📄 Study Pack</li><li>Watchlist alerts: opens, closes, lists, anchor unlock</li><li>Compare 3 IPOs · Excel · no ads</li><li>★ Founding badge on your card</li></ul><a class="jbtn" href="#top" onclick="document.getElementById('freserve')&&document.getElementById('freserve').click();return false">Reserve, free today</a></div>
+ <div class="pl gold"><div class="tagr">FIRST 1,000 · BEST VALUE</div><div class="pn">🎟️ Founding Pass</div><div class="pp">₹19 <small>/month, for life</small></div><div class="fpp">or <b>₹190 a year</b> (2 months free). After the first 1,000: ₹25/month or ₹249/year</div><ul><li>Everything in the Chai Pass</li><li>Unlimited ⚡ allotment alerts</li><li>Every 📄 Study Pack</li><li>Watchlist alerts: opens, closes, lists, anchor unlock</li><li>Compare 3 IPOs · Excel · no ads</li><li>🪪 Gold numbered Member Card</li></ul><a class="jbtn" href="#top" onclick="var b=document.querySelector('#fstate button');if(b)b.click();return false">Become a Founder</a></div>
+ <div class="pl"><div class="tagr" style="background:#0d2b27;color:#f3c56b">WITH OUR FIRM</div><div class="pn">⭐ Founding Plus</div><div class="pp">₹59 <small>/month</small></div><ul><li>Everything in the Founding Pass</li><li><b>₹500 off a Sinha &amp; Sinha service every year</b>: GST, ROC compliance, audit, IPO readiness</li><li>Priority reply on service enquiries</li></ul><span id="plusbtn"><a class="jbtn ghost" href="/services/">See our services</a></span></div>
 </div>
-<p class="small" style="margin-top:10px">Pay as you go: ⚡ allotment alert ₹5 · 📄 Study Pack ₹9, straight from your wallet. Open any <a href="/#ipos">IPO page</a> to use them.</p>
+<p class="small" style="margin-top:10px">Not ready for a pass? Pay as you go: ⚡ allotment alert ₹5 · 📄 Study Pack ₹9, from your wallet or paid directly. Open any <a href="/#ipos">IPO page</a> to use them.</p>
 
 <h2 id="wallet">Invite friends, fill your wallet</h2>
 <div class="card"><p style="margin:0 0 10px">Every friend who joins with your link adds <b>₹5 to your wallet</b>. Spend it on alerts and Study Packs now; ₹20 covers a month of the Founding Pass.</p><div id="refbox"><p class="small">Loading…</p></div></div>
 
 <h2>Good to know</h2>
 <div class="card faq2">
-<details><summary>When do I pay?</summary><p>Not today. Payments open in a few days (UPI, cards and UPI Autopay via Razorpay). Reserved Founding Members get an email to confirm at ₹19, and the price is locked for life.</p></details>
-<details><summary>Is it all free right now?</summary><p>Yes. Until payments open, members read every analysis free, and everyone who joins in this period keeps unlimited reading for life. Member Cards are free during launch too. After launch, members get 3 analyses free, then the ₹5 Chai Pass (once) or the ₹15-a-month Member Card.</p></details>
+<details><summary>When do I pay?</summary><p>Not today. Payments open in a few days (UPI, cards and UPI Autopay via Razorpay). Reserved Founding Members get an email to confirm at ₹19 a month (or ₹190 a year), and the price is locked for life.</p></details>
+<details><summary>Is it all free right now?</summary><p>Yes. Until payments open, members read every analysis free, and everyone who joins in this period keeps unlimited reading for life. Member Cards are free during launch too. After launch, members get 3 analyses free, then unlimited reading with the ₹5 Chai Pass (once) or any Founding plan.</p></details>
 <details><summary>How does the wallet work?</summary><p>You get ₹5 for every new friend who signs in with your link (up to 20 friends). Use it for ⚡ alerts (₹5) and 📄 Study Packs (₹9) now, and for the Pass once payments open. Wallet credit is not cash and cannot be withdrawn.</p></details>
-<details><summary>What exactly am I paying for?</summary><p>Convenience and data: alerts, downloadable Study Packs, a watchlist, Excel and an ad-free view. The analysis itself (scores, tests, valuation) stays free for every member. IPO Atlas does not sell recommendations.</p></details>
+<details><summary>What exactly am I paying for?</summary><p>Convenience and data: unlimited reading, alerts, downloadable Study Packs, a watchlist, Excel and an ad-free view. Founding Plus adds a yearly ₹500 discount on our firm's professional services. IPO Atlas does not sell recommendations or tips.</p></details>
+<details><summary>How do I use the ₹500 Founding Plus voucher?</summary><p>Once a year, quote your Member No. when you send an enquiry on our <a href="/services/">Services page</a>. ₹500 comes off that service's fee. It cannot be exchanged for cash.</p></details>
 <details><summary>Can I cancel?</summary><p>Yes, any time, from your account. See our <a href="/refund/">refund and cancellation policy</a>.</p></details>
 <details><summary>Is my payment safe?</summary><p>Payments will run through a regulated payment gateway. IPO Atlas never sees or stores your card or UPI PIN.</p></details>
 </div>
@@ -369,6 +370,7 @@ body = """<div id="joinpage">
 .pn{font-weight:700}.pp{font:700 30px 'Source Serif 4',serif;margin:4px 0}.pp small{font:500 13px Inter,sans-serif;color:var(--mute)}.pl.gold{border:2px solid #d9a441;box-shadow:0 12px 30px rgba(217,164,65,.18)}.tagr{position:absolute;top:-11px;right:14px;background:#d9a441;color:#0d2b27;font-size:11px;font-weight:800;border-radius:10px;padding:3px 9px;letter-spacing:.06em}.fpp{background:#fff7e6;border-radius:8px;padding:6px 10px;font-size:13px}
 .refl{display:flex;gap:8px;flex-wrap:wrap}.refl input{flex:1;min-width:220px;padding:10px;border:1px solid #d9e4e0;border-radius:10px;font:600 14px Inter,sans-serif}.refp{display:flex;gap:10px;align-items:center;margin-top:12px}.rdots{display:flex;gap:5px}.rdots i{width:16px;height:16px;border-radius:50%;background:#e3ece8}.rdots i.on{background:#3FA586}
 .paynote{background:#fff7e6;border:1px solid #f0d49a;border-left:4px solid #d9a441;border-radius:12px;padding:12px 16px;margin:0 0 16px;font-size:14px;line-height:1.6;color:#5a4a26}.paynote b{color:#0d2b27}
+.pl .jbtn{white-space:normal;text-align:center}
 .launch{background:#fff7e6;border:1px solid #f0d49a;border-radius:12px;padding:12px 16px;margin:18px 0 0}
 .cardsec{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:24px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:16px;padding:22px}
 .ck{padding-left:20px;line-height:1.8;color:#3d5a53}@media(max-width:760px){.cardsec{grid-template-columns:1fr}}

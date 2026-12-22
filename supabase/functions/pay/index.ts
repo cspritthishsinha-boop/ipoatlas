@@ -8,9 +8,11 @@ const ONE: Record<string, { amount: number; label: string }> = {
   alert: { amount: 500, label: "Allotment alert" },
   pack: { amount: 900, label: "Study Pack" },
 };
-const PLANS: Record<string, { amount: number; name: string }> = {
-  card: { amount: 1500, name: "IPO Atlas Member Card (monthly)" },
-  founding: { amount: 1900, name: "IPO Atlas Founding Pass (monthly)" },
+// Founding prices apply to the first 1,000 members; after that the same plans bill at Atlas Pass prices.
+const PLANS: Record<string, { amount: number; atlas: number; period: string; count: number; name: string; atlasName: string }> = {
+  founding: { amount: 1900, atlas: 2500, period: "monthly", count: 120, name: "IPO Atlas Founding Pass (monthly)", atlasName: "IPO Atlas Pass (monthly)" },
+  founding_y: { amount: 19000, atlas: 24900, period: "yearly", count: 10, name: "IPO Atlas Founding Pass (yearly)", atlasName: "IPO Atlas Pass (yearly)" },
+  plus: { amount: 5900, atlas: 5900, period: "monthly", count: 120, name: "IPO Atlas Founding Plus (monthly)", atlasName: "IPO Atlas Founding Plus (monthly)" },
 };
 const json = (b: unknown, s = 200) => new Response(JSON.stringify(b), { status: s, headers: { ...CORS, "Content-Type": "application/json" } });
 
@@ -55,16 +57,20 @@ Deno.serve(async (req) => {
     }
     if (p.action === "subscribe") {
       const pl = PLANS[p.plan]; if (!pl) return json({ error: "Unknown plan" }, 400);
+      const { data: me } = await admin.from("subscribers").select("founding_no").eq("user_id", user.id).maybeSingle();
+      const { data: taken } = await admin.rpc("founding_count");
+      const atlas = !me?.founding_no && (taken || 0) >= 1000;
+      const key = atlas ? p.plan + "_atlas" : p.plan, amount = atlas ? pl.atlas : pl.amount, pname = atlas ? pl.atlasName : pl.name;
       const ck = `rzp_plans_${mode}`;
       const { data: pr } = await admin.from("site_config").select("value").eq("key", ck).maybeSingle();
       const plans = pr?.value || {};
-      if (!plans[p.plan]) {
-        const np = await rzp("plans", { period: "monthly", interval: 1, item: { name: pl.name, amount: pl.amount, currency: "INR" } });
-        plans[p.plan] = np.id;
+      if (!plans[key]) {
+        const np = await rzp("plans", { period: pl.period, interval: 1, item: { name: pname, amount, currency: "INR" } });
+        plans[key] = np.id;
         await admin.from("site_config").upsert({ key: ck, value: plans });
       }
-      const s = await rzp("subscriptions", { plan_id: plans[p.plan], total_count: 120, quantity: 1, customer_notify: 1, notes: { user_id: user.id, plan: p.plan } });
-      return json({ key: KID, subscription_id: s.id, description: pl.name, email: user.email, mode });
+      const s = await rzp("subscriptions", { plan_id: plans[key], total_count: pl.count, quantity: 1, customer_notify: 1, notes: { user_id: user.id, plan: p.plan } });
+      return json({ key: KID, subscription_id: s.id, description: pname, email: user.email, mode });
     }
     if (p.action === "verify") {
       const pid = p.razorpay_payment_id, sig = p.razorpay_signature;

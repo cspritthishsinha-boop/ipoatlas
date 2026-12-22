@@ -115,3 +115,12 @@ Never invent figures. Label intraday numbers as intraday. If a source fails, kee
 - Renewals need the Razorpay webhook (subscription.charged) — see rzp-webhook function.
 - "Payments are being set up" notices (22 Dec): .paynote on /join/ (make_more.py), a line in the IPO-page #jbox (make_pages.py) and under the homepage Founding strip (index.html). REMOVE all three when Razorpay goes live.
 - GMP notice on the homepage is a popup (#gmppop), shown every time someone opens the website: once per browser session (sessionStorage ipoatlas_gmp_seen), so it does not repeat on every click back to the homepage. The FAQ and About fine print also cover GMP.
+
+## FINAL PRICE LADDER (agreed 22 Dec 2026) — do not change without the owner
+- Visitor free · Member free (3 full analyses, 1 free alert, 1 free Study Pack, ₹5-per-friend wallet).
+- ☕ Chai Pass ₹5 once: unlimited analysis for life.
+- 🎟️ Founding Pass ₹19/month or ₹190/year, locked for life (first 1,000): unlimited analysis, alerts, Study Packs, watchlist, compare 3, Excel, no ads, gold numbered Member Card. After 1,000: Atlas Pass ₹25/month or ₹249/year (pay function switches automatically).
+- ⭐ Founding Plus ₹59/month: everything in Founding + ₹500 off one Sinha & Sinha service per paid year (member quotes Member No.).
+- Pay as you go: ⚡ alert ₹5 · 📄 Study Pack ₹9.
+- The ₹15 Member Card tier was REMOVED; the numbered card is free during launch and included in Founding/Plus.
+- Pay function plan keys: founding, founding_y, plus (Razorpay plans cached in site_config rzp_plans_<mode>, "_atlas" suffix after 1,000).
