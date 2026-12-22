@@ -136,3 +136,4 @@ Never invent figures. Label intraday numbers as intraday. If a source fails, kee
 - Footfall: nav.js posts each page view to public.track() (only on ipoatlas.in; bots and the owner's browser skipped). Table page_views: path, ref_host, utm, device, random visitor id (localStorage ipoatlas_vid), session id. No cookies, no IP. Privacy policy has a "Visit counts" paragraph.
 - RPCs: admin_stats(days), admin_members(search, limit), admin_member_update(uid, 'extend'|'cancel'|'unlimited_on'|'unlimited_off', days).
 - Use ?utm_source=whatsapp (or instagram, telegram…) on shared links so the dashboard shows campaign sources.
+- Search suggestions (.gsr): on phones (≤760px) .gs is position:static so the box anchors to the sticky .mbar, full width with 8px margins, max 70% screen height, scrolls inside. Same rule in chrome.py and index.html.
