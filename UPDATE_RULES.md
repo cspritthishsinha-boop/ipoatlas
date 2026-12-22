@@ -65,3 +65,11 @@ Mainboard IPOs only (no SME), from the day the DRHP is filed. Sources, most cred
 Look only for items published after `updated_at`: listings; subscription or QIB changing by 2x or more, or a final-day close; new analyst views; new DRHP filings, SEBI approvals or price bands; RHP changes, withdrawals, SEBI actions, litigation, results, order wins, management news; sector news affecting a screened issue; Nifty moving 1% or more on the day, Brent crossing $75 or $90, a large FII swing, a G-sec move of 10 bp or more; a listed IPO moving 10% or more on news. If nothing is material: change nothing, publish nothing, send nothing. Otherwise update only the affected fields, add changes, and set the log entry to start with "Hourly:".
 
 Never invent figures. Label intraday numbers as intraday. If a source fails, keep old values and say so in the log.
+
+## Others: buyback, rights issue, NCD, OFS (others.json)
+- Data file: `others.json` in the repo root, four lists: `buyback`, `rights`, `ncd`, `ofs`. Every row names its `source`.
+- On the 5:30 pm full refresh: web-search for new or changed buybacks (record date, tender dates), rights issues (price, ratio, record/open/close/renunciation dates), NCD public issues (yield, rating, dates) and OFS (floor price, dates). Add new rows, fix changed ones, drop rows that closed more than 60 days ago. Set `updated_at`.
+- Then run `python3 tools/make_others.py` to rebuild /buyback/, /rights-issue/, /ncd/, /ofs/, /subscription/ and the company pages, and commit.
+- Hourly runs don't need to touch others.json. The /subscription/ page reads data.json live, so it updates whenever `sub` changes.
+- Neutral wording only; no buy/sell words; never GMP.
+- Contact email shown on company pages: snsassociates845@gmail.com. Operator: Sinha & Sinha Associates (set in tools/make_others.py and tools/chrome.py).

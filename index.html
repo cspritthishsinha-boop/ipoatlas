@@ -90,8 +90,35 @@ nav a:hover{background:var(--mintS)}
  <div class="kpis" id="kpis"></div>
 </div></header>
 <nav class="nav"><div class="wrap">
- <a href="#calendar">Calendar</a><a href="#listed">Listed tracker</a><a href="#sectors">Sectors</a><a href="#premium">Full analysis</a><a href="#pricing">Membership</a><a href="#tools">Tools</a><a href="#allot">Allotment</a><a href="#faq">FAQ</a><a href="#about">About</a>
+ <details class="dd"><summary>IPO</summary><div class="menu">
+  <a href="#calendar">IPO calendar<small>Open, upcoming and closing issues</small></a>
+  <a href="/subscription/">Live subscription<small>Times subscribed, through the day</small></a>
+  <a href="#listed">Listed IPO tracker<small>Listing gain and return to date</small></a>
+  <a href="#sectors">Sectors<small>Which sectors are coming to market</small></a>
+  <a href="#allot">Allotment status<small>Registrar and exchange links</small></a>
+  <a href="#premium">Full analysis<small>Scores and outlook, free for members</small></a>
+ </div></details>
+ <details class="dd"><summary>Others</summary><div class="menu">
+  <a href="/buyback/">Buyback<small>Tender and open-market buybacks</small></a>
+  <a href="/rights-issue/">Rights issue<small>Price, ratio, dates, calculator</small></a>
+  <a href="/ncd/">NCD<small>Bond issues, yields and ratings</small></a>
+  <a href="/ofs/">OFS<small>Promoter and government stake sales</small></a>
+ </div></details>
+ <a href="#tools">Tools</a><a href="#pricing">Membership</a><a href="#faq">FAQ</a>
+ <details class="dd"><summary>Company</summary><div class="menu">
+  <a href="/about/">About IPO Atlas</a><a href="/contact/">Contact us</a><a href="/disclaimer/">Disclaimer</a><a href="/privacy/">Privacy policy</a><a href="/terms/">Terms of use</a>
+ </div></details>
 </div></nav>
+<style>
+nav.nav .dd{position:relative;display:inline-block}nav.nav .dd>summary{list-style:none;cursor:pointer}nav.nav .dd>summary::-webkit-details-marker{display:none}
+nav.nav .dd>summary{font-size:14px;font-weight:600;padding:8px 12px;border-radius:20px;color:var(--ink)}nav.nav .dd>summary:hover,nav.nav .dd[open]>summary{background:var(--mintS)}nav.nav .dd>summary:after{content:" ▾";opacity:.6}
+nav.nav .dd .menu{position:absolute;left:0;top:100%;margin-top:6px;min-width:230px;background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:0 14px 34px rgba(7,32,28,.18);padding:6px;z-index:60}
+nav.nav .dd .menu a{display:block!important;padding:9px 12px!important;border-radius:8px;color:var(--ink)!important;white-space:normal;font-size:14px}
+nav.nav .dd .menu a:hover{background:var(--mintS,#e4f3ee)}nav.nav .dd .menu a small{display:block;color:var(--mute);font-size:12px;font-weight:400}
+nav.nav .wrap{overflow:visible!important;flex-wrap:wrap}
+footer.ft{background:#0d2b27;color:#a9cdc1;font-size:13px;margin-top:40px}footer.ft .w{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:18px;padding:28px 20px}footer.ft a{color:#d8ebe4;text-decoration:none;display:block;margin:4px 0}footer.ft b{color:#fff}
+</style>
+<script>document.addEventListener('click',e=>{document.querySelectorAll('details.dd[open]').forEach(d=>{if(!d.contains(e.target))d.removeAttribute('open')})});</script>
 
 <style>
 .picks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
@@ -362,7 +389,12 @@ details.box summary{cursor:pointer;font-weight:600;min-height:32px;display:flex;
  <div class="card" id="about" style="padding:18px;margin-top:18px"><h3 style="font-size:19px;margin-bottom:6px">About and disclaimer</h3><p style="font-size:14.5px;margin:0 0 8px">IPO Atlas is an independent analysis and education site about Indian mainboard IPOs. It collects public information (offer documents, exchange data as reported and news) and applies a transparent scoring method. Scores, assessments and outlooks shown to members are analysis for information and education, not a recommendation to subscribe, buy, sell or hold.</p><p style="font-size:14.5px;margin:0">IPO Atlas is <b>not registered with SEBI</b> as an investment adviser or research analyst. Nothing here is a recommendation to subscribe, buy, sell or hold any security. Data may be delayed, incomplete or wrong; always read the offer document (RHP) and consult a SEBI-registered professional before investing. IPO Atlas does not publish grey market premium (GMP) figures, in line with SEBI's advisories of 23 November and 16 December 2026; it relies on offer documents, exchange subscription data and published research. Past listing performance does not indicate future returns.</p></div>
 </div></section>
 </main>
-<footer style="background:var(--hd);color:#a9cdc1;margin-top:40px"><div class="wrap" style="padding:20px;font-size:13px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap"><span><b style="color:#fff">IPO Atlas</b> · ipoatlas.in</span><span>Information and education only · not investment advice · not SEBI registered · <a href="#about" style="color:#cfe3dc">disclaimer</a></span></div></footer>
+<footer class="ft"><div class="w">
+ <div><b>IPO Atlas</b><p>Every Indian mainboard IPO, from SEBI draft filing to listing. Information and education only; not investment advice. Not registered with SEBI.</p><p>Operated by Sinha &amp; Sinha Associates · <a style="display:inline" href="mailto:snsassociates845@gmail.com">snsassociates845@gmail.com</a></p></div>
+ <div><b>IPO</b><a href="/#calendar">IPO calendar</a><a href="/subscription/">Live subscription</a><a href="/#listed">Listed tracker</a><a href="/#allot">Allotment status</a></div>
+ <div><b>Others</b><a href="/buyback/">Buyback</a><a href="/rights-issue/">Rights issue</a><a href="/ncd/">NCD</a><a href="/ofs/">OFS</a></div>
+ <div><b>Company</b><a href="/about/">About</a><a href="/contact/">Contact us</a><a href="/disclaimer/">Disclaimer</a><a href="/privacy/">Privacy policy</a><a href="/terms/">Terms of use</a><a href="/#faq">FAQ</a></div>
+</div></footer>
 
 <script>
 {
