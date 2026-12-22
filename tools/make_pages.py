@@ -3,7 +3,7 @@ Usage (from the repository root): python3 tools/make_pages.py data.json
 Reads only the public (free-tier) data.json. Pages hold basic facts; analysis stays premium."""
 import json, re, sys, html, os, shutil, datetime
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from chrome import MENU, NAVCSS, TICKER, TICKER_JS, DEVJS, DEVCSS, CSS as CCSS
+from chrome import MENU, NAVCSS, TICKER, TICKER_JS, DEVJS, DEVCSS, CSS as CCSS, page as cpage
 
 SITE = "https://ipoatlas.in"
 STATUS_JS = r"""<script>(function(){var t=new Date(Date.now()+5.5*3600e3).toISOString().slice(0,10),r=/^\d{4}-\d{2}-\d{2}$/;document.querySelectorAll('.tag[data-open]').forEach(function(e){var o=e.dataset.open,c=e.dataset.close,l=e.dataset.listing;if(!r.test(o)||!r.test(c))return;e.textContent=t<o?'Upcoming':t<=c?'Open for bidding':(!r.test(l)||t<l)?'Closed, awaiting listing':'Listed'})})();</script>
@@ -16,6 +16,41 @@ try:
     LM = json.load(open("lead-managers.json"))
 except Exception:
     LM = {}
+
+try:
+    FIN = json.load(open("financials.json"))
+except Exception:
+    FIN = {}
+REGURL = {"kfin": "https://ipostatus.kfintech.com/", "mufg": "https://in.mpms.mufg.com/Initial_Offer/public-issues.html",
+          "link intime": "https://in.mpms.mufg.com/Initial_Offer/public-issues.html", "bigshare": "https://ipo.bigshareonline.com/ipo_status.html",
+          "skyline": "https://www.skylinerta.com/ipo.php", "cameo": "https://ipostatus1.cameoindia.com/", "purva": "https://www.purvashare.com/investor-service/ipo-query",
+          "maashitla": "https://maashitla.com/allotment-status/public-issues"}
+def reg_link(name):
+    r = (LM.get(name, {}).get("reg") or "")
+    k = next((k for k in REGURL if k in r.lower()), None)
+    return (r, REGURL[k]) if k else (r, None)
+def iso(s):
+    try:
+        return datetime.date.fromisoformat(str(s)[:10])
+    except Exception:
+        m = re.match(r"([A-Z][a-z]{2}) (\d{1,2}),? (\d{4})", str(s or ""))
+        return datetime.datetime.strptime(f"{m.group(1)} {m.group(2)} {m.group(3)}", "%b %d %Y").date() if m else None
+def nextwd(dt, n=1):
+    while n > 0:
+        dt += datetime.timedelta(days=1)
+        if dt.weekday() < 5: n -= 1
+    return dt
+def allot_date(name, close):
+    a = iso((FIN.get(name, {}).get("t") or {}).get("A"))
+    c = iso(close)
+    return a or (nextwd(c) if c else None)
+fd = lambda x: x.strftime("%d %b %Y") if x else ""
+LD = lambda o: '<script type="application/ld+json">' + json.dumps(o, ensure_ascii=False).replace("</", "<\\/") + "</script>"
+def og(title, desc, url):
+    return (f'<meta property="og:type" content="website"><meta property="og:site_name" content="IPO Atlas"><meta property="og:title" content="{esc(title)}">'
+            f'<meta property="og:description" content="{esc(desc)}"><meta property="og:url" content="{url}"><meta property="og:image" content="{SITE}/og.png">'
+            f'<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:locale" content="en_IN">'
+            f'<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="{esc(title)}"><meta name="twitter:description" content="{esc(desc)}"><meta name="twitter:image" content="{SITE}/og.png">')
 
 def dm(s):
     try:
@@ -76,20 +111,31 @@ table.ft{width:100%;border-collapse:collapse;font-size:14px}.ft th{background:#0
 .sbars{display:grid;gap:10px;margin:10px 0}.sb{display:grid;grid-template-columns:150px 1fr 90px;gap:10px;align-items:center;font-size:14px}.sb .t{height:14px;background:#eef1f0;border-radius:7px;overflow:hidden}.sb .t i{display:block;height:14px;border-radius:7px;background:linear-gradient(90deg,#3FA586,#d9a441)}.sb b{text-align:right}
 @media(max-width:560px){.sb{grid-template-columns:100px 1fr 70px;font-size:13px}.sc{padding:14px}}"""
 
-def page(name, kind, rows, intro, extra="", info=None):
-    title = f"{name} IPO: {'listing gain and return' if kind=='listed' else 'dates, price band, lot size, subscription' if kind=='calendar' else 'DRHP status, issue size, expected timing'} | IPO Atlas"
-    desc = f"{name} IPO: {intro}"[:158]
+def page(name, kind, rows, intro, extra="", info=None, faq=None, desc=None):
+    title = f"{name} IPO: {'listing gain, share price and return' if kind=='listed' else 'date, price band, lot size, allotment status' if kind=='calendar' else 'DRHP, issue size, financials and date'} | IPO Atlas"
+    desc = (desc or f"{name} IPO: {intro}")[:158]
+    faq = faq or []
+    faqhtml = ('<section class="card" id="faq"><h2 style="font-family:Source Serif 4,Georgia,serif;font-size:21px;margin:0 0 6px">' + esc(name) + ' IPO: quick answers</h2>' +
+               "".join(f'<details{" open" if i < 2 else ""}><summary style="font-weight:600;cursor:pointer;padding:8px 0">{esc(q)}</summary><p style="margin:0 0 10px;color:#3d5a53">{a}</p></details>' for i, (q, a) in enumerate(faq)) + "</section>") if faq else ""
+    _url = f"{SITE}/ipo/{slug(name)}/"
+    ld = LD({"@context": "https://schema.org", "@graph": [
+        {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "IPO Atlas", "item": SITE + "/"},
+            {"@type": "ListItem", "position": 2, "name": "Upcoming IPOs" if kind == "calendar" else "IPO pipeline" if kind == "pipeline" else "Listed IPOs", "item": SITE + ("/upcoming-ipo/" if kind != "listed" else "/ipo-listing-performance/")},
+            {"@type": "ListItem", "position": 3, "name": f"{name} IPO", "item": _url}]},
+        {"@type": "WebPage", "@id": _url, "url": _url, "name": title, "description": desc, "inLanguage": "en-IN", "dateModified": (upd or "")[:19] or None,
+         "isPartOf": {"@type": "WebSite", "name": "IPO Atlas", "url": SITE + "/"}, "publisher": {"@type": "Organization", "name": "IPO Atlas", "url": SITE + "/"}}]
+        + ([{"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": re.sub(r"<[^>]+>", "", a)}} for q, a in faq]}] if faq else [])})
     trs = "".join(f"<tr><td>{esc(k)}</td><td>{v}</td></tr>" for k, v in rows if v not in (None, "", "None"))
     s = slug(name)
     return s, f"""<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">{DEVJS}
-<title>{esc(title)}</title><meta name="description" content="{esc(desc)}"><link rel="canonical" href="{SITE}/ipo/{s}/">
+<title>{esc(title)}</title><meta name="description" content="{esc(desc)}"><link rel="canonical" href="{SITE}/ipo/{s}/">{og(title, desc, SITE + "/ipo/" + s + "/")}{ld}
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230d2b27'/%3E%3Cpath d='M8 22l6-7 4 4 6-9' stroke='%233FA586' stroke-width='3' fill='none'/%3E%3C/svg%3E">
 <style>{CSS}</style><style>{TICKCSS}{NAVCSS}{DEVCSS}</style></head><body>
 {TICKER}
 {MENU}
 <header><div class="w"><a href="/">← All IPOs</a><h1>{esc(name)} IPO</h1><p class="sub">{esc(intro)}</p><a class="cmpb" href="/compare/?a={s}">⚖️ Compare with another IPO</a></div></header><style>.cmpb{{display:inline-block;margin-top:12px;border:1px solid rgba(217,164,65,.7);color:#f3c56b!important;border-radius:18px;padding:7px 14px;text-decoration:none;font-weight:600;font-size:14px}}.cmpb:hover{{background:rgba(217,164,65,.12)}}</style>
 <main class="w"><p class="small">Last updated {esc(upd.replace('T',' ').split('+')[0])} IST · sources: offer documents, exchange data as reported, news.</p>
-<div class="card"><table>{trs}</table></div>{extra}
+<div class="card"><table>{trs}</table></div>{extra}{faqhtml}
 <section id="study"><p class="small">Loading the study…</p></section>{'<section class="card" id="jbox"><h3 style="margin:0 0 8px;font-family:Source Serif 4,Georgia,serif">Never miss a step</h3><p class="small" style="margin:0 0 6px;color:#8a6d2b">🛠️ Payments are being set up. Your first alert and Study Pack are free while we finish.</p><div id="jitems"></div></section>' if kind=="calendar" else ""}<script>window.__IPO={json.dumps(dict(info or {}, name=name, kind=kind))}</script><style>{STUDYCSS}</style><script src="/js/study.js" defer></script>{'<script src="/js/supabase.js"></script><script src="/js/join.js" defer></script>' if kind=="calendar" else ""}
 {ana_html(name, kind, s)}
 <div class="card"><b>Check allotment</b><p class="small" style="margin:4px 0 0">Use the registrar named in the offer document: <a href="https://ipostatus.kfintech.com/" rel="noopener">KFin Technologies</a> · <a href="https://in.mpms.mufg.com/Initial_Offer/public-issues.html" rel="noopener">MUFG Intime</a> · <a href="https://ipo.bigshareonline.com/IPO_Status.html" rel="noopener">Bigshare</a> · <a href="https://www.bseindia.com/investors/appli_check.aspx" rel="noopener">BSE</a></p></div>
@@ -106,14 +152,32 @@ for u in d.get("upcoming", []):
             ("Issue size", f"Rs {u['size']:,} crore" if u.get("size") else ""),
             ("Subscription", f"{u['sub']}x overall" if u.get("sub") is not None else "")]
     intro = f"{u.get('status')}. Bidding {dm(u.get('open'))} to {dm(u.get('close'))}, price band {band}."
-    out.update([page(u["name"], "calendar", rows, intro, info={"open": u.get("open"), "close": u.get("close"), "listing": u.get("listing")})])
+    n = u["name"]; ad = allot_date(n, u.get("close")); regn, regu = reg_link(n)
+    faq = []
+    if u.get("open"): faq.append((f"When does the {n} IPO open and close?", f"Bidding opens on {dm(u.get('open'))} and closes on {dm(u.get('close'))}."))
+    if band: faq.append((f"What is the {n} IPO price band?", f"The price band is {esc(band)} per share." + (f" The issue size is Rs {u['size']:,} crore." if u.get("size") else "")))
+    if lot: faq.append((f"What is the {n} IPO lot size?", f"One lot is {lot} shares" + (f", so the minimum retail application at the upper price is Rs {round(lot*up):,}." if up else ".")))
+    if ad: faq.append((f"What is the {n} IPO allotment date?", f"The basis of allotment is expected on {fd(ad)}, one working day after bidding closes."))
+    if u.get("listing"): faq.append((f"When will {n} shares list?", f"Listing on BSE and NSE is expected on {dm(u.get('listing'))}."))
+    faq.append((f"How do I check {n} IPO allotment status?", (f"On the registrar {esc(regn)}’s <a href='{regu}' rel='noopener'>allotment page</a>, or on BSE and NSE. " if regu else "") + "Search the registrar’s allotment page with your PAN or application number, or use the BSE and NSE status pages. All links are on our <a href='/ipo-allotment-status/'>IPO allotment status</a> page."))
+    if u.get("sub") is not None: faq.append((f"How many times was the {n} IPO subscribed?", f"It was subscribed {u['sub']} times overall, as reported by the exchanges."))
+    desc = f"{n} IPO: {u.get('status')}. Dates {dm(u.get('open'))} to {dm(u.get('close'))}, price band {band}" + (f", lot {lot} shares" if lot else "") + (f", allotment {fd(ad)}" if ad else "") + ". Financials, study and allotment status."
+    out.update([page(n, "calendar", rows, intro, info={"open": u.get("open"), "close": u.get("close"), "listing": u.get("listing")}, faq=faq, desc=desc)])
 for p in d.get("pipeline", []):
     rows = [("Stage", f'<span class="tag">{esc(p.get("stage"))}</span>'), ("Date", dm(p.get("date"))), ("Sector", esc(p.get("sector"))),
             ("Proposed size", f"Rs {p['size']:,} crore" if p.get("size") else "Not yet set"),
             ("Fresh issue share", f"{p['fresh_pct']}%" if p.get("fresh_pct") is not None else ""),
             ("Expected", esc(p.get("expected"))), ("Note", esc(p.get("note"))), ("Reported by", esc(p.get("source")))]
     intro = f"{p.get('stage')}{' on ' + dm(p.get('date')) if p.get('date') else ''}. Price band and dates not yet announced."
-    out.update([page(p["name"], "pipeline", rows, intro, info={"stage": p.get("stage"), "date": p.get("date"), "expected": p.get("expected")})])
+    n = p["name"]; F = FIN.get(n, {})
+    faq = [(f"When will the {n} IPO open?", f"The dates are not announced yet. Current stage: {esc(p.get('stage'))}" + (f" ({dm(p.get('date'))})" if p.get("date") else "") + (f". Expected timing: {esc(p.get('expected'))}." if p.get("expected") else ". We update this page the day dates are announced."))]
+    if p.get("size"): faq.append((f"What is the {n} IPO size?", f"The proposed issue is about Rs {p['size']:,} crore" + (f", with {p['fresh_pct']}% as fresh issue." if p.get("fresh_pct") is not None else ".")))
+    if F.get("R") and F.get("p"):
+        per = F["p"].split(",")[0]; r0 = F["R"][0]; p0 = (F.get("P") or [None])[0]
+        faq.append((f"What are {n}’s latest financials?", f"For the period ended {per}, revenue was Rs {r0:,} crore" + (f" and profit after tax was Rs {p0:,} crore." if p0 is not None and p0 >= 0 else f" with a loss of Rs {abs(p0):,} crore." if p0 is not None else ".") + " The full multi-year table and charts are below."))
+    faq.append((f"Does IPO Atlas show the {n} IPO GMP?", "No. SEBI has cautioned that grey market premium figures are unofficial and unregulated, so IPO Atlas uses only offer documents and exchange data."))
+    desc = f"{n} IPO: {p.get('stage')}" + (f" on {dm(p.get('date'))}" if p.get("date") else "") + (f", issue size about Rs {p['size']:,} crore" if p.get("size") else "") + ". DRHP financials, timeline and expected date."
+    out.update([page(n, "pipeline", rows, intro, info={"stage": p.get("stage"), "date": p.get("date"), "expected": p.get("expected")}, faq=faq, desc=desc)])
 for l in d.get("listed", []):
     if slug(l["name"]) in out:
         continue
@@ -128,17 +192,66 @@ for l in d.get("listed", []):
     if l["name"] in LM:
         rows += [("Lead managers", esc(", ".join(LM[l["name"]]["lm"])) + ' <a href="/lead-managers/">track record</a>'), ("Registrar", esc(LM[l["name"]]["reg"]) + ' <a href="/registrars/">allotment links</a>')]
     intro = f"Listed {dm(l.get('date'))} at an issue price of Rs {l.get('issue')}; return to date {sg(l['ret']) if l.get('ret') is not None else 'n/a'}."
-    out.update([page(l["name"], "listed", rows, intro, info={"date": l.get("date"), "issue": l.get("issue"), "lg": l.get("lg"), "cmp": l.get("cmp"), "ret": l.get("ret")})])
+    n = l["name"]; regn, regu = reg_link(n)
+    faq = [(f"When did {n} list?", f"{n} listed on {dm(l.get('date'))} at an issue price of Rs {l.get('issue')}."),
+           (f"What was the {n} IPO listing gain?", (f"The listing-day gain was {sg(l['lg'])} over the issue price." if l.get("lg") is not None else "Not available.")),
+           (f"How has {n} performed since listing?", (f"At the latest price of Rs {l['cmp']}, the return from the issue price is {sg(l['ret'])}." if l.get("ret") is not None else "Not available."))]
+    if regn: faq.append((f"Who is the {n} IPO registrar?", f"{esc(regn)}" + (f". Check allotment on its <a href='{regu}' rel='noopener'>allotment page</a>." if regu else ".")))
+    desc = f"{n} IPO listed {dm(l.get('date'))} at Rs {l.get('issue')}" + (f", listing gain {sg(l['lg'])}" if l.get("lg") is not None else "") + (f", return {sg(l['ret'])} since issue" if l.get("ret") is not None else "") + ". Financials, registrar and full study."
+    out.update([page(n, "listed", rows, intro, info={"date": l.get("date"), "issue": l.get("issue"), "lg": l.get("lg"), "cmp": l.get("cmp"), "ret": l.get("ret")}, faq=faq, desc=desc)])
 
 shutil.rmtree("ipo", ignore_errors=True)
 for s, h in out.items():
     os.makedirs(f"ipo/{s}", exist_ok=True)
     open(f"ipo/{s}/index.html", "w").write(h)
+
+# ---------------- hub pages (refreshed with every data update) ----------------
+HUBCSS = """<style>.hub{overflow-x:auto}.hub table{min-width:640px}.hub th{background:#0f5c4e;color:#fff;text-align:left;padding:9px 10px;font-weight:600;white-space:nowrap}.hub td{padding:9px 10px;border-bottom:1px solid #eef1f0;white-space:nowrap}.hub td:first-child{white-space:normal;font-weight:600}.hub .pos{color:#1f9d6b}.hub .neg{color:#d4553f}.hint{color:#5b6f69;font-size:13.5px}.kpis3{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin:10px 0 16px}.kpis3 div{background:#fff;border:1px solid #d9e4e0;border-radius:12px;padding:10px 14px}.kpis3 b{display:block;font:700 24px "Source Serif 4",Georgia,serif;color:#0d2b27}</style>"""
+def itemlist(items):
+    return LD({"@context": "https://schema.org", "@type": "ItemList", "itemListElement": [{"@type": "ListItem", "position": i + 1, "name": f"{n} IPO", "url": f"{SITE}/ipo/{slug(n)}/"} for i, n in enumerate(items[:50])]})
+lnk = lambda n: f'<a href="/ipo/{slug(n)}/">{esc(n)}</a>'
+sgn = lambda v: "–" if v is None else f'<span class="{"pos" if v >= 0 else "neg"}">{"+" if v > 0 else ""}{v}%</span>'
+up_rows = "".join(f"<tr><td>{lnk(u['name'])}</td><td>{esc(u.get('status'))}</td><td>{dm(u.get('open'))} – {dm(u.get('close'))}</td><td>{esc(u.get('band'))}</td><td>{u.get('lot') or '–'}</td><td>{('Rs ' + format(round(u['lot']*u['upper']), ',')) if u.get('lot') and u.get('upper') else '–'}</td><td>{('Rs ' + format(u['size'], ',') + ' cr') if u.get('size') else '–'}</td><td>{dm(u.get('listing')) or '–'}</td></tr>" for u in d.get("upcoming", []))
+pipe_rows = "".join(f"<tr><td>{lnk(p['name'])}</td><td>{esc(p.get('stage'))}</td><td>{dm(p.get('date')) or '–'}</td><td>{esc(p.get('sector'))}</td><td>{('Rs ' + format(p['size'], ',') + ' cr') if p.get('size') else '–'}</td></tr>" for p in d.get("pipeline", []))
+hubs = {}
+hubs["upcoming-ipo/"] = cpage("upcoming-ipo/", "Upcoming IPOs in India: this week, next week and the pipeline | IPO Atlas",
+    f"Every upcoming mainboard IPO in India: open and close dates, price band, lot size, minimum investment, issue size and listing date, plus companies that have filed with SEBI. Updated {dm(upd[:10])}.",
+    "Upcoming IPOs in India", f"Mainboard IPOs opening this week and next, and every company in the SEBI pipeline. Updated {esc(upd.replace('T', ' ').split('+')[0])} IST.",
+    HUBCSS + '<div class="card hub"><h2 style="margin-top:0">IPO calendar: open, upcoming and closed</h2><table><tr><th>Company</th><th>Status</th><th>Bidding</th><th>Price band</th><th>Lot</th><th>Min. investment</th><th>Issue size</th><th>Listing</th></tr>' + up_rows + '</table></div>'
+    + '<div class="card hub"><h2 style="margin-top:0">IPO pipeline: filed with SEBI</h2><table><tr><th>Company</th><th>Stage</th><th>Date</th><th>Sector</th><th>Proposed size</th></tr>' + pipe_rows + '</table></div>'
+    + '<p class="hint">Tap any company for its dates, financials, timeline and allotment link. Check results after bidding on our <a href="/ipo-allotment-status/">IPO allotment status</a> page. IPO Atlas uses official data only and does not publish GMP. Information and education, not investment advice.</p>',
+    "Upcoming IPOs", itemlist([u["name"] for u in d.get("upcoming", [])] + [p["name"] for p in d.get("pipeline", [])]))
+recent = [u for u in d.get("upcoming", []) if u.get("close")] + [dict(name=l["name"], close=None, listing=l.get("date")) for l in sorted(d.get("listed", []), key=lambda x: x.get("date") or "", reverse=True)[:20]]
+al_rows = ""
+for r in recent:
+    n = r["name"]; ad = allot_date(n, r.get("close")) if r.get("close") else iso((FIN.get(n, {}).get("t") or {}).get("A"))
+    regn, regu = reg_link(n)
+    al_rows += f"<tr><td>{lnk(n)}</td><td>{fd(ad) or '–'}</td><td>{dm(r.get('listing')) or '–'}</td><td>{esc(regn) or 'See offer document'}</td><td>" + (f'<a href="{regu}" rel="noopener">Check on registrar</a>' if regu else '<a href="#how">How to check</a>') + "</td></tr>"
+hubs["ipo-allotment-status/"] = cpage("ipo-allotment-status/", "IPO allotment status: check online with PAN (KFin, MUFG, Bigshare, BSE, NSE) | IPO Atlas",
+    "Check IPO allotment status online for every recent mainboard IPO: allotment date, registrar and direct links to KFin Technologies, MUFG Intime, Bigshare, BSE and NSE status pages.",
+    "IPO allotment status", "Allotment dates and direct registrar links for every recent IPO, with a step-by-step guide.",
+    HUBCSS + '<div class="card hub"><h2 style="margin-top:0">Recent IPOs: allotment dates and registrar links</h2><table><tr><th>Company</th><th>Allotment date</th><th>Listing</th><th>Registrar</th><th>Check status</th></tr>' + al_rows + '</table></div>'
+    + '<div class="card" id="how"><h2 style="margin-top:0">How to check IPO allotment status</h2><ol style="line-height:1.9"><li>Wait until the evening of the allotment date (usually one working day after bidding closes).</li><li>Open the registrar named in the offer document: <a href="https://ipostatus.kfintech.com/" rel="noopener">KFin Technologies</a>, <a href="https://in.mpms.mufg.com/Initial_Offer/public-issues.html" rel="noopener">MUFG Intime (Link Intime)</a>, <a href="https://ipo.bigshareonline.com/ipo_status.html" rel="noopener">Bigshare</a>, <a href="https://www.skylinerta.com/ipo.php" rel="noopener">Skyline</a> or <a href="https://ipostatus1.cameoindia.com/" rel="noopener">Cameo</a>. You can also use the <a href="https://www.bseindia.com/investors/appli_check.aspx" rel="noopener">BSE</a> or <a href="https://www.nseindia.com/products/dynaContent/equities/ipos/ipo_login.jsp" rel="noopener">NSE</a> status pages.</li><li>Pick the company, enter your PAN, application number or demat account, and submit.</li><li>If shares are allotted, they reach your demat account a day before listing; otherwise the blocked amount is released.</li></ol><p class="hint">Want an email the moment allotment is out? Tap ⚡ Allotment alert on any open IPO page.</p></div>',
+    "IPO allotment status", itemlist([r["name"] for r in recent]))
+L = sorted(d.get("listed", []), key=lambda x: x.get("date") or "", reverse=True)
+lgs = [x["lg"] for x in L if x.get("lg") is not None]; rets = [x["ret"] for x in L if x.get("ret") is not None]
+avg = lambda a: round(sum(a) / len(a), 1) if a else 0
+li_rows = "".join(f"<tr><td>{lnk(x['name'])}</td><td>{dm(x.get('date'))}</td><td>Rs {x.get('issue')}</td><td>{sgn(x.get('lg'))}</td><td>{('Rs ' + str(x['cmp'])) if x.get('cmp') else '–'}</td><td>{sgn(x.get('ret'))}</td><td>{esc(x.get('sector'))}</td></tr>" for x in L)
+hubs["ipo-listing-performance/"] = cpage("ipo-listing-performance/", "IPO listing gains and returns: every recent Indian mainboard IPO | IPO Atlas",
+    f"Listing-day gain and return since issue for {len(L)} recent mainboard IPOs in India. Average listing gain {avg(lgs)}%, {sum(1 for v in rets if v > 0)} of {len(rets)} trading above issue price.",
+    "IPO listing performance", f"Listing-day gain and return since issue for {len(L)} recent mainboard IPOs.",
+    HUBCSS + f'<div class="kpis3"><div><span class="hint">IPOs tracked</span><b>{len(L)}</b></div><div><span class="hint">Average listing gain</span><b>{avg(lgs)}%</b></div><div><span class="hint">Average return since issue</span><b>{avg(rets)}%</b></div><div><span class="hint">Above issue price</span><b>{sum(1 for v in rets if v > 0)} of {len(rets)}</b></div></div>'
+    + '<div class="card hub"><table><tr><th>Company</th><th>Listed</th><th>Issue price</th><th>Listing gain</th><th>Latest price</th><th>Return</th><th>Sector</th></tr>' + li_rows + '</table></div><p class="hint">Prices as reported, may be delayed. Past listing performance does not indicate future returns. Information and education, not investment advice.</p>',
+    "IPO listing performance", itemlist([x["name"] for x in L]))
+for hp, hh in hubs.items():
+    os.makedirs(hp, exist_ok=True)
+    open(hp + "index.html", "w").write(hh)
+
 today = datetime.date.today().isoformat()
-urls = [f"{SITE}/"] + [f"{SITE}/ipo/{s}/" for s in sorted(out)]
+urls = [f"{SITE}/", f"{SITE}/upcoming-ipo/", f"{SITE}/ipo-allotment-status/", f"{SITE}/ipo-listing-performance/"] + [f"{SITE}/ipo/{s}/" for s in sorted(out)]
 STATIC = ["subscription/","buyback/","rights-issue/","ncd/","ofs/","calculators/","reports/","reviews/","brokers/","registrars/","lead-managers/","anchor-investors/","podcast/","services/","user-reviews/","compare/","join/","refund/","delivery/","about/","contact/","disclaimer/","privacy/","terms/"]
 urls += [f"{SITE}/{u}" for u in STATIC if f"{SITE}/{u}" not in urls]
 open("sitemap.xml", "w").write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
     "".join(f"<url><loc>{u}</loc><lastmod>{today}</lastmod></url>\n" for u in urls) + "</urlset>\n")
-open("robots.txt", "w").write(f"User-agent: *\nAllow: /\nSitemap: {SITE}/sitemap.xml\n")
+open("robots.txt", "w").write(f"User-agent: *\nAllow: /\nDisallow: /admin/\nSitemap: {SITE}/sitemap.xml\n")
 print("pages:", len(out))

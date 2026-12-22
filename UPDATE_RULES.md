@@ -137,3 +137,8 @@ Never invent figures. Label intraday numbers as intraday. If a source fails, kee
 - RPCs: admin_stats(days), admin_members(search, limit), admin_member_update(uid, 'extend'|'cancel'|'unlimited_on'|'unlimited_off', days).
 - Use ?utm_source=whatsapp (or instagram, telegram…) on shared links so the dashboard shows campaign sources.
 - Search suggestions (.gsr): on phones (≤760px) .gs is position:static so the box anchors to the sticky .mbar, full width with 8px margins, max 70% screen height, scrolls inside. Same rule in chrome.py and index.html.
+
+## SEO (22 Dec 2026)
+- Hub pages built by make_pages.py every run (so the hourly update keeps them fresh): /upcoming-ipo/, /ipo-allotment-status/, /ipo-listing-performance/. They are in the sitemap and linked from the menu, footer, search and the bottom "Allotment" tab.
+- Every IPO page: keyword titles ("date, price band, lot size, allotment status"), data-rich meta descriptions, a visible "quick answers" FAQ, Open Graph/Twitter tags with /og.png, and JSON-LD (BreadcrumbList, WebPage with dateModified, FAQPage). All static pages get OG + breadcrumb via chrome.page(). Homepage has canonical, OG, Organization + WebSite JSON-LD (hand-edited head: keep it).
+- robots.txt is written by make_pages.py and must keep "Disallow: /admin/". llms.txt at the root describes the site for AI assistants.

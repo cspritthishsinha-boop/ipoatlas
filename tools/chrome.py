@@ -66,14 +66,14 @@ MENU_T = """<nav class="mbar" aria-label="Main"><div class="w">
  <a class="brand" href="/">IPO <span>Atlas</span></a>
  <div class="mitems">
  <details class="dd"><summary>IPO</summary><div class="menu">
-  <a href="/#ipos">IPO calendar<small>Open, upcoming and closed issues</small></a>
+  <a href="/upcoming-ipo/">IPO calendar<small>Open, upcoming and closed issues</small></a>
   <a href="/subscription/">Live subscription<small>Times subscribed, through the day</small></a>
   <a href="/reviews/">IPO reviews<small>Every issue on the same nine tests</small></a>
   <a href="/compare/">Compare two IPOs<small>Side by side: financials, demand, returns</small></a>
-  <a href="/#listed">Listed IPO tracker<small>Listing gain and return to date</small></a>
+  <a href="/ipo-listing-performance/">Listed IPO tracker<small>Listing gain and return to date</small></a>
   <a href="/lead-managers/">Lead manager track record<small>How each bank's IPOs performed</small></a>
   <a href="/anchor-investors/">Anchor unlocks<small>When anchor lock-ins end</small></a>
-  <a href="/registrars/">Allotment status<small>Registrar links and timeline</small></a>
+  <a href="/ipo-allotment-status/">Allotment status<small>Check with PAN: registrar, BSE, NSE</small></a><a href="/registrars/">Registrars<small>Who handles which IPO</small></a>
   <a href="/brokers/">How to apply<small>Broker app vs bank ASBA</small></a>
   <a href="/premium.html">Full analysis<small>Scores and outlook, free for members</small></a>
  </div></details>
@@ -116,7 +116,7 @@ document.querySelectorAll('[data-open]').forEach(function(e){var o=e.dataset.ope
 
 FOOT = """<footer class="ft"><div class="w">
  <div><b>IPO Atlas</b><p>Every Indian mainboard IPO, from SEBI draft filing to listing. Information and education only; not investment advice. Not registered with SEBI.</p><p>Operated by Sinha &amp; Sinha Associates · <a style="display:inline" href="mailto:snsassociates845@gmail.com">snsassociates845@gmail.com</a></p></div>
- <div><b>IPO</b><a href="/#calendar">IPO calendar</a><a href="/subscription/">Live subscription</a><a href="/#listed">Listed tracker</a><a href="/registrars/">Allotment status</a><a href="/reviews/">IPO reviews</a><a href="/anchor-investors/">Anchor unlocks</a><a href="/brokers/">How to apply</a></div>
+ <div><b>IPO</b><a href="/upcoming-ipo/">Upcoming IPOs</a><a href="/subscription/">Live subscription</a><a href="/ipo-listing-performance/">IPO listing gains</a><a href="/ipo-allotment-status/">IPO allotment status</a><a href="/reviews/">IPO reviews</a><a href="/anchor-investors/">Anchor unlocks</a><a href="/brokers/">How to apply</a></div>
  <div><b>Tools</b><a href="/compare/">Compare IPOs</a><a href="/services/">Services</a><a href="/user-reviews/">User reviews</a><a href="/calculators/">Calculators</a><a href="/reports/">IPO market report</a><a href="/podcast/">Briefings</a></div>
  <div><b>Others</b><a href="/buyback/">Buyback</a><a href="/rights-issue/">Rights issue</a><a href="/ncd/">NCD</a><a href="/ofs/">OFS</a></div>
  <div><b>Company</b><a href="/about/">About</a><a href="/contact/">Contact us</a><a href="/disclaimer/">Disclaimer</a><a href="/privacy/">Privacy policy</a><a href="/terms/">Terms of use</a><a href="/refund/">Refund policy</a><a href="/delivery/">Delivery policy</a><a href="/#faq">FAQ</a></div>
@@ -126,9 +126,18 @@ FOOT = """<footer class="ft"><div class="w">
 DEVJS = '<script>(function(d){var c=d.documentElement.classList,m=function(q){return matchMedia(q).matches},n=navigator,cn=n.connection||{};\nif(m("(pointer:coarse)"))c.add("touch");if(m("(max-width:760px)"))c.add("phone");\nif(cn.saveData||/(^|-)2g|3g/.test(cn.effectiveType||"")||(n.deviceMemory&&n.deviceMemory<=2)||(n.hardwareConcurrency&&n.hardwareConcurrency<=2)||m("(prefers-reduced-motion:reduce)"))c.add("lite");\nif(/iPhone|iPad|iPod/.test(n.userAgent)||(n.platform==="MacIntel"&&n.maxTouchPoints>1))c.add("ios");if(/Android/.test(n.userAgent))c.add("android");\naddEventListener("resize",function(){c.toggle("phone",m("(max-width:760px)"))},{passive:true})})(document)</script>'
 DEVCSS = '.ttrack{will-change:transform}\nhtml.phone .tvp,html.touch .tvp{-webkit-mask-image:none;mask-image:none}\nhtml.phone nav.nav,html.phone .mbar,html.touch nav.nav,html.touch .mbar{-webkit-backdrop-filter:none;backdrop-filter:none}\nhtml.lite .ttrack{animation:none}html.lite .tvp{overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none}\nhtml.lite .tlab i::after,html.lite .spill i{animation:none!important}\nhtml.touch a,html.touch button,html.touch summary,html.touch label{touch-action:manipulation;-webkit-tap-highlight-color:rgba(63,165,134,.15)}\nhtml.touch input,html.touch select,html.touch textarea{font-size:16px!important}\nhtml.touch .jbtn,html.touch .join,html.touch .tab,html.touch button.btn{min-height:44px}\nhtml.touch .qgrid a:hover,html.touch .sv:hover{transform:none}\nhtml.phone body{-webkit-text-size-adjust:100%;text-size-adjust:100%;overscroll-behavior-y:none}\nhtml.phone .card,html.phone .box{box-shadow:0 1px 3px rgba(15,46,42,.08)}\nhtml.touch .itabs button{min-height:44px}\nhtml.touch a.cl{display:inline-block;padding:10px 0;margin:-10px 0}\nhtml.touch .mtog{min-width:44px;min-height:44px}\nhtml.touch summary{padding-top:8px;padding-bottom:8px}\nhtml.touch .btab a{min-height:48px;justify-content:center}\nhtml.touch .sv a,html.touch .cta a{min-height:44px;display:inline-flex;align-items:center}\nhtml.phone .gs input{padding-left:30px;padding-right:6px;background-position:10px center}\n'
 
+def _og(title, desc, url):
+    import json as _j
+    e = lambda x: esc(x)
+    ld = {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "IPO Atlas", "item": SITE + "/"}, {"@type": "ListItem", "position": 2, "name": title.split(" | ")[0][:80], "item": url}]}
+    return (f'<meta property="og:type" content="website"><meta property="og:site_name" content="IPO Atlas"><meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(desc)}">'
+            f'<meta property="og:url" content="{url}"><meta property="og:image" content="{SITE}/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:locale" content="en_IN">'
+            f'<meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="{SITE}/og.png">'
+            '<script type="application/ld+json">' + _j.dumps(ld, ensure_ascii=False) + '</script>')
+
 def page(path, title, desc, h1, sub, body, crumb="", extra_head=""):
     return f"""<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">{DEVJS}
-<title>{esc(title)}</title><meta name="description" content="{esc(desc)}"><link rel="canonical" href="{SITE}/{path}">
+<title>{esc(title)}</title><meta name="description" content="{esc(desc)}"><link rel="canonical" href="{SITE}/{path}">{_og(title, desc, SITE + "/" + path)}
 <link rel="icon" href="{FAV}"><style>{CSS}{NAVCSS}{DEVCSS}</style>{extra_head}</head><body>
 {TICKER}
 {MENU}

@@ -6,7 +6,7 @@
     ["Listed IPO tracker", "/#listed"], ["Lead manager track record", "/lead-managers/"], ["Anchor investor unlocks", "/anchor-investors/"],
     ["Allotment status / registrars", "/registrars/"], ["How to apply / brokers", "/brokers/"], ["Compare two IPOs", "/compare/"], ["Calculators", "/calculators/"],
     ["IPO market report", "/reports/"], ["Buyback", "/buyback/"], ["Rights issue", "/rights-issue/"], ["NCD issues", "/ncd/"],
-    ["Offer for sale (OFS)", "/ofs/"], ["Full analysis (members)", "/premium.html"], ["Join / Founding Members", "/join/"], ["Refund policy", "/refund/"],
+    ["Offer for sale (OFS)", "/ofs/"], ["Full analysis (members)", "/premium.html"], ["Upcoming IPOs", "/upcoming-ipo/"], ["IPO allotment status", "/ipo-allotment-status/"], ["IPO listing gains", "/ipo-listing-performance/"], ["Join / Founding Members", "/join/"], ["Refund policy", "/refund/"],
     ["Briefings and podcast", "/podcast/"], ["Services", "/services/"], ["User reviews", "/user-reviews/"], ["About", "/about/"], ["Contact", "/contact/"], ["Disclaimer", "/disclaimer/"]
   ];
   var esc = function (s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); };
@@ -61,7 +61,7 @@
   /* bottom tab bar (phones) */
   if (!document.querySelector(".btab")) {
     var p = location.pathname, h = location.hash;
-    var tabs = [["⌂", "Home", "/"], ["📋", "IPOs", "/#ipos"], ["📈", "Live", "/subscription/"], ["✅", "Allotment", "/registrars/"], ["🧮", "Tools", "/calculators/"]];
+    var tabs = [["⌂", "Home", "/"], ["📋", "IPOs", "/#ipos"], ["📈", "Live", "/subscription/"], ["✅", "Allotment", "/ipo-allotment-status/"], ["🧮", "Tools", "/calculators/"]];
     var nav = document.createElement("nav"); nav.className = "btab"; nav.setAttribute("aria-label", "Quick links");
     nav.innerHTML = tabs.map(function (t) { var on = (t[2] === "/" && p === "/" && h !== "#ipos") || (t[2] !== "/" && t[2].indexOf("#") < 0 && p.indexOf(t[2]) === 0); return '<a href="' + t[2] + '"' + (on ? ' class="on"' : "") + "><span>" + t[0] + "</span>" + t[1] + "</a>"; }).join("");
     document.body.appendChild(nav);

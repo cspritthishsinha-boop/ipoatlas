@@ -1,0 +1,15 @@
+# IPO Atlas
+
+> IPO Atlas (https://ipoatlas.in) is an independent information and education site on Indian mainboard IPOs, operated by Sinha & Sinha Associates, Kolkata. It uses official sources only (offer documents, exchange data) and does not publish grey market premium (GMP). It is not registered with SEBI and does not give investment advice.
+
+## Key pages
+- [Upcoming IPOs](https://ipoatlas.in/upcoming-ipo/): IPO calendar with dates, price band, lot size, minimum investment, issue size, listing date, plus the SEBI pipeline. Updated hourly on market days.
+- [IPO allotment status](https://ipoatlas.in/ipo-allotment-status/): allotment dates and registrar, BSE and NSE links for recent IPOs.
+- [IPO listing performance](https://ipoatlas.in/ipo-listing-performance/): listing-day gain and return since issue for recent mainboard IPOs.
+- [Live subscription](https://ipoatlas.in/subscription/): category-wise subscription during bidding.
+- [Company pages](https://ipoatlas.in/sitemap.xml): one page per IPO at https://ipoatlas.in/ipo/<company-slug>/ with dates, restated financials (revenue, profit, net worth, borrowing), timeline and quick answers.
+- [Compare two IPOs](https://ipoatlas.in/compare/), [Calculators](https://ipoatlas.in/calculators/), [Lead manager track record](https://ipoatlas.in/lead-managers/), [Anchor lock-in unlocks](https://ipoatlas.in/anchor-investors/).
+
+## Notes
+- Figures are restated numbers from DRHP/RHP documents, in ₹ crore.
+- Contact: snsassociates845@gmail.com
