@@ -70,6 +70,7 @@ nav a{flex:none;text-decoration:none;color:var(--ink);font-size:14px;font-weight
 nav a:hover{background:var(--mintS)}
 @media(max-width:899px){nav.nav{position:static}}
 </style>
+<div class="tick" id="tick" aria-label="Recent IPO prices"><div class="tlab"><i></i>IPO BOARD</div><div class="tvp"><div class="ttrack" id="ttrack"></div></div><div class="tasof" id="tasof"></div></div>
 <header><div class="wrap">
  <div class="brand"><span><b>IPO Atlas</b> · Indian mainboard IPOs</span><span style="display:flex;gap:12px;align-items:center;flex-wrap:wrap"><span class="live"><i></i><span id="stamp">Loading data…</span></span><button class="signin" id="signin" type="button">Sign in</button></span></div>
  <div class="hero">
@@ -140,6 +141,34 @@ nav a:hover{background:var(--mintS)}
 .pcard .price{font-family:"Source Serif 4",serif;font-size:34px;font-weight:700}.pcard ul{margin:0;padding-left:18px;line-height:1.8;font-size:14.5px;flex:1}
 .modal{position:fixed;inset:0;background:rgba(8,26,23,.55);display:flex;align-items:center;justify-content:center;z-index:50;padding:16px}.modal[hidden]{display:none}
 .mbox{background:var(--paper);border-radius:16px;padding:24px;max-width:420px;width:100%;position:relative}.mbox .x{position:absolute;right:10px;top:6px;border:0;background:none;font-size:26px;cursor:pointer;color:var(--mute);min-width:44px;min-height:44px}
+</style>
+<style>
+:root{--up:#1f9d6b;--dn:#d4553f;--gold:#d9a441}
+body{font-feature-settings:"tnum" 1,"lnum" 1}
+.tick{position:sticky;top:0;z-index:40;display:flex;align-items:center;height:40px;background:#07201c;color:#d8ebe4;border-bottom:1px solid rgba(217,164,65,.35);font:500 13px Inter,sans-serif;overflow:hidden}
+.tlab{flex:none;display:flex;align-items:center;gap:7px;padding:0 14px;height:100%;background:#0b2d27;color:var(--gold);font-weight:700;letter-spacing:.12em;font-size:11.5px;border-right:1px solid rgba(217,164,65,.35)}
+.tlab i{width:7px;height:7px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 0 rgba(217,164,65,.7);animation:pulse 2s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(217,164,65,.6)}70%{box-shadow:0 0 0 8px rgba(217,164,65,0)}100%{box-shadow:0 0 0 0 rgba(217,164,65,0)}}
+.tvp{flex:1;overflow:hidden;height:100%;mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent)}
+.ttrack{display:flex;width:max-content;height:100%;align-items:center;animation:tscroll 60s linear infinite}
+.tick:hover .ttrack{animation-play-state:paused}
+@keyframes tscroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.ti{display:flex;align-items:center;gap:8px;padding:0 22px;white-space:nowrap;border-right:1px solid rgba(255,255,255,.08);color:inherit;text-decoration:none}
+.ti b{color:#fff;font-weight:600}.ti .px{color:#cfe3dc}.ti .ch{font-weight:700;padding:2px 7px;border-radius:6px;font-size:12px}
+.ti .ch.u{color:#7fe0b5;background:rgba(31,157,107,.18)}.ti .ch.d{color:#ff9d8c;background:rgba(212,85,63,.18)}.ti .lg{color:#8fb3a8;font-size:12px}
+.tasof{flex:none;padding:0 14px;color:#8fb3a8;font-size:11.5px;border-left:1px solid rgba(255,255,255,.08)}
+@media (max-width:640px){.tasof{display:none}.tlab{padding:0 10px}}
+@media (prefers-reduced-motion:reduce){.ttrack{animation:none}.tvp{overflow-x:auto;mask-image:none}}
+.rbar{display:inline-block;position:relative;width:54px;height:6px;margin-right:8px;vertical-align:middle;background:light-dark(#eef3f1,#1b2e2a);border-radius:3px}.rbar i{position:absolute;top:0;bottom:0;border-radius:3px}.rbar:after{content:"";position:absolute;left:50%;top:-2px;bottom:-2px;width:1px;background:var(--mute);opacity:.5}
+.spill{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:600;border-radius:20px;padding:3px 10px;white-space:nowrap}
+.spill.open{background:rgba(31,157,107,.12);color:var(--up)}.spill.open i{width:7px;height:7px;border-radius:50%;background:var(--up);animation:pulse2 1.6s infinite}
+.spill.up{background:var(--ambS);color:#a8701a}.spill.closed{background:light-dark(#eef1f0,#1d2b28);color:var(--mute)}
+@keyframes pulse2{50%{opacity:.35}}
+.card{transition:box-shadow .2s,transform .2s}.card:hover{box-shadow:0 10px 30px rgba(15,46,42,.10)}
+header h1#headline{background:linear-gradient(92deg,#fff 0%,#fff 55%,#f3d08a 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+h2{position:relative}h2:after{content:"";display:block;width:44px;height:3px;margin-top:10px;border-radius:2px;background:linear-gradient(90deg,var(--mint),var(--gold))}
+.kpis b,.score4 b{letter-spacing:-.01em}
+.nav{top:40px!important}.pos{color:var(--up)!important}.neg{color:var(--dn)!important}
 </style>
 <section id="today" style="padding-top:22px;padding-bottom:0"><div class="wrap"><div class="todaybar" id="todaybar"></div></div></section>
 <style>.todaybar{display:flex;gap:10px;flex-wrap:wrap;align-items:stretch}.todaybar .tchip{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:10px 14px;min-width:180px;flex:1}.todaybar .tchip b{display:block;font-size:12px;letter-spacing:.05em;text-transform:uppercase;color:var(--mute)}.todaybar .tchip span{font-size:15px;font-weight:600}.todaybar .tchip.hot{border-color:var(--mint);box-shadow:0 0 0 1px var(--mint)}.todaybar .tchip a{color:inherit}</style>
@@ -365,15 +394,15 @@ const fmt=v=>`<span class="${v>=0?'pos':'neg'}">${sg1(v)}%</span>`;
 const drawListed=()=>{const q=$('fq').value.toLowerCase(),fs=$('fsec').value,fr=$('fret').value;
  const rows=D.listed.filter(r=>(!fs||r.sector===fs)&&r.name.toLowerCase().includes(q)&&(fr===''||(fr==='-0'?r.ret<0:(+fr<0?r.ret<=+fr:r.ret>=+fr)))).sort((a,b)=>(a[sk]>b[sk]?1:a[sk]<b[sk]?-1:0)*sd);
  $('lcount').textContent=`${rows.length} of ${D.listed.length} listings shown · tap a heading to sort`;
- $('allbody').innerHTML=rows.map(r=>`<tr><td><b><a href="ipo/${slugify(r.name)}/">${esc(r.name)}</a></b></td><td>${esc(r.sector)}</td><td>${esc(r.date)}</td><td class="num">${(+r.issue).toLocaleString('en-IN')}</td><td class="num">${fmt(r.lg)}</td><td class="num">${(+r.cmp).toLocaleString('en-IN')}</td><td class="num">${fmt(r.ret)}</td></tr>`).join('')};
+ $('allbody').innerHTML=rows.map(r=>`<tr><td><b><a href="ipo/${slugify(r.name)}/">${esc(r.name)}</a></b></td><td>${esc(r.sector)}</td><td>${esc(r.date)}</td><td class="num">${(+r.issue).toLocaleString('en-IN')}</td><td class="num">${fmt(r.lg)}</td><td class="num">${(+r.cmp).toLocaleString('en-IN')}</td><td class="num"><span class="rbar"><i style="${r.ret>=0?'left:50%;width:'+Math.min(50,r.ret/4)+'%;background:var(--up)':'right:50%;width:'+Math.min(50,-r.ret/2)+'%;background:var(--dn)'}"></i></span>${fmt(r.ret)}</td></tr>`).join('')};
 const drawCalendar=()=>{const U=D.upcoming,P=D.pipeline||[];
  const cnt=k=>P.filter(p=>p.stage===k).length;
  const st=[['Draft filed',cnt('DRHP filed')],['SEBI approved',cnt('SEBI approved')],['Price band out',U.filter(u=>u.status==='Upcoming').length],['Bidding open',U.filter(u=>u.status==='Open').length],['Awaiting listing',U.filter(u=>/awaiting/i.test(u.status)).length]];
  $('stages').innerHTML=st.map(([l,n])=>`<div class="stg"><b>${n}</b><span>${l}</span></div>`).join('');
  const ord={'Open':0,'Upcoming':1,'Closed, awaiting listing':2};
- $('calbody').innerHTML=[...U].sort((a,b)=>(ord[a.status]??3)-(ord[b.status]??3)||String(a.open).localeCompare(String(b.open))).map(u=>`<tr><td><b><a href="ipo/${slugify(u.name)}/">${esc(u.name)}</a></b><br><span class="small">${esc(u.sector)}</span></td><td>${esc(u.status)}</td><td>${dm(u.open)} → ${dm(u.close)}${u.listing?`<br><span class="small">lists ${dm(u.listing)}</span>`:''}</td><td>${esc(u.band)}${u.lot?`<br><span class="small">Lot ${u.lot} shares · min Rs ${Math.round(u.lot*(u.upper||0)).toLocaleString('en-IN')}</span>`:''}${u.size?`<br><span class="small">Rs ${u.size.toLocaleString('en-IN')} cr</span>`:''}</td><td class="num">${u.sub!=null?u.sub+'x':'–'}</td></tr>`).join('');
+ $('calbody').innerHTML=[...U].sort((a,b)=>(ord[a.status]??3)-(ord[b.status]??3)||String(a.open).localeCompare(String(b.open))).map(u=>`<tr><td><b><a href="ipo/${slugify(u.name)}/">${esc(u.name)}</a></b><br><span class="small">${esc(u.sector)}</span></td><td><span class="spill ${u.status==='Open'?'open':u.status==='Upcoming'?'up':'closed'}">${u.status==='Open'?'<i></i>':''}${esc(u.status)}</span></td><td>${dm(u.open)} → ${dm(u.close)}${u.listing?`<br><span class="small">lists ${dm(u.listing)}</span>`:''}</td><td>${esc(u.band)}${u.lot?`<br><span class="small">Lot ${u.lot} shares · min Rs ${Math.round(u.lot*(u.upper||0)).toLocaleString('en-IN')}</span>`:''}${u.size?`<br><span class="small">Rs ${u.size.toLocaleString('en-IN')} cr</span>`:''}</td><td class="num">${u.sub!=null?u.sub+'x':'–'}</td></tr>`).join('');
  const po={'SEBI approved':0,'DRHP filed':1,'Pre-filing':2};
- $('pipebody').innerHTML=[...P].sort((a,b)=>(po[a.stage]??3)-(po[b.stage]??3)||(b.size||0)-(a.size||0)).map(p=>`<tr><td><b><a href="ipo/${slugify(p.name)}/">${esc(p.name)}</a></b><br><span class="small">${esc(p.sector)}</span></td><td>${esc(p.stage)}${p.date?`<br><span class="small">${dm(p.date)}</span>`:''}${p.expected?`<br><span class="small">expected ${esc(p.expected)}</span>`:''}</td><td class="num">${p.size?'Rs '+p.size.toLocaleString('en-IN')+' cr':'–'}</td><td class="small">${esc(p.note)}${p.source?`<br>Reported by ${esc(p.source)}`:''}</td></tr>`).join('');};
+ $('pipebody').innerHTML=[...P].sort((a,b)=>(po[a.stage]??3)-(po[b.stage]??3)||(b.size||0)-(a.size||0)).map(p=>`<tr><td><b><a href="ipo/${slugify(p.name)}/">${esc(p.name)}</a></b><br><span class="small">${esc(p.sector)}</span></td><td>${esc(p.stage)}${p.date?`<br><span class="small">${dm(p.date)}</span>`:''}${p.expected?`<br><span class="small">expected ${esc(p.expected)}</span>`:''}</td><td class="num">${p.size?'Rs '+p.size.toLocaleString('en-IN')+' cr':'–'}</td><td class="small">${esc(p.note)}${p.source?`<br>Source: ${/^https?:\/\//.test(p.source)?`<a href="${esc(p.source)}" target="_blank" rel="noopener nofollow">${esc(p.source.replace(/^https?:\/\/(www\.)?/,'').split('/')[0])}</a>`:esc(p.source)}`:''}</td></tr>`).join('');};
 const boot=d=>{const __iso=/^\d{4}-\d{2}-\d{2}$/;const __today=new Date(Date.now()+5.5*3600e3).toISOString().slice(0,10);
  (d.upcoming||[]).forEach(u=>{if(!__iso.test(u.open||'')||!__iso.test(u.close||''))return;
   if(__today<u.open)u.status='Upcoming';else if(__today<=u.close)u.status='Open';else if(!__iso.test(u.listing||'')||__today<u.listing)u.status='Closed, awaiting listing';else u.status='Listed (data updating)'});
@@ -508,6 +537,18 @@ sb.auth.getSession().then(({data})=>refresh(data.session));
  if(nextL)ch.push(`<div class="tchip"><b>Next listing</b><span>${lk(nextL)} · ${dm(nextL.listing)}</span></div>`);
  const op=U.filter(u=>u.status==='Open').length;ch.push(`<div class="tchip"><b>Open for bidding now</b><span>${op} IPO${op===1?'':'s'}</span></div>`);
  const el=document.getElementById('todaybar');if(el)el.innerHTML=`<div class="tchip" style="flex:0 0 auto;background:#11332e;color:#fff;border-color:#11332e"><b style="color:#a9cdc1">Today</b><span>${dm(T)}</span></div>`+ch.join('')};go()})();
+</script>
+
+<script>
+(function(){const go=()=>{if(!window.__D)return setTimeout(go,300);const D=window.__D;
+ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ const slug=s=>String(s).toLowerCase().replace(/&/g,' and ').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+ const L=[...D.listed].sort((a,b)=>b.date.localeCompare(a.date)).slice(0,15);
+ const sg=v=>(v>0?'+':'')+v.toFixed(1)+'%';
+ const item=r=>`<a class="ti" href="ipo/${slug(r.name)}/"><b>${esc(r.name)}</b><span class="px">₹${(+r.cmp).toLocaleString('en-IN',{maximumFractionDigits:2})}</span><span class="ch ${r.ret>=0?'u':'d'}">${r.ret>=0?'▲':'▼'} ${sg(r.ret)}</span><span class="lg">issue ₹${(+r.issue).toLocaleString('en-IN')} · listing ${sg(r.lg)}</span></a>`;
+ const html=L.map(item).join('');const t=document.getElementById('ttrack');if(t)t.innerHTML=html+html;
+ const a=document.getElementById('tasof');if(a)a.textContent='Last 15 listings · prices as of '+D.as_of;
+};go()})();
 </script>
 </body>
 </html>
