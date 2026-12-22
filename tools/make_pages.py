@@ -3,7 +3,7 @@ Usage (from the repository root): python3 tools/make_pages.py data.json
 Reads only the public (free-tier) data.json. Pages hold basic facts; analysis stays premium."""
 import json, re, sys, html, os, shutil, datetime
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from chrome import MENU, NAVCSS, TICKER, TICKER_JS, CSS as CCSS
+from chrome import MENU, NAVCSS, TICKER, TICKER_JS, DEVJS, DEVCSS, CSS as CCSS
 
 SITE = "https://ipoatlas.in"
 STATUS_JS = r"""<script>(function(){var t=new Date(Date.now()+5.5*3600e3).toISOString().slice(0,10),r=/^\d{4}-\d{2}-\d{2}$/;document.querySelectorAll('.tag[data-open]').forEach(function(e){var o=e.dataset.open,c=e.dataset.close,l=e.dataset.listing;if(!r.test(o)||!r.test(c))return;e.textContent=t<o?'Upcoming':t<=c?'Open for bidding':(!r.test(l)||t<l)?'Closed, awaiting listing':'Listed'})})();</script>
@@ -81,10 +81,10 @@ def page(name, kind, rows, intro, extra="", info=None):
     desc = f"{name} IPO: {intro}"[:158]
     trs = "".join(f"<tr><td>{esc(k)}</td><td>{v}</td></tr>" for k, v in rows if v not in (None, "", "None"))
     s = slug(name)
-    return s, f"""<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+    return s, f"""<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">{DEVJS}
 <title>{esc(title)}</title><meta name="description" content="{esc(desc)}"><link rel="canonical" href="{SITE}/ipo/{s}/">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230d2b27'/%3E%3Cpath d='M8 22l6-7 4 4 6-9' stroke='%233FA586' stroke-width='3' fill='none'/%3E%3C/svg%3E">
-<style>{CSS}</style><style>{TICKCSS}{NAVCSS}</style></head><body>
+<style>{CSS}</style><style>{TICKCSS}{NAVCSS}{DEVCSS}</style></head><body>
 {TICKER}
 {MENU}
 <header><div class="w"><a href="/">← All IPOs</a><h1>{esc(name)} IPO</h1><p class="sub">{esc(intro)}</p><a class="cmpb" href="/compare/?a={s}">⚖️ Compare with another IPO</a></div></header><style>.cmpb{{display:inline-block;margin-top:12px;border:1px solid rgba(217,164,65,.7);color:#f3c56b!important;border-radius:18px;padding:7px 14px;text-decoration:none;font-weight:600;font-size:14px}}.cmpb:hover{{background:rgba(217,164,65,.12)}}</style>

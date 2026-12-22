@@ -124,3 +124,9 @@ Never invent figures. Label intraday numbers as intraday. If a source fails, kee
 - Pay as you go: ⚡ alert ₹5 · 📄 Study Pack ₹9.
 - The ₹15 Member Card tier was REMOVED; the numbered card is free during launch and included in Founding/Plus.
 - Pay function plan keys: founding, founding_y, plus (Razorpay plans cached in site_config rzp_plans_<mode>, "_atlas" suffix after 1,000).
+
+## Device-adaptive layer (22 Dec 2026)
+- chrome.DEVJS (inline, in every <head>) tags <html> with: touch (finger screens), phone (≤760px), lite (data saver, slow network, ≤2 GB RAM / ≤2 cores, or reduced motion), ios / android.
+- chrome.DEVCSS (in every page, also copied into index.html and premium.html): no blur/mask on phones, 44px+ tap targets, 16px inputs (no iOS zoom), no hover lifts on touch, lite = no ticker animation (swipe instead).
+- Homepage: below-the-fold sections use content-visibility:auto; supabase.js loads with defer and the auth block runs on DOMContentLoaded; the table-label MutationObserver is batched per frame; the ticker pulse uses transform/opacity, not box-shadow.
+- Pages built by make_pages / make_others / make_more get this automatically; index.html and premium.html are hand-edited copies, so keep them in step.

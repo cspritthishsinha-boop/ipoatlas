@@ -27,6 +27,7 @@
   }
   function initSearch(box) {
     var inp = box.querySelector("input"), out = box.querySelector(".gsr"), sel = -1;
+    if (matchMedia("(max-width:760px)").matches) inp.placeholder = "Search";
     function render() {
       var q = inp.value.trim().toLowerCase();
       if (!q) { out.hidden = true; return; }

@@ -122,10 +122,13 @@ FOOT = """<footer class="ft"><div class="w">
 </div></footer>"""
 
 
+DEVJS = '<script>(function(d){var c=d.documentElement.classList,m=function(q){return matchMedia(q).matches},n=navigator,cn=n.connection||{};\nif(m("(pointer:coarse)"))c.add("touch");if(m("(max-width:760px)"))c.add("phone");\nif(cn.saveData||/(^|-)2g|3g/.test(cn.effectiveType||"")||(n.deviceMemory&&n.deviceMemory<=2)||(n.hardwareConcurrency&&n.hardwareConcurrency<=2)||m("(prefers-reduced-motion:reduce)"))c.add("lite");\nif(/iPhone|iPad|iPod/.test(n.userAgent)||(n.platform==="MacIntel"&&n.maxTouchPoints>1))c.add("ios");if(/Android/.test(n.userAgent))c.add("android");\naddEventListener("resize",function(){c.toggle("phone",m("(max-width:760px)"))},{passive:true})})(document)</script>'
+DEVCSS = '.ttrack{will-change:transform}\nhtml.phone .tvp,html.touch .tvp{-webkit-mask-image:none;mask-image:none}\nhtml.phone nav.nav,html.phone .mbar,html.touch nav.nav,html.touch .mbar{-webkit-backdrop-filter:none;backdrop-filter:none}\nhtml.lite .ttrack{animation:none}html.lite .tvp{overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none}\nhtml.lite .tlab i::after,html.lite .spill i{animation:none!important}\nhtml.touch a,html.touch button,html.touch summary,html.touch label{touch-action:manipulation;-webkit-tap-highlight-color:rgba(63,165,134,.15)}\nhtml.touch input,html.touch select,html.touch textarea{font-size:16px!important}\nhtml.touch .jbtn,html.touch .join,html.touch .tab,html.touch button.btn{min-height:44px}\nhtml.touch .qgrid a:hover,html.touch .sv:hover{transform:none}\nhtml.phone body{-webkit-text-size-adjust:100%;text-size-adjust:100%;overscroll-behavior-y:none}\nhtml.phone .card,html.phone .box{box-shadow:0 1px 3px rgba(15,46,42,.08)}\nhtml.touch .itabs button{min-height:44px}\nhtml.touch a.cl{display:inline-block;padding:10px 0;margin:-10px 0}\nhtml.touch .mtog{min-width:44px;min-height:44px}\nhtml.touch summary{padding-top:8px;padding-bottom:8px}\nhtml.touch .btab a{min-height:48px;justify-content:center}\nhtml.touch .sv a,html.touch .cta a{min-height:44px;display:inline-flex;align-items:center}\nhtml.phone .gs input{padding-left:30px;padding-right:6px;background-position:10px center}\n'
+
 def page(path, title, desc, h1, sub, body, crumb="", extra_head=""):
-    return f"""<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+    return f"""<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">{DEVJS}
 <title>{esc(title)}</title><meta name="description" content="{esc(desc)}"><link rel="canonical" href="{SITE}/{path}">
-<link rel="icon" href="{FAV}"><style>{CSS}{NAVCSS}</style>{extra_head}</head><body>
+<link rel="icon" href="{FAV}"><style>{CSS}{NAVCSS}{DEVCSS}</style>{extra_head}</head><body>
 {TICKER}
 {MENU}
 <header class="ph"><div class="w"><div class="crumb"><a href="/">Home</a>{(' · ' + crumb) if crumb else ''}</div><h1>{esc(h1)}</h1><p>{sub}</p></div></header>

@@ -1,4 +1,8 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><script>(function(d){var c=d.documentElement.classList,m=function(q){return matchMedia(q).matches},n=navigator,cn=n.connection||{};
+if(m("(pointer:coarse)"))c.add("touch");if(m("(max-width:760px)"))c.add("phone");
+if(cn.saveData||/(^|-)2g|3g/.test(cn.effectiveType||"")||(n.deviceMemory&&n.deviceMemory<=2)||(n.hardwareConcurrency&&n.hardwareConcurrency<=2)||m("(prefers-reduced-motion:reduce)"))c.add("lite");
+if(/iPhone|iPad|iPod/.test(n.userAgent)||(n.platform==="MacIntel"&&n.maxTouchPoints>1))c.add("ios");if(/Android/.test(n.userAgent))c.add("android");
+addEventListener("resize",function(){c.toggle("phone",m("(max-width:760px)"))},{passive:true})})(document)</script>
 <title>Zepto IPO: DRHP status, issue size, expected timing | IPO Atlas</title><meta name="description" content="Zepto IPO: SEBI approved on 01 May 2026. Price band and dates not yet announced."><link rel="canonical" href="https://ipoatlas.in/ipo/zepto/">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230d2b27'/%3E%3Cpath d='M8 22l6-7 4 4 6-9' stroke='%233FA586' stroke-width='3' fill='none'/%3E%3C/svg%3E">
 <style>:root{--hd:#0d2b27;--ink:#12302b;--mute:#5b6f69;--mint:#3FA586;--mintS:#e4f3ee;--amb:#d99a2b;--line:#d9e4e0;--bg:#f6f9f8}
@@ -40,6 +44,24 @@ table{width:100%;border-collapse:collapse;font-size:15px}td{padding:9px 6px;bord
 .btab{display:none}
 @media(max-width:760px){.btab{position:fixed;left:0;right:0;bottom:0;z-index:50;display:grid;grid-template-columns:repeat(5,1fr);background:#0d2b27;border-top:1px solid rgba(217,164,65,.35);padding:6px 0 calc(6px + env(safe-area-inset-bottom))}
  .btab a{color:#cfe3dc;text-decoration:none;font:600 11px Inter,sans-serif;display:flex;flex-direction:column;align-items:center;gap:2px}.btab a span{font-size:18px;line-height:1.1}.btab a.on{color:#d9a441}body{padding-bottom:66px}}
+.ttrack{will-change:transform}
+html.phone .tvp,html.touch .tvp{-webkit-mask-image:none;mask-image:none}
+html.phone nav.nav,html.phone .mbar,html.touch nav.nav,html.touch .mbar{-webkit-backdrop-filter:none;backdrop-filter:none}
+html.lite .ttrack{animation:none}html.lite .tvp{overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+html.lite .tlab i::after,html.lite .spill i{animation:none!important}
+html.touch a,html.touch button,html.touch summary,html.touch label{touch-action:manipulation;-webkit-tap-highlight-color:rgba(63,165,134,.15)}
+html.touch input,html.touch select,html.touch textarea{font-size:16px!important}
+html.touch .jbtn,html.touch .join,html.touch .tab,html.touch button.btn{min-height:44px}
+html.touch .qgrid a:hover,html.touch .sv:hover{transform:none}
+html.phone body{-webkit-text-size-adjust:100%;text-size-adjust:100%;overscroll-behavior-y:none}
+html.phone .card,html.phone .box{box-shadow:0 1px 3px rgba(15,46,42,.08)}
+html.touch .itabs button{min-height:44px}
+html.touch a.cl{display:inline-block;padding:10px 0;margin:-10px 0}
+html.touch .mtog{min-width:44px;min-height:44px}
+html.touch summary{padding-top:8px;padding-bottom:8px}
+html.touch .btab a{min-height:48px;justify-content:center}
+html.touch .sv a,html.touch .cta a{min-height:44px;display:inline-flex;align-items:center}
+html.phone .gs input{padding-left:30px;padding-right:6px;background-position:10px center}
 </style></head><body>
 <div class="tick" aria-label="Recent IPO prices"><div class="tlab"><i></i>IPO BOARD</div><div class="tvp"><div class="ttrack" id="ttrack"></div></div></div>
 <nav class="mbar" aria-label="Main"><div class="w">
