@@ -114,3 +114,4 @@ Never invent figures. Label intraday numbers as intraday. If a source fails, kee
 - site_config 'payments' = {"live":false,"testers":[owner emails]}. In test mode only testers can pay. To go live: user swaps in rzp_live keys, then set payments.live=true and paywall.on=true with paywall.since=now (gate premium.html first).
 - Renewals need the Razorpay webhook (subscription.charged) — see rzp-webhook function.
 - "Payments are being set up" notices (22 Dec): .paynote on /join/ (make_more.py), a line in the IPO-page #jbox (make_pages.py) and under the homepage Founding strip (index.html). REMOVE all three when Razorpay goes live.
+- GMP notice on the homepage is a popup (#gmppop), shown once per visitor every 30 days (localStorage ipoatlas_gmp_seen). The FAQ and About fine print also cover GMP.

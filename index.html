@@ -197,10 +197,6 @@ nav a:hover{background:var(--mintS)}
  <div class="itabs" role="tablist" id="itabs"></div></div>
  <div class="card tbl" style="margin-top:12px"><div class="scroll"><table class="ilist"><thead id="ithead"></thead><tbody id="ibody"><tr><td>Loading…</td></tr></tbody></table></div></div>
  <p class="small" id="ifoot" style="margin-top:8px"></p>
-<div class="gmpnote" role="note"><div class="gmpi">⚖️</div><div><b>Why you won't find GMP on IPO Atlas</b>
-<p>The Securities and Exchange Board of India (SEBI) has cautioned investors that grey market premium (GMP) figures are <b>unofficial, unverified and unregulated</b>, and are not a reliable guide to an IPO's listing price or returns. SEBI has asked market participants to stop publishing them (<a href="https://www.sebi.gov.in/sebi_data/attachdocs/nov-2026/1795441481174.pdf" target="_blank" rel="noopener">Press Release No. 75/2026, 23 Nov 2026</a>; <a href="https://www.sebi.gov.in/sebi_data/attachdocs/dec-2026/1797420314167.pdf" target="_blank" rel="noopener">Advisory of 16 Dec 2026</a>).</p>
-<p>So IPO Atlas does not show, collect or discuss GMP. We rely on official sources only: offer documents (DRHP/RHP), exchange subscription data and valuation against listed peers. Please avoid grey market deals; they are not protected by any exchange or regulator.</p></div></div>
-<style>.gmpnote{display:flex;gap:14px;align-items:flex-start;background:#f3f8f6;border:1px solid #cfe3dc;border-left:4px solid #0d2b27;border-radius:14px;padding:16px 18px;margin-top:18px;font-size:14.5px;line-height:1.6;color:#3d5a53}.gmpnote b{color:#0d2b27}.gmpnote p{margin:6px 0 0}.gmpnote a{color:#1f7a63}.gmpi{font-size:26px;line-height:1}</style>
 </div></section>
 <section class="qa"><div class="wrap">
  <h2 style="margin-bottom:12px">What would you like to do?</h2>
@@ -723,6 +719,26 @@ sb.auth.getSession().then(({data})=>refresh(data.session));
    const sb=document.getElementById('signin');if(sb)new MutationObserver(render).observe(sb,{childList:true,characterData:true,subtree:true})}},150);
 })();
 </script>
+<div id="gmppop" class="gp-wrap" hidden><div class="gp" role="dialog" aria-modal="true" aria-labelledby="gp-t">
+<button class="gp-x" type="button" aria-label="Close">×</button>
+<div class="gp-i">⚖️</div><h3 id="gp-t">Why you won't find GMP on IPO Atlas</h3>
+<p>The Securities and Exchange Board of India (SEBI) has cautioned investors that grey market premium (GMP) figures are <b>unofficial, unverified and unregulated</b>, and are not a reliable guide to an IPO's listing price or returns. SEBI has asked market participants to stop publishing them.</p>
+<p class="gp-s">Read SEBI: <a href="https://www.sebi.gov.in/sebi_data/attachdocs/nov-2026/1795441481174.pdf" target="_blank" rel="noopener">Press Release 75/2026 (23 Nov 2026)</a> · <a href="https://www.sebi.gov.in/sebi_data/attachdocs/dec-2026/1797420314167.pdf" target="_blank" rel="noopener">Advisory (16 Dec 2026)</a></p>
+<p>IPO Atlas uses official sources only: offer documents, exchange subscription data and valuation against listed peers. Please avoid grey market deals; no exchange or regulator protects them.</p>
+<button class="gp-ok" type="button">Got it</button></div></div>
+<style>.gp-wrap{position:fixed;inset:0;z-index:2000;background:rgba(9,30,27,.55);display:grid;place-items:center;padding:18px;animation:gpf .25s ease}.gp-wrap[hidden]{display:none}
+.gp{position:relative;max-width:520px;width:100%;background:#fff;border-radius:18px;border-top:5px solid #d9a441;padding:26px 26px 22px;box-shadow:0 24px 60px rgba(0,0,0,.35);font-size:15px;line-height:1.6;color:#3d5a53;animation:gpu .3s ease;max-height:90vh;overflow:auto}
+.gp h3{font:700 22px 'Source Serif 4',Georgia,serif;color:#0d2b27;margin:6px 0 10px}.gp b{color:#0d2b27}.gp p{margin:0 0 10px}.gp a{color:#1f7a63}.gp-s{font-size:13px}
+.gp-i{font-size:30px}.gp-x{position:absolute;top:10px;right:12px;border:0;background:none;font-size:28px;line-height:1;color:#8aa39b;cursor:pointer}.gp-x:hover{color:#0d2b27}
+.gp-ok{margin-top:6px;background:#0d2b27;color:#fff;border:0;border-radius:22px;padding:10px 22px;font:600 15px Inter,sans-serif;cursor:pointer}.gp-ok:hover{background:#16443d}
+@keyframes gpf{from{opacity:0}}@keyframes gpu{from{transform:translateY(16px);opacity:0}}</style>
+<script>(function(){var K="ipoatlas_gmp_seen",w=document.getElementById("gmppop");if(!w)return;
+try{var v=+localStorage.getItem(K);if(v&&Date.now()-v<30*864e5)return}catch(e){}
+if(/[?&]signin=/.test(location.search))return;
+var close=function(){w.hidden=true;try{localStorage.setItem(K,Date.now())}catch(e){}document.removeEventListener("keydown",esc)};
+var esc=function(e){if(e.key==="Escape")close()};
+w.addEventListener("click",function(e){if(e.target===w||e.target.closest(".gp-x,.gp-ok"))close()});
+setTimeout(function(){var m=document.getElementById("mod");if(m&&!m.hidden)return;w.hidden=false;document.addEventListener("keydown",esc);w.querySelector(".gp-ok").focus()},1500)})();</script>
 <script src="/js/nav.js" defer></script>
 <script>
 (function(){var P=new URLSearchParams(location.search),nx=P.get('next'),K='ipoatlas_next';
