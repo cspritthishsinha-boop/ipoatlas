@@ -53,7 +53,7 @@ body = f"""<div class="stats"><div><b>{len(O['buyback'])}</b><span>buybacks trac
 <h2>How a buyback works</h2>
 <div class="card"><p><b>Tender offer:</b> the company offers to buy shares at a fixed price, usually above the market price. Only people holding shares on the <b>record date</b> can take part. Because the company buys a fixed number of shares, it may accept only part of what you offer (the "acceptance ratio"); retail holders (holding up to ₹2 lakh of the shares) have a reserved 15% of the offer.</p>
 <p><b>Open market:</b> the company buys through the stock exchange over a period of weeks, up to a maximum price. There is no record date and nothing to apply for.</p>
-<p class="small">Tax treatment of buyback proceeds changed in October 2024: the amount received is now taxed as a dividend in the shareholder's hands. Check with your tax adviser.</p></div>"""
+<p class="small">Tax: since Budget 2026, buyback proceeds are taxed as capital gains for the shareholder (between October 2024 and then they were taxed as dividends). Check with your tax adviser.</p></div>"""
 write("buyback/index.html", page("buyback/", "Share buybacks in India 2026: price, record date, offer period | IPO Atlas",
       "Current and upcoming share buybacks on NSE and BSE: buyback price, size, record date and tender period.",
       "Share buybacks", "Tender-offer and open-market buybacks: the price, the size, the record date and the offer window.", body, "Others · Buyback"))

@@ -73,3 +73,4 @@ Never invent figures. Label intraday numbers as intraday. If a source fails, kee
 - Hourly runs don't need to touch others.json. The /subscription/ page reads data.json live, so it updates whenever `sub` changes.
 - Neutral wording only; no buy/sell words; never GMP.
 - Contact email shown on company pages: snsassociates845@gmail.com. Operator: Sinha & Sinha Associates (set in tools/make_others.py and tools/chrome.py).
+- After any data change, also run `python3 tools/make_more.py` (calculators, reports, reviews, brokers, registrars, anchor-investors, podcast). Reports, reviews and anchor unlocks read data.json live, so they stay current without edits.

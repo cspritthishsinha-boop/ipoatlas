@@ -1,0 +1,182 @@
+"""Builds /calculators/, /reports/, /reviews/, /brokers/, /registrars/, /anchor-investors/, /podcast/."""
+import os, sys
+sys.path.insert(0, os.path.dirname(__file__))
+from chrome import page
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+
+
+def write(rel, html):
+    p = os.path.join(ROOT, rel); os.makedirs(os.path.dirname(p), exist_ok=True); open(p, "w").write(html)
+
+
+INP = 'style="width:100%;padding:9px;border:1px solid #d9e4e0;border-radius:8px;font:inherit"'
+EXTRA = """<style>.cgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:16px}.calc{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px}
+.calc h3{margin:0 0 4px;font:700 19px "Source Serif 4",serif}.calc .f{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}.calc label{font-size:13px;color:var(--mute)}
+.calc .out{background:var(--mintS);border-radius:10px;padding:12px 14px;font-size:15px;line-height:1.6}.calc .out b{font-size:17px}.chips{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 4px}
+.chips a{background:#fff;border:1px solid var(--line);border-radius:20px;padding:6px 12px;text-decoration:none;color:var(--ink);font-size:14px}.chips a:hover{border-color:var(--mint)}
+.bars .r{display:grid;grid-template-columns:110px 1fr 70px;gap:10px;align-items:center;margin:6px 0;font-size:14px}.bars .t{background:#eef1f0;border-radius:6px;height:14px;position:relative}.bars .t i{position:absolute;top:0;height:14px;border-radius:6px}
+.rv{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px}.rv .card{margin:0}.btn{display:inline-block;background:var(--mint);color:#fff;text-decoration:none;padding:8px 14px;border-radius:20px;font-weight:600;font-size:14px}.btn.o{background:#fff;color:#1f7a63;border:1px solid var(--mint)}</style>"""
+
+FMT = r"""<script>const INR=v=>'₹'+Math.round(v).toLocaleString('en-IN'),INR2=v=>'₹'+(+v).toLocaleString('en-IN',{maximumFractionDigits:2}),$=i=>document.getElementById(i),V=i=>+$(i).value||0;
+const E=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const SL=s=>String(s).toLowerCase().replace(/&/g,' and ').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+function bind(ids,fn){ids.forEach(i=>$(i).addEventListener('input',fn));fn()}</script>"""
+
+
+def calc(cid, title, sub, fields, js):
+    f = "".join(f'<label>{lab}<br><input id="{cid}_{k}" type="number" step="any" value="{v}" {INP}></label>' for k, lab, v in fields)
+    ids = ",".join(f"'{cid}_{k}'" for k, _, _ in fields)
+    return f"""<div class="calc" id="{cid}"><h3>{title}</h3><div class="small">{sub}</div><div class="f">{f}</div><div class="out" id="{cid}_out"></div></div>
+<script>bind([{ids}],()=>{{const g=k=>V('{cid}_'+k);{js}}});</script>"""
+
+
+# ---------------- Calculators ----------------
+C = [
+ calc("app", "IPO application amount", "How much each lot costs, and the most a retail investor can apply for (₹2 lakh).",
+  [("p", "Upper price band (₹)", 425), ("l", "Shares per lot", 35)],
+  """const p=g('p'),l=g('l');if(!p||!l)return;const lot=p*l,max=Math.floor(200000/lot),sm=Math.ceil(200000.01/lot),bm=Math.ceil(1000000.01/lot);
+$('app_out').innerHTML=`One lot costs <b>${INR(lot)}</b>. Retail maximum: <b>${max} lots</b> (${INR(max*lot)}).<br>Small NII starts at ${sm} lots (${INR(sm*lot)}); big NII at ${bm} lots (${INR(bm*lot)}).`"""),
+ calc("odds", "Chance of retail allotment", "When retail is oversubscribed, a lottery gives one lot each to as many applicants as the shares allow.",
+  [("s", "Retail subscription (times)", 8), ("n", "Applications from your family (separate PANs)", 1)],
+  """const s=g('s'),n=Math.max(1,Math.round(g('n')));if(!s)return;const p=Math.min(1,1/s),any=1-Math.pow(1-p,n);
+$('odds_out').innerHTML=s<=1?`Retail is not fully subscribed: every valid application should get <b>at least one lot</b>.`:`Each application has roughly a <b>${(p*100).toFixed(1)}%</b> chance (1 in ${s.toFixed(1)}).<br>With ${n} application${n>1?'s':''}, the chance at least one is allotted: <b>${(any*100).toFixed(1)}%</b>.<br><span class="small">Applying for more lots on one PAN doesn't raise your odds. This is an estimate: the real ratio uses applications, not shares, and is set by the registrar.</span>`"""),
+ calc("gain", "Listing gain after tax", "Profit on selling allotted shares, after short-term (20%) or long-term (12.5% above ₹1.25 lakh) capital gains tax.",
+  [("i", "Issue price (₹)", 425), ("s", "Selling price (₹)", 480), ("q", "Shares", 35), ("m", "Months held", 1), ("c", "Brokerage and charges (₹)", 50)],
+  """const i=g('i'),s=g('s'),q=g('q'),m=g('m'),c=g('c');const gross=(s-i)*q,net=gross-c;let tax=0,kind;
+if(m>12){kind='long-term';tax=Math.max(0,net-125000)*0.125}else{kind='short-term';tax=Math.max(0,net)*0.20}
+$('gain_out').innerHTML=`Gross gain <b>${INR(gross)}</b> (${i?((s/i-1)*100).toFixed(1):0}%). After charges ${INR(net)}.<br>Estimated ${kind} tax: <b>${INR(tax)}</b>. You keep <b>${INR(net-tax)}</b>.<br><span class="small">Before 4% cess and any surcharge. The ₹1.25 lakh exemption is per year across all your equity gains. Losses can be set off against gains. Rates as per Budget 2026.</span>`"""),
+ calc("bb", "Buyback: what you could make", "In a tender offer, only part of what you tender may be accepted. This shows the return at your expected acceptance ratio.",
+  [("bp", "Buyback price (₹)", 250), ("mp", "Market price you buy at (₹)", 200), ("q", "Shares you hold", 100), ("ar", "Expected acceptance ratio (%)", 30), ("ex", "Price after buyback, for the rest (₹)", 190)],
+  """const bp=g('bp'),mp=g('mp'),q=g('q'),ar=Math.min(100,g('ar'))/100,ex=g('ex');const acc=Math.floor(q*ar),rest=q-acc,pl=acc*(bp-mp)+rest*(ex-mp);
+$('bb_out').innerHTML=`About <b>${acc}</b> shares accepted at ${INR2(bp)} (gain ${INR(acc*(bp-mp))}); ${rest} come back to you.<br>If the rest are worth ${INR2(ex)}, overall result: <b class="${pl>=0?'pos':'neg'}">${pl>=0?'+':''}${INR(pl)}</b> (${mp&&q?((pl/(mp*q))*100).toFixed(1):0}% on ${INR(mp*q)}).<br><span class="small">Retail holders (up to ₹2 lakh of shares on record date) usually see a higher acceptance ratio. Since Budget 2026, buyback proceeds are taxed as capital gains.</span>`"""),
+ calc("rt", "Rights issue", "Rights shares you can buy, the cost, and your new average price.",
+  [("h", "Shares you hold", 100), ("b", "Your average price (₹)", 400), ("a", "Rights shares", 3), ("r", "for every … held", 2), ("p", "Rights price (₹)", 311.4)],
+  """const h=g('h'),b=g('b'),a=g('a'),r=g('r'),p=g('p');if(!r)return;const n=Math.floor(h*a/r),avg=(h*b+n*p)/(h+n||1);
+$('rt_out').innerHTML=`You can apply for <b>${n.toLocaleString('en-IN')}</b> rights shares costing <b>${INR(n*p)}</b>.<br>New holding ${(h+n).toLocaleString('en-IN')} shares at an average of <b>${INR2(avg)}</b>.`"""),
+ calc("ncd", "NCD interest and yield", "Interest you'd receive and what's left after tax at your slab rate.",
+  [("a", "Amount invested (₹)", 100000), ("c", "Coupon (% a year)", 10), ("y", "Tenure (years)", 5), ("t", "Your tax slab (%)", 30)],
+  """const a=g('a'),c=g('c')/100,y=g('y'),t=g('t')/100;const yr=a*c,tot=yr*y,cum=a*Math.pow(1+c,y)-a;
+$('ncd_out').innerHTML=`Annual payout: <b>${INR(yr)}</b> a year, ${INR(tot)} over ${y} years (${INR(tot*(1-t))} after tax).<br>Cumulative option (interest reinvested at the same rate): <b>${INR(a+cum)}</b> at maturity.<br><span class="small">NCDs carry credit risk and no deposit insurance. Check the rating.</span>`"""),
+ calc("avg", "Stock average price", "Your average after buying more of a share you already hold, such as a listed IPO.",
+  [("q1", "Shares held", 35), ("p1", "Average price (₹)", 425), ("q2", "Shares bought now", 35), ("p2", "Price now (₹)", 380)],
+  """const q1=g('q1'),p1=g('p1'),q2=g('q2'),p2=g('p2');const q=q1+q2;if(!q)return;const avg=(q1*p1+q2*p2)/q;
+$('avg_out').innerHTML=`New average <b>${INR2(avg)}</b> on ${q} shares (total cost ${INR(q1*p1+q2*p2)}).<br>Price needed to break even: ${INR2(avg)} (${p2?((avg/p2-1)*100).toFixed(1):0}% from today's price).`"""),
+ calc("cagr", "Return since listing (CAGR)", "Turns a gain over any period into a yearly rate, so you can compare it with an FD or index.",
+  [("s", "Buy price (₹)", 425), ("e", "Price now (₹)", 600), ("d", "Days held", 400)],
+  """const s=g('s'),e=g('e'),d=g('d');if(!s||!d)return;const tot=e/s-1,c=Math.pow(e/s,365/d)-1;
+$('cagr_out').innerHTML=`Total return <b>${(tot*100).toFixed(1)}%</b> over ${d} days.<br>${d<365?'Annualised':'CAGR'}: <b>${(c*100).toFixed(1)}% a year</b>.${d<180?'<br><span class="small">Annualising a short period exaggerates it; use with care.</span>':''}`"""),
+ calc("sip", "SIP and lumpsum growth", "What a monthly investment or a one-time amount grows to at an assumed return.",
+  [("m", "Monthly SIP (₹)", 10000), ("l", "One-time amount (₹)", 0), ("r", "Assumed return (% a year)", 12), ("y", "Years", 10)],
+  """const m=g('m'),l=g('l'),r=g('r')/100/12,n=g('y')*12;const fv=r?m*((Math.pow(1+r,n)-1)/r)*(1+r):m*n,lf=l*Math.pow(1+g('r')/100,g('y'));const inv=m*n+l;
+$('sip_out').innerHTML=`You invest <b>${INR(inv)}</b>; it could grow to <b>${INR(fv+lf)}</b> (gain ${INR(fv+lf-inv)}).<br><span class="small">Returns are assumptions, not promises. Markets go down as well as up.</span>`"""),
+]
+jump = "".join(f'<a href="#{c}">{t}</a>' for c, t in [("app","Application amount"),("odds","Allotment chance"),("gain","Listing gain & tax"),("bb","Buyback"),("rt","Rights issue"),("ncd","NCD"),("avg","Stock average"),("cagr","CAGR"),("sip","SIP & lumpsum")])
+body = f"""<div class="chips">{jump}</div>{FMT}<div class="cgrid" style="margin-top:14px">{''.join(C)}</div>
+<p class="small" style="margin-top:16px">Calculators give estimates for learning and planning. Tax figures exclude cess and surcharge. Check your own situation with a tax professional.</p>"""
+write("calculators/index.html", page("calculators/", "IPO calculators: allotment chance, listing gain tax, buyback, rights, NCD | IPO Atlas",
+ "Free IPO calculators: application amount, retail allotment odds, listing gain after tax, buyback acceptance return, rights issue, NCD yield, stock average, CAGR and SIP.",
+ "Calculators built for IPO investors", "Nine calculators for the questions IPO investors actually ask: how much to apply, the odds of allotment, what you keep after tax.", body, "Tools · Calculators", EXTRA))
+
+# ---------------- Reports ----------------
+body = FMT + """<div class="stats" id="rk"></div>
+<h2>Month by month</h2><p class="small">Mainboard listings in each month, with the average listing-day gain and the share still trading above issue price today.</p>
+<div class="card scroll"><table><thead><tr><th>Month</th><th>Listings</th><th>Avg listing gain</th><th>Avg return to date</th><th>Above issue today</th><th>Best</th><th>Weakest</th></tr></thead><tbody id="rm"></tbody></table></div>
+<h2>By sector</h2><p class="small">Average return from issue price, by sector. Bar to the right of the centre line is a gain.</p><div class="card bars" id="rs"></div>
+<h2>How listings were spread</h2><p class="small">Number of IPOs in each band of return from issue price.</p><div class="card bars" id="rd"></div>
+<h2>Top and bottom five</h2><div class="cgrid"><div class="card"><b>Best return to date</b><div id="rt5"></div></div><div class="card"><b>Weakest return to date</b><div id="rb5"></div></div></div>
+<div class="lock"><b>Want the reasons behind the numbers?</b> Members see each IPO's scores, valuation against peers and what analysts said before listing. <a href="/#pricing">Join free →</a></div>
+<script>
+document.addEventListener('ipodata',()=>{const D=window.__D,L=D.listed.filter(r=>r.issue&&r.cmp!=null);const av=a=>a.length?a.reduce((s,x)=>s+x,0)/a.length:0;const sg=v=>(v>0?'+':'')+v.toFixed(1)+'%';const cl=v=>v>=0?'pos':'neg';
+ const up=L.filter(r=>r.ret>0).length,med=[...L.map(r=>r.ret)].sort((a,b)=>a-b)[Math.floor(L.length/2)];
+ $('rk').innerHTML=`<div><b>${L.length}</b><span>mainboard listings tracked</span></div><div><b class="${cl(av(L.map(r=>r.lg)))}">${sg(av(L.map(r=>r.lg)))}</b><span>average listing-day gain</span></div><div><b class="${cl(med)}">${sg(med)}</b><span>median return to date</span></div><div><b>${Math.round(up/L.length*100)}%</b><span>trading above issue price</span></div>`;
+ const M={};L.forEach(r=>{(M[r.date.slice(0,7)]??=[]).push(r)});
+ $('rm').innerHTML=Object.keys(M).sort().reverse().map(k=>{const a=M[k],b=[...a].sort((x,y)=>y.ret-x.ret);const lab=new Date(k+'-01T00:00:00Z').toLocaleDateString('en-IN',{month:'short',year:'numeric',timeZone:'UTC'});
+  return `<tr><td><b>${lab}</b></td><td>${a.length}</td><td class="${cl(av(a.map(r=>r.lg)))}">${sg(av(a.map(r=>r.lg)))}</td><td class="${cl(av(a.map(r=>r.ret)))}">${sg(av(a.map(r=>r.ret)))}</td><td>${a.filter(r=>r.ret>0).length} of ${a.length}</td><td>${E(b[0].name)} <span class="pos">${sg(b[0].ret)}</span></td><td>${E(b.at(-1).name)} <span class="${cl(b.at(-1).ret)}">${sg(b.at(-1).ret)}</span></td></tr>`}).join('');
+ const S={};L.forEach(r=>{(S[r.sector]??=[]).push(r.ret)});const sr=Object.entries(S).map(([s,a])=>[s,av(a),a.length]).sort((a,b)=>b[1]-a[1]);const mx=Math.max(...sr.map(x=>Math.abs(x[1])),1);
+ $('rs').innerHTML=sr.map(([s,v,n])=>{const w=Math.abs(v)/mx*50;return `<div class="r"><span>${E(s)} <span class="small">(${n})</span></span><div class="t"><i style="left:${v>=0?50:50-w}%;width:${w}%;background:${v>=0?'#1f9d6b':'#d4553f'}"></i><i style="left:50%;width:1px;background:#9aa;height:14px"></i></div><span class="${cl(v)}">${sg(v)}</span></div>`}).join('');
+ const B=[['Below −25%',-1e9,-25],['−25% to 0',-25,0],['0 to +25%',0,25],['+25% to +50%',25,50],['+50% to +100%',50,100],['Above +100%',100,1e9]];const cnt=B.map(([l,a,b])=>[l,L.filter(r=>r.ret>=a&&r.ret<b).length,a<0]);const cm=Math.max(...cnt.map(x=>x[1]),1);
+ $('rd').innerHTML=cnt.map(([l,n,neg])=>`<div class="r"><span>${l}</span><div class="t"><i style="left:0;width:${n/cm*100}%;background:${neg?'#d4553f':'linear-gradient(90deg,#3FA586,#d9a441)'}"></i></div><span>${n}</span></div>`).join('');
+ const so=[...L].sort((a,b)=>b.ret-a.ret),li=r=>`<div style="display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid #eef1f0"><a href="/ipo/${SL(r.name)}/">${E(r.name)}</a><span class="${cl(r.ret)}"><b>${sg(r.ret)}</b></span></div>`;
+ $('rt5').innerHTML=so.slice(0,5).map(li).join('');$('rb5').innerHTML=so.slice(-5).reverse().map(li).join('');
+});
+</script><style>.pos{color:#1f9d6b}.neg{color:#d4553f}</style>"""
+write("reports/index.html", page("reports/", "Indian IPO market report: listing gains, returns by month and sector | IPO Atlas",
+ "A live report on Indian mainboard IPOs: listings by month, average listing gain, return to date, sector performance and the best and weakest listings.",
+ "IPO market report", "How recent Indian mainboard IPOs have actually done: by month, by sector, and from best to worst. Rebuilt every time prices update.", body, "Reports", EXTRA))
+
+# ---------------- Reviews ----------------
+body = FMT + """<div class="card"><b>How IPO Atlas reviews an IPO</b><p class="small" style="margin:6px 0 0">Every open and upcoming mainboard issue is put through the same nine tests, so issues can be compared side by side: sector momentum, valuation (P/E and P/B against listed peers), return on equity, profit growth, debt, how much money goes to the company rather than selling shareholders, demand, earnings quality, and concentration and governance. We also collect what brokerages and analysts have published and weigh them by track record. Reviews describe how an issue compares; they are not advice to apply.</p></div>
+<h2>Current and upcoming issues</h2><div class="rv" id="rvl"></div>
+<div class="lock"><b>Expert Panel reviews are coming.</b> Video and written reviews by a SEBI-registered research analyst, for paying members. <a href="/#pricing">Join the waitlist →</a></div>
+<script>
+document.addEventListener('ipodata',()=>{const D=window.__D,t=new Date(Date.now()+5.5*3600e3).toISOString().slice(0,10),f=s=>s?new Date(s+'T00:00:00Z').toLocaleDateString('en-IN',{day:'numeric',month:'short',timeZone:'UTC'}):'TBA';
+ const st=u=>!u.open?'Announced':t<u.open?'Upcoming':(!u.close||t<=u.close)?'Open':(u.listing&&t>=u.listing)?'Listed':'Closed';
+ const L=D.upcoming.map(u=>({...u,s:st(u)})).filter(u=>u.s!=='Listed').sort((a,b)=>({Open:0,Upcoming:1,Closed:2,Announced:3}[a.s]-{Open:0,Upcoming:1,Closed:2,Announced:3}[b.s]));
+ $('rvl').innerHTML=L.map(u=>`<div class="card"><div style="display:flex;justify-content:space-between;gap:8px;align-items:start"><div><b style="font-size:17px">${E(u.name)}</b><div class="small">${E(u.sector)}${u.ind?' · '+E(u.ind):''}</div></div><span class="spill ${u.s==='Open'?'open':u.s==='Upcoming'?'up':'closed'}">${u.s==='Open'?'<i></i>':''}${u.s}</span></div>
+ <div class="small" style="margin:10px 0;line-height:1.8">Bidding ${f(u.open)} – ${f(u.close)} · Price ${E(u.band||'TBA')}<br>Issue size ${u.size?'₹'+(+u.size).toLocaleString('en-IN')+' cr':'TBA'} · Subscribed ${u.sub!=null?(+u.sub).toFixed(2)+'×':'—'}</div>
+ <div style="display:flex;gap:8px;flex-wrap:wrap"><a class="btn" href="/premium.html">Score &amp; full review 🔒</a><a class="btn o" href="/ipo/${SL(u.name)}/">Key facts</a></div></div>`).join('');
+});
+</script>"""
+write("reviews/index.html", page("reviews/", "IPO reviews: current and upcoming Indian IPOs scored on nine tests | IPO Atlas",
+ "IPO reviews for every open and upcoming Indian mainboard issue, scored on the same nine tests, with valuation against peers and analyst views.",
+ "IPO reviews", "Every open and upcoming mainboard IPO, judged the same way on nine tests, so you can compare them side by side.", body, "IPO · Reviews", EXTRA))
+
+# ---------------- Brokers ----------------
+BR = [("Zerodha", "https://zerodha.com/ipo/"), ("Groww", "https://groww.in/ipo"), ("Angel One", "https://www.angelone.in/ipo"),
+      ("Kotak Neo", "https://www.kotakneo.com/ipo/"), ("HDFC Sky", "https://hdfcsky.com/ipo"), ("5paisa", "https://www.5paisa.com/ipo"),
+      ("Bajaj Broking", "https://www.bajajbroking.in/ipo")]
+rows = "".join(f'<tr><td><b>{n}</b></td><td>UPI mandate</td><td><a href="{u}" target="_blank" rel="noopener nofollow">IPO page ↗</a></td></tr>' for n, u in BR)
+body = f"""<div class="card"><p style="margin:0">You can apply for any IPO either through a <b>broker's app</b> (which uses a UPI mandate) or through your <b>bank's net banking</b> (ASBA). Either way, the money is only <b>blocked</b> in your account and is taken only if you get shares. Which you use makes <b>no difference to your chance of allotment</b>.</p></div>
+<h2>Broker or bank?</h2><div class="cgrid"><div class="calc"><h3>Broker app (UPI)</h3><ul class="small" style="line-height:1.8;padding-left:18px"><li>Quickest: apply in a minute, approve the mandate in your UPI app.</li><li>UPI bids are capped at ₹5 lakh per application.</li><li>You must <b>approve the mandate by 5 pm on the closing day</b>, or the bid lapses.</li><li>The UPI ID must belong to the same PAN as the demat account.</li></ul></div>
+<div class="calc"><h3>Bank net banking (ASBA)</h3><ul class="small" style="line-height:1.8;padding-left:18px"><li>No mandate to approve; the bank blocks the funds directly.</li><li>No ₹5 lakh UPI cap: suits HNI (NII) bids.</li><li>Needs a bank that offers ASBA (almost all large banks do) and your demat details.</li><li>Banks often stop taking bids an hour or two before the exchange closes.</li></ul></div></div>
+<h2>Common reasons applications are rejected</h2><div class="card"><ul style="line-height:1.9;margin:0;padding-left:18px"><li>UPI mandate not approved by the deadline.</li><li>PAN on the bank or UPI account doesn't match the demat account.</li><li>More than one application on the same PAN (all of them get rejected).</li><li>Retail bid above ₹2 lakh, or a bid below the price band without ticking "cut-off".</li><li>Not enough balance when the funds are blocked.</li></ul></div>
+<h2>Where to apply</h2><div class="card scroll"><table><thead><tr><th>Broker</th><th>How bids are paid</th><th>Official IPO page</th></tr></thead><tbody>{rows}</tbody></table>
+<p class="small">We don't rank brokers or take referral fees. Brokerage and account charges change often: check each broker's official charges page. Applying for an IPO through any SEBI-registered broker or ASBA bank gives the same allotment chance.</p></div>"""
+write("brokers/index.html", page("brokers/", "How to apply for an IPO: broker app vs bank ASBA | IPO Atlas",
+ "How to apply for an Indian IPO through a broker app (UPI) or bank net banking (ASBA), the deadlines, limits, and the common reasons applications get rejected.",
+ "Brokers and how to apply", "Broker app or bank? The deadlines, the limits, and the mistakes that get applications rejected.", body, "IPO · Brokers", EXTRA))
+
+# ---------------- Registrars ----------------
+RG = [("KFin Technologies", "https://ipostatus.kfintech.com/"), ("MUFG Intime India (formerly Link Intime)", "https://in.mpms.mufg.com/Initial_Offer/public-issues.html"),
+      ("Bigshare Services", "https://ipo.bigshareonline.com/IPO_Status.html"), ("Cameo Corporate Services", "https://ipostatus1.cameoindia.com/"),
+      ("Skyline Financial Services", "https://www.skylinerta.com/ipo.php"), ("Maashitla Securities", "https://maashitla.com/allotment-status/public-issues"),
+      ("Purva Sharegistry", "https://www.purvashare.com/investor-service/ipo-query")]
+rows = "".join(f'<tr><td><b>{n}</b></td><td><a href="{u}" target="_blank" rel="noopener nofollow">Check allotment ↗</a></td></tr>' for n, u in RG)
+body = f"""<div class="card"><p style="margin:0">The <b>registrar</b> processes applications, runs the allotment lottery, credits shares to demat accounts and releases blocked money. The <b>lead managers</b> (merchant bankers) run the issue itself: due diligence, the offer document, pricing and marketing. Both are named on the cover of the offer document (RHP).</p></div>
+<h2>Check your allotment</h2><div class="card scroll"><table><thead><tr><th>Registrar</th><th>Official allotment page</th></tr></thead><tbody>{rows}
+<tr><td><b>BSE</b> (any IPO listed there)</td><td><a href="https://www.bseindia.com/investors/appli_check.aspx" target="_blank" rel="noopener nofollow">Application status ↗</a></td></tr>
+<tr><td><b>NSE</b> (any IPO listed there)</td><td><a href="https://www.nseindia.com/invest/check-trades-bids-verify-ipo-bids" target="_blank" rel="noopener nofollow">Bid verification ↗</a></td></tr></tbody></table>
+<p class="small">Allotment is usually finalised on the first working day after bidding closes. You need your PAN, application number or demat account number.</p></div>
+<h2>What happens after bidding closes</h2><div class="card"><ol style="line-height:1.9;margin:0;padding-left:18px"><li><b>Close + 1 working day:</b> basis of allotment finalised; status goes live on the registrar's site.</li><li><b>Close + 2:</b> shares credited to demat; money unblocked for those not allotted.</li><li><b>Close + 3:</b> listing on NSE and BSE.</li></ol>
+<p class="small">If money isn't unblocked by the second working day, contact the registrar first, then your bank. Complaints can go to SEBI's <a href="https://smartodr.in/" target="_blank" rel="noopener">SMART ODR</a>.</p></div>
+<div class="lock"><b>Coming next:</b> a lead manager track record showing how the IPOs each merchant banker brought to market have performed after listing. We're compiling it from offer documents.</div>"""
+write("registrars/index.html", page("registrars/", "IPO registrars and allotment status links | IPO Atlas",
+ "Official allotment status pages for KFin, MUFG Intime, Bigshare and other IPO registrars, plus what happens after bidding closes.",
+ "Registrars and allotment", "Every registrar's official allotment page in one place, and what happens on each day after bidding closes.", body, "IPO · Registrars", EXTRA))
+
+# ---------------- Anchor investors ----------------
+body = FMT + """<div class="card"><p style="margin:0"><b>Anchor investors</b> are large institutions (mutual funds, insurers, foreign funds) who buy up to 60% of the QIB portion a day before an IPO opens. They can't sell straight away: <b>half their shares unlock after 30 days and the rest after 90 days</b>. Unlock dates can bring extra supply to the market, so they're worth watching if you hold the stock.</p></div>
+<div class="stats" id="ak"></div>
+<h2>Unlocks in the next 60 days</h2><div class="card scroll"><table><thead><tr><th>Company</th><th>Listed</th><th>Unlock</th><th>Date</th><th>Days away</th><th>Return to date</th></tr></thead><tbody id="ab"></tbody></table>
+<p class="small">Dates are estimates: allotment is taken as two days before listing and lock-ins run 30 and 90 days from allotment. The exact dates are in each company's anchor allotment filing.</p></div>
+<script>
+document.addEventListener('ipodata',()=>{const D=window.__D,now=new Date(new Date(Date.now()+5.5*3600e3).toISOString().slice(0,10)+'T00:00:00Z');const add=(d,n)=>{const x=new Date(d);x.setUTCDate(x.getUTCDate()+n);return x};
+ const fd=d=>d.toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric',timeZone:'UTC'}),sg=v=>(v>0?'+':'')+v.toFixed(1)+'%';const ev=[];
+ D.listed.forEach(r=>{const al=add(new Date(r.date+'T00:00:00Z'),-2);[[30,'50% (30 days)'],[90,'Remaining 50% (90 days)']].forEach(([n,l])=>{const d=add(al,n),dd=Math.round((d-now)/864e5);if(dd>=0&&dd<=60)ev.push({r,l,d,dd})})});
+ ev.sort((a,b)=>a.d-b.d);$('ab').innerHTML=ev.map(e=>`<tr><td><a href="/ipo/${SL(e.r.name)}/"><b>${E(e.r.name)}</b></a></td><td>${fd(new Date(e.r.date+'T00:00:00Z'))}</td><td>${e.l}</td><td><b>${fd(e.d)}</b></td><td>${e.dd===0?'Today':e.dd+' days'}</td><td class="${e.r.ret>=0?'pos':'neg'}">${sg(e.r.ret)}</td></tr>`).join('')||'<tr><td colspan="6">No unlocks in the next 60 days.</td></tr>';
+ const w=ev.filter(e=>e.dd<=7).length;$('ak').innerHTML=`<div><b>${w}</b><span>unlocks in the next 7 days</span></div><div><b>${ev.length}</b><span>unlocks in the next 60 days</span></div><div><b>${ev.filter(e=>e.r.ret<0).length}</b><span>of those already below issue price</span></div>`;
+});
+</script><style>.pos{color:#1f9d6b}.neg{color:#d4553f}</style>"""
+write("anchor-investors/index.html", page("anchor-investors/", "Anchor investor lock-in expiry dates for recent IPOs | IPO Atlas",
+ "Upcoming anchor investor lock-in expiry dates (30-day and 90-day) for recent Indian mainboard IPOs, with each stock's return from issue price.",
+ "Anchor investor unlocks", "When anchor investors in recent IPOs become free to sell, in date order, with how each stock has done so far.", body, "IPO · Anchor investors", EXTRA))
+
+# ---------------- Podcast ----------------
+body = """<div class="card"><p style="margin:0">We're preparing <b>IPO Atlas Briefings</b>: short videos and audio, a few minutes long, explaining each week's IPOs in plain language. What's opening, what the numbers say, and what to check before you bid.</p></div>
+<div class="cgrid"><div class="calc"><h3>📅 Monday preview</h3><p class="small">The week's IPOs in five minutes.</p></div><div class="calc"><h3>📊 Listing day recap</h3><p class="small">How the week's listings opened and why.</p></div><div class="calc"><h3>🎓 60-second explainers</h3><p class="small">P/E, anchor investors, allotment odds, one idea at a time.</p></div></div>
+<div class="lock"><b>Be first to hear when we launch.</b> Join free as a member and we'll email you when the first episode is out. <a href="/#pricing">Join free →</a></div>"""
+write("podcast/index.html", page("podcast/", "IPO Atlas Briefings: videos and podcast (coming soon) | IPO Atlas",
+ "Short videos and audio explaining each week's Indian IPOs in plain language. Coming soon.", "Briefings and podcast",
+ "Short videos and audio on each week's IPOs. Launching soon.", body, "Podcast", EXTRA))
+print("ok")
