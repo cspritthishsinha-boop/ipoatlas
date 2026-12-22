@@ -9,7 +9,7 @@
   var sb = window.supabase.createClient(URL_, KEY), user = null, owner = false, mine = null, email = "";
 
   function card(r, mod) {
-    return '<div class="rv"><div class="rvh"><div><b>' + esc(r.display_name) + "</b>" + (r.city ? ' <span class="small">· ' + esc(r.city) + "</span>" : "") +
+    return '<div class="urv"><div class="rvh"><div><b>' + esc(r.display_name) + "</b>" + (r.city ? ' <span class="small">· ' + esc(r.city) + "</span>" : "") +
       '<div class="small">' + fd(r.created_at) + "</div></div>" + stars(r.rating) + "</div>" +
       (r.title ? "<h4>" + esc(r.title) + "</h4>" : "") + "<p>" + esc(r.body).replace(/\n/g, "<br>") + "</p>" +
       (r.owner_reply ? '<div class="reply"><b>Reply from IPO Atlas</b><br>' + esc(r.owner_reply) + "</div>" : "") +
@@ -21,7 +21,7 @@
     var R = q.data || [];
     if (!R.length) {
       $("rvsum").innerHTML = '<div class="big">No reviews yet</div><p class="small">IPO Atlas is new. Be one of the first to say what works and what we should fix.</p>';
-      $("rvlist").innerHTML = '<div class="rv" style="text-align:center;padding:34px 20px"><div style="font-size:34px">💬</div><h4 style="margin:8px 0 6px">Reviews will appear here</h4><p class="small" style="max-width:440px;margin:0 auto">Tell us what helped you, what confused you, and what you wish IPO Atlas did. Good or bad, every honest review is welcome and gets a reply.</p></div>'; return;
+      $("rvlist").innerHTML = '<div class="urv" style="text-align:center;padding:34px 20px"><div style="font-size:34px">💬</div><h4 style="margin:8px 0 6px">Reviews will appear here</h4><p class="small" style="max-width:440px;margin:0 auto">Tell us what helped you, what confused you, and what you wish IPO Atlas did. Good or bad, every honest review is welcome and gets a reply.</p></div>'; return;
     }
     var avg = R.reduce(function (s, r) { return s + r.rating; }, 0) / R.length, c = [0, 0, 0, 0, 0, 0];
     R.forEach(function (r) { c[r.rating]++; });
