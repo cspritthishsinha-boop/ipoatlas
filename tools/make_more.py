@@ -36,7 +36,7 @@ C = [
  calc("app", "IPO application amount", "How much each lot costs, and the most a retail investor can apply for (₹2 lakh).",
   [("p", "Upper price band (₹)", 425), ("l", "Shares per lot", 35)],
   """const p=g('p'),l=g('l');if(!p||!l)return;const lot=p*l,max=Math.floor(200000/lot),sm=Math.ceil(200000.01/lot),bm=Math.ceil(1000000.01/lot);
-$('app_out').innerHTML=`One lot costs <b>${INR(lot)}</b>. Retail maximum: <b>${max} lots</b> (${INR(max*lot)}).<br>Small NII starts at ${sm} lots (${INR(sm*lot)}); big NII at ${bm} lots (${INR(bm*lot)}).`"""),
+$('app_out').innerHTML=`One lot costs <b>${INR(lot)}</b>. ${max>=1?`Retail maximum: <b>${max} lots</b> (${INR(max*lot)}).`:`One lot is above ₹2 lakh, so there is <b>no retail slot</b>.`}<br>Small NII starts at ${sm} lots (${INR(sm*lot)}); big NII at ${bm} lots (${INR(bm*lot)}).`"""),
  calc("odds", "Chance of retail allotment", "When retail is oversubscribed, a lottery gives one lot each to as many applicants as the shares allow.",
   [("s", "Retail subscription (times)", 8), ("n", "Applications from your family (separate PANs)", 1)],
   """const s=g('s'),n=Math.max(1,Math.round(g('n')));if(!s)return;const p=Math.min(1,1/s),any=1-Math.pow(1-p,n);
@@ -68,8 +68,8 @@ $('avg_out').innerHTML=`New average <b>${INR2(avg)}</b> on ${q} shares (total co
 $('cagr_out').innerHTML=`Total return <b>${(tot*100).toFixed(1)}%</b> over ${d} days.<br>${d<365?'Annualised':'CAGR'}: <b>${(c*100).toFixed(1)}% a year</b>.${d<180?'<br><span class="small">Annualising a short period exaggerates it; use with care.</span>':''}`"""),
  calc("sip", "SIP and lumpsum growth", "What a monthly investment or a one-time amount grows to at an assumed return.",
   [("m", "Monthly SIP (₹)", 10000), ("l", "One-time amount (₹)", 0), ("r", "Assumed return (% a year)", 12), ("y", "Years", 10)],
-  """const m=g('m'),l=g('l'),r=g('r')/100/12,n=g('y')*12;const fv=r?m*((Math.pow(1+r,n)-1)/r)*(1+r):m*n,lf=l*Math.pow(1+g('r')/100,g('y'));const inv=m*n+l;
-$('sip_out').innerHTML=`You invest <b>${INR(inv)}</b>; it could grow to <b>${INR(fv+lf)}</b> (gain ${INR(fv+lf-inv)}).<br><span class="small">Returns are assumptions, not promises. Markets go down as well as up.</span>`"""),
+  """const m=g('m'),l=g('l'),r=g('r')/100/12,n=g('y')*12;const fv=r?m*((Math.pow(1+r,n)-1)/r)*(1+r):m*n,lf=l*Math.pow(1+r,n);const inv=m*n+l;
+$('sip_out').innerHTML=`You invest <b>${INR(inv)}</b>; it could grow to <b>${INR(fv+lf)}</b> at ${g('r')}% a year, compounded monthly (gain ${INR(fv+lf-inv)}).<br><span class="small">Returns are assumptions, not promises. Markets go down as well as up.</span>`"""),
 ]
 jump = "".join(f'<a href="#{c}">{t}</a>' for c, t in [("app","Application amount"),("odds","Allotment chance"),("gain","Listing gain & tax"),("bb","Buyback"),("rt","Rights issue"),("ncd","NCD"),("avg","Stock average"),("cagr","CAGR"),("sip","SIP & lumpsum")])
 body = f"""<div class="chips">{jump}</div>{FMT}<div class="cgrid" style="margin-top:14px">{''.join(C)}</div>

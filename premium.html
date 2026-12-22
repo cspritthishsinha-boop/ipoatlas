@@ -526,7 +526,7 @@ const fmt=v=>`<span class="${v>=0?'pos':'neg'}">${sg1(v)}%</span>`;
 const drawListed=()=>{const q=$('fq').value.toLowerCase(),fs=$('fsec').value,fr=$('fret').value;
  const rows=D.listed.filter(r=>(!fs||r.sector===fs)&&r.name.toLowerCase().includes(q)&&(fr===''||(fr==='-0'?r.ret<0:(+fr<0?r.ret<=+fr:r.ret>=+fr)))).sort((a,b)=>(a[sk]>b[sk]?1:a[sk]<b[sk]?-1:0)*sd);
  $('lcount').textContent=`${rows.length} of ${D.listed.length} listings shown · tap a heading to sort`;
- $('allbody').innerHTML=rows.map(r=>`<tr><td><b>${__cl(r.name)}</b></td><td>${esc(r.sector)}</td><td>${esc(r.date)}</td><td class="num">${(+r.issue).toLocaleString('en-IN')}</td><td class="num">${fmt(r.lg)}</td><td class="num">${(+r.cmp).toLocaleString('en-IN')}</td><td class="num">${fmt(r.ret)}</td></tr>`).join('')};
+ $('allbody').innerHTML=rows.map(r=>`<tr><td><b>${__cl(r.name)}</b></td><td>${esc(r.sector)}</td><td>${esc(r.date)}</td><td class="num">${(+r.issue).toLocaleString('en-IN')}</td><td class="num">${fmt(r.lg)}</td><td class="num">${(+r.cmp).toLocaleString('en-IN')}${r.adj?`<br><small title="Price per share now; return is adjusted">${esc(r.adj_note)}</small>`:''}</td><td class="num">${fmt(r.ret)}</td></tr>`).join('')};
 
 const drawCalendar=()=>{const U=D.upcoming,P=D.pipeline||[];
  const cnt=k=>P.filter(p=>p.stage===k).length;

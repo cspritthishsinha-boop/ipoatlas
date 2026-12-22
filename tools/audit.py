@@ -1,0 +1,122 @@
+#!/usr/bin/env python3
+"""IPO Atlas data audit. Independent re-checks of data.json / financials.json / lead-managers.json.
+Prints ERROR (must fix) and WARN (needs a human look). Exit code 1 if any ERROR.
+Run: python3 tools/audit.py   (from the repo root)"""
+import json, re, sys, datetime as dt
+
+D = json.load(open("data.json")); F = json.load(open("financials.json"))
+try: LM = json.load(open("lead-managers.json"))
+except Exception: LM = {}
+E, W = [], []
+err = lambda m: E.append(m); warn = lambda m: W.append(m)
+MO = {m: i + 1 for i, m in enumerate("Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split())}
+VERIFIED_OK = {"Annu Projects", "Alpine Texworld", "Turtlemint Fintech", "Acevector", "Avaada Electro"}  # checked 23 Dec 2026
+# NSE trading holidays the audit knows about (extend each year from the NSE circular)
+HOL = {dt.date(2026, 12, 25)}
+
+def iso(s):
+    if not s: return None
+    s = str(s)
+    m = re.match(r"(\d{4})-(\d{2})-(\d{2})", s)
+    if m: return dt.date(int(m[1]), int(m[2]), int(m[3]))
+    m = re.match(r"([A-Z][a-z]{2}) (\d{1,2}),? (\d{4})", s)
+    if m: return dt.date(int(m[3]), MO[m[1]], int(m[2]))
+    m = re.match(r"(\d{2})-([A-Z][a-z]{2})-(\d{2})", s)
+    if m: return dt.date(2000 + int(m[3]), MO[m[2]], int(m[1]))
+    return None
+def wd_between(a, b):  # working days from a to b (exclusive a, inclusive b)
+    n, d = 0, a
+    while d < b:
+        d += dt.timedelta(days=1)
+        if d.weekday() < 5 and d not in HOL: n += 1
+    return n
+def band(s):
+    nums = [float(x.replace(",", "")) for x in re.findall(r"[\d,]+(?:\.\d+)?", str(s or ""))]
+    return nums
+
+today = dt.date.today()
+names = [u["name"] for u in D.get("upcoming", [])] + [u["name"] for u in D.get("listed", [])] + [u["name"] for u in D.get("pipeline", [])]
+for n in set(names):
+    if names.count(n) > 1 and not (n in [u["name"] for u in D.get("upcoming", [])] and n in [u["name"] for u in D.get("listed", [])]):
+        warn(f"{n}: appears more than once across lists")
+
+# ---------- current issues ----------
+for u in D.get("upcoming", []):
+    n = u["name"]; t = (F.get(n) or {}).get("t") or {}
+    o, c, l = iso(u.get("open")), iso(u.get("close")), iso(u.get("listing"))
+    to, tc, ta, tl = iso(t.get("O")), iso(t.get("C")), iso(t.get("A")), iso(t.get("L"))
+    if o and c and not o <= c: err(f"{n}: opens {o} after it closes {c}")
+    if o and c and wd_between(o, c) < 2: warn(f"{n}: bidding window under 3 working days ({o}→{c}); SEBI minimum is 3")
+    if o and c and wd_between(o, c) > 9: warn(f"{n}: bidding window over 10 working days ({o}→{c})")
+    for lab, a, b in (("open", o, to), ("close", c, tc), ("listing", l, tl)):
+        if a and b and a != b: err(f"{n}: {lab} date differs: data.json {a} vs prospectus timeline {b}")
+    if c and l:
+        k = wd_between(c, l)
+        if k != 3: warn(f"{n}: listing {l} is T+{k} working days after close {c} (expected T+3; check holidays)")
+    if c and ta and wd_between(c, ta) != 1: warn(f"{n}: allotment {ta} is not T+1 after close {c}")
+    b = band(u.get("band"))
+    up = u.get("upper")
+    if b and up and abs(max(b) - up) > 0.001: err(f"{n}: upper price {up} doesn't match band '{u.get('band')}'")
+    if len(b) == 2 and b[0] > b[1]: err(f"{n}: band low above high '{u.get('band')}'")
+    if len(b) == 2 and b[1] > b[0] * 1.2 + 1e-9: err(f"{n}: band cap more than 120% of floor (SEBI limit) '{u.get('band')}'")
+    lot = u.get("lot")
+    if lot and up:
+        mv = lot * up
+        if mv > 200000: err(f"{n}: one lot ₹{mv:,.0f} is above the ₹2 lakh retail cap")
+        elif not (10000 <= mv <= 15000): warn(f"{n}: one lot costs ₹{mv:,.0f}; SEBI mainboard minimum application is ₹10,000–15,000")
+    elif u.get("status") in ("Open", "Upcoming") or (o and o <= today + dt.timedelta(days=7)):
+        warn(f"{n}: lot size missing")
+    s = u.get("sub")
+    if s is not None and s < 0: err(f"{n}: negative subscription")
+    d = (F.get(n) or {}).get("d")
+    if d and len(d) == 4 and s is not None and c and today > c and abs(d[3] - s) > 0.02 * max(1, s):
+        warn(f"{n}: final overall subscription {d[3]}x (financials) differs from data.json {s}x")
+    if d and len(d) == 4:
+        lo, hi = min(d[:3]), max(d[:3])
+        if not (lo - 0.01 <= d[3] <= hi + 0.01): err(f"{n}: overall subscription {d[3]}x is outside its category range {d[:3]}")
+    st = u.get("status", "")
+    want = "Upcoming" if o and today < o else "Open" if c and today <= c else "Listed" if l and today >= l else "Closed"
+    if want == "Open" and "Open" not in st or want == "Upcoming" and "Upcoming" not in st:
+        warn(f"{n}: status text '{st}' but dates say {want} (site/app compute status from dates)")
+    if u.get("size") and u["size"] <= 0: err(f"{n}: bad issue size")
+    if not (LM.get(n) or {}).get("reg") and (c and today >= c - dt.timedelta(days=3)): warn(f"{n}: registrar unknown (allotment link missing)")
+
+# ---------- listed ----------
+for r in D.get("listed", []):
+    n = r["name"]; i, cmp_, lg, ret = r.get("issue"), r.get("cmp"), r.get("lg"), r.get("ret")
+    if not i or i <= 0: err(f"{n}: listed with no issue price"); continue
+    if cmp_ is not None and ret is not None:
+        calc = (cmp_ * (r.get('adj') or 1) / i - 1) * 100
+        if abs(calc - ret) > 0.15: err(f"{n}: return {ret}% but ({cmp_}/{i}−1) = {calc:.2f}%")
+    if ret is not None and (ret < -60 or ret > 300) and not r.get('adj') and n not in VERIFIED_OK: warn(f"{n}: return {ret}% is extreme; check for a split or bonus (set adj/adj_note)")
+    if lg is not None and not (-60 < lg < 400): warn(f"{n}: unusual listing gain {lg}%")
+    d0 = iso(r.get("date"))
+    if d0 and d0 > today: err(f"{n}: listing date {d0} is in the future")
+    if d0 and d0.weekday() >= 5: err(f"{n}: listing date {d0} is a weekend")
+
+# ---------- financials ----------
+for n, f in F.items():
+    per = [iso(p) for p in str(f.get("p", "")).split(",") if p.strip()]
+    if None in per: err(f"{n}: unreadable period label '{f.get('p')}'"); continue
+    if per != sorted(per, reverse=True): err(f"{n}: periods not newest-first {f.get('p')}")
+    for k in "RPANB":
+        if k in f and len(f[k]) != len(per): err(f"{n}: {k} has {len(f[k])} values for {len(per)} periods")
+    for idx, p in enumerate(per):
+        R = (f.get("R") or [None] * 9)[idx]; P = (f.get("P") or [None] * 9)[idx]; A = (f.get("A") or [None] * 9)[idx]
+        N = (f.get("N") or [None] * 9)[idx] if "N" in f else None; B = (f.get("B") or [None] * 9)[idx] if "B" in f else None
+        if R is not None and R < 0: err(f"{n}: negative revenue {p}")
+        if R and P is not None and P > R * 1.05: warn(f"{n}: profit {P} above revenue {R} in {p} (check units / other income)")
+        if A and N is not None and N > A * 1.01: err(f"{n}: net worth {N} above total assets {A} in {p}")
+        if A and B is not None and B > (A - min(N or 0, 0)) * 1.01: err(f"{n}: borrowings {B} above total assets {A} in {p}")
+        if B is not None and B < 0: err(f"{n}: negative borrowings {p}")
+    R = f.get("R") or []
+    for a, b in zip(R, R[1:]):
+        if a and b and (a / b > 20 or b / a > 20) and n not in VERIFIED_OK: warn(f"{n}: revenue jumps 20x between periods {R} (unit slip?)"); break
+    for k, lab in ((0, "QIB"), (1, "NII"), (2, "Retail"), (3, "Total")):
+        d = f.get("d")
+        if d and d[k] is not None and d[k] < 0: err(f"{n}: negative {lab} subscription")
+
+print(f"Audit {dt.datetime.now():%Y-%m-%d %H:%M}: {len(E)} errors, {len(W)} warnings")
+for m in E: print("ERROR", m)
+for m in W: print("WARN ", m)
+sys.exit(1 if E else 0)

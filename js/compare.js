@@ -19,12 +19,13 @@
     if (!full.length) return null;
     var v = function (k, i) { return f[k] && f[k][i] != null ? f[k][i] : null; };
     var L = full[0], O = full[full.length - 1], yrs = full.length - 1, lab = function (i) { return (fyM === 2 ? "FY" : "CY") + String(per[i].y).slice(2); };
-    var cagr = function (k) { var a = v(k, O), b = v(k, L); return yrs > 0 && a > 0 && b > 0 ? (Math.pow(b / a, 1 / yrs) - 1) * 100 : null; };
+    var tiny = v("R", O) != null && v("R", L) > 0 && v("R", O) < v("R", L) * 0.05;
+    var cagr = function (k) { var a = v(k, O), b = v(k, L); return !tiny && yrs > 0 && a > 0 && b > 0 ? (Math.pow(b / a, 1 / yrs) - 1) * 100 : null; };
     var R = v("R", L), P = v("P", L), N = v("N", L), B = v("B", L), A = v("A", L);
     var pm = R ? P / R * 100 : null, roe = N > 0 && P != null ? P / N * 100 : null, de = N > 0 && B != null ? B / N : null, roa = A ? P / A * 100 : null;
     var pmO = v("R", O) ? v("P", O) / v("R", O) * 100 : null, rc = cagr("R"), pcg = cagr("P");
     var allP = full.every(function (i) { return v("P", i) > 0; });
-    var ck = [rc != null ? rc > 0 : null, allP, pcg != null && rc != null ? pcg > rc : null, roe != null ? roe >= 15 : null, de != null ? de < 1 : null, pm != null && pmO != null && yrs > 0 ? pm > pmO : null];
+    var ck = [rc != null ? rc > 0 : null, allP, pcg != null && rc != null ? pcg > rc : null, roe != null ? roe >= 15 : null, de != null ? de < 1 : null, !tiny && pm != null && pmO != null && yrs > 0 ? pm > pmO : null];
     return { lab: lab(L), span: lab(O) + "–" + lab(L), R: R, P: P, N: N, B: B, pm: pm, roe: roe, de: de, roa: roa, rc: rc, pcg: pcg, ck: ck,
       pass: ck.filter(function (x) { return x === true; }).length, known: ck.filter(function (x) { return x !== null; }).length,
       years: full.slice().reverse().map(function (i) { return { l: lab(i), R: v("R", i), P: v("P", i) }; }) };

@@ -62,7 +62,8 @@
     var v = function (k, i) { return f[k] && f[k][i] != null ? +f[k][i] : null; };
     var L = full[0], O = full[full.length - 1], yrs = full.length - 1;
     var lab = function (i) { return (fyM === 2 ? "FY" : "CY") + String(per[i].y).slice(2); };
-    var cagr = function (k) { var a = v(k, O), b = v(k, L); return yrs > 0 && a > 0 && b > 0 ? (Math.pow(b / a, 1 / yrs) - 1) * 100 : null; };
+    var tiny = v("R", O) != null && v("R", L) > 0 && v("R", O) < v("R", L) * 0.05; // early year too small a base
+    var cagr = function (k) { var a = v(k, O), b = v(k, L); return !tiny && yrs > 0 && a > 0 && b > 0 ? (Math.pow(b / a, 1 / yrs) - 1) * 100 : null; };
     var R = v("R", L), P = v("P", L), N = v("N", L), B = v("B", L), A = v("A", L);
     var x = { lab: lab(L), span: lab(O) + "–" + lab(L), yrs: yrs, R: R, P: P, N: N, B: B, A: A,
       pm: R ? P / R * 100 : null, roe: N > 0 && P != null ? P / N * 100 : null, de: N > 0 && B != null ? B / N : null, roa: A && P != null ? P / A * 100 : null,
@@ -71,7 +72,7 @@
       stub: L > 0 ? { l: per[0].raw, R: v("R", 0), P: v("P", 0) } : null, d: f.d || null, pe: f.pe || null };
     var pmO = v("R", O) ? v("P", O) / v("R", O) * 100 : null;
     x.ck = [["Revenue growing", x.rc != null ? x.rc > 0 : null], ["Profitable every year shown", x.allP], ["Profit growing faster than revenue", x.pcg != null && x.rc != null ? x.pcg > x.rc : null],
-      ["Return on equity 15% or more", x.roe != null ? x.roe >= 15 : null], ["Debt below 1× net worth", x.de != null ? x.de < 1 : null], ["Margin better than " + lab(O), x.pm != null && pmO != null && yrs > 0 ? x.pm > pmO : null]];
+      ["Return on equity 15% or more", x.roe != null ? x.roe >= 15 : null], ["Debt below 1× net worth", x.de != null ? x.de < 1 : null], ["Margin better than " + lab(O), !tiny && x.pm != null && pmO != null && yrs > 0 ? x.pm > pmO : null]];
     x.pass = x.ck.filter(function (c) { return c[1] === true; }).length; x.known = x.ck.filter(function (c) { return c[1] !== null; }).length;
     return x;
   }
@@ -201,7 +202,7 @@
     }
     if (u.kind === "listed") {
       var L = u;
-      s += '<div class="facts"><div><span>Issue price</span><b>' + inr(L.issue, 2) + '</b></div><div><span>Listing gain</span><b class="' + (L.lg >= 0 ? "g" : "r") + '">' + pc(L.lg, 1) + '</b></div><div><span>Last price</span><b>' + inr(L.cmp, 2) + "</b></div></div>" +
+      s += '<div class="facts"><div><span>Issue price</span><b>' + inr(L.issue, 2) + '</b></div><div><span>Listing gain</span><b class="' + (L.lg >= 0 ? "g" : "r") + '">' + pc(L.lg, 1) + '</b></div><div><span>Last price</span><b>' + inr(L.cmp, 2) + "</b>" + (L.adj ? '<span style="text-transform:none;letter-spacing:0">' + esc(L.adj_note) + "</span>" : "") + "</div></div>" +
         '<div class="result"><span class="note">Return since issue</span><b class="' + (L.ret >= 0 ? "g" : "r") + '">' + pc(L.ret, 1) + '</b><span class="note">₹10,000 at issue price would now be worth about ' + inr(10000 * (1 + L.ret / 100)) + " (before charges and tax).</span></div>" +
         '<p class="note">Listed ' + fdw(pd(L.date)) + ". Last price as of " + asOf() + ".</p></div>";
       s += finBlock(u) + footLinks(u); main.innerHTML = s; return;
@@ -247,13 +248,13 @@
   function footLinks(u) {
     return '<div class="cta" style="margin:4px 0 8px"><a class="btn gold" href="' + SITE + "/ipo/" + u.slug + '/">Full analysis on ipoatlas.in ↗</a><a class="btn gh" href="' + SITE + "/compare/?a=" + u.slug + '">Compare ↗</a></div><p class="note">Not investment advice. Figures from the prospectus and exchange filings.</p>';
   }
-  var EXPL = { pm: "Of every ₹100 of sales, how much is profit.", roe: "Profit earned on the owners' money. 15%+ is generally strong.", de: "Borrowings compared with net worth. Below 1× is comfortable.", rc: "Average yearly sales growth over the years shown." };
+  var EXPL = { pm: "Of every ₹100 the company earns, how much is profit.", roe: "Profit earned on the owners' money. 15%+ is generally strong.", de: "Borrowings compared with net worth. Below 1× is comfortable.", rc: "Average yearly growth in revenue / total income." };
   function finBlock(u) {
     var x = fin(u.name); if (!x) return "";
     var s = '<div class="card"><h3>Financial health <span class="sub">' + esc(x.lab) + "</span></h3>" +
-      '<div class="health"><div><span>Revenue</span><b>' + cr(x.R) + "</b></div><div><span>Net profit</span><b class=\"" + (x.P >= 0 ? "" : "r") + '">' + cr(x.P) + "</b></div>" +
+      '<div class="health"><div><span>Revenue / total income</span><b>' + cr(x.R) + "</b></div><div><span>Net profit</span><b class=\"" + (x.P >= 0 ? "" : "r") + '">' + cr(x.P) + "</b></div>" +
       '<div><span>Profit margin</span><b>' + pc(x.pm) + "</b><small>" + EXPL.pm + '</small></div><div><span>Return on equity</span><b>' + pc(x.roe) + "</b><small>" + EXPL.roe + "</small></div>" +
-      '<div><span>Debt to equity</span><b>' + (x.de == null ? "–" : x.de.toFixed(2) + "×") + "</b><small>" + EXPL.de + '</small></div><div><span>Sales growth a year</span><b>' + pc(x.rc, 1) + "</b><small>" + EXPL.rc + " (" + esc(x.span) + ")</small></div></div>";
+      '<div><span>Debt to equity</span><b>' + (x.de == null ? "–" : x.de.toFixed(2) + "×") + "</b><small>" + EXPL.de + '</small></div><div><span>Income growth a year</span><b>' + pc(x.rc, 1) + "</b><small>" + EXPL.rc + " (" + esc(x.span) + ")</small></div></div>";
     if (x.years.length > 1) s += chart(x.years);
     s += '<h3 style="margin-top:14px">Health checks · ' + x.pass + " of " + x.known + '</h3><ul style="list-style:none;padding:0;margin:0">' + x.ck.map(function (c) { return '<li style="padding:5px 0;display:flex;gap:8px"><span aria-hidden="true" class="' + (c[1] === true ? "g" : c[1] === false ? "r" : "") + '">' + (c[1] === true ? "●" : c[1] === false ? "○" : "–") + "</span><span>" + c[0] + '<span class="sr">: ' + (c[1] === true ? "yes" : c[1] === false ? "no" : "not enough data") + "</span></span></li>"; }).join("") + "</ul>";
     if (x.stub) s += '<p class="note">Latest part-year (' + esc(x.stub.l) + "): revenue " + cr(x.stub.R) + ", profit " + cr(x.stub.P) + ". Ratios above use full years only so they compare fairly.</p>";

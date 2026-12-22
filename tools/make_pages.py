@@ -191,7 +191,7 @@ for l in d.get("listed", []):
         rows += [("Sector comparison", f"Median return of {len(_sec)} recent {esc(l.get('sector'))} IPOs: {sg(round(_m,1))} · this IPO: {sg(l['ret'])}" + (" (ahead of its sector)" if l['ret'] > _m else " (behind its sector)"))]
     if l["name"] in LM:
         rows += [("Lead managers", esc(", ".join(LM[l["name"]]["lm"])) + ' <a href="/lead-managers/">track record</a>'), ("Registrar", esc(LM[l["name"]]["reg"]) + ' <a href="/registrars/">allotment links</a>')]
-    intro = f"Listed {dm(l.get('date'))} at an issue price of Rs {l.get('issue')}; return to date {sg(l['ret']) if l.get('ret') is not None else 'n/a'}."
+    intro = f"Listed {dm(l.get('date'))} at an issue price of Rs {l.get('issue')}; return to date {sg(l['ret']) if l.get('ret') is not None else 'n/a'}{(', ' + l['adj_note']) if l.get('adj_note') else ''}."
     n = l["name"]; regn, regu = reg_link(n)
     faq = [(f"When did {n} list?", f"{n} listed on {dm(l.get('date'))} at an issue price of Rs {l.get('issue')}."),
            (f"What was the {n} IPO listing gain?", (f"The listing-day gain was {sg(l['lg'])} over the issue price." if l.get("lg") is not None else "Not available.")),

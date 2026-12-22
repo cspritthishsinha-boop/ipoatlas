@@ -90,7 +90,7 @@ Never invent figures. Label intraday numbers as intraday. If a source fails, kee
 - Company names anywhere on the site should link to /ipo/<slug>/ (slug = lower-case, "&" → "and", non-alphanumerics → "-").
 
 ## Company study: timeline and financials (financials.json, js/study.js)
-- `financials.json` maps each company's exact name to: `p` (period labels, newest first, e.g. "30-Sep-26,31-Mar-26,31-Mar-25"), and arrays in the same order: `R` revenue/total income, `P` profit after tax, `N` net worth, `B` total borrowing, `A` total assets (₹ crore, restated, from the RHP/DRHP); `t` timeline dates `{"O":open,"C":close,"A":allotment,"L":listing}` as "Dec 17 2026"; `d` final-day subscription [QIB, NII, Retail, Total]; `pe` peers [[name, P/E, RoNW%]].
+- `financials.json` maps each company's exact name to: `p` (period labels, newest first, e.g. "30-Sep-26,31-Mar-26,31-Mar-25"), and arrays in the same order: `R` TOTAL INCOME (revenue from operations + other income, as in the restated summary; use this same definition for every company), `P` profit after tax, `N` net worth, `B` total borrowing, `A` total assets (₹ crore, restated, from the RHP/DRHP); `t` timeline dates `{"O":open,"C":close,"A":allotment,"L":listing}` as "Dec 17 2026"; `d` final-day subscription [QIB, NII, Retail, Total]; `pe` peers [[name, P/E, RoNW%]].
 - When a new IPO enters the calendar or the pipeline with a DRHP, add its entry the same day from the offer document's restated financials table. After bidding closes, add `d` and the allotment/listing dates.
 - `js/study.js` draws the timeline, yearly table, ratios, charts, plain-language summary, health checks, subscription bars and peers on every /ipo/<slug>/ page. Rebuild pages with `python3 tools/make_pages.py data.json` after changes.
 
@@ -154,3 +154,10 @@ Never invent figures. Label intraday numbers as intraday. If a source fails, kee
 - Key file /cc41c4609c612b17639304c178c2caff.txt must stay at the site root.
 - make_pages.py writes indexnow.json (pages changed by that run, from git status). Commit it with the other generated files.
 - Supabase Edge Function `indexnow` (pg_cron 'indexnow-hourly', every hour at :20 UTC) submits new lists to api.indexnow.org; {"mode":"full"} submits the whole sitemap.
+
+## Accuracy audit (added 23 Dec 2026)
+- Run `python3 tools/audit.py` before every push. Exit code 1 = errors: fix them first. Review warnings.
+- Every price band, lot size, date and registrar must agree across at least TWO independent sources (exchange notice / RHP first, then broker sites). A single site disagreeing is not enough to change data (Transline case: one site had ₹265–280/53; eight had ₹252–265/56).
+- Splits and bonuses: when a listed IPO has a split or bonus, keep `cmp` as the actual traded price and add `adj` (shares now per IPO share, e.g. 10 for a 1:10 split, 2 for a 1:1 bonus) and `adj_note` (e.g. "after 1:10 split (25 Aug 2026)"). `ret` = (cmp × adj ÷ issue − 1) × 100, 1 decimal. The audit flags returns below −60% or above +300% without `adj`.
+- Listing gain `lg` uses the NSE listing (opening) price.
+- Verified with no split/bonus (23 Dec 2026): Annu Projects, Alpine Texworld, Turtlemint Fintech, AceVector. Avaada Electro's 20× jump is real (operations started FY25); growth rates skip a base year under 5% of the latest year.
