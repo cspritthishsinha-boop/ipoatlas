@@ -1,6 +1,6 @@
 {
 "as_of": "2026-12-22",
-"updated_at": "2026-12-22T18:20+05:30",
+"updated_at": "2026-12-22T20:10+05:30",
 "market": {
 "nifty": 25465,
 "nifty_date": "2026-12-22",
@@ -1089,11 +1089,11 @@
 "status": "Upcoming",
 "open": "2026-12-28",
 "close": "2026-12-30",
-"listing": null,
-"band": "~Rs 265–280 (reported)",
-"upper": 280,
-"lot": null,
-"size": 453,
+"listing": "2027-01-04",
+"band": "Rs 252–265",
+"upper": 265,
+"lot": 56,
+"size": 429,
 "sub": null,
 "limited": false
 },
