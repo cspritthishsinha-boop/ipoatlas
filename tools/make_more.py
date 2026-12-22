@@ -212,3 +212,52 @@ write("lead-managers/index.html", page("lead-managers/", "IPO lead manager track
  "Track record of every book-running lead manager on recent Indian mainboard IPOs: number of IPOs, average listing gain, return to date and share trading above issue price.",
  "Lead manager track record", "How the IPOs each merchant banker brought to market have actually done, from listing day to today.", body, "IPO · Lead managers", EXTRA))
 print("lead managers ok")
+
+# ---------------- Services ----------------
+SV = [("Free for everyone", "", [
+        ("📋", "IPO calendar and pipeline", "Every mainboard IPO from SEBI draft filing to listing, with price band, lot, minimum amount and countdowns.", "/#ipos"),
+        ("📈", "Live subscription", "How many times each open IPO is booked, updated through the day.", "/subscription/"),
+        ("✅", "Allotment help", "Every registrar's official allotment page and what happens each day after bidding.", "/registrars/"),
+        ("🧮", "Nine IPO calculators", "Application amount, allotment odds, listing gain after tax, buyback, rights, NCD and more.", "/calculators/"),
+        ("📊", "IPO market report", "How recent IPOs have done by month and sector, rebuilt with every price update.", "/reports/"),
+        ("🏦", "Lead manager track record", "How the IPOs each merchant banker brought to market have performed.", "/lead-managers/"),
+        ("🔓", "Anchor unlock calendar", "When anchor investors in recent IPOs become free to sell.", "/anchor-investors/"),
+        ("💼", "Buyback, rights, NCD, OFS", "Current corporate actions with prices, ratios and dates.", "/buyback/")]),
+      ("Free with a member account", "Sign in with your email. No card, no password.", [
+        ("🔍", "Full IPO analysis", "Nine-test score, valuation against listed peers, listing outlook and analyst views for every open and upcoming IPO.", "/premium.html"),
+        ("🕑", "What changed since your last visit", "A summary of new IPOs, price bands and subscription moves since you last came.", "/premium.html")]),
+      ("Coming soon", "", [
+        ("🎓", "Expert Panel (paid)", "Video and written reviews by a SEBI-registered research analyst. Join the waitlist for launch pricing.", "/#pricing"),
+        ("🔔", "IPO alerts", "Email (and later WhatsApp and Telegram) when an IPO opens, closes, or allotment is out.", "/#pricing"),
+        ("🎬", "Briefings", "Short weekly videos and audio on the week's IPOs.", "/podcast/")])]
+body = ""
+for h, sub, items in SV:
+    body += f'<h2>{h}</h2>' + (f'<p class="small">{sub}</p>' if sub else "") + '<div class="svg">' + "".join(
+        f'<a class="sv" href="{u}"><span>{i}</span><b>{t}</b><small>{d}</small><em>Open →</em></a>' for i, t, d, u in items) + "</div>"
+body += """<h2>For companies and partners</h2><div class="card"><p style="margin:0">Advertising, data partnerships or a correction to report? Write to <a href="mailto:snsassociates845@gmail.com">snsassociates845@gmail.com</a>. We never sell placement inside our analysis or scores.</p></div>
+<style>.svg{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin-top:12px}.sv{display:block;background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px 18px;text-decoration:none;color:var(--ink);transition:transform .12s,box-shadow .12s,border-color .12s}
+.sv:hover{transform:translateY(-2px);border-color:var(--mint);box-shadow:0 8px 20px rgba(15,92,78,.12)}.sv span{font-size:24px}.sv b{display:block;margin:6px 0 4px;font-size:16px}.sv small{display:block;color:var(--mute);font-size:13.5px;line-height:1.5}.sv em{display:block;margin-top:10px;font-style:normal;color:#1f7a63;font-weight:600;font-size:13px}</style>"""
+write("services/index.html", page("services/", "Services: free IPO tools, member analysis and Expert Panel | IPO Atlas",
+ "Everything IPO Atlas offers: free IPO calendar, live subscription, allotment help and calculators; free member analysis; and the upcoming Expert Panel and alerts.",
+ "Services", "Everything IPO Atlas offers, what's free, what needs a free account, and what's coming next.", body, "Services", EXTRA))
+
+# ---------------- User reviews ----------------
+body = """<div class="rvwrap"><aside><div class="card" id="rvsum"><p class="small">Loading…</p></div>
+<div class="card"><h3 style="margin:0 0 8px;font:700 19px 'Source Serif 4',serif">Write a review</h3><div id="rvform" class="rvf"><p class="small">Loading…</p></div></div></aside>
+<div><div class="card" id="rvmod" hidden style="border-color:#d9a441"><h3 style="margin:0 0 8px">Waiting for your approval (owner only)</h3><div id="rvmodlist"></div></div>
+<div id="rvlist"></div></div></div>
+<style>.rvwrap{display:grid;grid-template-columns:340px minmax(0,1fr);gap:20px;align-items:start}@media(max-width:860px){.rvwrap{grid-template-columns:minmax(0,1fr)}}
+.rvwrap aside .card{margin-top:0;margin-bottom:16px}.big{font:700 44px 'Source Serif 4',serif;line-height:1}
+.stars{color:#d9a441;font-size:18px;letter-spacing:2px}.stars .off{color:#d9e4e0}
+.bar{display:grid;grid-template-columns:34px 1fr 28px;gap:8px;align-items:center;font-size:13px;margin:4px 0}.bar i{height:8px;background:#eef1f0;border-radius:4px;overflow:hidden}.bar b{display:block;height:8px;background:linear-gradient(90deg,#3FA586,#d9a441)}
+.rv{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin:0 0 14px}.rvh{display:flex;justify-content:space-between;gap:10px;align-items:start}.rv h4{margin:10px 0 4px;font-size:16px}.rv p{margin:6px 0 0;line-height:1.6}
+.reply{margin-top:12px;background:var(--mintS);border-radius:10px;padding:10px 12px;font-size:14px}
+.rvf label{display:block;font-size:13px;color:var(--mute);margin:10px 0 0}.rvf input,.rvf textarea{width:100%;margin-top:4px;padding:9px;border:1px solid #d9e4e0;border-radius:8px;font:inherit;color:var(--ink)}
+.rate{display:flex;gap:4px;margin:12px 0 2px}.rate button{border:0;background:none;font-size:28px;color:#d9e4e0;cursor:pointer;padding:0 2px}.rate button.on{color:#d9a441}
+.btn{background:var(--mint);color:#fff;border:0;border-radius:20px;padding:9px 18px;font:600 14px Inter,sans-serif;cursor:pointer}.btn:disabled{opacity:.6}.lnk{background:none;border:0;color:#1f7a63;text-decoration:underline;cursor:pointer;font:inherit;padding:0}
+#rcode[hidden]{display:none!important}.note{background:#fbefd9;border-radius:10px;padding:8px 12px;font-size:14px}.mod{margin-top:12px;display:flex;gap:6px;flex-wrap:wrap;align-items:center}.mod button{border:1px solid var(--line);background:#fff;border-radius:16px;padding:5px 12px;cursor:pointer;font-size:13px}</style>
+<script src="/js/supabase.js"></script><script src="/js/reviews.js" defer></script>"""
+write("user-reviews/index.html", page("user-reviews/", "Reviews of IPO Atlas by its users | IPO Atlas",
+ "What people who use IPO Atlas say about it. Read reviews or write your own.",
+ "What our users say", "Honest reviews from people who use IPO Atlas, critical ones included. Every review is checked before it appears.", body, "Reviews", EXTRA))
+print("services + user reviews ok")
