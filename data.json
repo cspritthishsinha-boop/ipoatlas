@@ -1,6 +1,6 @@
 {
 "as_of": "2026-12-22",
-"updated_at": "2026-12-22T12:15+05:30",
+"updated_at": "2026-12-22T13:10+05:30",
 "market": {
 "nifty": 25563,
 "nifty_date": "2026-12-21",
@@ -1026,7 +1026,7 @@
 "name": "Supreet Chemicals",
 "sector": "Chemicals & materials",
 "ind": "Specialty chemical intermediates",
-"status": "Upcoming",
+"status": "Open",
 "open": "2026-12-22",
 "close": "2026-12-24",
 "listing": "2026-12-30",
@@ -1034,7 +1034,7 @@
 "upper": 142,
 "lot": 105,
 "size": 400,
-"sub": null,
+"sub": 0.18,
 "limited": false
 },
 {
@@ -1064,14 +1064,14 @@
 "upper": 539,
 "lot": 27,
 "size": 1100,
-"sub": 22.99,
+"sub": 31.88,
 "limited": false
 },
 {
 "name": "Sagar Defence Engineering",
 "sector": "Defence & precision",
 "ind": "Autonomous defence systems",
-"status": "Upcoming",
+"status": "Open",
 "open": "2026-12-22",
 "close": "2026-12-24",
 "listing": "2026-12-30",
@@ -1079,7 +1079,7 @@
 "upper": 98,
 "lot": 152,
 "size": 3409,
-"sub": null,
+"sub": 0.05,
 "limited": false
 },
 {
@@ -1101,7 +1101,7 @@
 "name": "Krishna Buildspace",
 "sector": "Real estate & construction",
 "ind": "Civil EPC contractor",
-"status": "Upcoming",
+"status": "Open",
 "open": "2026-12-22",
 "close": "2026-12-24",
 "listing": "2026-12-30",
@@ -1109,7 +1109,7 @@
 "upper": 136,
 "lot": 110,
 "size": 135,
-"sub": null,
+"sub": 0.09,
 "limited": false
 },
 {
@@ -1313,6 +1313,10 @@
 "changes": [],
 "prev_rank": {},
 "log": [
+{
+"date": "2026-12-22",
+"text": "Data updated."
+},
 {
 "date": "2026-12-22",
 "text": "Data updated."
