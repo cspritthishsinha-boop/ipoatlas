@@ -4,6 +4,8 @@ Reads only the public (free-tier) data.json. Pages hold basic facts; analysis st
 import json, re, sys, html, os, shutil, datetime
 
 SITE = "https://ipoatlas.in"
+STATUS_JS = r"""<script>(function(){var t=new Date(Date.now()+5.5*3600e3).toISOString().slice(0,10),r=/^\d{4}-\d{2}-\d{2}$/;document.querySelectorAll('.tag[data-open]').forEach(function(e){var o=e.dataset.open,c=e.dataset.close,l=e.dataset.listing;if(!r.test(o)||!r.test(c))return;e.textContent=t<o?'Upcoming':t<=c?'Open for bidding':(!r.test(l)||t<l)?'Closed, awaiting listing':'Listed'})})();</script>
+"""
 d = json.load(open(sys.argv[1]))
 esc = lambda s: html.escape(str(s if s is not None else ""))
 slug = lambda s: re.sub(r"^-|-$", "", re.sub(r"[^a-z0-9]+", "-", str(s).lower().replace("&", " and ")))
@@ -40,12 +42,12 @@ def page(name, kind, rows, intro, extra=""):
 <div class="lock"><b>Score, price check and listing outlook: free for members</b><br>See this IPO's 9-test score, P/E and P/B against listed peers, listing outlook and analyst consensus with a free IPO Atlas account. <a href="/premium.html">Open the full analysis</a> · <a href="/#pricing">Join free</a></div>
 <div class="card"><b>Check allotment</b><p class="small" style="margin:4px 0 0">Use the registrar named in the offer document: <a href="https://ipostatus.kfintech.com/" rel="noopener">KFin Technologies</a> · <a href="https://in.mpms.mufg.com/Initial_Offer/public-issues.html" rel="noopener">MUFG Intime</a> · <a href="https://ipo.bigshareonline.com/IPO_Status.html" rel="noopener">Bigshare</a> · <a href="https://www.bseindia.com/investors/appli_check.aspx" rel="noopener">BSE</a></p></div>
 <p class="small">IPO Atlas is an independent information and education site and is not registered with SEBI. Scores and assessments are analysis for information and education, not investment advice. IPO Atlas does not publish grey market premium (GMP) figures. Read the offer document before investing.</p></main>
-<footer><div class="w"><b style="color:#fff">IPO Atlas</b> · <a href="/" style="color:#a9cdc1">ipoatlas.in</a> · information and education only</div></footer></body></html>"""
+{STATUS_JS}<footer><div class="w"><b style="color:#fff">IPO Atlas</b> · <a href="/" style="color:#a9cdc1">ipoatlas.in</a> · information and education only</div></footer></body></html>"""
 
 out = {}
 for u in d.get("upcoming", []):
     band, lot, up = u.get("band"), u.get("lot"), u.get("upper")
-    rows = [("Status", f'<span class="tag">{esc(u.get("status"))}</span>'), ("Sector", esc(u.get("sector"))), ("Business", esc(u.get("ind"))),
+    rows = [("Status", f'<span class="tag" data-open="{esc(u.get("open"))}" data-close="{esc(u.get("close"))}" data-listing="{esc(u.get("listing"))}">{esc(u.get("status"))}</span>'), ("Sector", esc(u.get("sector"))), ("Business", esc(u.get("ind"))),
             ("Bidding", f"{dm(u.get('open'))} to {dm(u.get('close'))}" if u.get("open") else ""), ("Listing date", dm(u.get("listing"))),
             ("Price band", esc(band)), ("Lot size", f"{lot} shares" if lot else ""),
             ("Minimum retail investment", f"Rs {round(lot*up):,}" if lot and up else ""),

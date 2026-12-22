@@ -490,7 +490,10 @@ const applyLocks=()=>{document.querySelectorAll('section.lockwrap>.wrap').forEac
  const g=document.querySelector('.gauge');if(g&&!g.querySelector('.glock')){g.classList.add('locked');g.insertAdjacentHTML('beforeend','<div class="glock">Market regime and score: premium</div>')}};
 const all=()=>{drawSectors();applyRegime(market());drawPresets();drawRank();drawRatios();drawNews()};
 
-const boot=d=>{D=d;
+const boot=d=>{const __iso=/^\d{4}-\d{2}-\d{2}$/;const __today=new Date(Date.now()+5.5*3600e3).toISOString().slice(0,10);
+ (d.upcoming||[]).forEach(u=>{if(!__iso.test(u.open||'')||!__iso.test(u.close||''))return;
+  if(__today<u.open)u.status='Upcoming';else if(__today<=u.close)u.status='Open';else if(!__iso.test(u.listing||'')||__today<u.listing)u.status='Closed, awaiting listing';else u.status='Listed (data updating)'});
+ d.__today=__today;D=d;window.__D=d;
  $('stamp').textContent=`Data as of ${D.as_of} · updated ${D.updated_at.replace('T',' ').replace('+05:30',' IST')}`;
  [...new Set(D.listed.map(r=>r.sector))].sort().forEach(s=>$('fsec').add(new Option(s,s)));
  [...new Set(D.upcoming.map(u=>u.sector))].sort().forEach(s=>$('fsec2').add(new Option(s,s)));
@@ -521,6 +524,17 @@ const run=()=>{const t=q.value.trim().toLowerCase();['calbody','pipebody','allbo
 if(t){const a=document.getElementById('allbody');const fq=document.getElementById('fq');if(fq&&fq.value!==q.value){fq.value=q.value;fq.dispatchEvent(new Event('input'))}}};
 q.addEventListener('input',run);
 const st=document.getElementById('stamp'),cs=document.getElementById('cstamp');const sync=()=>{if(st&&cs)cs.textContent=' '+st.textContent};setTimeout(sync,1200);})();
+</script>
+
+<script>
+(function(){const go=()=>{if(!window.__D)return setTimeout(go,300);const D=window.__D;let last=null;try{last=localStorage.getItem('ipoatlas_lastvisit')}catch(e){}
+ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ const ch=(D.changes||[]).filter(c=>!last||c.time>last);const box=document.createElement('div');box.className='plain';box.style.cssText='margin-top:14px;background:#11332e;color:#e8f4f0;border:1px solid var(--mint)';
+ if(last&&ch.length){box.innerHTML=`<b>Since your last visit</b> (${esc(last.slice(0,16).replace('T',' '))}): ${ch.length} update${ch.length>1?'s':''}<ul style="margin:6px 0 0;padding-left:18px">${ch.slice(0,5).map(c=>`<li><b>${esc(c.name)}</b>: ${esc(c.text)}${c.effect?' <i>'+esc(c.effect)+'</i>':''}</li>`).join('')}</ul>${ch.length>5?'<a href="#outlook" style="color:#f3c56b">See all changes</a>':''}`}
+ else if(last){box.innerHTML='<b>You are up to date.</b> Nothing new since your last visit; data refreshes through each market day.'}
+ else{box.innerHTML='<b>Welcome to the full analysis.</b> Next time, this box shows exactly what changed since your last visit.'}
+ const hw=document.querySelector('header .wrap');if(hw)hw.appendChild(box);
+ const now=new Date(Date.now()+5.5*3600e3).toISOString().slice(0,16)+'+05:30';try{localStorage.setItem('ipoatlas_lastvisit',now)}catch(e){}};go()})();
 </script>
 </body>
 </html>

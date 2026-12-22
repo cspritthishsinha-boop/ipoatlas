@@ -141,6 +141,8 @@ nav a:hover{background:var(--mintS)}
 .modal{position:fixed;inset:0;background:rgba(8,26,23,.55);display:flex;align-items:center;justify-content:center;z-index:50;padding:16px}.modal[hidden]{display:none}
 .mbox{background:var(--paper);border-radius:16px;padding:24px;max-width:420px;width:100%;position:relative}.mbox .x{position:absolute;right:10px;top:6px;border:0;background:none;font-size:26px;cursor:pointer;color:var(--mute);min-width:44px;min-height:44px}
 </style>
+<section id="today" style="padding-top:22px;padding-bottom:0"><div class="wrap"><div class="todaybar" id="todaybar"></div></div></section>
+<style>.todaybar{display:flex;gap:10px;flex-wrap:wrap;align-items:stretch}.todaybar .tchip{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:10px 14px;min-width:180px;flex:1}.todaybar .tchip b{display:block;font-size:12px;letter-spacing:.05em;text-transform:uppercase;color:var(--mute)}.todaybar .tchip span{font-size:15px;font-weight:600}.todaybar .tchip.hot{border-color:var(--mint);box-shadow:0 0 0 1px var(--mint)}.todaybar .tchip a{color:inherit}</style>
 <section id="why" style="padding-top:28px;padding-bottom:8px"><div class="wrap"><div class="why">
  <div><b>Every number time-stamped</b><span>You always know how fresh the data is.</span></div>
  <div><b>No placeholders</b><span>Fields appear only once a value is announced.</span></div>
@@ -372,7 +374,10 @@ const drawCalendar=()=>{const U=D.upcoming,P=D.pipeline||[];
  $('calbody').innerHTML=[...U].sort((a,b)=>(ord[a.status]??3)-(ord[b.status]??3)||String(a.open).localeCompare(String(b.open))).map(u=>`<tr><td><b><a href="ipo/${slugify(u.name)}/">${esc(u.name)}</a></b><br><span class="small">${esc(u.sector)}</span></td><td>${esc(u.status)}</td><td>${dm(u.open)} → ${dm(u.close)}${u.listing?`<br><span class="small">lists ${dm(u.listing)}</span>`:''}</td><td>${esc(u.band)}${u.lot?`<br><span class="small">Lot ${u.lot} shares · min Rs ${Math.round(u.lot*(u.upper||0)).toLocaleString('en-IN')}</span>`:''}${u.size?`<br><span class="small">Rs ${u.size.toLocaleString('en-IN')} cr</span>`:''}</td><td class="num">${u.sub!=null?u.sub+'x':'–'}</td></tr>`).join('');
  const po={'SEBI approved':0,'DRHP filed':1,'Pre-filing':2};
  $('pipebody').innerHTML=[...P].sort((a,b)=>(po[a.stage]??3)-(po[b.stage]??3)||(b.size||0)-(a.size||0)).map(p=>`<tr><td><b><a href="ipo/${slugify(p.name)}/">${esc(p.name)}</a></b><br><span class="small">${esc(p.sector)}</span></td><td>${esc(p.stage)}${p.date?`<br><span class="small">${dm(p.date)}</span>`:''}${p.expected?`<br><span class="small">expected ${esc(p.expected)}</span>`:''}</td><td class="num">${p.size?'Rs '+p.size.toLocaleString('en-IN')+' cr':'–'}</td><td class="small">${esc(p.note)}${p.source?`<br>Reported by ${esc(p.source)}`:''}</td></tr>`).join('');};
-const boot=d=>{D=d;window.__D=d;
+const boot=d=>{const __iso=/^\d{4}-\d{2}-\d{2}$/;const __today=new Date(Date.now()+5.5*3600e3).toISOString().slice(0,10);
+ (d.upcoming||[]).forEach(u=>{if(!__iso.test(u.open||'')||!__iso.test(u.close||''))return;
+  if(__today<u.open)u.status='Upcoming';else if(__today<=u.close)u.status='Open';else if(!__iso.test(u.listing||'')||__today<u.listing)u.status='Closed, awaiting listing';else u.status='Listed (data updating)'});
+ d.__today=__today;D=d;window.__D=d;
  $('stamp').textContent=`Data as of ${D.as_of} · updated ${D.updated_at.replace('T',' ').replace('+05:30',' IST')}`;
  [...new Set(D.listed.map(r=>r.sector))].sort().forEach(s=>$('fsec').add(new Option(s,s)));
  drawCalendar();drawSectors();drawHero();drawListed();
@@ -470,9 +475,9 @@ sb.auth.getSession().then(({data})=>refresh(data.session));
  const last=L.slice(0,50),up=last.filter(r=>r.ret>0).length,avg=last.reduce((s,r)=>s+r.ret,0)/(last.length||1),lg=last.reduce((s,r)=>s+r.lg,0)/(last.length||1),neg=last.filter(r=>r.lg<0).length;
  const s4=document.getElementById('score4');if(s4)s4.innerHTML=[[`${up} / ${last.length}`,'Last 50 listings trading above issue price'],[sg(Math.round(avg*10)/10)+'%','Average return from issue price, last 50'],[sg(Math.round(lg*10)/10)+'%','Average listing-day gain, last 50'],[`${neg}`,'Of the last 50 listed below their issue price']].map(([b,s])=>`<div><b>${b}</b><span>${s}</span></div>`).join('');
  // lock-in
- const add=(d,n)=>{const x=new Date(d+'T00:00:00');x.setDate(x.getDate()+n);return x};const fd=x=>x.toLocaleDateString('en-IN',{day:'numeric',month:'short'});
- const today=new Date();const rows=L.map(r=>{const allot=add(r.date,-2);return{r,a:add(allot.toISOString().slice(0,10),30),b:add(allot.toISOString().slice(0,10),90)}}).filter(x=>x.b>=today).slice(0,12);
- const lb=document.getElementById('lockbody');if(lb)lb.innerHTML=rows.map(({r,a,b})=>`<tr><td><b>${esc(r.name)}</b></td><td>${fd(new Date(r.date+'T00:00:00'))}</td><td${a<today?' class="small"':''}>${a<today?'Passed ('+fd(a)+')':fd(a)}</td><td>${fd(b)}</td></tr>`).join('')||'<tr><td colspan="4">No lock-ins ending in the next 90 days.</td></tr>';
+ const add=(d,n)=>{const x=new Date(d+'T00:00:00Z');x.setUTCDate(x.getUTCDate()+n);return x};const fd=x=>x.toLocaleDateString('en-IN',{day:'numeric',month:'short',timeZone:'UTC'});
+ const today=new Date(new Date(Date.now()+5.5*3600e3).toISOString().slice(0,10)+'T00:00:00Z');const rows=L.map(r=>{const allot=add(r.date,-2);return{r,a:add(allot.toISOString().slice(0,10),30),b:add(allot.toISOString().slice(0,10),90)}}).filter(x=>x.b>=today).slice(0,12);
+ const lb=document.getElementById('lockbody');if(lb)lb.innerHTML=rows.map(({r,a,b})=>`<tr><td><b>${esc(r.name)}</b></td><td>${fd(new Date(r.date+'T00:00:00Z'))}</td><td${a<today?' class="small"':''}>${a<today?'Passed ('+fd(a)+')':fd(a)}</td><td>${fd(b)}</td></tr>`).join('')||'<tr><td colspan="4">No lock-ins ending in the next 90 days.</td></tr>';
  // calculator
  const sel=document.getElementById('cipo'),pr=document.getElementById('cprice'),lt=document.getElementById('clot'),out=document.getElementById('cout');
  if(sel){(D.upcoming||[]).filter(u=>u.lot&&u.upper).forEach(u=>sel.add(new Option(`${u.name} (Rs ${u.upper} × ${u.lot})`,u.name)));
@@ -486,6 +491,23 @@ sb.auth.getSession().then(({data})=>refresh(data.session));
  (D.upcoming||[]).forEach(u=>{if(!u.open||!u.close||!/^\d{4}-\d{2}-\d{2}$/.test(u.open)||u.status==='Closed, awaiting listing')return;const row=[...document.querySelectorAll('#calbody tr')].find(r=>r.cells[0]&&r.cells[0].textContent.includes(u.name));if(!row||row.querySelector('.calx'))return;
   const end=add(u.close,1).toISOString().slice(0,10);row.cells[2].insertAdjacentHTML('beforeend',` <a class="calx" target="_blank" rel="noopener" href="${g(u.name+' IPO bidding',u.open,end,'Price band '+u.band+'. Details: https://ipoatlas.in/')}" title="Add bidding dates to Google Calendar">📅 Remind me</a>`)});
 };go()})();
+</script>
+
+<script>
+(function(){const go=()=>{if(!window.__D)return setTimeout(go,300);const D=window.__D,T=D.__today,U=D.upcoming||[];
+ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ const slug=s=>String(s).toLowerCase().replace(/&/g,' and ').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+ const lk=u=>`<a href="ipo/${slug(u.name)}/">${esc(u.name)}</a>`;
+ const nextWork=d=>{const x=new Date(d+'T00:00:00Z');do{x.setUTCDate(x.getUTCDate()+1)}while([0,6].includes(x.getUTCDay()));return x.toISOString().slice(0,10)};
+ const MO=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];const dm=s=>`${+s.slice(8)} ${MO[+s.slice(5,7)-1]}`;
+ const iso=/^\d{4}-\d{2}-\d{2}$/;
+ const opens=U.filter(u=>u.open===T),closes=U.filter(u=>u.close===T),allot=U.filter(u=>iso.test(u.close||'')&&nextWork(u.close)===T),lists=U.filter(u=>u.listing===T);
+ const nextL=U.filter(u=>iso.test(u.listing||'')&&u.listing>T).sort((a,b)=>a.listing.localeCompare(b.listing))[0];
+ const ch=[];const add=(t,arr,hot)=>{if(arr.length)ch.push(`<div class="tchip${hot?' hot':''}"><b>${t}</b><span>${arr.map(lk).join(', ')}</span></div>`)};
+ add('Opens today',opens,true);add('Last day to bid',closes,true);add('Allotment today',allot);add('Lists today',lists,true);
+ if(nextL)ch.push(`<div class="tchip"><b>Next listing</b><span>${lk(nextL)} · ${dm(nextL.listing)}</span></div>`);
+ const op=U.filter(u=>u.status==='Open').length;ch.push(`<div class="tchip"><b>Open for bidding now</b><span>${op} IPO${op===1?'':'s'}</span></div>`);
+ const el=document.getElementById('todaybar');if(el)el.innerHTML=`<div class="tchip" style="flex:0 0 auto;background:#11332e;color:#fff;border-color:#11332e"><b style="color:#a9cdc1">Today</b><span>${dm(T)}</span></div>`+ch.join('')};go()})();
 </script>
 </body>
 </html>
