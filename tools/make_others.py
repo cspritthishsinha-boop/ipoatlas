@@ -189,7 +189,8 @@ CO = {
 <p>Questions: <a href="mailto:{EMAIL}">{EMAIL}</a></p></div>"""),
  "refund": ("Refund and cancellation policy", "How cancellations and refunds work for IPO Atlas paid features.",
   f"""<div class="card"><p class="small">Last updated 22 December 2026. Operator: {OPERATOR}, Kolkata, India.</p>
-<p><b>Free features.</b> Browsing, member sign-up and the full analysis are free. Nothing is charged without your clear confirmation at checkout.</p>
+<p><b>Free features.</b> Browsing is free. Membership carries a one-time ₹5 joining fee, currently waived during our launch; members who join while it is waived never pay it. Nothing is charged without your clear confirmation at checkout.</p>
+<p><b>Joining fee (₹5, when in force).</b> One-time and non-refundable once membership is active, except for a duplicate or failed payment.</p>
 <p><b>One-time purchases (₹5 Allotment Alert, ₹9 Study Pack).</b> These are delivered instantly or on the event (allotment), so they are not refundable once delivered. If an alert you paid for is not sent because of our error, or an IPO is withdrawn before allotment, we refund it in full.</p>
 <p><b>Atlas Pass and Founding Member Pass (monthly or yearly).</b> You can cancel any time from your account or by writing to us. Cancelling stops the next renewal; you keep access until the end of the period already paid. Yearly plans cancelled within 7 days of the first payment are refunded in full; after that, no partial refunds.</p>
 <p><b>Duplicate or failed payments.</b> If you are charged twice or a payment fails but money is debited, write to us with the transaction reference and we refund it within 7 working days.</p>

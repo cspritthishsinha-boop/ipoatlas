@@ -326,7 +326,7 @@ body = """<div id="joinpage">
 <h2>Choose how you join</h2>
 <div class="plans">
  <div class="pl"><div class="pn">Visitor</div><div class="pp">₹0</div><ul><li>IPO calendar &amp; live subscription</li><li>Complete study of every company</li><li>Compare, calculators, reports</li></ul><a class="jbtn ghost" href="/#ipos">Start exploring</a></div>
- <div class="pl"><div class="pn">Member</div><div class="pp">₹0 <small>email sign-in</small></div><ul><li>Everything for visitors</li><li><b>Full analysis</b>: score, nine tests, valuation, outlook</li><li>One free ⚡ alert and one free 📄 Study Pack</li></ul><a class="jbtn ghost" href="/?signin=1&amp;next=/join/">Join free</a></div>
+ <div class="pl"><div class="pn">Member</div><div class="pp"><s style="color:#9bb3ab;font-size:20px">₹5</s> ₹0 <small>one-time joining fee, waived at launch</small></div><ul><li>Everything for visitors</li><li>Access to IPO Atlas member services</li><li><b>Full analysis</b>: score, nine tests, valuation, outlook</li><li>One free ⚡ alert and one free 📄 Study Pack</li></ul><a class="jbtn ghost" href="/?signin=1&amp;next=/join/">Join free</a></div>
  <div class="pl"><div class="pn">⚡ Allotment Alert</div><div class="pp">₹5 <small>per IPO</small></div><ul><li>Email the moment allotment is out</li><li>Direct registrar link</li><li>Listing-morning reminder</li></ul><a class="jbtn ghost" href="/#ipos">Pick an IPO</a></div>
  <div class="pl"><div class="pn">📄 Study Pack</div><div class="pp">₹9 <small>per IPO</small></div><ul><li>Company study as PDF + Excel</li><li>Financials, ratios, timeline, peers</li><li>Keep it, share it with family</li></ul><a class="jbtn ghost" href="/#ipos">Pick an IPO</a></div>
  <div class="pl gold"><div class="tagr">BEST VALUE</div><div class="pn">🎟️ Atlas Pass</div><div class="pp">₹25 <small>/month · ₹249/year</small></div><div class="fpp">Founding Members: <b>₹19/month for life</b></div><ul><li>Unlimited allotment alerts</li><li>Every Study Pack</li><li>Watchlist alerts: opens, closes, lists, anchor unlock</li><li>Compare 3 IPOs · Excel downloads · no ads</li><li>★ Founding badge</li></ul><a class="jbtn" href="#top" onclick="document.getElementById('freserve')&&document.getElementById('freserve').click();return false">Reserve Founding spot</a></div>
@@ -338,6 +338,7 @@ body = """<div id="joinpage">
 <h2>Good to know</h2>
 <div class="card faq2">
 <details><summary>When do I pay?</summary><p>Not today. Payments open in a few days (UPI, cards and UPI Autopay via Razorpay). Reserved Founding Members get an email to confirm at ₹19, and the price is locked for life.</p></details>
+<details><summary>Is there a joining fee?</summary><p>Yes: a one-time ₹5 joining fee for membership. It is <b>waived for everyone who joins during our launch</b>, and members who join now never pay it.</p></details>
 <details><summary>What exactly am I paying for?</summary><p>Convenience and data: alerts, downloadable Study Packs, a watchlist, Excel and an ad-free view. The analysis itself (scores, tests, valuation) stays free for every member. IPO Atlas does not sell recommendations.</p></details>
 <details><summary>Can I cancel?</summary><p>Yes, any time, from your account. See our <a href="/refund/">refund and cancellation policy</a>.</p></details>
 <details><summary>Is my payment safe?</summary><p>Payments will run through a regulated payment gateway. IPO Atlas never sees or stores your card or UPI PIN.</p></details>
@@ -360,5 +361,5 @@ body = """<div id="joinpage">
 <script src="/js/supabase.js"></script><script src="/js/join.js" defer></script>"""
 write("join/index.html", page("join/", "Join IPO Atlas: Founding Members ₹19 a month for life | IPO Atlas",
  "Join IPO Atlas free, or become one of the first 1,000 Founding Members at ₹19 a month for life: allotment alerts, Study Packs, watchlist and more.",
- "Join IPO Atlas", "Free to explore, free to join, and less than a chai for everything else.", body, "Join", EXTRA))
+ "Join IPO Atlas", "Free to explore. ₹5 to join, waived during our launch. Less than a chai for everything else.", body, "Join", EXTRA))
 print("join ok")
