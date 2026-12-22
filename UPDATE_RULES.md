@@ -106,3 +106,4 @@ Never invent figures. Label intraday numbers as intraday. If a source fails, kee
 - Reads alert_requests (kind 'allotment'); dates come from financials.json `t.A` (allotment) and `t.L` (listing). Allotment email from 6 pm IST on A; listing email from 8 am IST on L. Missed windows are skipped, never sent late.
 - KEEP financials.json t.A and t.L accurate for every IPO on the calendar: alerts depend on them.
 - Needs the RESEND_API_KEY secret in Supabase Edge Functions (the user adds it; never handle the key). Without it the function runs dry.
+- Same function also emails the OWNER for each new service enquiry (reply-to = enquirer) and each new review awaiting approval, and sends a welcome email to members who joined in the last 3 days. Insert triggers on service_enquiries, site_reviews and subscribers call it instantly; the 30-minute cron is the backstop. Columns: notified_at, welcomed_at.

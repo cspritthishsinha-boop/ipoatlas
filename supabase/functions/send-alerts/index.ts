@@ -1,4 +1,5 @@
-// IPO Atlas: sends allotment and listing-morning alert emails for alert_requests.
+// IPO Atlas: sends allotment and listing-morning alert emails for alert_requests,
+// owner notifications for new service enquiries and reviews, and a welcome email to new members.
 // Runs every 30 minutes via pg_cron. Safe to call repeatedly: it only sends what is due and not yet sent.
 import { createClient } from "jsr:@supabase/supabase-js@2";
 
@@ -85,5 +86,45 @@ Deno.serve(async (req) => {
       }
     } catch (e) { out.push({ id: r.id, error: String(e) }); }
   }
+  // ---- owner notifications: service enquiries and reviews ----
+  const { data: own } = await sb.from("subscribers").select("email").eq("is_owner", true).limit(1).maybeSingle();
+  const OWNER = own?.email;
+  const row = (k: string, v: unknown) => v ? `<tr><td style="color:#8aa39b;padding:4px 12px 4px 0;vertical-align:top">${k}</td><td style="color:#0d2b27">${esc(String(v)).replace(/\n/g, "<br>")}</td></tr>` : "";
+  if (OWNER) {
+    const { data: enq } = await sb.from("service_enquiries").select("*").is("notified_at", null).order("id").limit(20);
+    for (const e of enq || []) {
+      try {
+        const html = shell("New service enquiry", `<table style="font-size:14px">${row("Service", e.service)}${row("Name", e.name)}${row("Email", e.email)}${row("Phone", e.phone)}${row("Company", e.company)}${row("Message", e.message)}</table><p style="color:#3d5a53">Reply to this email to answer ${esc(e.name || "them")} directly.</p>`);
+        if (KEY) {
+          const r = await fetch("https://api.resend.com/emails", { method: "POST", headers: { Authorization: `Bearer ${KEY}`, "Content-Type": "application/json" }, body: JSON.stringify({ from: "IPO Atlas <alerts@ipoatlas.in>", to: [OWNER], reply_to: /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(e.email || "") ? e.email : undefined, subject: `📩 New enquiry: ${e.service || "Service"} · ${e.name || ""}`.slice(0, 140), html }) });
+          if (!r.ok) throw new Error(`resend ${r.status}`);
+          await sb.from("service_enquiries").update({ notified_at: new Date().toISOString() }).eq("id", e.id);
+        }
+        out.push({ enquiry: e.id, sent: !!KEY });
+      } catch (x) { out.push({ enquiry: e.id, error: String(x) }); }
+    }
+    const { data: rev } = await sb.from("site_reviews").select("*").is("notified_at", null).order("id").limit(20);
+    for (const v of rev || []) {
+      try {
+        const html = shell("New review waiting for approval", `<p style="font-size:20px;color:#d9a441;margin:0">${"★".repeat(v.rating || 0)}${"☆".repeat(5 - (v.rating || 0))}</p><table style="font-size:14px">${row("Name", v.display_name)}${row("City", v.city)}${row("Title", v.title)}${row("Review", v.body)}</table><p>${btn(`${SITE}/user-reviews/`, "Approve or reply")}</p><p style="color:#8aa39b;font-size:12px">Sign in as the owner to see pending reviews.</p>`);
+        if (KEY) { await send(OWNER, `⭐ New review (${v.rating}/5): ${v.title || v.display_name || ""}`.slice(0, 140), html); await sb.from("site_reviews").update({ notified_at: new Date().toISOString() }).eq("id", v.id); }
+        out.push({ review: v.id, sent: !!KEY });
+      } catch (x) { out.push({ review: v.id, error: String(x) }); }
+    }
+  }
+
+  // ---- welcome email to new members (signed in within the last 3 days, not yet welcomed) ----
+  const { data: neu } = await sb.from("subscribers").select("user_id,email,is_owner").is("welcomed_at", null).gte("created_at", new Date(Date.now() - 3 * 864e5).toISOString()).limit(50);
+  for (const n of neu || []) {
+    if (n.is_owner || !n.email) continue;
+    try {
+      const html = shell("Welcome to IPO Atlas 👋", `<p style="color:#3d5a53">You're in. Here's how to get the most out of it:</p>
+<ol style="color:#3d5a53;line-height:1.8"><li><b>Open any IPO</b> and read its full analysis: score, nine tests, valuation and outlook.</li><li><b>Tap ⚡ Allotment alert</b> on an IPO you've applied for. Your first one is free.</li><li><b>Get your 🪪 Member Card</b>, free during our launch, and <b>invite friends</b>: ₹5 in your wallet for each.</li></ol>
+<p>${btn(`${SITE}/#ipos`, "See this week's IPOs")}${btn(`${SITE}/join/`, "Get my Member Card")}</p>`);
+      if (KEY) { await send(n.email, "Welcome to IPO Atlas: 3 things to try first", html); await sb.from("subscribers").update({ welcomed_at: new Date().toISOString() }).eq("user_id", n.user_id); }
+      out.push({ welcome: n.user_id, sent: !!KEY });
+    } catch (x) { out.push({ welcome: n.user_id, error: String(x) }); }
+  }
+
   return Response.json({ today, hour, checked: rows?.length || 0, key: !!KEY, out });
 });
