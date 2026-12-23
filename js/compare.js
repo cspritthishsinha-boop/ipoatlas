@@ -40,7 +40,7 @@
     var allP = full.every(function (i) { return v("P", i) > 0; });
     var ck = [rc != null ? rc > 0 : null, allP, pcg != null && rc != null ? pcg > rc : null, roe != null ? roe >= 15 : null, de != null ? de < 1 : null, !tiny && pm != null && pmO != null && yrs > 0 ? pm > pmO : null];
     var oiX = v("X", L), oiT = v("T", L);
-    return { useS: f.useS, oiSh: oiX != null && oiT > 0 ? oiX / oiT * 100 : null, lab: lab(L), span: lab(O) + "–" + lab(L), R: R, P: P, N: N, B: B, pm: pm, roe: roe, de: de, roa: roa, rc: rc, pcg: pcg, ck: ck,
+    return { useS: f.useS, oiSh: oiX != null && oiT > 0 ? oiX / oiT * 100 : null, oiP: oiX != null && v("P", L) > 0 ? oiX / v("P", L) * 100 : null, lab: lab(L), span: lab(O) + "–" + lab(L), R: R, P: P, N: N, B: B, pm: pm, roe: roe, de: de, roa: roa, rc: rc, pcg: pcg, ck: ck,
       pass: ck.filter(function (x) { return x === true; }).length, known: ck.filter(function (x) { return x !== null; }).length,
       years: full.slice().reverse().map(function (i) { return { l: lab(i), R: v("R", i), P: v("P", i) }; }) };
   }
@@ -96,6 +96,7 @@
       var g2 = function (f, k) { return f ? f[k] : null; };
       row("Sales / revenue", cr(g2(fa, "R")) + (fa && fa.useS ? ' <small class="small">sales</small>' : ""), cr(g2(fb, "R")) + (fb && fb.useS ? ' <small class="small">sales</small>' : ""), ["", ""], "Revenue from operations where known, else total income. Size, not quality, so no winner is marked");
       row("Other income share", fa && fa.oiSh != null ? pl(fa.oiSh) : "–", fb && fb.oiSh != null ? pl(fb.oiSh) : "–", better(g2(fa, "oiSh"), g2(fb, "oiSh"), false), "Other income ÷ total income in the latest full year. Lower means profit leans less on income outside the business");
+      row("Other income vs profit", fa && fa.oiP != null ? pl(fa.oiP) : "–", fb && fb.oiP != null ? pl(fb.oiP) : "–", better(g2(fa, "oiP"), g2(fb, "oiP"), false), "Other income as a share of net profit. Above 25% means a large part of profit is not from the business");
       row("Profit after tax", cr(g2(fa, "P")), cr(g2(fb, "P")));
       row("Sales growth a year", pc(g2(fa, "rc")) + (fa ? ' <small class="small">' + fa.span + "</small>" : ""), pc(g2(fb, "rc")) + (fb ? ' <small class="small">' + fb.span + "</small>" : ""), better(g2(fa, "rc"), g2(fb, "rc"), true), "Compound annual growth over the years shown");
       row("Profit growth a year", pc(g2(fa, "pcg")), pc(g2(fb, "pcg")), better(g2(fa, "pcg"), g2(fb, "pcg"), true));
