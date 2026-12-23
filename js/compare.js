@@ -10,8 +10,21 @@
   var fdt = function (s) { if (!s) return "TBA"; var m = /^(\d{4})-(\d{2})-(\d{2})/.exec(s); return m ? (+m[3]) + " " + MN[+m[2] - 1] + " " + m[1] : s; };
   var D, F, ITEMS = [], PREM = null;
 
+  /* Sales vs other income (see js/study.js prepIncome): ratios and growth use sales when known for every full year, else total income. */
+  function prepIncome(f) {
+    if (!f || !f.R) return f;
+    var g = {}, k; for (k in f) g[k] = f[k];
+    var O = f.O || null, T = [], S = [], X = [], fy = String(f.p || "").split(",").map(function (p) { return /-Mar-/.test(p); });
+    f.R.forEach(function (r, i) { var o = O && O[i] != null ? O[i] : null, t = f.I && f.I[i] != null ? f.I[i] : null;
+      if (t == null) t = (O && o != null && r === o) ? null : r; S.push(o); T.push(t); X.push(o != null && t != null ? Math.round((t - o) * 100) / 100 : null); });
+    g.S = S; g.T = T; g.X = X; g.hasSplit = !!O;
+    g.useS = !!O && S.every(function (o, i) { return !fy[i] || o != null || T[i] == null; });
+    g.R = S.map(function (o, i) { return g.useS ? (o != null ? o : T[i]) : (T[i] != null ? T[i] : o); });
+    return g;
+  }
   function finStats(f) {
     if (!f || !f.p || !f.R) return null;
+    f = prepIncome(f);
     var per = f.p.split(",").map(function (s) { var m = /(\d{2})-([A-Z][a-z]{2})-(\d{2})/.exec(s) || []; return { m: MO[m[2]], y: 2000 + (+m[3]) }; });
     var cnt = {}; per.forEach(function (p) { cnt[p.m] = (cnt[p.m] || 0) + 1; });
     var fyM = per.some(function (p) { return p.m === 2; }) ? 2 : +Object.keys(cnt).sort(function (a, b) { return cnt[b] - cnt[a]; })[0];
@@ -26,7 +39,8 @@
     var pmO = v("R", O) ? v("P", O) / v("R", O) * 100 : null, rc = cagr("R"), pcg = cagr("P");
     var allP = full.every(function (i) { return v("P", i) > 0; });
     var ck = [rc != null ? rc > 0 : null, allP, pcg != null && rc != null ? pcg > rc : null, roe != null ? roe >= 15 : null, de != null ? de < 1 : null, !tiny && pm != null && pmO != null && yrs > 0 ? pm > pmO : null];
-    return { lab: lab(L), span: lab(O) + "–" + lab(L), R: R, P: P, N: N, B: B, pm: pm, roe: roe, de: de, roa: roa, rc: rc, pcg: pcg, ck: ck,
+    var oiX = v("X", L), oiT = v("T", L);
+    return { useS: f.useS, oiSh: oiX != null && oiT > 0 ? oiX / oiT * 100 : null, lab: lab(L), span: lab(O) + "–" + lab(L), R: R, P: P, N: N, B: B, pm: pm, roe: roe, de: de, roa: roa, rc: rc, pcg: pcg, ck: ck,
       pass: ck.filter(function (x) { return x === true; }).length, known: ck.filter(function (x) { return x !== null; }).length,
       years: full.slice().reverse().map(function (i) { return { l: lab(i), R: v("R", i), P: v("P", i) }; }) };
   }
@@ -80,11 +94,12 @@
     if (!fa && !fb) rows.push('<tr><td colspan="3" class="small">Financials not available yet for either company.</td></tr>');
     else {
       var g2 = function (f, k) { return f ? f[k] : null; };
-      row("Revenue", cr(g2(fa, "R")), cr(g2(fb, "R")), ["", ""], "Size, not quality, so no winner is marked");
+      row("Sales / revenue", cr(g2(fa, "R")) + (fa && fa.useS ? ' <small class="small">sales</small>' : ""), cr(g2(fb, "R")) + (fb && fb.useS ? ' <small class="small">sales</small>' : ""), ["", ""], "Revenue from operations where known, else total income. Size, not quality, so no winner is marked");
+      row("Other income share", fa && fa.oiSh != null ? pl(fa.oiSh) : "–", fb && fb.oiSh != null ? pl(fb.oiSh) : "–", better(g2(fa, "oiSh"), g2(fb, "oiSh"), false), "Other income ÷ total income in the latest full year. Lower means profit leans less on income outside the business");
       row("Profit after tax", cr(g2(fa, "P")), cr(g2(fb, "P")));
-      row("Revenue growth a year", pc(g2(fa, "rc")) + (fa ? ' <small class="small">' + fa.span + "</small>" : ""), pc(g2(fb, "rc")) + (fb ? ' <small class="small">' + fb.span + "</small>" : ""), better(g2(fa, "rc"), g2(fb, "rc"), true), "Compound annual growth over the years shown");
+      row("Sales growth a year", pc(g2(fa, "rc")) + (fa ? ' <small class="small">' + fa.span + "</small>" : ""), pc(g2(fb, "rc")) + (fb ? ' <small class="small">' + fb.span + "</small>" : ""), better(g2(fa, "rc"), g2(fb, "rc"), true), "Compound annual growth over the years shown");
       row("Profit growth a year", pc(g2(fa, "pcg")), pc(g2(fb, "pcg")), better(g2(fa, "pcg"), g2(fb, "pcg"), true));
-      row("Profit margin", pl(g2(fa, "pm")), pl(g2(fb, "pm")), better(g2(fa, "pm"), g2(fb, "pm"), true), "Profit ÷ revenue");
+      row("Profit margin", pl(g2(fa, "pm")), pl(g2(fb, "pm")), better(g2(fa, "pm"), g2(fb, "pm"), true), "Profit ÷ sales (or total income where sales are not split out)");
       row("Return on equity", pl(g2(fa, "roe")), pl(g2(fb, "roe")), better(g2(fa, "roe"), g2(fb, "roe"), true), "Profit ÷ net worth");
       row("Debt to equity", g2(fa, "de") == null ? "–" : fa.de.toFixed(2) + "×", g2(fb, "de") == null ? "–" : fb.de.toFixed(2) + "×", better(g2(fa, "de"), g2(fb, "de"), false), "Lower is safer (lenders naturally run higher)");
       row("Return on assets", pl(g2(fa, "roa")), pl(g2(fb, "roa")), better(g2(fa, "roa"), g2(fb, "roa"), true));

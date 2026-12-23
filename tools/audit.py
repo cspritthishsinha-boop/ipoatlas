@@ -10,7 +10,7 @@ except Exception: LM = {}
 E, W = [], []
 err = lambda m: E.append(m); warn = lambda m: W.append(m)
 MO = {m: i + 1 for i, m in enumerate("Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split())}
-VERIFIED_OK = {"Annu Projects", "Alpine Texworld", "Turtlemint Fintech", "Acevector", "Avaada Electro"}  # checked 23 Dec 2026
+VERIFIED_OK = {"Annu Projects", "Alpine Texworld", "Turtlemint Fintech", "Acevector", "Avaada Electro", "Navi"}  # checked 23 Dec 2026
 # NSE trading holidays the audit knows about (extend each year from the NSE circular)
 HOL = {dt.date(2026, 12, 25)}
 
@@ -109,6 +109,20 @@ for n, f in F.items():
         if A and N is not None and N > A * 1.01: err(f"{n}: net worth {N} above total assets {A} in {p}")
         if A and B is not None and B > (A - min(N or 0, 0)) * 1.01: err(f"{n}: borrowings {B} above total assets {A} in {p}")
         if B is not None and B < 0: err(f"{n}: negative borrowings {p}")
+    # sales vs other income split
+    O, I, R0 = f.get("O"), f.get("I"), f.get("R") or []
+    for key, arr in (("O", O), ("I", I)):
+        if arr is not None and len(arr) != len(per): err(f"{n}: {key} has {len(arr)} values for {len(per)} periods")
+    if O and len(O) == len(per):
+        for idx, p in enumerate(per):
+            o = O[idx]; t = I[idx] if I and len(I) == len(per) and I[idx] is not None else None
+            r = R0[idx] if idx < len(R0) else None
+            if t is None and r is not None and o is not None and r != o: t = r
+            if o is not None and t is not None:
+                if o > t + 0.6: err(f"{n}: sales {o} above total income {t} in {p}")
+                if t > 0 and (t - o) / t > 0.25 and n not in VERIFIED_OK: warn(f"{n}: other income is {(t-o)/t*100:.0f}% of total income in {p} (check it, then explain it in 'oi')")
+            if r is not None and o is not None and t is not None and abs(r - o) > 0.6 and abs(r - t) > 0.6:
+                err(f"{n}: R {r} matches neither sales {o} nor total income {t} in {p}")
     R = f.get("R") or []
     for a, b in zip(R, R[1:]):
         if a and b and (a / b > 20 or b / a > 20) and n not in VERIFIED_OK: warn(f"{n}: revenue jumps 20x between periods {R} (unit slip?)"); break

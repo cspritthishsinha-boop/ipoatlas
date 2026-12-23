@@ -162,3 +162,9 @@ Never invent figures. Label intraday numbers as intraday. If a source fails, kee
 - Listing gain `lg` uses the NSE listing (opening) price.
 - Verified with no split/bonus (23 Dec 2026): Annu Projects, Alpine Texworld, Turtlemint Fintech, AceVector. Avaada Electro's 20× jump is real (operations started FY25); growth rates skip a base year under 5% of the latest year.
 - Calculation test: `tools/calctest.py` (Playwright, needs `python3 -m http.server 8765` running in the repo) drives the live calculators and app tools and compares every result with independent Python arithmetic (75 checks on 23 Dec 2026). Run it after any change to calculators/, app/ or js/study.js / js/compare.js. All must pass.
+
+## Sales vs other income (added 23 Dec 2026)
+- In financials.json, also record `O` = revenue from operations (sales) and `I` = total income (sales + other income), same order as `p`, ₹ crore; null where not published. Optional `oi` = one or two plain sentences on what the other income is (interest on deposits, investment gains, one-time gains such as selling a subsidiary or derecognising a liability). Only state a type when a source says it.
+- `R` stays for backward compatibility, but must equal either `O` or `I` for each period (the audit checks this). Pages and the app compute other income = I − O, base ratios and growth on sales when sales are known for every full year, and flag other income above 10% of total income.
+- Every NEW company (hourly enrichment) must get `O` and `I`. Back-fill listed companies when you touch them; the weekly check adds at least 10 a week, newest listings first.
+- Done for all calendar and pipeline companies on 23 Dec 2026 (Flipkart has no published figures yet).

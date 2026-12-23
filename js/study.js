@@ -62,9 +62,29 @@
     return h + "</div>";
   }
 
+  /* Sales vs other income. O = revenue from operations (sales), I = total income. R (legacy) is used only when no split is known.
+     Ratios and growth use sales whenever known. */
+  function prepIncome(F) {
+    if (!F || !F.R) return F;
+    var n = F.R.length, G = {}; for (var k in F) G[k] = F[k];
+    var O = F.O || null, T = [], S = [], X = [];
+    for (var i = 0; i < n; i++) {
+      var o = O && O[i] != null ? O[i] : null, t = F.I && F.I[i] != null ? F.I[i] : null;
+      if (t == null) t = (O && o != null && F.R[i] === o) ? null : F.R[i]; /* R was sales only when it equals O */
+      S.push(o); T.push(t); X.push(o != null && t != null ? Math.round((t - o) * 100) / 100 : null);
+    }
+    G.S = S; G.T = T; G.X = X; G.hasSplit = !!O;
+    /* use sales for every year only if sales are known for every full year; otherwise use total income throughout, so growth compares like with like */
+    var fy = String(F.p || "").split(",").map(function (p) { return /-Mar-/.test(p); });
+    G.useS = !!O && S.every(function (o, i) { return !fy[i] || o != null || T[i] == null; });
+    G.R = S.map(function (o, i) { return G.useS ? (o != null ? o : T[i]) : (T[i] != null ? T[i] : o); });
+    return G;
+  }
+
   /* ---------- 2. Financials ---------- */
   function finance(F) {
     if (!F || !F.p || !F.R) return '<div class="sc"><h3>Financial study</h3><p class="small">Restated financials for this company are not available yet. They appear here once the offer document is filed with SEBI.</p></div>';
+    F = prepIncome(F);
     var P = F.p.split(","), N = P.length;
     var per = P.map(function (s) { var m = /(\d{2})-([A-Z][a-z]{2})-(\d{2})/.exec(s) || []; return { d: +m[1], m: MO[m[2]], y: 2000 + (+m[3]), raw: s, st: /ST/.test(s) }; });
     var cnt = {}; per.forEach(function (p) { cnt[p.m] = (cnt[p.m] || 0) + 1; });
@@ -81,9 +101,9 @@
     var line = function (lab, k, tip) { if (!F[k]) return ""; return '<tr><td title="' + esc(tip) + '">' + lab + "</td>" + per.map(function (p, i) { var x = v(k, i), g = yo(k, i); return "<td>" + cr(x) + (g != null ? '<small class="' + (g >= 0 ? "pos" : "neg") + '">' + pc(g, 0) + "</small>" : "") + "</td>"; }).join("") + "</tr>"; };
     var rline = function (lab, f, fmt, tip) { return '<tr class="rr"><td title="' + esc(tip) + '">' + lab + "</td>" + R_.map(function (r) { return "<td>" + fmt(r[f]) + "</td>"; }).join("") + "</tr>"; };
     var tbl = '<div class="scroll"><table class="ft"><thead>' + th + "</thead><tbody>" +
-      line("Revenue / total income", "R", "Money earned from operations and other income") + line("Profit after tax (PAT)", "P", "What is left after all costs and tax") + line("Net worth", "N", "Shareholders' own money in the business") + line("Total borrowing", "B", "Loans the company owes") + line("Total assets", "A", "Everything the company owns") +
+      (F.hasSplit ? line("Sales (revenue from operations)", "S", "Money earned from the business itself") + line("Other income", "X", "Interest, investment gains and other income outside the main business") + line("Total income", "T", "Sales plus other income") : line("Revenue / total income", "R", "Money earned from operations and other income")) + line("Profit after tax (PAT)", "P", "What is left after all costs and tax") + line("Net worth", "N", "Shareholders' own money in the business") + line("Total borrowing", "B", "Loans the company owes") + line("Total assets", "A", "Everything the company owns") +
       '<tr class="sep"><td colspan="' + (N + 1) + '">Key ratios</td></tr>' +
-      rline("Profit margin", "pm", function (x) { return pl(x); }, "PAT ÷ revenue") + rline("Return on equity (ROE)", "roe", function (x) { return pl(x); }, "PAT ÷ net worth, annualised for part years") +
+      rline("Profit margin", "pm", function (x) { return pl(x); }, (F.useS ? "PAT ÷ sales" : "PAT ÷ revenue / total income")) + rline("Return on equity (ROE)", "roe", function (x) { return pl(x); }, "PAT ÷ net worth, annualised for part years") +
       rline("Debt to equity", "de", function (x) { return x == null ? "–" : x.toFixed(2) + "×"; }, "Borrowing ÷ net worth") + rline("Return on assets", "roa", function (x) { return pl(x); }, "PAT ÷ total assets, annualised") +
       "</tbody></table></div><p class='small'>Restated figures from the offer document. Small green/red numbers are growth over the previous full year. Part-year columns (e.g. 3m, 6m) are not comparable with full years for revenue and profit; their ROE and ROA are annualised.</p>";
 
@@ -95,15 +115,19 @@
     var rc = cagr("R"), pcg = cagr("P"), lr = R_[last] || {}, fr = R_[first] || {};
     var allProfit = fy.every(function (i) { return v("P", i) > 0; }), lossAll = fy.every(function (i) { return v("P", i) < 0; });
     var sum = [];
-    if (rc != null) sum.push("Revenue grew <b>" + pc(rc, 0).replace("+", "") + " a year</b> from " + per[first].lab + " to " + per[last].lab + ".");
-    else if (yrs > 0 && v("R", first) && v("R", last)) sum.push("Revenue moved from " + cr(v("R", first)) + " cr to " + cr(v("R", last)) + " cr" + (tiny ? " (the early year is too small a base for a fair growth rate)." : "."));
+    if (rc != null) sum.push((F.useS ? "Sales" : F.hasSplit ? "Total income" : "Revenue") + " grew <b>" + pc(rc, 0).replace("+", "") + " a year</b> from " + per[first].lab + " to " + per[last].lab + ".");
+    else if (yrs > 0 && v("R", first) && v("R", last)) sum.push((F.useS ? "Sales" : F.hasSplit ? "Total income" : "Revenue") + " moved from " + cr(v("R", first)) + " cr to " + cr(v("R", last)) + " cr" + (tiny ? " (the early year is too small a base for a fair growth rate)." : "."));
     if (pcg != null) sum.push("Profit grew <b>" + pc(pcg, 0).replace("+", "") + " a year</b>" + (pcg > (rc || 0) ? ", faster than revenue, so margins widened." : (rc != null ? ", slower than revenue, so margins narrowed." : ".")));
     else if (lossAll) sum.push("The company made a <b>loss in every year</b> shown" + (v("P", last) > v("P", first) ? ", though losses are narrowing." : "."));
     else if (!allProfit) sum.push("Profits have been <b>uneven</b>, with at least one loss year.");
     var mw = function (m) { return m >= 0 ? "keeps about <b>₹" + m.toFixed(0) + "</b>" : "loses about <b>₹" + (-m).toFixed(0) + "</b>"; };
-    if (lr.pm != null) sum.push("For every ₹100 of revenue it " + mw(lr.pm).replace("</b>", " as profit</b>").replace("loses about <b>₹" + (-lr.pm).toFixed(0) + " as profit</b>", "loses about <b>₹" + (-lr.pm).toFixed(0) + "</b>") + (fr.pm != null && yrs > 0 ? " (" + per[first].lab + ": " + (fr.pm >= 0 ? "kept ₹" + fr.pm.toFixed(0) : "lost ₹" + (-fr.pm).toFixed(0)) + ")." : "."));
+    if (lr.pm != null) sum.push("For every ₹100 of " + (F.useS ? "sales" : F.hasSplit ? "total income" : "revenue") + " it " + mw(lr.pm).replace("</b>", " as profit</b>").replace("loses about <b>₹" + (-lr.pm).toFixed(0) + " as profit</b>", "loses about <b>₹" + (-lr.pm).toFixed(0) + "</b>") + (fr.pm != null && yrs > 0 ? " (" + per[first].lab + ": " + (fr.pm >= 0 ? "kept ₹" + fr.pm.toFixed(0) : "lost ₹" + (-fr.pm).toFixed(0)) + ")." : "."));
+    if (F.hasSplit) { var oiS = v("X", last), oiT = v("T", last);
+      var peak = null; fy.forEach(function (i) { if (i === last) return; var a = v("X", i), b = v("T", i); if (a != null && b > 0 && a / b >= 0.1 && (!peak || a / b > peak.s)) peak = { s: a / b, i: i }; });
+      if (oiS != null && oiT > 0) { var sh = oiS / oiT * 100; sum.push("Other income was <b>" + cr(oiS) + " cr (" + sh.toFixed(1) + "% of total income)</b> in " + per[last].lab + (sh >= 10 ? ", a large share: part of the profit does not come from the core business." : sh >= 5 ? ", worth watching." : ", a small share.") + (peak ? " In " + per[peak.i].lab + " it was <b>" + (peak.s * 100).toFixed(1) + "%</b>, so that year's profit leaned on it." : "") + (F.oi ? " " + esc(F.oi) : "")); }
+      else if (F.oi) sum.push(esc(F.oi)); }
     if (lr.de != null) sum.push("Borrowing is <b>" + lr.de.toFixed(2) + "×</b> its own funds" + (lr.de > 2 ? ", which is high unless it is a lender." : lr.de > 1 ? ", moderate." : ", comfortable."));
-    var ck = [["Revenue growing", rc != null ? rc > 0 : null], ["Profitable in every year shown", allProfit], ["Profit growing faster than revenue", pcg != null && rc != null ? pcg > rc : null],
+    var ck = [[F.useS ? "Sales growing" : "Revenue growing", rc != null ? rc > 0 : null], ["Profitable in every year shown", allProfit], ["Profit growing faster than revenue", pcg != null && rc != null ? pcg > rc : null],
       ["Return on equity 15% or more", lr.roe != null ? lr.roe >= 15 : null], ["Borrowing below 1× own funds", lr.de != null ? lr.de < 1 : null], ["Profit margin improving", !tiny && lr.pm != null && fr.pm != null && yrs > 0 ? lr.pm > fr.pm : null]];
     var score = ck.filter(function (c) { return c[1] === true; }).length, known = ck.filter(function (c) { return c[1] !== null; }).length;
     var head = '<div class="fhero"><div class="fdots">' + ck.map(function (c) { return '<i class="' + (c[1] === true ? "y" : c[1] === false ? "n" : "") + '"></i>'; }).join("") + '</div><div><b>' + score + " of " + known + "</b> financial health checks passed</div></div>";

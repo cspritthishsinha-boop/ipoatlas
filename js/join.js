@@ -133,9 +133,14 @@
       if (F && F.p) {
         if (!window.XLSX) await new Promise(function (ok, no) { var s = document.createElement("script"); s.src = "https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"; s.onload = ok; s.onerror = no; document.head.appendChild(s); });
         var P = F.p.split(","), rows = [["IPO Atlas Study Pack", name], ["Source", "Restated financials from the offer document; ₹ crore"], [], ["Item"].concat(P)];
-        [["Revenue / total income", "R"], ["Profit after tax", "P"], ["Net worth", "N"], ["Total borrowing", "B"], ["Total assets", "A"]].forEach(function (x) { if (F[x[1]]) rows.push([x[0]].concat(F[x[1]])); });
+        var tot = F.R.map(function (r, i) { return F.I && F.I[i] != null ? F.I[i] : (F.O && F.O[i] === r ? null : r); });
+        if (F.O) { rows.push(["Sales (revenue from operations)"].concat(F.O.map(function (x) { return x == null ? "" : x; })));
+          rows.push(["Other income"].concat(F.O.map(function (o, i) { return o != null && tot[i] != null ? +(tot[i] - o).toFixed(2) : ""; })));
+          rows.push(["Total income"].concat(tot.map(function (x) { return x == null ? "" : x; }))); }
+        [[F.O ? null : "Revenue / total income", "R"], ["Profit after tax", "P"], ["Net worth", "N"], ["Total borrowing", "B"], ["Total assets", "A"]].forEach(function (x) { if (x[0] && F[x[1]]) rows.push([x[0]].concat(F[x[1]].map(function (v) { return v == null ? "" : v; }))); });
+        if (F.oi) rows.push(["About other income", F.oi]);
         rows.push([], ["Ratio"].concat(P));
-        rows.push(["Profit margin %"].concat(P.map(function (_, i) { return F.R && F.R[i] ? +(F.P[i] / F.R[i] * 100).toFixed(1) : ""; })));
+        rows.push([F.O ? "Profit margin % (on sales)" : "Profit margin %"].concat(P.map(function (_, i) { var b = F.O && F.O[i] != null ? F.O[i] : F.R[i]; return b ? +(F.P[i] / b * 100).toFixed(1) : ""; })));
         rows.push(["Debt to equity ×"].concat(P.map(function (_, i) { return F.N && F.B && F.N[i] > 0 ? +(F.B[i] / F.N[i]).toFixed(2) : ""; })));
         if (F.d) rows.push([], ["Final-day subscription", "QIB", "NII", "Retail", "Total"], ["Times"].concat(F.d));
         if (F.pe) { rows.push([], ["Listed peer", "P/E", "RoNW %"]); F.pe.forEach(function (p) { rows.push(p); }); }

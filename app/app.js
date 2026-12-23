@@ -52,8 +52,21 @@
     var r = (LM[name] || {}).reg || ""; var k = Object.keys(REGURL).filter(function (k) { return r.toLowerCase().indexOf(k) >= 0; })[0];
     return { name: r, url: k ? REGURL[k] : null };
   }
+  /* Sales vs other income (see js/study.js prepIncome): ratios and growth use sales when known for every full year, else total income. */
+  function prepIncome(f) {
+    if (!f || !f.R) return f;
+    var g = {}, k; for (k in f) g[k] = f[k];
+    var O = f.O || null, T = [], S = [], X = [], fy = String(f.p || "").split(",").map(function (p) { return /-Mar-/.test(p); });
+    f.R.forEach(function (r, i) { var o = O && O[i] != null ? O[i] : null, t = f.I && f.I[i] != null ? f.I[i] : null;
+      if (t == null) t = (O && o != null && r === o) ? null : r; S.push(o); T.push(t); X.push(o != null && t != null ? Math.round((t - o) * 100) / 100 : null); });
+    g.S = S; g.T = T; g.X = X; g.hasSplit = !!O;
+    g.useS = !!O && S.every(function (o, i) { return !fy[i] || o != null || T[i] == null; });
+    g.R = S.map(function (o, i) { return g.useS ? (o != null ? o : T[i]) : (T[i] != null ? T[i] : o); });
+    return g;
+  }
   function fin(name) {
     var f = F[name]; if (!f || !f.p || !f.R) return null;
+    f = prepIncome(f);
     var per = f.p.split(",").map(function (s) { var m = /(\d{2})-([A-Z][a-z]{2})-(\d{2})/.exec(s) || []; return { m: MO[m[2]], y: 2000 + (+m[3]), raw: s }; });
     var cnt = {}; per.forEach(function (p) { cnt[p.m] = (cnt[p.m] || 0) + 1; });
     var fyM = per.some(function (p) { return p.m === 2; }) ? 2 : +Object.keys(cnt).sort(function (a, b) { return cnt[b] - cnt[a]; })[0];
@@ -65,7 +78,7 @@
     var tiny = v("R", O) != null && v("R", L) > 0 && v("R", O) < v("R", L) * 0.05; // early year too small a base
     var cagr = function (k) { var a = v(k, O), b = v(k, L); return !tiny && yrs > 0 && a > 0 && b > 0 ? (Math.pow(b / a, 1 / yrs) - 1) * 100 : null; };
     var R = v("R", L), P = v("P", L), N = v("N", L), B = v("B", L), A = v("A", L);
-    var x = { lab: lab(L), span: lab(O) + "–" + lab(L), yrs: yrs, R: R, P: P, N: N, B: B, A: A,
+    var x = { useS: f.useS, hasSplit: f.hasSplit, S: v("S", L), T: v("T", L), X: v("X", L), oi: f.oi || "", lab: lab(L), span: lab(O) + "–" + lab(L), yrs: yrs, R: R, P: P, N: N, B: B, A: A,
       pm: R ? P / R * 100 : null, roe: N > 0 && P != null ? P / N * 100 : null, de: N > 0 && B != null ? B / N : null, roa: A && P != null ? P / A * 100 : null,
       rc: cagr("R"), pcg: cagr("P"), allP: full.every(function (i) { return v("P", i) > 0; }),
       years: full.slice().reverse().map(function (i) { return { l: lab(i), R: v("R", i), P: v("P", i) }; }),
@@ -252,16 +265,17 @@
   function finBlock(u) {
     var x = fin(u.name); if (!x) return "";
     var s = '<div class="card"><h3>Financial health <span class="sub">' + esc(x.lab) + "</span></h3>" +
-      '<div class="health"><div><span>Revenue / total income</span><b>' + cr(x.R) + "</b></div><div><span>Net profit</span><b class=\"" + (x.P >= 0 ? "" : "r") + '">' + cr(x.P) + "</b></div>" +
+      '<div class="health">' + (x.hasSplit && x.S != null ? '<div><span>Sales</span><b>' + cr(x.S) + '</b><small>Revenue from operations</small></div><div><span>Other income</span><b>' + (x.X != null ? cr(x.X) : "–") + "</b><small>" + (x.X != null && x.T > 0 ? (x.X / x.T * 100).toFixed(1) + "% of total income" + (x.X / x.T >= 0.1 ? " · large share" : "") : "Not split out") + "</small></div>" : '<div><span>Revenue / total income</span><b>' + cr(x.R) + "</b></div>") + "<div><span>Net profit</span><b class=\"" + (x.P >= 0 ? "" : "r") + '">' + cr(x.P) + "</b></div>" +
       '<div><span>Profit margin</span><b>' + pc(x.pm) + "</b><small>" + EXPL.pm + '</small></div><div><span>Return on equity</span><b>' + pc(x.roe) + "</b><small>" + EXPL.roe + "</small></div>" +
-      '<div><span>Debt to equity</span><b>' + (x.de == null ? "–" : x.de.toFixed(2) + "×") + "</b><small>" + EXPL.de + '</small></div><div><span>Income growth a year</span><b>' + pc(x.rc, 1) + "</b><small>" + EXPL.rc + " (" + esc(x.span) + ")</small></div></div>";
-    if (x.years.length > 1) s += chart(x.years);
+      '<div><span>Debt to equity</span><b>' + (x.de == null ? "–" : x.de.toFixed(2) + "×") + "</b><small>" + EXPL.de + '</small></div><div><span>' + (x.useS ? "Sales" : "Income") + ' growth a year</span><b>' + pc(x.rc, 1) + "</b><small>" + EXPL.rc + " (" + esc(x.span) + ")</small></div></div>";
+    if (x.oi) s += '<p class="note" style="margin:10px 0 0"><b>About other income:</b> ' + esc(x.oi) + "</p>";
+    if (x.years.length > 1) s += chart(x.years, x.useS ? "Sales" : "Revenue");
     s += '<h3 style="margin-top:14px">Health checks · ' + x.pass + " of " + x.known + '</h3><ul style="list-style:none;padding:0;margin:0">' + x.ck.map(function (c) { return '<li style="padding:5px 0;display:flex;gap:8px"><span aria-hidden="true" class="' + (c[1] === true ? "g" : c[1] === false ? "r" : "") + '">' + (c[1] === true ? "●" : c[1] === false ? "○" : "–") + "</span><span>" + c[0] + '<span class="sr">: ' + (c[1] === true ? "yes" : c[1] === false ? "no" : "not enough data") + "</span></span></li>"; }).join("") + "</ul>";
     if (x.stub) s += '<p class="note">Latest part-year (' + esc(x.stub.l) + "): revenue " + cr(x.stub.R) + ", profit " + cr(x.stub.P) + ". Ratios above use full years only so they compare fairly.</p>";
     if (x.pe && x.pe.length) s += '<h3 style="margin-top:12px">Listed peers</h3><div class="scroll"><table><thead><tr><th>Company</th><th class="n">P/E</th><th class="n">RoNW</th></tr></thead><tbody>' + x.pe.map(function (r) { return "<tr><td>" + esc(r[0]) + '</td><td class="n">' + esc(r[1]) + '</td><td class="n">' + esc(r[2]) + "%</td></tr>"; }).join("") + "</tbody></table></div>";
     return s + "</div>";
   }
-  function chart(ys) {
+  function chart(ys, lab) {
     var W = 320, H = 150, pad = 26, vals = []; ys.forEach(function (y) { vals.push(y.R || 0, y.P || 0); });
     var mx = Math.max.apply(null, vals.concat([1])), mn = Math.min.apply(null, vals.concat([0])), rng = mx - mn || 1;
     var bw = (W - pad) / ys.length, y0 = H - 20 - ((0 - mn) / rng) * (H - 40);
@@ -271,7 +285,7 @@
         '<rect x="' + (x + bw * .52).toFixed(1) + '" y="' + (hP >= 0 ? y0 - hP : y0).toFixed(1) + '" width="' + (bw * .34).toFixed(1) + '" height="' + Math.abs(hP).toFixed(1) + '" rx="3" fill="' + (hP >= 0 ? "#d9a441" : "#b8442f") + '"><title>' + y.l + " profit " + cr(y.P) + "</title></rect>" +
         '<text x="' + (x + bw / 2).toFixed(1) + '" y="' + (H - 4) + '" text-anchor="middle">' + y.l + "</text>";
     }).join("");
-    return '<figure style="margin:12px 0 0"><svg viewBox="0 0 ' + W + " " + H + '" width="100%" role="img" aria-label="Revenue and profit by year: ' + ys.map(function (y) { return y.l + " revenue " + cr(y.R) + ", profit " + cr(y.P); }).join("; ") + '"><line x1="0" x2="' + W + '" y1="' + y0.toFixed(1) + '" y2="' + y0.toFixed(1) + '" stroke="currentColor" stroke-opacity=".15"/>' + bars + '</svg><figcaption class="note"><span style="color:#3FA586">■</span> Revenue  <span style="color:#d9a441">■</span> Net profit</figcaption></figure>';
+    return '<figure style="margin:12px 0 0"><svg viewBox="0 0 ' + W + " " + H + '" width="100%" role="img" aria-label="Revenue and profit by year: ' + ys.map(function (y) { return y.l + " revenue " + cr(y.R) + ", profit " + cr(y.P); }).join("; ") + '"><line x1="0" x2="' + W + '" y1="' + y0.toFixed(1) + '" y2="' + y0.toFixed(1) + '" stroke="currentColor" stroke-opacity=".15"/>' + bars + '</svg><figcaption class="note"><span style="color:#3FA586">■</span> ' + (lab || "Revenue") + '  <span style="color:#d9a441">■</span> Net profit</figcaption></figure>';
   }
   function share(u) {
     var url = SITE + "/ipo/" + u.slug + "/", text = u.name + " IPO: dates, price, lot and financial health on IPO Atlas";
