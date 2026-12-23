@@ -76,6 +76,55 @@
     qb.innerHTML = '<div class="w"><span class="mtag">My account</span>' + links.map(function (l) { var on = P === "/my/" && location.hash === "#" + l[2].split("#")[1]; return '<a href="' + l[2] + '"' + (on ? ' class="on" aria-current="page"' : "") + "><span>" + l[0] + "</span>" + l[1] + "</a>"; }).join("") + "</div>";
     bar.parentNode.insertBefore(qb, bar.nextSibling);
   }
+  /* ---------- "your stage" bar: everyone except Founding Plus (Rs 59) members and the owner ---------- */
+  (function () {
+    if (!bar || /^\/(join|admin|app)\//.test(P)) return;
+    var ses = null, uid = null;
+    try { for (var k2 in localStorage) if (/^sb-.*-auth-token$/.test(k2)) { ses = JSON.parse(localStorage.getItem(k2) || "null"); } } catch (e) {}
+    if (member && ses && ses.user) uid = ses.user.id;
+    var LADDER = [["guest", "Guest"], ["member", "Free member"], ["chai", "Chai Pass"], ["founding", "Founding ₹19"], ["plus", "Plus ₹59"]];
+    function stageOf(r) {
+      if (!r) return "member";
+      var active = r.paid_until && new Date(r.paid_until) > new Date();
+      if (r.is_owner || (r.sub_plan === "plus" && active)) return "none";
+      if (/^founding/.test(r.sub_plan || "") && active) return "founding";
+      if (r.sub_plan && !active) return "lapsed";
+      if (r.founding_no) return "reserved";
+      if (r.unlimited) return "chai";
+      return "member";
+    }
+    var fd = function (d) { try { return new Date(d).toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" }); } catch (e) { return ""; } };
+    var MSG = {
+      guest: ["You're browsing as a guest.", "Join free to save a watchlist, get your first Study Pack free and read the full analysis free during launch.", "Join free", "/join/"],
+      member: ["You're a free member.", "The Founding Pass, ₹19 a month for life for the first 1,000, unlocks unlimited allotment alerts, every Study Pack and watchlist alerts.", "See the Founding Pass", "/join/#plans"],
+      chai: ["You have the Chai Pass: unlimited analysis.", "Add unlimited allotment alerts, every Study Pack and watchlist alerts with the Founding Pass at ₹19 a month.", "Upgrade to Founding", "/join/#plans"],
+      reserved: ["Your Founding Pass is reserved at ₹19 a month for life.", "Payments open soon; until then everything is unlocked. Founding Plus (₹59) also gives ₹500 off a Sinha & Sinha service every year.", "See Founding Plus", "/join/#plans"],
+      founding: ["You're a Founding Member.", "Founding Plus (₹59 a month) adds ₹500 off a Sinha & Sinha service every year and priority replies on service enquiries.", "See Founding Plus", "/join/#plans"],
+      lapsed: ["Your pass has ended.", "Renew to keep unlimited allotment alerts, every Study Pack and watchlist alerts.", "Renew my pass", "/join/#plans"]
+    };
+    function show(stage, row) {
+      var old = document.querySelector(".stagebar"); if (old) old.remove();
+      if (!stage || stage === "none" || !MSG[stage]) return;
+      var key = "ipoatlas_sb_hide_" + stage, until = +(localStorage.getItem(key) || 0); if (until > Date.now()) return;
+      var m = MSG[stage].slice(); if (stage === "lapsed" && row && row.paid_until) m[0] = "Your pass ended on " + fd(row.paid_until) + ".";
+      if (stage === "reserved" && row && row.founding_no) m[0] = "Founding Member #" + row.founding_no + ": reserved at ₹19 a month for life.";
+      var at = { guest: 0, member: 1, chai: 2, reserved: 3, founding: 3, lapsed: 1 }[stage];
+      var lad = LADDER.map(function (l, i) { return '<li class="' + (i < at ? "done" : i === at ? "here" : "") + '"' + (i === at ? ' aria-current="step"' : "") + "><i></i>" + l[1] + (i === at ? '<em>You are here</em>' : "") + "</li>"; }).join("");
+      var el = document.createElement("div"); el.className = "stagebar"; el.setAttribute("role", "region"); el.setAttribute("aria-label", "Your IPO Atlas plan");
+      el.innerHTML = '<div class="w"><ol class="ladder" aria-label="Plans, from guest to Founding Plus">' + lad + '</ol><p><b>' + m[0] + "</b> " + m[1] + '</p><a class="sbcta" href="' + m[3] + '">' + m[2] + ' →</a><button class="sbx" type="button" aria-label="Hide for 3 days">×</button></div>';
+      el.querySelector(".sbx").addEventListener("click", function () { try { localStorage.setItem(key, String(Date.now() + 3 * 864e5)); } catch (e) {} el.remove(); });
+      bar.parentNode.insertBefore(el, bar.nextSibling);
+    }
+    if (!member) return show("guest");
+    var cache = null; try { cache = JSON.parse(localStorage.getItem("ipoatlas_stage") || "null"); } catch (e) {}
+    if (cache && cache.uid === uid) show(cache.stage, cache.row);
+    if (!uid || !ses.access_token) return;
+    fetch("https://ykxbypjgkrcfuddtkwks.supabase.co/rest/v1/subscribers?select=sub_plan,paid_until,is_owner,unlimited,founding_no&user_id=eq." + encodeURIComponent(uid) + "&limit=1",
+      { headers: { apikey: "sb_publishable_Hl1g73gVKz87w1tx9UCwag_LHuMW8UK", Authorization: "Bearer " + ses.access_token } })
+      .then(function (r) { if (!r.ok) throw 0; return r.json(); })
+      .then(function (a) { var row = a && a[0] || null, st = stageOf(row); try { localStorage.setItem("ipoatlas_stage", JSON.stringify({ uid: uid, stage: st, row: row, t: Date.now() })); } catch (e) {} if (!cache || cache.stage !== st) show(st, row); })
+      .catch(function () {});
+  })();
   /* recently viewed IPOs (kept on this device only) */
   var RV = []; try { RV = JSON.parse(localStorage.getItem("ipoatlas_rv") || "[]"); } catch (e) {}
   var m = /^\/ipo\/([a-z0-9-]+)\/?$/.exec(P), h1 = document.querySelector("h1");
@@ -108,6 +157,12 @@
     ".gsh{padding:8px 10px 4px;font:700 11px Inter,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#5b6f69}" +
     ".rprog{position:fixed;left:0;top:0;height:3px;width:100%;transform-origin:0 50%;transform:scaleX(0);background:linear-gradient(90deg,#3FA586,#d9a441);z-index:100;pointer-events:none}" +
     ".totop{position:fixed;right:18px;bottom:22px;z-index:55;width:44px;height:44px;border-radius:50%;border:1px solid rgba(217,164,65,.6);background:#0d2b27;color:#f3c56b;font:700 18px Inter,sans-serif;cursor:pointer;box-shadow:0 8px 22px rgba(7,32,28,.28);opacity:0;transform:translateY(12px);pointer-events:none;transition:opacity .2s,transform .2s}.totop.show{opacity:1;transform:none;pointer-events:auto}.totop:hover{background:#174a42}" +
+    ".stagebar{background:linear-gradient(90deg,#fff8e8,#fdf1d6);border-bottom:1px solid #ecd9a8;color:#3d3420}.stagebar .w{max-width:1180px;margin:0 auto;display:flex;align-items:center;gap:14px;padding:8px 20px}" +
+    ".stagebar p{margin:0;flex:1;font:400 13.5px/1.4 Inter,sans-serif;min-width:0}.stagebar p b{color:#0d2b27}" +
+    ".stagebar .ladder{list-style:none;margin:0;padding:0;display:flex;gap:2px;flex:none}.stagebar .ladder li{position:relative;display:flex;align-items:center;gap:5px;font:600 11.5px Inter,sans-serif;color:#9a8a64;padding:4px 8px;border-radius:14px;white-space:nowrap}.stagebar .ladder li i{width:8px;height:8px;border-radius:50%;border:2px solid #d4c29a;background:#fff}" +
+    ".stagebar .ladder li.done{color:#3FA586}.stagebar .ladder li.done i{background:#3FA586;border-color:#3FA586}.stagebar .ladder li.here{background:#0d2b27;color:#f3c56b}.stagebar .ladder li.here i{background:#d9a441;border-color:#d9a441;box-shadow:0 0 0 3px rgba(217,164,65,.3)}.stagebar .ladder li em{position:absolute;left:0;right:0;top:100%;text-align:center;font:700 9.5px Inter,sans-serif;font-style:normal;color:#b0822a;letter-spacing:.04em;text-transform:uppercase;margin-top:1px}" +
+    ".stagebar .sbcta{flex:none;background:#0d2b27;color:#f3c56b;text-decoration:none;font:700 13px Inter,sans-serif;padding:8px 14px;border-radius:20px;white-space:nowrap}.stagebar .sbcta:hover{background:#174a42}.stagebar .sbx{flex:none;background:none;border:0;color:#8a7a52;font-size:20px;line-height:1;cursor:pointer;padding:4px 6px}" +
+    "@media(max-width:1100px){.stagebar .ladder{display:none}}@media(max-width:760px){.stagebar .w{padding:8px 12px;gap:8px;flex-wrap:wrap}.stagebar p{flex-basis:calc(100% - 34px);font-size:12.5px}.stagebar .sbcta{padding:9px 14px}.stagebar .sbx{position:absolute;right:6px}.stagebar{position:relative}}" +
     "@media(max-width:760px){.totop{bottom:80px;right:12px}}@media(prefers-reduced-motion:reduce){.totop,.membar a{transition:none}}";
   document.head.appendChild(st);
   /* ---------- anonymous footfall counter (no cookies, no IP, no personal data) ---------- */
