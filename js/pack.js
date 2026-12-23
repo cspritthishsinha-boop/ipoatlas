@@ -18,8 +18,8 @@
   function data() {
     if (CACHE) return Promise.resolve(CACHE);
     var j = function (u) { return fetch(u, { cache: "no-cache" }).then(function (r) { return r.json(); }).catch(function () { return {}; }); };
-    return Promise.all([j("/data.json"), j("/financials.json"), j("/lead-managers.json"), j("/updates.json"), j("/symbols.json")]).then(function (r) {
-      CACHE = { D: r[0], F: r[1], LM: r[2], U: (r[3] && r[3].items) || [], SY: r[4] }; return CACHE;
+    return Promise.all([j("/data.json"), j("/financials.json"), j("/lead-managers.json"), j("/updates.json"), j("/symbols.json"), j("/about.json")]).then(function (r) {
+      CACHE = { D: r[0], F: r[1], LM: r[2], U: (r[3] && r[3].items) || [], SY: r[4], AB: r[5] || {} }; return CACHE;
     });
   }
   var pd = function (s) {
@@ -49,6 +49,7 @@
     I.news = C.U.filter(function (x) { return x.name === name; }).sort(function (a, b) { return String(b.time).localeCompare(String(a.time)); }).slice(0, 6);
     var s = C.SY[name]; I.sym = s && typeof s === "object" ? (s.nse ? "NSE: " + s.nse : s.bse ? "BSE: " + s.bse : "") : s ? "NSE: " + s : "";
     I.fin = F && F.p && F.R ? finance(F) : null;
+    I.about = (C.AB || {})[name] || null;
     return I;
   }
   function finance(F0) {
@@ -80,103 +81,158 @@
   }
 
   /* ---------- PDF ---------- */
+  /* automatic gist when about.json has no entry: built only from the facts on file */
+  function autoGist(I) {
+    var f = I.fin, pts = [], g = I.name + " is " + (I.ind ? "a " + I.ind.toLowerCase() + " business" : "a company") + (I.sector ? " in the " + I.sector.toLowerCase() + " sector" : "") + ".";
+    if (f) {
+      var fi = []; f.per.forEach(function (p, i) { if (p.full) fi.push(i); });
+      var a = fi[0], b = fi[1];
+      if (a != null) {
+        var Ra = f.v("R", a), Pa = f.v("P", a), gr = f.yo("R", a);
+        pts.push(["Scale", f.per[a].lab + " " + (f.useS ? "sales" : "revenue") + " Rs " + num(Ra, 0) + " cr" + (gr != null ? " (" + pc(gr, 0) + " on the year)" : "") + "; profit after tax Rs " + num(Pa, 0) + " cr" + (f.rat[a].pm != null ? " (" + pl(f.rat[a].pm) + " margin)" : "") + "."]);
+        if (f.rat[a].de != null) pts.push(["Balance sheet", "Debt to equity " + f.rat[a].de.toFixed(2) + "x; net worth Rs " + num(f.v("N", a), 0) + " cr."]);
+        if (f.rat[a].oiP != null && f.rat[a].oiP > 15) pts.push(["Watch", "Other income was " + pl(f.rat[a].oiP) + " of profit in " + f.per[a].lab + "."]);
+      }
+    }
+    return { gist: g, points: pts, auto: true };
+  }
+  function valuation(I) {
+    var A = I.about, f = I.fin; if (!A || !A.mcap || !f) return null;
+    var fi = []; f.per.forEach(function (p, i) { if (p.full) fi.push(i); });
+    var P = fi.length ? f.v("P", fi[0]) : null, o = { mcap: A.mcap, pe: P > 0 ? A.mcap / P : null, peLab: fi.length ? f.per[fi[0]].lab : "" };
+    if (!f.per[0].full && f.v("P", 0) > 0) { o.peAnn = A.mcap / (f.v("P", 0) * 12 / f.per[0].months); o.annLab = f.per[0].lab.replace(/ \(.*/, ""); }
+    return o;
+  }
   async function pdf(I, opt) {
     await load("/js/vendor/jspdf.umd.min.js"); await load("/js/vendor/jspdf.plugin.autotable.min.js");
-    var doc = new window.jspdf.jsPDF({ unit: "mm", format: "a4" }), W = 210, M = 14, y;
-    var head = { fillColor: GREEN, textColor: 255, fontStyle: "bold", fontSize: 8.5 }, body = { fontSize: 8.5, textColor: [13, 43, 39], cellPadding: 1.8 };
-    var at = function (o) { doc.autoTable(Object.assign({ theme: "grid", headStyles: head, styles: body, margin: { left: M, right: M, bottom: 18 }, alternateRowStyles: { fillColor: [246, 250, 248] }, tableLineColor: [217, 228, 224], tableLineWidth: 0.1 }, o)); return doc.lastAutoTable.finalY; };
-    var h2 = function (t, yy) { if (yy > 262) { doc.addPage(); yy = 20; } doc.setFont("helvetica", "bold"); doc.setFontSize(12.5); doc.setTextColor.apply(doc, GREEN); doc.text(safe(t), M, yy); doc.setDrawColor.apply(doc, GOLD); doc.setLineWidth(0.6); doc.line(M, yy + 1.6, M + 22, yy + 1.6); return yy + 6; };
-    var note = function (t, yy, sz) { doc.setFont("helvetica", "normal"); doc.setFontSize(sz || 7.5); doc.setTextColor.apply(doc, GREY); var L = doc.splitTextToSize(safe(t), W - 2 * M); if (yy + L.length * 3.4 > 280) { doc.addPage(); yy = 20; } doc.text(L, M, yy); return yy + L.length * 3.4 + 1; };
+    var doc = new window.jspdf.jsPDF({ unit: "mm", format: "a4" }), W = 210, M = 14, CW = W - 2 * M, BOT = 279, y;
+    var INK = [13, 43, 39], LINE = [217, 228, 224];
+    var font = function (st, sz, col) { doc.setFont("helvetica", st || "normal"); doc.setFontSize(sz); doc.setTextColor.apply(doc, col || INK); };
+    var wrap = function (t, w) { /* measured word wrap: never runs past w */
+      var out = [], cur = ""; safe(t).split(/\s+/).forEach(function (wd) { var tr = cur ? cur + " " + wd : wd; if (doc.getTextWidth(tr) <= w || !cur) cur = tr; else { out.push(cur); cur = wd; } }); if (cur) out.push(cur); return out; };
+    var LH = function (sz) { return sz * 0.42; };
+    var need = function (h) { if (y + h > BOT) { doc.addPage(); y = 18; } };
+    var head = { fillColor: INK, textColor: 255, fontStyle: "bold", fontSize: 8, cellPadding: { top: 1.6, bottom: 1.6, left: 2, right: 2 } };
+    var body = { fontSize: 8, textColor: INK, cellPadding: { top: 1.5, bottom: 1.5, left: 2, right: 2 }, lineColor: LINE, lineWidth: 0.1, overflow: "linebreak", valign: "middle" };
+    var at = function (o) { doc.autoTable(Object.assign({ theme: "grid", headStyles: head, styles: body, margin: { left: M, right: M, bottom: 18, top: 16 }, alternateRowStyles: { fillColor: [246, 250, 248] } }, o)); return doc.lastAutoTable.finalY; };
+    var h2 = function (t, minBelow) { need(10 + (minBelow || 18)); font("bold", 11.5, INK); doc.text(safe(t), M, y); doc.setDrawColor.apply(doc, GOLD); doc.setLineWidth(0.6); doc.line(M, y + 1.5, M + 18, y + 1.5); y += 5.5; };
+    var note = function (t, sz) { font("normal", sz || 7.2, GREY); var L = wrap(t, CW); need(L.length * LH(sz || 7.2) + 1); doc.text(L, M, y + 2.6); y += L.length * LH(sz || 7.2) * 1.15 + 3; };
+    var right = function (d) { if (d.column.index > 0) d.cell.styles.halign = "right"; };
 
-    /* cover band */
-    doc.setFillColor.apply(doc, GREEN); doc.rect(0, 0, W, 52, "F"); doc.setFillColor.apply(doc, GOLD); doc.rect(0, 52, W, 1.4, "F");
-    doc.setTextColor(255); doc.setFont("times", "bold"); doc.setFontSize(15); doc.text("IPO", M, 14); doc.setTextColor.apply(doc, GOLD); doc.text("Atlas", M + 10.5, 14);
-    doc.setFont("helvetica", "bold"); doc.setFontSize(7.5); doc.setTextColor.apply(doc, GOLD); doc.text("STUDY PACK", W - M, 14, { align: "right" });
-    doc.setTextColor(255); doc.setFont("times", "bold"); doc.setFontSize(22); var tl = doc.splitTextToSize(safe(I.name), W - 2 * M); doc.text(tl, M, 28);
-    doc.setFont("helvetica", "normal"); doc.setFontSize(9.5); doc.setTextColor(207, 227, 220);
-    doc.text(safe([I.sector, I.ind, I.status, I.sym].filter(Boolean).join("  |  ")), M, 28 + tl.length * 8);
-    doc.setFontSize(7.5); doc.text(safe("Prepared " + new Date().toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" }) + "  |  data as of " + String(I.asof).replace("T", " ").replace("+05:30", " IST") + (opt.member ? "  |  for " + opt.member : "")), M, 47);
+    /* ---- cover band ---- */
+    doc.setFillColor.apply(doc, INK); doc.rect(0, 0, W, 40, "F"); doc.setFillColor.apply(doc, GOLD); doc.rect(0, 40, W, 1.2, "F");
+    doc.setFont("times", "bold"); doc.setFontSize(13); doc.setTextColor(255); doc.text("IPO", M, 11); doc.setTextColor.apply(doc, GOLD); doc.text("Atlas", M + 9.2, 11);
+    font("bold", 7, GOLD); doc.text("STUDY PACK", W - M, 11, { align: "right" });
+    doc.setFont("times", "bold"); doc.setFontSize(20); doc.setTextColor(255); var tl = wrap(I.name, CW); doc.text(tl[0], M, 23);
+    font("normal", 8.5, [207, 227, 220]); doc.text(safe([I.sector, I.ind, I.status, I.sym].filter(Boolean).join("   |   ")), M, 30);
+    font("normal", 6.8, [170, 200, 190]); doc.text(safe("Prepared " + new Date().toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" }) + "   |   data as of " + String(I.asof).replace("T", " ").replace("+05:30", " IST") + (opt.member ? "   |   for " + opt.member : "")), M, 36);
+    y = 48;
 
-    /* key facts */
-    y = h2("Key facts", 63);
-    var kf = [];
-    if (I.kind === "calendar") kf.push(["Price band", safe(I.band || "TBA")], ["Lot size", I.lot ? I.lot + " shares" : "–"], ["Minimum application (1 lot at the top of the band)", rs(I.minAmt, 0)], ["Issue size", I.size ? rs(I.size, 0) + " crore" : "–"], ["Subscription (latest)", I.sub != null ? num(I.sub) + " times" : "–"]);
-    if (I.kind === "listed") kf.push(["Issue price", rs(I.issue)], ["Listing-day gain", pc(I.lg)], ["Latest price (as of the data time, not live)", rs(I.cmp)], ["Return since issue", pc(I.ret)]);
-    if (I.kind === "pipeline") kf.push(["Stage", safe(I.status)], ["Issue size", I.size ? rs(I.size, 0) + " crore" : "Not announced"], ["Note", safe(I.note || "–")]);
-    if (I.lm && (I.lm.lm || []).length) kf.push(["Lead managers", safe(I.lm.lm.join(", "))]);
-    if (I.lm && I.lm.reg) kf.push(["Registrar", safe(I.lm.reg)]);
-    y = at({ startY: y, body: kf, columnStyles: { 0: { cellWidth: 75, textColor: GREY }, 1: { fontStyle: "bold" } }, showHead: "never" }) + 7;
+    /* ---- about the company (gist) ---- */
+    var A = I.about || autoGist(I), pts = A.points || [];
+    font("bold", 9.2, INK); var gl = wrap(A.gist, CW - 10);
+    var rows = pts.map(function (p) { font("normal", 8, INK); return { k: p[0], L: wrap(p[1], CW - 40) }; });
+    var boxH = 9 + gl.length * LH(9.2) * 1.2 + rows.reduce(function (a, r) { return a + r.L.length * LH(8) * 1.2 + 1.6; }, 0) + (A.src ? 5 : 1) + 2;
+    doc.setFillColor.apply(doc, MINT); doc.roundedRect(M, y, CW, boxH, 2, 2, "F"); doc.setFillColor.apply(doc, TEAL); doc.rect(M, y, 1.4, boxH, "F");
+    font("bold", 7, TEAL); doc.text("ABOUT THE COMPANY", M + 5, y + 5.2);
+    var yy = y + 10; font("bold", 9.2, INK); gl.forEach(function (l) { doc.text(l, M + 5, yy); yy += LH(9.2) * 1.2; }); yy += 1.2;
+    rows.forEach(function (r) { font("bold", 7.6, TEAL); doc.text(safe(r.k), M + 5, yy); font("normal", 8, INK); r.L.forEach(function (l, i) { doc.text(l, M + 35, yy + i * LH(8) * 1.2); }); yy += r.L.length * LH(8) * 1.2 + 1.6; });
+    if (A.src) { font("italic", 6.4, GREY); doc.text(safe((A.auto ? "" : "Source: ") + A.src), M + 5, y + boxH - 2.6); }
+    else if (A.auto) { font("italic", 6.4, GREY); doc.text("Summary built from the figures in this pack.", M + 5, y + boxH - 2.6); }
+    y += boxH + 5;
 
-    /* timeline */
-    if (I.open || I.listing) {
-      y = h2("Timeline", y);
-      var tt = [["Bidding opens", fd(I.open)], ["Bidding closes", fd(I.close)], ["Allotment status", fd(I.allot)], ["Refunds / shares to demat", fd(I.refund)], ["Listing on NSE / BSE", fd(I.listing)]];
-      y = at({ startY: y, head: [["Step", "Date"]], body: tt, columnStyles: { 0: { cellWidth: 75 } } }) + 4;
-      y = note("Allotment and refund dates follow the T+3 timetable (working days, exchange holidays skipped) unless the offer document gives a date.", y) + 4;
+    /* ---- KPI tiles ---- */
+    var V = valuation(I), K = [];
+    if (I.kind === "calendar") K = [["Price band", safe(I.band || "TBA")], ["Min. application", rs(I.minAmt, 0)], ["Issue size", I.size ? rs(I.size, 0) + " cr" : "–"], ["Market cap (upper band)", V ? rs(V.mcap, 0) + " cr" : "–"], ["P/E " + (V && V.peLab ? V.peLab + " (post-issue)" : ""), V && V.pe ? num(V.pe, 0) + "x" : "–"], ["Subscription", I.sub != null ? num(I.sub) + "x" : "–"]];
+    else if (I.kind === "listed") K = [["Issue price", rs(I.issue)], ["Listing-day gain", pc(I.lg)], ["Latest (not live)", rs(I.cmp)], ["Return since issue", pc(I.ret)]].concat(V ? [["Market cap (issue)", rs(V.mcap, 0) + " cr"], ["P/E " + V.peLab, V.pe ? num(V.pe, 0) + "x" : "–"]] : []);
+    else K = [["Stage", safe(I.status)], ["Issue size", I.size ? rs(I.size, 0) + " cr" : "Not announced"]];
+    K = K.filter(function (k) { return k[1] !== "–" || /Price|Issue|Subscription/.test(k[0]); });
+    var tw = (CW - (K.length - 1) * 2.5) / K.length;
+    K.forEach(function (k, i) { var x = M + i * (tw + 2.5); doc.setDrawColor.apply(doc, LINE); doc.setLineWidth(0.25); doc.setFillColor(255, 255, 255); doc.roundedRect(x, y, tw, 15, 1.5, 1.5, "FD");
+      font("normal", 6.3, GREY); doc.text(wrap(k[0], tw - 4)[0], x + 2.5, y + 5); font("bold", K.length > 4 ? 10 : 11, INK); doc.text(wrap(k[1], tw - 4)[0], x + 2.5, y + 11.5); });
+    y += 15 + (V && V.peAnn ? 3.5 : 6);
+    if (V && V.peAnn) { font("italic", 6.4, GREY); doc.text(safe("Market cap from the offer document as reported. P/E is market cap / " + V.peLab + " profit; on " + V.annLab + " profit annualised it is about " + num(V.peAnn, 0) + "x."), M, y); y += 5; }
+
+    /* ---- issue details | timeline, side by side ---- */
+    var det = [];
+    if (I.lot) det.push(["Lot size", I.lot + " shares"]);
+    if (A.issue) det.push(["Structure", safe(A.issue)]);
+    if (I.lm && (I.lm.lm || []).length) det.push(["Lead managers", safe(I.lm.lm.join(", "))]);
+    if (I.lm && I.lm.reg) det.push(["Registrar", safe(I.lm.reg)]);
+    if (I.kind === "pipeline" && I.note) det.push(["Note", safe(I.note)]);
+    var tim = (I.open || I.listing) ? [["Bidding opens", fd(I.open)], ["Bidding closes", fd(I.close)], ["Allotment", fd(I.allot)], ["Refunds / demat credit", fd(I.refund)], ["Listing", fd(I.listing)]] : [];
+    if (det.length || tim.length) {
+      var half = (CW - 6) / 2, y0 = y, yl = y, yr = y;
+      need(40); y += 2;
+      y0 = y;
+      var sub = function (t, x) { font("bold", 9.5, INK); doc.text(t, x, y0); doc.setDrawColor.apply(doc, GOLD); doc.setLineWidth(0.5); doc.line(x, y0 + 1.3, x + 12, y0 + 1.3); };
+      if (det.length) { sub("Issue details", M); yl = at({ startY: y0 + 3, body: det, margin: { left: M, right: W - M - half, bottom: 18 }, tableWidth: half, columnStyles: { 0: { cellWidth: 26, textColor: GREY }, 1: { fontStyle: "bold" } }, showHead: "never" }); }
+      if (tim.length) { var x2 = det.length ? M + half + 6 : M; sub("Timeline (T+3)", x2); yr = at({ startY: y0 + 3, body: tim, margin: { left: x2, right: W - x2 - (det.length ? half : CW), bottom: 18 }, tableWidth: det.length ? half : CW, columnStyles: { 0: { cellWidth: 34, textColor: GREY }, 1: { fontStyle: "bold" } }, showHead: "never" }); }
+      y = Math.max(yl, yr) + 6;
     }
-    /* subscription */
+    /* ---- subscription ---- */
     if (I.F && I.F.d) {
-      y = h2("Final-day subscription (times)", y);
-      y = at({ startY: y, head: [["QIB", "NII", "Retail", "Total"]], body: [I.F.d.map(function (x) { return num(x); })] }) + 7;
+      h2("Subscription by category (times)", 12);
+      y = at({ startY: y, head: [["QIB", "NII", "Retail", "Total"]], body: [I.F.d.map(function (x) { return num(x); })], styles: Object.assign({}, body, { halign: "center", fontStyle: "bold" }), headStyles: Object.assign({}, head, { halign: "center" }) }) + 6;
     }
-    /* financials */
+    /* ---- financials ---- */
     if (I.fin) {
-      var f = I.fin, P = f.per, cols = ["Rs crore"].concat(P.map(function (p) { return p.lab; }));
-      if (y > 225) { doc.addPage(); y = 20; }
-      y = h2("Restated financials", y);
-      var line = function (lab, k) { if (!P.some(function (_, i) { return f.v(k, i) != null; })) return null; return [lab].concat(P.map(function (_, i) { var x = f.v(k, i), g = f.yo(k, i); return num(x) + (g != null ? "  (" + pc(g, 0) + ")" : ""); })); };
-      var rows = (f.hasSplit ? [line("Sales (revenue from operations)", "S"), line("Other income", "X"), line("Total income", "T")] : [line("Revenue / total income", "R")])
+      var f = I.fin, P = f.per, fc = 46, oc = (CW - fc) / P.length, cs = { 0: { cellWidth: fc } };
+      h2("Restated financials (Rs crore)", 45);
+      var line = function (lab, k) { if (!P.some(function (_, i) { return f.v(k, i) != null; })) return null; return [lab].concat(P.map(function (_, i) { var x = f.v(k, i), g = f.yo(k, i); return num(x) + (g != null ? "\n" + pc(g, 0) : ""); })); };
+      var fr = (f.hasSplit ? [line("Sales (from operations)", "S"), line("Other income", "X"), line("Total income", "T")] : [line("Revenue / total income", "R")])
         .concat([line("Profit after tax", "P"), line("Net worth", "N"), line("Total borrowing", "B"), line("Total assets", "A")]).filter(Boolean);
-      y = at({ startY: y, head: [cols], body: rows, columnStyles: { 0: { cellWidth: 52 } }, styles: Object.assign({}, body, { halign: "right" }), didParseCell: function (d) { if (d.column.index === 0) d.cell.styles.halign = "left"; } }) + 4;
-      y = note("Figures in brackets: growth over the previous full year. Part-year columns (e.g. 6m) are not comparable with full years. " + (f.src ? "Source: " + f.src + "." : "Source: offer document (restated)."), y) + 4;
-
+      y = at({ startY: y, head: [["Rs crore"].concat(P.map(function (p) { return p.lab; }))], body: fr, columnStyles: cs, didParseCell: function (d) { right(d); if (d.section === "head" && d.column.index > 0) d.cell.styles.halign = "right"; },
+        willDrawCell: function (d) { if (d.section === "body" && d.column.index > 0 && /\n/.test(d.cell.raw)) { d.cell.text = [d.cell.text[0]]; } },
+        didDrawCell: function (d) { if (d.section === "body" && d.column.index > 0 && /\n/.test(d.cell.raw)) { var g = String(d.cell.raw).split("\n")[1]; font("normal", 6.2, /^-/.test(g) ? [190, 70, 50] : TEAL); doc.text(g, d.cell.x + d.cell.width - 2, d.cell.y + d.cell.height - 1.2, { align: "right" }); } },
+        bodyStyles: { minCellHeight: 8 } }) + 1;
+      note("Small figures: growth over the previous full year. Part-year columns (e.g. 6m) are not comparable with full years. " + (f.src ? "Source: " + f.src + "." : "Source: offer document (restated)."));
       /* charts */
-      if (y > 200) { doc.addPage(); y = 20; }
-      y = h2("At a glance", y);
       var fullI = []; P.forEach(function (p, i) { if (p.full) fullI.push(i); }); fullI = fullI.slice(0, 4).reverse();
-      var chart = function (x0, y0, w, h, title, k, col) {
-        var vals = fullI.map(function (i) { return f.v(k, i); }), mx = Math.max.apply(null, vals.map(function (v) { return Math.abs(v || 0); }).concat([1]));
-        doc.setFont("helvetica", "bold"); doc.setFontSize(8.5); doc.setTextColor.apply(doc, GREEN); doc.text(title, x0, y0);
-        var bw = Math.min(16, (w - 6) / Math.max(1, vals.length) - 5), base = y0 + h;
-        doc.setDrawColor(217, 228, 224); doc.setLineWidth(0.2); doc.line(x0, base, x0 + w, base);
-        vals.forEach(function (v, j) { var bh = v == null ? 0 : Math.abs(v) / mx * (h - 12), bx = x0 + 4 + j * (bw + 5);
-          doc.setFillColor.apply(doc, v != null && v < 0 ? [212, 85, 63] : col); if (bh) doc.rect(bx, base - bh, bw, bh, "F");
-          doc.setFont("helvetica", "normal"); doc.setFontSize(6.8); doc.setTextColor.apply(doc, GREEN); doc.text(num(v, 0), bx + bw / 2, base - bh - 1.2, { align: "center" });
-          doc.setTextColor.apply(doc, GREY); doc.text(P[fullI[j]].lab, bx + bw / 2, base + 3.6, { align: "center" }); });
-      };
-      if (fullI.length) { chart(M, y + 2, 85, 46, f.useS ? "Sales (Rs crore)" : "Revenue / total income (Rs crore)", "R", TEAL); chart(M + 95, y + 2, 85, 46, "Profit after tax (Rs crore)", "P", GOLD); y += 62; }
-
+      if (fullI.length) {
+        h2("At a glance", 50); var cy = y + 2, cwid = (CW - 8) / 2;
+        var chart = function (x0, title, k, col) {
+          var vals = fullI.map(function (i) { return f.v(k, i); }), mx = Math.max.apply(null, vals.map(function (v) { return Math.abs(v || 0); }).concat([1])), h = 38, base = cy + 6 + h;
+          doc.setDrawColor.apply(doc, LINE); doc.setLineWidth(0.25); doc.roundedRect(x0, cy - 3, cwid, h + 15, 1.5, 1.5, "S");
+          font("bold", 8, INK); doc.text(title, x0 + 3, cy + 1.5);
+          var bw = Math.min(18, (cwid - 10) / vals.length - 6), gap = (cwid - vals.length * bw) / (vals.length + 1);
+          doc.setDrawColor.apply(doc, LINE); doc.line(x0 + 3, base, x0 + cwid - 3, base);
+          vals.forEach(function (v, j) { var bh = v == null ? 0 : Math.abs(v) / mx * (h - 10), bx = x0 + gap + j * (bw + gap);
+            doc.setFillColor.apply(doc, v != null && v < 0 ? [212, 85, 63] : col); if (bh) doc.rect(bx, base - bh, bw, bh, "F");
+            font("bold", 6.8, INK); doc.text(num(v, 0), bx + bw / 2, base - bh - 1.2, { align: "center" }); font("normal", 6.5, GREY); doc.text(P[fullI[j]].lab, bx + bw / 2, base + 3.6, { align: "center" }); });
+        };
+        chart(M, (f.useS ? "Sales" : "Revenue / total income") + " (Rs crore)", "R", TEAL); chart(M + cwid + 8, "Profit after tax (Rs crore)", "P", GOLD);
+        y = cy + 38 + 18;
+      }
       /* ratios */
-      y = h2("Ratios", y);
+      h2("Key ratios", 30);
       var rr = function (lab, k, fmt) { return [lab].concat(f.rat.map(function (r) { return fmt(r[k]); })); };
       var rrows = [rr(f.useS ? "Profit margin (PAT / sales)" : "Profit margin (PAT / revenue)", "pm", pl), rr("Return on equity (annualised)", "roe", pl), rr("Return on assets (annualised)", "roa", pl), rr("Debt to equity (x)", "de", function (x) { return x == null ? "–" : x.toFixed(2); })];
-      if (f.hasSplit) rrows.push(rr("Other income as % of total income", "oiT", pl), rr("Other income as % of profit", "oiP", pl));
-      y = at({ startY: y, head: [["Ratio"].concat(P.map(function (p) { return p.lab; }))], body: rrows, columnStyles: { 0: { cellWidth: 60 } }, styles: Object.assign({}, body, { halign: "right" }), didParseCell: function (d) { if (d.column.index === 0) d.cell.styles.halign = "left"; } }) + 2;
-      if (f.oi) y = note("About other income: " + f.oi, y, 8) + 2;
-      y += 3;
-    } else {
-      y = h2("Financials", y); y = note("Restated financials are not available yet. They are added once the offer document is filed with SEBI.", y, 8.5) + 5;
-    }
+      if (f.hasSplit) rrows.push(rr("Other income / total income", "oiT", pl), rr("Other income / profit", "oiP", pl));
+      y = at({ startY: y, head: [["Ratio"].concat(P.map(function (p) { return p.lab; }))], body: rrows, columnStyles: cs, didParseCell: function (d) { right(d); if (d.section === "head" && d.column.index > 0) d.cell.styles.halign = "right"; } }) + 1;
+      if (f.oi) note("About other income: " + f.oi, 7.4);
+      y += 2;
+    } else { h2("Financials", 10); note("Restated financials are not available yet. They are added once the offer document is filed with SEBI.", 8); }
     /* peers */
     if (I.F && I.F.pe && I.F.pe.length) {
-      y = h2("Listed peers (from the offer document)", y);
-      y = at({ startY: y, head: [["Company", "P/E (x)", "Return on net worth (%)"]], body: I.F.pe.map(function (p) { return [safe(p[0]), p[1] || "–", p[2] || "–"]; }) }) + 7;
+      h2("Listed peers (from the offer document)", 20);
+      var vp = V && V.pe ? [[I.name + " (this IPO, post-issue, upper band)", num(V.pe, 0), "–"]] : [];
+      y = at({ startY: y, head: [["Company", "P/E (x)", "Return on net worth (%)"]], body: I.F.pe.map(function (p) { return [safe(p[0]), p[1] || "–", p[2] || "–"]; }).concat(vp), columnStyles: { 0: { cellWidth: CW - 70 }, 1: { cellWidth: 30 }, 2: { cellWidth: 40 } },
+        didParseCell: function (d) { right(d); if (d.section === "head" && d.column.index > 0) d.cell.styles.halign = "right"; if (d.section === "body" && vp.length && d.row.index === I.F.pe.length) { d.cell.styles.fontStyle = "bold"; d.cell.styles.fillColor = MINT; } } }) + 6;
     }
-    /* news */
+    /* updates */
     if (I.news.length) {
-      y = h2("Latest updates (with sources)", y);
-      y = at({ startY: y, head: [["When", "Update", "Source"]], body: I.news.map(function (x) { return [String(x.time).replace("T", " ").slice(0, 16), safe(x.text), safe(x.src || "")]; }), columnStyles: { 0: { cellWidth: 28 }, 2: { cellWidth: 32 } } }) + 7;
+      h2("Latest updates (with sources)", 22);
+      y = at({ startY: y, head: [["When", "Update", "Source"]], body: I.news.slice(0, 5).map(function (x) { return [String(x.time).replace("T", " ").slice(5, 16).replace(/^(\d\d)-(\d\d)/, "$2/$1"), safe(x.text), safe(x.src || "")]; }), columnStyles: { 0: { cellWidth: 20 }, 2: { cellWidth: 26 } }, styles: Object.assign({}, body, { fontSize: 7.4 }) }) + 6;
     }
-    y = h2("Notes", y);
-    note("Prepared by IPO Atlas (ipoatlas.in), run by Sinha & Sinha Associates, Kolkata, from offer documents, exchange data as reported and named news sources. Prices are as of the data time shown and are not live. Ratios are IPO Atlas calculations from the restated figures. This study is information and education only, not investment advice or a recommendation to apply, buy or sell. IPO Atlas is not registered with SEBI as a research analyst or investment adviser. No grey market premium (GMP) is used.", y, 7.5);
+    h2("Notes", 16);
+    note("Prepared by IPO Atlas (ipoatlas.in), run by Sinha & Sinha Associates, Kolkata, from offer documents, exchange data as reported and named news sources. Prices are as of the data time shown and are not live. Ratios are IPO Atlas calculations from the restated figures. Information and education only, not investment advice or a recommendation to apply, buy or sell. IPO Atlas is not registered with SEBI as a research analyst or investment adviser. No grey market premium (GMP) is used.", 6.8);
 
-    /* footer on every page */
     var pages = doc.getNumberOfPages();
     for (var pg = 1; pg <= pages; pg++) {
-      doc.setPage(pg); doc.setDrawColor(217, 228, 224); doc.setLineWidth(0.2); doc.line(M, 285, W - M, 285);
-      doc.setFont("helvetica", "normal"); doc.setFontSize(7); doc.setTextColor.apply(doc, GREY);
-      doc.text(safe("IPO Atlas Study Pack  |  " + I.name + (opt.member ? "  |  " + opt.member : "") + "  |  ipoatlas.in  |  Information only, not investment advice"), M, 290);
-      doc.text(pg + " / " + pages, W - M, 290, { align: "right" });
+      doc.setPage(pg); doc.setDrawColor.apply(doc, LINE); doc.setLineWidth(0.2); doc.line(M, 286, W - M, 286);
+      font("normal", 6.5, GREY); doc.text(safe("IPO Atlas Study Pack  |  " + I.name + (opt.member ? "  |  " + opt.member : "") + "  |  ipoatlas.in  |  Information only, not investment advice"), M, 290.5);
+      doc.text(pg + " / " + pages, W - M, 290.5, { align: "right" });
     }
     save(doc.output("blob"), fileBase(I.name) + ".pdf");
   }

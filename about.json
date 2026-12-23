@@ -1,0 +1,46 @@
+{
+"_note": "Company gists for Study Packs and IPO pages. Facts from the RHP/DRHP as reported by named sources; neutral wording, no advice. mcap = post-issue market cap at the upper band, Rs crore.",
+"Sagar Defence Engineering": {
+  "gist": "Pune-based maker of unmanned and autonomous systems for sea, underwater, air and land, sold mainly to India's defence and security agencies and run on its own GENISYS autonomy software.",
+  "points": [
+    ["Business", "Unmanned surface vessels, underwater vehicles, ship-launched and swarm drones, and robots, built in-house at two plants in Chakan, Pune. About 98% of revenue is product sales."],
+    ["Customers", "Government of India agencies gave 97% of FY26 revenue and 86% of H1 FY27; the top five customers gave 99.99%."],
+    ["Order book", "Rs 890 cr at 30 Sep 2026 (about 3.5x FY26 sales), down from Rs 1,108 cr at 31 Mar 2026."],
+    ["Use of money", "Fresh Rs 1,200 cr: Nellore campus Rs 725 cr, R&D Rs 170 cr, Chakan machinery Rs 83 cr, rest acquisitions and general use. OFS Rs 2,210 cr goes to sellers. Promoters 62.3% to 36.2%."],
+    ["Watch", "Receivables Rs 444 cr (about 2x H1 sales, 45% past due); operating cash flow negative in FY26 and H1 FY27; SEBI is examining reports on fund managers' pre-IPO stakes."]
+  ],
+  "issue": "Fresh Rs 1,200 cr + OFS Rs 2,210 cr",
+  "mcap": 21630,
+  "src": "RHP as reported by Flattrade and IPO Central; SEBI note: Business Today (checked 23 Dec 2026)"
+},
+"Supreet Chemicals": {
+  "gist": "Speciality chemicals maker whose largest customer base is the textile industry, with five other user industries each above 10% of sales.",
+  "points": [
+    ["Use of money", "All fresh issue, Rs 400 cr, for expansion including a greenfield plant at Vapi, debt repayment and general purposes. No OFS."],
+    ["Size", "About 7.05 cr shares before the issue and 9.87 cr after."]
+  ],
+  "issue": "Fresh Rs 400 cr (no OFS)",
+  "mcap": 1401,
+  "src": "RHP as reported by Flattrade, Kotak Neo and HDFC Sky (checked 23 Dec 2026)"
+},
+"Krishna Buildspace": {
+  "gist": "Ahmedabad-based construction company incorporated in 1995, executing projects for government bodies, PSUs and private clients.",
+  "points": [
+    ["Use of money", "Fresh Rs 122.4 cr, mainly working capital (Rs 80 cr) and equipment; OFS Rs 12.2 cr by two promoters."],
+    ["Ownership", "Promoters 94.95% before the issue, 71.23% after."]
+  ],
+  "issue": "Fresh Rs 122.4 cr + OFS Rs 12.2 cr",
+  "mcap": 537,
+  "src": "RHP as reported by Angel One, JM Financial and HDFC Sky; market cap is IPO Atlas's calculation from post-issue equity of Rs 39.45 cr (checked 23 Dec 2026)"
+},
+"Transline Technologies": {
+  "gist": "Video surveillance and biometrics solutions company earning from system-integration contracts and software, expanding into the UAE and the US.",
+  "points": [
+    ["The issue", "Entirely an offer for sale of 1.62 cr shares (Rs 429 cr at the upper band): the company receives no money. Promoters 70.8% to 52.8%."],
+    ["Market", "Indian video surveillance and biometrics market about Rs 43,111 cr in FY26, projected 18.3% a year to FY31 (Frost & Sullivan, in the RHP)."]
+  ],
+  "issue": "OFS only, Rs 429 cr",
+  "mcap": 2376,
+  "src": "RHP as reported by Flattrade, Angel One and Zerodha (checked 23 Dec 2026)"
+}
+}
