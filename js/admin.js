@@ -40,6 +40,7 @@
       toast("Updated " + (m.email || "")); loadMembers();
     }
     if (t.id === "csv") exportCsv();
+    if (t.id === "ccsv") exportConsents();
   });
   app.addEventListener("input", function (e) { if (e.target.id === "q") drawMembers(); });
 
@@ -173,7 +174,7 @@
       '<h2 class="s">Monday scorecard</h2><div class="card" style="overflow-x:auto" id="score"><p class="note">Loading…</p></div>' +
       '<h2 class="s">Ready-to-post messages</h2><div class="card" id="posts"><p class="note">Loading…</p></div>' +
       '<div class="card ops" style="margin-top:14px"><h3>To do</h3>⚡ Alerts waiting to send: <b>' + num(d.alerts.pending) + "</b> of " + num(d.alerts.total) + " · 📩 Open service enquiries: <b>" + num(d.enquiries.open) + "</b> (" + num(d.enquiries.n) + ' in this period) · ⭐ Reviews to approve: <b>' + num(d.reviews_pending) + '</b> <a href="/user-reviews/">open reviews</a></div>' +
-      '<h2 class="s">All members</h2><div class="card"><div class="tools"><input id="q" type="search" placeholder="Search by email"><button class="btn gh" id="csv" type="button">Download CSV</button></div><div id="mtab"><p class="note">Loading…</p></div>' +
+      '<h2 class="s">All members</h2><div class="card"><div class="tools"><input id="q" type="search" placeholder="Search by email"><button class="btn gh" id="csv" type="button">Download CSV</button><button class="btn gh" id="ccsv" type="button">Download consent log</button></div><div id="mtab"><p class="note">Loading…</p></div>' +
       '<p class="note">Footfall is counted anonymously: a random visitor number kept in the browser, no cookies, no IP addresses. Your own visits on this browser are not counted.</p></div>';
     loadMembers(); loadScore(); loadPosts();
   }
@@ -195,16 +196,22 @@
   function drawMembers() {
     var q = (($("q") || {}).value || "").toLowerCase(), rows = members.filter(function (x) { return !q || (x.email || "").toLowerCase().indexOf(q) >= 0; });
     var el = $("mtab"); if (!el) return;
-    el.innerHTML = "<p class=note>" + rows.length + " of " + members.length + " members</p><table><tr><th>Email</th><th>Joined</th><th>Plan</th><th>Paid until</th><th class=n>Founding</th><th class=n>Card</th><th class=n>Wallet</th><th>Unlimited</th><th class=n>Friends</th><th>Last sign-in</th><th>Manage</th></tr>" +
+    el.innerHTML = "<p class=note>" + rows.length + " of " + members.length + " members</p><table><tr><th>Email</th><th>Terms accepted</th><th>Joined</th><th>Plan</th><th>Paid until</th><th class=n>Founding</th><th class=n>Card</th><th class=n>Wallet</th><th>Unlimited</th><th class=n>Friends</th><th>Last sign-in</th><th>Manage</th></tr>" +
       rows.map(function (x) {
         var b = function (act, label, days) { return '<button type="button" data-act="' + act + '" data-uid="' + x.user_id + '"' + (days ? ' data-days="' + days + '"' : "") + ">" + label + "</button>"; };
-        return "<tr><td>" + esc(x.email) + "</td><td>" + dt(x.created_at) + "</td><td>" + planTag(x) + "</td><td>" + dt(x.paid_until) + '</td><td class="n">' + (x.founding_no || "–") + '</td><td class="n">' + (x.card_no || "–") + '</td><td class="n">₹' + num(x.credit) + "</td><td>" + (x.unlimited ? "Yes" : "–") + '</td><td class="n">' + num(x.friends) + "</td><td>" + dt(x.last_seen) + '</td><td class="act">' +
+        return "<tr><td>" + esc(x.email) + "</td><td>" + (x.terms_version ? '<span class="tag paid" title="' + esc(x.terms_device || "") + '">v' + x.terms_version + " · " + dt(x.terms_accepted_at) + "</span>" : (x.is_owner ? "–" : '<span class="tag test">Not yet</span>')) + "</td><td>" + dt(x.created_at) + "</td><td>" + planTag(x) + "</td><td>" + dt(x.paid_until) + '</td><td class="n">' + (x.founding_no || "–") + '</td><td class="n">' + (x.card_no || "–") + '</td><td class="n">₹' + num(x.credit) + "</td><td>" + (x.unlimited ? "Yes" : "–") + '</td><td class="n">' + num(x.friends) + "</td><td>" + dt(x.last_seen) + '</td><td class="act">' +
           (x.is_owner ? "" : b("extend", "+30 days", 30) + b("extend", "+1 year", 365) + b("cancel", "End") + (x.unlimited ? b("unlimited_off", "Unlimited off") : b("unlimited_on", "Unlimited on"))) + "</td></tr>";
       }).join("") + "</table>";
   }
+  async function exportConsents() {
+    var r = await sb.rpc("admin_consents", { p_limit: 5000 }); if (r.error) return toast(r.error.message);
+    var q = function (v) { v = v == null ? "" : String(v); return /[",\n]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v; };
+    var lines = [["email", "terms_version", "accepted_at", "device"].join(",")].concat((r.data || []).map(function (x) { return [x.email, x.version, x.accepted_at, x.user_agent].map(q).join(","); }));
+    var a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([lines.join("\n")], { type: "text/csv" })); a.download = "ipo-atlas-terms-consents-" + new Date().toISOString().slice(0, 10) + ".csv"; a.click();
+  }
   function exportCsv() {
-    var head = ["email", "joined", "plan", "sub_plan", "paid_until", "founding_no", "card_no", "wallet", "unlimited", "friends", "last_sign_in"];
-    var lines = [head.join(",")].concat(members.map(function (x) { return [x.email, x.created_at, x.plan, x.sub_plan, x.paid_until, x.founding_no, x.card_no, x.credit, x.unlimited, x.friends, x.last_seen].map(function (v) { v = v == null ? "" : String(v); return /[",\n]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v; }).join(","); }));
+    var head = ["email", "terms_version", "terms_accepted_at", "terms_device", "joined", "plan", "sub_plan", "paid_until", "founding_no", "card_no", "wallet", "unlimited", "friends", "last_sign_in"];
+    var lines = [head.join(",")].concat(members.map(function (x) { return [x.email, x.terms_version, x.terms_accepted_at, x.terms_device, x.created_at, x.plan, x.sub_plan, x.paid_until, x.founding_no, x.card_no, x.credit, x.unlimited, x.friends, x.last_seen].map(function (v) { v = v == null ? "" : String(v); return /[",\n]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v; }).join(","); }));
     var a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([lines.join("\n")], { type: "text/csv" })); a.download = "ipo-atlas-members-" + new Date().toISOString().slice(0, 10) + ".csv"; a.click();
   }
 
