@@ -129,6 +129,8 @@
       if (bar.offsetHeight > h0 + 6) { el.classList.add("t1"); if (bar.offsetHeight > h0 + 6) { el.classList.add("t2"); if (bar.offsetHeight > h0 + 6) { el.remove(); return; } } }
       if (stage !== "guest") { var tag = document.querySelector(".membar .mtag"); if (tag && tag.tagName !== "A") { var a2 = document.createElement("a"); a2.className = "mtag"; a2.href = "/my/"; a2.textContent = "My dashboard"; tag.replaceWith(a2); } }
     }
+    var pv = new URLSearchParams(location.search).get("plan"); /* preview: ?plan=guest|member|chai|reserved|founding|lapsed */
+    if (pv && AT[pv] != null) return show(pv, { founding_no: 42, paid_until: "2026-11-30" });
     if (!member) return show("guest");
     var cache = null; try { cache = JSON.parse(localStorage.getItem("ipoatlas_stage") || "null"); } catch (e) {}
     if (cache && cache.uid === uid) show(cache.stage, cache.row);
