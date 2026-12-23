@@ -1,46 +1,294 @@
 {
-"_note": "Company gists for Study Packs. Facts from the RHP/DRHP as reported by named sources; neutral wording, full sentences, amounts in INR crore, no advice. mcap = post-issue market cap at the upper band, INR crore.",
-"Sagar Defence Engineering": {
+ "_note": "Company gists for Study Packs. Facts from the RHP/DRHP as reported by named sources; neutral wording, full sentences, amounts in INR crore, no advice. mcap = post-issue market cap at the upper band, INR crore.",
+ "Sagar Defence Engineering": {
   "gist": "Sagar Defence Engineering designs and builds unmanned and autonomous systems for use at sea, underwater, in the air and on land. Its main customers are India's defence and security agencies, and its systems run on GENISYS, its own autonomy software.",
   "points": [
-    ["Business", "It makes unmanned surface vessels, underwater vehicles, ship-launched and swarm drones, and robots at two plants in Chakan, Pune. Product sales make up about 98% of its revenue."],
-    ["Customers", "Government of India agencies accounted for 97% of revenue in FY26 and 86% in the half year to September 2026. In that half year, its five largest customers together accounted for 99.99% of revenue."],
-    ["Order book", "Orders not yet delivered stood at INR 890 crore on 30 September 2026, about 3.5 times FY26 sales. This was down from INR 1,108 crore on 31 March 2026."],
-    ["Use of money", "The company receives the INR 1,200 crore fresh issue: INR 725 crore for a new campus at Nellore, INR 170 crore for research and development, INR 83 crore for machinery at Chakan, and the rest for acquisitions and general purposes. The INR 2,210 crore offer for sale goes to the selling shareholders, not the company. The promoters' stake falls from 62.3% to 36.2%."],
-    ["Watch", "Customers owed the company INR 444 crore on 30 September 2026, about twice its sales for the half year, and 45% of that was overdue. Cash flow from operations was negative in FY26 and in the half year. SEBI is examining reports that some mutual fund managers held personal stakes in the company before the IPO."]
+   [
+    "Business",
+    "It makes unmanned surface vessels, underwater vehicles, ship-launched and swarm drones, and robots at two plants in Chakan, Pune. Product sales make up about 98% of its revenue."
+   ],
+   [
+    "Customers",
+    "Government of India agencies accounted for 97% of revenue in FY26 and 86% in the half year to September 2026. In that half year, its five largest customers together accounted for 99.99% of revenue."
+   ],
+   [
+    "Order book",
+    "Orders not yet delivered stood at INR 890 crore on 30 September 2026, about 3.5 times FY26 sales. This was down from INR 1,108 crore on 31 March 2026."
+   ],
+   [
+    "Use of money",
+    "The company receives the INR 1,200 crore fresh issue: INR 725 crore for a new campus at Nellore, INR 170 crore for research and development, INR 83 crore for machinery at Chakan, and the rest for acquisitions and general purposes. The INR 2,210 crore offer for sale goes to the selling shareholders, not the company. The promoters' stake falls from 62.3% to 36.2%."
+   ],
+   [
+    "Watch",
+    "Customers owed the company INR 444 crore on 30 September 2026, about twice its sales for the half year, and 45% of that was overdue. Cash flow from operations was negative in FY26 and in the half year. SEBI is examining reports that some mutual fund managers held personal stakes in the company before the IPO."
+   ]
   ],
   "issue": "Fresh INR 1,200 crore + offer for sale INR 2,210 crore",
   "mcap": 21630,
   "src": "RHP as reported by Flattrade and IPO Central; SEBI note from Business Today (checked 23 Dec 2026)"
-},
-"Supreet Chemicals": {
+ },
+ "Supreet Chemicals": {
   "gist": "Supreet Chemicals makes speciality chemicals. The textile industry is its largest group of customers.",
   "points": [
-    ["Use of money", "The whole INR 400 crore is a fresh issue, so all of it goes to the company. It will pay for expansion, including a new plant at Vapi, repay debt and meet general corporate needs. There is no offer for sale."],
-    ["Shares", "The number of shares rises from 7.05 crore before the issue to 9.87 crore after it."]
+   [
+    "Use of money",
+    "The whole INR 400 crore is a fresh issue, so all of it goes to the company. It will pay for expansion, including a new plant at Vapi, repay debt and meet general corporate needs. There is no offer for sale."
+   ],
+   [
+    "Shares",
+    "The number of shares rises from 7.05 crore before the issue to 9.87 crore after it."
+   ]
   ],
   "issue": "Fresh INR 400 crore (no offer for sale)",
   "mcap": 1401,
   "src": "RHP as reported by Flattrade, Kotak Neo and HDFC Sky (checked 23 Dec 2026)"
-},
-"Krishna Buildspace": {
+ },
+ "Krishna Buildspace": {
   "gist": "Krishna Buildspace is an Ahmedabad-based construction company, set up in 1995. It carries out projects for government bodies, public sector companies and private clients.",
   "points": [
-    ["Use of money", "The company receives the INR 122.4 crore fresh issue, mainly for working capital (INR 80 crore) and new equipment. Two promoters are selling shares worth INR 12.2 crore through the offer for sale."],
-    ["Ownership", "The promoters' stake falls from 94.95% before the issue to 71.23% after it."]
+   [
+    "Use of money",
+    "The company receives the INR 122.4 crore fresh issue, mainly for working capital (INR 80 crore) and new equipment. Two promoters are selling shares worth INR 12.2 crore through the offer for sale."
+   ],
+   [
+    "Ownership",
+    "The promoters' stake falls from 94.95% before the issue to 71.23% after it."
+   ]
   ],
   "issue": "Fresh INR 122.4 crore + offer for sale INR 12.2 crore",
   "mcap": 537,
   "src": "RHP as reported by Angel One, JM Financial and HDFC Sky; market cap is IPO Atlas's calculation from post-issue equity of INR 39.45 crore (checked 23 Dec 2026)"
-},
-"Transline Technologies": {
+ },
+ "Transline Technologies": {
   "gist": "Transline Technologies provides video surveillance and biometric systems. It earns from system-integration contracts and software, and is expanding into the UAE and the US.",
   "points": [
-    ["The issue", "The whole issue is an offer for sale of 1.62 crore shares, worth INR 429 crore at the top of the price band, so the company receives none of the money. The promoters' stake falls from 70.8% to 52.8%."],
-    ["Market", "A Frost & Sullivan report cited in the prospectus puts India's video surveillance and biometrics market at about INR 43,111 crore in FY26, growing about 18.3% a year to FY31."]
+   [
+    "The issue",
+    "The whole issue is an offer for sale of 1.62 crore shares, worth INR 429 crore at the top of the price band, so the company receives none of the money. The promoters' stake falls from 70.8% to 52.8%."
+   ],
+   [
+    "Market",
+    "A Frost & Sullivan report cited in the prospectus puts India's video surveillance and biometrics market at about INR 43,111 crore in FY26, growing about 18.3% a year to FY31."
+   ]
   ],
   "issue": "Offer for sale only, INR 429 crore",
   "mcap": 2376,
   "src": "RHP as reported by Flattrade, Angel One and Zerodha (checked 23 Dec 2026)"
-}
+ },
+ "Carlsberg India": {
+  "gist": "Carlsberg India is the Indian arm of Denmark's Carlsberg Group and the country's second-largest beer company, with roughly a fifth of the market. Its brands include Tuborg, Carlsberg and 1664 Blanc.",
+  "points": [
+   [
+    "Brands",
+    "Tuborg Strong drives its mass-market sales, while Carlsberg Smooth, Carlsberg Elephant, Tuborg Classic and 1664 Blanc are its higher-priced brands."
+   ],
+   [
+    "The issue",
+    "The whole issue is an offer for sale of 8.64 crore shares by the promoter, South Asian Breweries, worth INR 3,673 crore at the top of the price band. The company receives none of the money. The promoter's stake falls from 100% to about 85%."
+   ]
+  ],
+  "issue": "Offer for sale only, INR 3,673 crore",
+  "mcap": 24485,
+  "src": "RHP as reported by YourStory, Kotak Neo, Finology Ticker and DSIJ; market share from Entrepreneur India (checked 23 Dec 2026)"
+ },
+ "Ujin Pharma": {
+  "gist": "Ujin Pharma supplies and makes chemicals, solvents and pharmaceutical ingredients. Its customers are in pharmaceuticals, agrochemicals, speciality chemicals, paints, inks, packaging and other industries.",
+  "points": [
+   [
+    "Origins",
+    "The business started in 2005 as a partnership firm dealing in chemicals, pharmaceuticals and dyes, and later became a company."
+   ],
+   [
+    "Use of money",
+    "The company receives the INR 181.6 crore fresh issue. Of this, INR 61.7 crore goes into Altra Agro-Chem and INR 21.6 crore into Altra Pharma-Chem, both associate companies; the rest repays debt and meets general needs. Existing shareholders sell INR 111.4 crore of shares in the offer for sale."
+   ],
+   [
+    "Ownership",
+    "Promoters held 98.5% before the issue."
+   ]
+  ],
+  "issue": "Fresh INR 181.6 crore + offer for sale INR 111.4 crore",
+  "mcap": 1023,
+  "src": "RHP as reported by Finology Ticker, Angel One, Bajaj Broking and HDFC Sky; market cap is IPO Atlas's calculation from 6.69 crore post-issue shares at INR 153 (checked 23 Dec 2026)"
+ },
+ "Anjali LabTech": {
+  "gist": "Anjali LabTech works across the lab-grown diamond chain: it makes the MPCVD machines that grow diamonds, grows and polishes the stones, and makes jewellery.",
+  "points": [
+   [
+    "Market position",
+    "It is estimated to hold 36% of the world market and 41% of the Indian market for MPCVD machines by volume, as of 31 March 2026."
+   ],
+   [
+    "The issue",
+    "INR 1,100 crore in total: a fresh issue of INR 925 crore, which goes to the company, and an offer for sale of INR 175 crore by existing shareholders."
+   ]
+  ],
+  "issue": "Fresh INR 925 crore + offer for sale INR 175 crore",
+  "mcap": 9010,
+  "src": "RHP as reported by HDFC Sky, Finology Ticker and JM Financial (checked 23 Dec 2026)"
+ },
+ "APPL Containers": {
+  "gist": "APPL Containers makes shipping containers at a single plant in Shampara, Bhavnagar, Gujarat, with capacity for 15,000 containers a year. It has also started leasing containers to customers.",
+  "points": [
+   [
+    "Use of money",
+    "The company receives the INR 100.7 crore fresh issue: INR 55 crore for working capital, INR 16 crore to repay bank loans and the rest for general purposes. Promoters sell INR 206 crore of shares in the offer for sale."
+   ],
+   [
+    "Ownership",
+    "The promoters' stake falls from 96.1% to 71.4%."
+   ]
+  ],
+  "issue": "Fresh INR 100.7 crore + offer for sale INR 206 crore",
+  "mcap": 1225,
+  "src": "RHP as reported by Samco, IPO Central and Multibagg (checked 23 Dec 2026)"
+ },
+ "Hotel Polo Towers": {
+  "gist": "Hotel Polo Towers runs hotels and resorts, mainly in India's Northeast, from its base in Shillong, Meghalaya. Food and beverages bring in nearly two-fifths of its revenue.",
+  "points": [
+   [
+    "Concentration",
+    "The Northeast gave 73% of its FY26 revenue, so a regional slowdown or weather event would affect results."
+   ],
+   [
+    "Use of money",
+    "The company receives the INR 250 crore fresh issue to set up, expand and upgrade properties and to repay loans (INR 29.3 crore at the company and INR 12.1 crore at HPT Orchid Resort). Promoters sell INR 168 crore of shares in the offer for sale."
+   ]
+  ],
+  "issue": "Fresh INR 250 crore + offer for sale INR 168 crore",
+  "mcap": 1801,
+  "src": "RHP as reported by Finology Ticker, Univest and IPO Central; market cap is IPO Atlas's calculation from 6.72 crore post-issue shares at INR 268 (checked 23 Dec 2026)"
+ },
+ "Acko": {
+  "gist": "Acko is a digital insurance company (Acko Technology & Services). It filed its draft prospectus with SEBI on 21 December 2026.",
+  "points": [
+   [
+    "The issue",
+    "A fresh issue of INR 1,250 crore plus an offer for sale of 1.9 crore shares; the total is reported at about INR 2,700–3,000 crore."
+   ],
+   [
+    "Results",
+    "It made a loss of INR 226 crore in FY26."
+   ]
+  ],
+  "src": "Pipeline notes compiled by IPO Atlas from named news reports (checked 23 Dec 2026)",
+  "issue": "Fresh INR 1,250 crore + offer for sale of 1.9 crore shares"
+ },
+ "Navi": {
+  "gist": "Navi is a lender founded by Sachin Bansal. It filed its draft prospectus with SEBI on 10 December 2026 for an issue of about INR 3,000 crore.",
+  "points": [
+   [
+    "The issue",
+    "The whole issue is fresh, so the money goes to the company. It may first raise up to INR 600 crore before the IPO, which would reduce the issue."
+   ],
+   [
+    "Results",
+    "It returned to profit in the half year to September 2026."
+   ]
+  ],
+  "src": "Pipeline notes compiled by IPO Atlas from named news reports (checked 23 Dec 2026)",
+  "issue": "Fresh issue only, about INR 3,000 crore"
+ },
+ "Battery Smart": {
+  "gist": "Battery Smart runs a network of stations where electric two- and three-wheeler riders swap a used battery for a charged one. It filed its draft prospectus on 19 December 2026.",
+  "points": [
+   [
+    "The issue",
+    "INR 1,650 crore in total: INR 1,500 crore fresh, which goes to the company, and INR 150 crore offer for sale."
+   ],
+   [
+    "Results",
+    "FY26 revenue was INR 315 crore, up 33% on the year."
+   ]
+  ],
+  "src": "Pipeline notes compiled by IPO Atlas from named news reports (checked 23 Dec 2026)",
+  "issue": "Fresh INR 1,500 crore + offer for sale INR 150 crore"
+ },
+ "MSEDCL (Mahavitaran)": {
+  "gist": "MSEDCL (Mahavitaran) distributes electricity across Maharashtra and is owned by the state. It is the first Indian power distribution company to file for an IPO, with its draft prospectus filed on 3 December 2026.",
+  "points": [
+   [
+    "The issue",
+    "The issue is reported at about INR 10,000 crore."
+   ]
+  ],
+  "src": "Pipeline notes compiled by IPO Atlas from named news reports (checked 23 Dec 2026)"
+ },
+ "Avaada Electro": {
+  "gist": "Avaada Electro makes solar power equipment. Its IPO of about INR 7,600 crore is reported as approved by SEBI; dates have not been announced.",
+  "points": [],
+  "src": "Pipeline notes compiled by IPO Atlas from named news reports (checked 23 Dec 2026)"
+ },
+ "AGS Health": {
+  "gist": "AGS Health provides revenue-cycle services to healthcare providers, handling billing, coding and claims. Its IPO of about INR 4,800 crore is reported as approved by SEBI.",
+  "points": [],
+  "src": "Pipeline notes compiled by IPO Atlas from named news reports (checked 23 Dec 2026)"
+ },
+ "Sembcorp Green Infra": {
+  "gist": "Sembcorp Green Infra generates renewable power. SEBI's review of its IPO of about INR 3,750 crore is reported as complete.",
+  "points": [],
+  "src": "Pipeline notes compiled by IPO Atlas from named news reports (checked 23 Dec 2026)"
+ },
+ "Tablespace Technologies": {
+  "gist": "Tablespace Technologies runs managed office spaces for companies. SEBI approved its IPO on 7 December 2026, 111 days after it filed.",
+  "points": [],
+  "src": "Pipeline notes compiled by IPO Atlas from named news reports (checked 23 Dec 2026)"
+ },
+ "Dhariwal Buildtech": {
+  "gist": "Dhariwal Buildtech is in the real estate and construction sector. Its IPO of about INR 950 crore is reported as approved by SEBI; dates have not been announced.",
+  "points": [],
+  "src": "Pipeline notes compiled by IPO Atlas from named news reports (checked 23 Dec 2026)"
+ },
+ "Chartered Speed": {
+  "gist": "Chartered Speed is in the auto and auto components sector. Its IPO of about INR 855 crore is reported as approved by SEBI; dates have not been announced.",
+  "points": [],
+  "src": "Pipeline notes compiled by IPO Atlas from named news reports (checked 23 Dec 2026)"
+ },
+ "Bonbloc Technologies": {
+  "gist": "Bonbloc Technologies is a technology company. Its IPO of about INR 230 crore is reported as approved by SEBI; dates have not been announced.",
+  "points": [],
+  "src": "Pipeline notes compiled by IPO Atlas from named news reports (checked 23 Dec 2026)"
+ },
+ "Arjun Jewellers": {
+  "gist": "Arjun Jewellers is a jewellery business. Its IPO of about INR 200 crore is reported as approved by SEBI; dates have not been announced.",
+  "points": [],
+  "src": "Pipeline notes compiled by IPO Atlas from named news reports (checked 23 Dec 2026)"
+ },
+ "PhonePe": {
+  "gist": "PhonePe runs a digital payments and financial services app. Its IPO is reported as approved by SEBI.",
+  "points": [
+   [
+    "The issue",
+    "The whole issue is an offer for sale by existing shareholders, so the company receives none of the money. Reports put its valuation at USD 12–15 billion."
+   ],
+   [
+    "Results",
+    "It made a profit of INR 201 crore in the half year to September 2026."
+   ]
+  ],
+  "src": "Pipeline notes compiled by IPO Atlas from named news reports (checked 23 Dec 2026)",
+  "issue": "Offer for sale only"
+ },
+ "Zepto": {
+  "gist": "Zepto runs a quick-commerce grocery delivery app. SEBI approved its IPO in May 2026, but the plan was put on hold in August 2026.",
+  "points": [],
+  "src": "Pipeline notes compiled by IPO Atlas from named news reports (checked 23 Dec 2026)"
+ },
+ "Flipkart": {
+  "gist": "Flipkart runs one of India's largest online marketplaces. It has not filed a draft prospectus, and its listing is reported to be deferred.",
+  "points": [],
+  "src": "Pipeline notes compiled by IPO Atlas from named news reports (checked 23 Dec 2026)"
+ },
+ "Hindustan Coca-Cola Holdings": {
+  "gist": "Hindustan Coca-Cola Holdings is Coca-Cola's bottler in India. It filed its draft prospectus on 12 November 2026.",
+  "points": [
+   [
+    "The issue",
+    "The whole issue is an offer for sale of up to about 15% of the company (99.75 crore shares), so the company receives none of the money. The size in rupees has not been set."
+   ]
+  ],
+  "src": "Pipeline notes compiled by IPO Atlas from named news reports (checked 23 Dec 2026)",
+  "issue": "Offer for sale only, up to 99.75 crore shares"
+ }
 }

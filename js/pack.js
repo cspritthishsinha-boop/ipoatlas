@@ -32,7 +32,7 @@
   var num = function (v, dp) { return v == null || !isFinite(v) ? "–" : (+v).toLocaleString("en-IN", { maximumFractionDigits: dp == null ? 2 : dp }); };
   var pc = function (v, dp) { return v == null || !isFinite(v) ? "–" : (v > 0 ? "+" : "") + (+v).toFixed(dp == null ? 1 : dp) + "%"; };
   var pl = function (v) { return v == null || !isFinite(v) ? "–" : (+v).toFixed(1) + "%"; };
-  var safe = function (s) { return String(s == null ? "" : s).replace(/₹\s*/g, "INR ").replace(/\bRs\.?\s*/g, "INR ").replace(/[–—]/g, "-").replace(/[‘’]/g, "'").replace(/[“”]/g, '"').replace(/[^\x00-\xFF]/g, ""); };
+  var safe = function (s) { return String(s == null ? "" : s).replace(/₹\s*/g, "INR ").replace(/\bRs\.?\s*/g, "INR ").replace(/[–—]/g, "-").replace(/~\s*/g, "about ").replace(/[‘’]/g, "'").replace(/[“”]/g, '"').replace(/[^\x00-\xFF]/g, ""); };
 
   /* ---------- the facts for one IPO ---------- */
   function facts(name, C) {
@@ -96,6 +96,7 @@
         if (f.rat[a].oiP != null && f.rat[a].oiP > 15) pts.push(["Watch", "Other income made up " + pl(f.rat[a].oiP) + " of profit in " + f.per[a].lab + "."]);
       }
     }
+    if (I.kind === "pipeline" && I.note) { g = I.name + ": " + I.note.replace(/\s*;\s*/g, "; "); if (!/[.]$/.test(g)) g += "."; }
     return { gist: g, points: pts, auto: true };
   }
   function valuation(I) {
@@ -161,7 +162,7 @@
     if (A.issue) det.push(["Structure", safe(A.issue)]);
     if (I.lm && (I.lm.lm || []).length) det.push(["Lead managers", safe(I.lm.lm.join(", "))]);
     if (I.lm && I.lm.reg) det.push(["Registrar", safe(I.lm.reg)]);
-    if (I.kind === "pipeline" && I.note) det.push(["Note", safe(I.note)]);
+    if (I.kind === "pipeline" && I.note && !I.about) det.push(["Note", safe(I.note)]);
     var tim = (I.open || I.listing) ? [["Bidding opens", fd(I.open)], ["Bidding closes", fd(I.close)], ["Allotment", fd(I.allot)], ["Refunds / demat credit", fd(I.refund)], ["Listing", fd(I.listing)]] : [];
     if (det.length || tim.length) {
       var half = (CW - 6) / 2, y0 = y, yl = y, yr = y;
