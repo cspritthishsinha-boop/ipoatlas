@@ -1,6 +1,14 @@
 {
- "updated_at": "2026-12-23T15:20+05:30",
+ "updated_at": "2026-12-23T16:05+05:30",
  "items": [
+  {
+   "time": "2026-12-23T16:05+05:30",
+   "name": "Svatantra Microfin",
+   "kind": "Price",
+   "text": "Listing day: last traded at about ₹112.22 on NSE at 3:30 pm, about 2.0% above the ₹110 issue price; day range ₹111–114; about 11 crore shares traded on NSE and BSE combined. The official closing price is published by NSE after the session.",
+   "src": "Trendlyne (NSE data); India TV",
+   "url": "https://trendlyne.com/share-price/performance/3748558/SVATANTRA/svatantra-microfin-ltd/"
+  },
   {
    "time": "2026-12-23T15:20+05:30",
    "name": "Sillverton Industries",
