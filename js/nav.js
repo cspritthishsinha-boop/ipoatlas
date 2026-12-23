@@ -94,26 +94,40 @@
       return "member";
     }
     var fd = function (d) { try { return new Date(d).toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" }); } catch (e) { return ""; } };
-    var MSG = {
-      guest: ["You're browsing as a guest.", "Join free to save a watchlist, get your first Study Pack free and read the full analysis free during launch.", "Join free", "/join/"],
-      member: ["You're a free member.", "The Founding Pass, ₹19 a month for life for the first 1,000, unlocks unlimited allotment alerts, every Study Pack and watchlist alerts.", "See the Founding Pass", "/join/#plans"],
-      chai: ["You have the Chai Pass: unlimited analysis.", "Add unlimited allotment alerts, every Study Pack and watchlist alerts with the Founding Pass at ₹19 a month.", "Upgrade to Founding", "/join/#plans"],
-      reserved: ["Your Founding Pass is reserved at ₹19 a month for life.", "Payments open soon; until then everything is unlocked. Founding Plus (₹59) also gives ₹500 off a Sinha & Sinha service every year.", "See Founding Plus", "/join/#plans"],
-      founding: ["You're a Founding Member.", "Founding Plus (₹59 a month) adds ₹500 off a Sinha & Sinha service every year and priority replies on service enquiries.", "See Founding Plus", "/join/#plans"],
-      lapsed: ["Your pass has ended.", "Renew to keep unlimited allotment alerts, every Study Pack and watchlist alerts.", "Renew my pass", "/join/#plans"]
-    };
+    /* plans, in order; what each adds over the one before */
+    var PLANS = [
+      ["guest", "Guest", "Free", "Browse IPO pages, calendars and calculators"],
+      ["member", "Free member", "Free", "Watchlist, one free Study Pack, full analysis free during launch"],
+      ["chai", "Chai Pass", "₹5 once", "Unlimited analysis for life"],
+      ["founding", "Founding Pass", "₹19 / month", "Unlimited allotment alerts, every Study Pack, watchlist alerts, Compare 3"],
+      ["plus", "Founding Plus", "₹59 / month", "₹500 off a Sinha & Sinha service every year, priority replies"]
+    ];
+    var AT = { guest: 0, member: 1, chai: 2, reserved: 3, founding: 3, lapsed: 1 };
     function show(stage, row) {
-      var old = document.querySelector(".stagebar"); if (old) old.remove();
-      if (!stage || stage === "none" || !MSG[stage]) return;
-      var key = "ipoatlas_sb_hide_" + stage, until = +(localStorage.getItem(key) || 0); if (until > Date.now()) return;
-      var m = MSG[stage].slice(); if (stage === "lapsed" && row && row.paid_until) m[0] = "Your pass ended on " + fd(row.paid_until) + ".";
-      if (stage === "reserved" && row && row.founding_no) m[0] = "Founding Member #" + row.founding_no + ": reserved at ₹19 a month for life.";
-      var at = { guest: 0, member: 1, chai: 2, reserved: 3, founding: 3, lapsed: 1 }[stage];
-      var lad = LADDER.map(function (l, i) { return '<li class="' + (i < at ? "done" : i === at ? "here" : "") + '"' + (i === at ? ' aria-current="step"' : "") + "><i></i>" + l[1] + (i === at ? '<em>You are here</em>' : "") + "</li>"; }).join("");
-      var el = document.createElement("div"); el.className = "stagebar"; el.setAttribute("role", "region"); el.setAttribute("aria-label", "Your IPO Atlas plan");
-      el.innerHTML = '<div class="w"><ol class="ladder" aria-label="Plans, from guest to Founding Plus">' + lad + '</ol><p><b>' + m[0] + "</b> " + m[1] + '</p><a class="sbcta" href="' + m[3] + '">' + m[2] + ' →</a><button class="sbx" type="button" aria-label="Hide for 3 days">×</button></div>';
-      el.querySelector(".sbx").addEventListener("click", function () { try { localStorage.setItem(key, String(Date.now() + 3 * 864e5)); } catch (e) {} el.remove(); });
-      bar.parentNode.insertBefore(el, bar.nextSibling);
+      var old = document.querySelector(".plan"); if (old) old.remove();
+      if (!stage || stage === "none" || AT[stage] == null) return;
+      var at = AT[stage], ni = stage === "guest" ? 1 : at < 3 ? 3 : 4, next = PLANS[ni], label = stage === "reserved" ? "Founding (reserved)" : stage === "lapsed" ? "Pass ended" : PLANS[at][1];
+      var note = stage === "reserved" ? "Founding Pass reserved" + (row && row.founding_no ? " as #" + row.founding_no : "") + " at ₹19 a month for life. Payments open soon; everything is unlocked until then."
+        : stage === "lapsed" ? "Your pass ended" + (row && row.paid_until ? " on " + fd(row.paid_until) : "") + ". Renew to keep alerts and Study Packs."
+        : stage === "guest" ? "Join free in a few seconds with your email." : "";
+      var cta = stage === "guest" ? ["Join free", "/join/"] : stage === "lapsed" ? ["Renew my pass", "/join/#plans"] : ["Get " + next[1] + " · " + next[2], "/join/#plans"];
+      var steps = PLANS.map(function (pl, i) { var cls = i < at ? "done" : i === at ? "here" : i === ni ? "next" : "";
+        return '<li class="' + cls + '"><i>' + (i < at ? "✓" : "") + '</i><div><b>' + pl[1] + '</b><span class="pr">' + pl[2] + "</span>" + (i >= at ? "<small>" + pl[3] + "</small>" : "") + (i === ni && stage !== "guest" ? '<em>Best value</em>' : "") + "</div></li>"; }).join("");
+      var el = document.createElement("div"); el.className = "plan";
+      el.innerHTML = '<button class="pchip" type="button" aria-expanded="false" aria-haspopup="dialog"><i></i>' + (stage === "guest" ? "" : '<span class="pl">' + label + "</span>") + '<span class="up">' + (stage === "guest" ? "Plans" : "Upgrade") + "</span></button>" +
+        '<div class="ppop" role="dialog" aria-label="Your plan" hidden><div class="phd">Your plan</div><ol>' + steps + "</ol>" + (note ? '<p class="pnote">' + note + "</p>" : "") +
+        '<a class="pcta" href="' + cta[1] + '">' + cta[0] + ' →</a><div class="plinks"><a href="/join/#plans">Compare all plans</a>' + (stage !== "guest" ? '<a href="/my/">My dashboard</a>' : "") + "</div></div>";
+      var chip = el.querySelector(".pchip"), pop = el.querySelector(".ppop");
+      chip.addEventListener("click", function (e) { e.stopPropagation(); var o = pop.hidden; pop.hidden = !o; chip.setAttribute("aria-expanded", String(o)); });
+      document.addEventListener("click", function (e) { if (!el.contains(e.target)) { pop.hidden = true; chip.setAttribute("aria-expanded", "false"); } });
+      document.addEventListener("keydown", function (e) { if (e.key === "Escape") { pop.hidden = true; chip.setAttribute("aria-expanded", "false"); } });
+      var w = bar.querySelector(".w");
+      if (stage !== "guest") { var jm0 = w.querySelector("a.join.mem"); if (jm0) jm0.style.display = "none"; }
+      var before = w.querySelector(".join") || w.querySelector(".mtog"), h0 = bar.offsetHeight;
+      w.insertBefore(el, before);
+      /* never let the chip push the menu onto a second line */
+      if (bar.offsetHeight > h0 + 6) { el.classList.add("t1"); if (bar.offsetHeight > h0 + 6) { el.classList.add("t2"); if (bar.offsetHeight > h0 + 6) { el.remove(); return; } } }
+      if (stage !== "guest") { var tag = document.querySelector(".membar .mtag"); if (tag && tag.tagName !== "A") { var a2 = document.createElement("a"); a2.className = "mtag"; a2.href = "/my/"; a2.textContent = "My dashboard"; tag.replaceWith(a2); } }
     }
     if (!member) return show("guest");
     var cache = null; try { cache = JSON.parse(localStorage.getItem("ipoatlas_stage") || "null"); } catch (e) {}
@@ -154,15 +168,19 @@
     ".membar a{flex:none;display:inline-flex;gap:6px;align-items:center;color:#e6f2ee;text-decoration:none;font:600 13px Inter,sans-serif;padding:6px 12px;border-radius:20px;border:1px solid rgba(255,255,255,.12);transition:background .15s,border-color .15s}.membar a span{font-size:13px}.membar a:hover{background:rgba(255,255,255,.08);border-color:rgba(217,164,65,.5)}.membar a.on{background:#d9a441;color:#0d2b27;border-color:#d9a441}" +
     "@media(max-width:760px){.mbar .join.mem{display:none}.membar .w{padding:6px 12px}.membar a{padding:8px 12px;min-height:36px}}" +
     ".mbar a.mlink.on,.mbar .dd>summary.on{color:#f3c56b;box-shadow:inset 0 -2px 0 #d9a441}.mbar .dd .menu a.on{background:#e4f3ee;font-weight:700}.mbar .mlink.star{color:#f3c56b}.mbar .join.mem{background:#d9a441;color:#0d2b27}.mbar .join.mem:hover{background:#f3c56b}" +
+    ".mbar .w:has(.plan) .gs{width:170px}@media(max-width:1380px) and (min-width:961px){.mbar .w:has(.plan) .gs{width:140px}}.plan{position:relative;flex:none}.plan.t1 .pl{display:none}.plan.t2 .pchip{padding:5px}.plan.t2 .up{font-size:0;padding:3px 7px}.plan.t2 .up:after{content:'★';font-size:12px}.pchip{display:inline-flex;align-items:center;gap:7px;background:rgba(255,255,255,.06);border:1px solid rgba(217,164,65,.45);color:#e8f2ee;border-radius:20px;padding:6px 6px 6px 11px;font:600 13px Inter,sans-serif;cursor:pointer;white-space:nowrap}.pchip:hover{border-color:#d9a441;background:rgba(255,255,255,.1)}" +
+    ".pchip i{width:7px;height:7px;border-radius:50%;background:#d9a441;box-shadow:0 0 0 3px rgba(217,164,65,.22)}.pchip .up{background:#d9a441;color:#0d2b27;border-radius:14px;padding:3px 9px;font-size:12px;font-weight:700}" +
+    ".ppop{position:absolute;right:0;top:calc(100% + 10px);width:330px;background:#fff;border:1px solid #d9e4e0;border-radius:14px;box-shadow:0 18px 40px rgba(7,32,28,.22);padding:14px 16px 16px;z-index:80;color:#12302b}" +
+    ".ppop .phd{font:700 11px Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#5b6f69;margin-bottom:8px}.ppop ol{list-style:none;margin:0;padding:0}" +
+    ".ppop li{position:relative;display:flex;gap:10px;padding:7px 0 7px 0}.ppop li+li:before{content:'';position:absolute;left:8px;top:-7px;height:14px;width:2px;background:#e2ebe8}.ppop li.done+li:before{background:#3FA586}" +
+    ".ppop li i{flex:none;width:18px;height:18px;border-radius:50%;border:2px solid #cfdcd7;background:#fff;font:700 10px/14px Inter,sans-serif;font-style:normal;text-align:center;color:#fff;margin-top:1px}.ppop li.done i{background:#3FA586;border-color:#3FA586}.ppop li.here i{border-color:#d9a441;background:#d9a441;box-shadow:0 0 0 4px rgba(217,164,65,.2)}" +
+    ".ppop li div{flex:1;min-width:0;font:400 13px/1.35 Inter,sans-serif}.ppop li b{font-weight:700}.ppop li .pr{float:right;color:#5b6f69;font-size:12px;font-weight:600}.ppop li small{display:block;color:#5b6f69;font-size:12px;margin-top:2px}.ppop li.done div{color:#7d918b}" +
+    ".ppop li.next{background:#f6fbf9;border-radius:10px;margin:2px -8px;padding:7px 8px}.ppop li em{display:inline-block;margin-top:4px;font:700 9.5px Inter,sans-serif;font-style:normal;letter-spacing:.06em;text-transform:uppercase;color:#0d2b27;background:#f3c56b;border-radius:10px;padding:2px 7px}.membar a.mtag{text-decoration:none;border:0}" +
+    ".ppop .pnote{margin:10px 0 0;font:400 12.5px/1.4 Inter,sans-serif;color:#3d5550;background:#fff8e8;border-radius:8px;padding:8px 10px}.ppop .pcta{display:block;text-align:center;margin-top:12px;background:#0d2b27;color:#f3c56b;text-decoration:none;font:700 14px Inter,sans-serif;padding:10px;border-radius:22px}.ppop .pcta:hover{background:#174a42}.ppop .plinks{display:flex;justify-content:center;gap:18px;margin-top:9px}.ppop .plinks a{color:#1f7a63;font:600 12.5px Inter,sans-serif}" +
+    "@media(max-width:1240px){.pchip .pl{display:none}.pchip{padding:5px 6px}}@media(max-width:760px){.ppop{position:fixed;left:10px;right:10px;top:auto;bottom:76px;width:auto;max-height:70vh;overflow:auto}}" +
     ".gsh{padding:8px 10px 4px;font:700 11px Inter,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#5b6f69}" +
     ".rprog{position:fixed;left:0;top:0;height:3px;width:100%;transform-origin:0 50%;transform:scaleX(0);background:linear-gradient(90deg,#3FA586,#d9a441);z-index:100;pointer-events:none}" +
     ".totop{position:fixed;right:18px;bottom:22px;z-index:55;width:44px;height:44px;border-radius:50%;border:1px solid rgba(217,164,65,.6);background:#0d2b27;color:#f3c56b;font:700 18px Inter,sans-serif;cursor:pointer;box-shadow:0 8px 22px rgba(7,32,28,.28);opacity:0;transform:translateY(12px);pointer-events:none;transition:opacity .2s,transform .2s}.totop.show{opacity:1;transform:none;pointer-events:auto}.totop:hover{background:#174a42}" +
-    ".stagebar{background:linear-gradient(90deg,#fff8e8,#fdf1d6);border-bottom:1px solid #ecd9a8;color:#3d3420}.stagebar .w{max-width:1180px;margin:0 auto;display:flex;align-items:center;gap:14px;padding:8px 20px}" +
-    ".stagebar p{margin:0;flex:1;font:400 13.5px/1.4 Inter,sans-serif;min-width:0}.stagebar p b{color:#0d2b27}" +
-    ".stagebar .ladder{list-style:none;margin:0;padding:0;display:flex;gap:2px;flex:none}.stagebar .ladder li{position:relative;display:flex;align-items:center;gap:5px;font:600 11.5px Inter,sans-serif;color:#9a8a64;padding:4px 8px;border-radius:14px;white-space:nowrap}.stagebar .ladder li i{width:8px;height:8px;border-radius:50%;border:2px solid #d4c29a;background:#fff}" +
-    ".stagebar .ladder li.done{color:#3FA586}.stagebar .ladder li.done i{background:#3FA586;border-color:#3FA586}.stagebar .ladder li.here{background:#0d2b27;color:#f3c56b}.stagebar .ladder li.here i{background:#d9a441;border-color:#d9a441;box-shadow:0 0 0 3px rgba(217,164,65,.3)}.stagebar .ladder li em{position:absolute;left:0;right:0;top:100%;text-align:center;font:700 9.5px Inter,sans-serif;font-style:normal;color:#b0822a;letter-spacing:.04em;text-transform:uppercase;margin-top:1px}" +
-    ".stagebar .sbcta{flex:none;background:#0d2b27;color:#f3c56b;text-decoration:none;font:700 13px Inter,sans-serif;padding:8px 14px;border-radius:20px;white-space:nowrap}.stagebar .sbcta:hover{background:#174a42}.stagebar .sbx{flex:none;background:none;border:0;color:#8a7a52;font-size:20px;line-height:1;cursor:pointer;padding:4px 6px}" +
-    "@media(max-width:1100px){.stagebar .ladder{display:none}}@media(max-width:760px){.stagebar .w{padding:8px 12px;gap:8px;flex-wrap:wrap}.stagebar p{flex-basis:calc(100% - 34px);font-size:12.5px}.stagebar .sbcta{padding:9px 14px}.stagebar .sbx{position:absolute;right:6px}.stagebar{position:relative}}" +
     "@media(max-width:760px){.totop{bottom:80px;right:12px}}@media(prefers-reduced-motion:reduce){.totop,.membar a{transition:none}}";
   document.head.appendChild(st);
   /* ---------- anonymous footfall counter (no cookies, no IP, no personal data) ---------- */
