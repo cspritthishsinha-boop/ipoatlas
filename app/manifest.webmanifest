@@ -1,7 +1,7 @@
 {
   "name": "IPO Atlas",
   "short_name": "IPO Atlas",
-  "description": "Every Indian IPO: dates, amounts, allotment odds, timeline and financial health. Official data only.",
+  "description": "Every Indian IPO: dates, amounts, allotment odds, timeline and financial health. No grey-market premium.",
   "id": "/app/",
   "start_url": "/app/?source=pwa",
   "scope": "/app/",

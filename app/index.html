@@ -22,19 +22,20 @@
   <h1 id="title">IPO <span>Atlas</span></h1>
   <button class="icon" id="searchbtn" type="button" aria-label="Search IPOs">⌕</button>
 </header>
+<div class="offline" id="offline" role="status" hidden>You're offline. Showing the last saved data.</div>
 <div class="searchbar" id="searchbar" hidden>
   <label class="sr" for="q">Search IPOs</label>
   <input id="q" type="search" placeholder="Search any IPO or company" autocomplete="off" enterkeyhint="search">
-  <div id="qres" role="listbox" aria-label="Search results"></div>
+  <div id="qres" aria-live="polite" aria-label="Search results" role="region"></div>
 </div>
-<main id="main" tabindex="-1" aria-live="polite"><div class="loading" role="status">Loading the latest IPO data…</div></main>
+<main id="main" tabindex="-1"><div class="loading" role="status">Loading the latest IPO data…</div></main>
 <nav class="tabs" aria-label="App sections">
   <a href="#/today" data-tab="today"><span aria-hidden="true">◉</span>Today</a>
   <a href="#/ipos" data-tab="ipos"><span aria-hidden="true">☰</span>IPOs</a>
   <a href="#/tools" data-tab="tools"><span aria-hidden="true">∑</span>Tools</a>
   <a href="#/my" data-tab="my"><span aria-hidden="true">★</span>My IPOs</a>
 </nav>
-<div id="toast" role="status" aria-live="assertive"></div>
+<div id="toast" role="status" aria-live="polite"></div>
 <script src="/app/app.js" defer></script>
 </body>
 </html>
