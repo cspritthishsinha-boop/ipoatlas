@@ -2436,5 +2436,69 @@
   "issue": "Fresh issue only, INR 145.8 crore",
   "mcap": 583,
   "src": "RHP as reported by Chittorgarh and Kotak Neo; market cap is IPO Atlas's calculation (post-issue shares x issue price) (checked 23 Dec 2026)"
+ },
+ "Waterways Leisure Tourism": {
+  "gist": "Waterways Leisure Tourism runs Cordelia Cruises, an ocean cruise line that sails from Indian ports. It operates one ship, the MV Empress, and outsources services such as food, housekeeping, crewing and entertainment.",
+  "points": [
+   [
+    "Business",
+    "Its cruises call at Mumbai, Goa, Kochi, Chennai, Lakshadweep, Visakhapatnam and Puducherry, with some trips to Sri Lanka and South-East Asia. The MV Empress had carried over 7.3 lakh guests by 31 March 2026."
+   ],
+   [
+    "Market",
+    "The company states it had about 79% of India's domestic ocean cruise market by value in FY25."
+   ],
+   [
+    "Use of money",
+    "The whole INR 585 crore issue is new money for the company. About INR 480 crore goes to deposits and monthly lease payments to its subsidiary Baycruise Shipping and Leasing (IFSC), and about INR 77 crore to general corporate purposes."
+   ]
+  ],
+  "issue": "Fresh INR 585 crore, no offer for sale",
+  "mcap": 5849,
+  "src": "RHP as reported by Chittorgarh, Business Standard and Kotak Neo; market cap from Chittorgarh, matching post-issue shares x issue price of INR 808 (checked 24 Dec 2026)"
+ },
+ "Advit Jewels": {
+  "gist": "Advit Jewels is a Jaipur jewellery maker that sells handcrafted Kundan, Polki, diamond and studded jewellery under the Rambhajo brand. It mainly supplies dealers, showrooms and jewellery retailers, and also makes pieces to order for individual buyers.",
+  "points": [
+   [
+    "Business",
+    "It makes rings, necklaces, earrings, bangles and custom pieces at its own unit in Jaipur. The company was incorporated in 2019."
+   ],
+   [
+    "Customers",
+    "Most of its sales are to other businesses: dealers, showrooms and retailers. The rest are made-to-order pieces sold directly to individual customers."
+   ],
+   [
+    "Use of money",
+    "The whole INR 165 crore issue is new money for the company: INR 65 crore for working capital, INR 65 crore to repay loans, and the rest for general corporate purposes and issue costs."
+   ]
+  ],
+  "issue": "Fresh INR 165 crore, no offer for sale",
+  "mcap": 632,
+  "src": "RHP as reported by Chittorgarh, Business Today and Kotak Neo (checked 24 Dec 2026)"
+ },
+ "Turtlemint Fintech": {
+  "gist": "Turtlemint Fintech Solutions runs a technology platform that helps insurance advisers, called Digital Partners, sell policies from many insurers to their customers. Most of its Digital Partners are point-of-sale persons outside India's 30 largest cities.",
+  "points": [
+   [
+    "Business",
+    "It had over 6 lakh Digital Partners as of 30 September 2025, of whom about 4.85 lakh were point-of-sale persons, and it works with more than 40 insurance companies."
+   ],
+   [
+    "Use of money",
+    "The company receives the INR 661 crore fresh issue: INR 193 crore for technology and product staff salaries, INR 129 crore for its insurance broking subsidiary's working capital, INR 39 crore for marketing, INR 26 crore for cloud servers, INR 22 crore for office leases, and the rest for general purposes."
+   ],
+   [
+    "The sale",
+    "The INR 222 crore offer for sale goes to the selling shareholders, including the two founders and investors such as Peak XV Partners, Nexus Venture Partners and Blume Ventures, not to the company."
+   ],
+   [
+    "Watch",
+    "The company made a net loss of INR 194 crore in FY25, similar to its loss in FY24."
+   ]
+  ],
+  "issue": "Fresh INR 661 crore + offer for sale INR 222 crore",
+  "mcap": 4476,
+  "src": "RHP as reported by Chittorgarh, Business Today, Anand Rathi and Kotak Neo (checked 24 Dec 2026)"
  }
 }
