@@ -389,6 +389,7 @@ print("join ok")
 
 # ---------- /my/ personal member dashboard (Founding / Atlas Pass, Founding Plus) ----------
 MYCSS = """<meta name="robots" content="noindex,nofollow"><style>
+.pkpick{background:#e3f4ec;border:1px solid #cfe6db;border-radius:12px;padding:12px 14px;margin:0 0 14px}.pkpick h3{margin:0 0 4px}.pkpick select{max-width:100%;min-width:240px}
 .jbtn{display:inline-block;background:#0d2b27;color:#fff;border:1px solid #0d2b27;border-radius:10px;padding:10px 16px;font:600 14px Inter,sans-serif;cursor:pointer;text-decoration:none;min-height:44px}
 .jbtn.big{padding:13px 22px;font-size:15px}.jbtn.sm{padding:6px 10px;min-height:36px;font-size:13px}.jbtn.ghost{background:#fff;color:#0d2b27}
 .lnk{background:none;border:0;color:#1f7a63;font:600 13px Inter,sans-serif;cursor:pointer;padding:6px 4px;text-decoration:underline;min-height:32px}

@@ -239,6 +239,31 @@
     w.document.close();
   }
 
+  /* ---------- study pack picker (any IPO, unlimited for pass holders) ---------- */
+  function packPicker() {
+    var seen = {}, grp = function (lab, arr) { var o = arr.filter(function (x) { if (seen[x.name]) return false; seen[x.name] = 1; return true; }).map(function (x) { return '<option value="' + esc(x.name) + '">' + esc(x.name) + (F[x.name] ? "" : " (no financials yet)") + "</option>"; }).join(""); return o ? '<optgroup label="' + lab + '">' + o + "</optgroup>" : ""; };
+    var mineL = mine().map(function (n) { return { name: n }; });
+    var opts = grp("My watchlist &amp; applications", mineL) + grp("IPO calendar", (D.upcoming || [])) + grp("Listed IPOs", (D.listed || []).slice().sort(function (a, b) { return String(b.date).localeCompare(String(a.date)); })) + grp("Pipeline (DRHP filed)", (D.pipeline || []).filter(function (x) { return F[x.name]; }));
+    return '<div class="pkpick"><h3>Download a Study Pack</h3><p class="small">' + (PASS ? "Unlimited with your pass. " : "Your first one is free; after that ₹9 each, or unlimited with the pass. ") + 'Each pack is two files: an <b>Excel workbook</b> (Summary, Financials, Ratios with live formulas, Peers, Subscription, Timeline, Sources) and a designed <b>PDF</b>.</p>' +
+      '<div class="addw"><label class="sr" for="pksel">Choose an IPO</label><select id="pksel"><option value="">Choose an IPO…</option>' + opts + '</select> <button class="jbtn" type="button" data-act="pack">⬇ Download Excel + PDF</button></div></div>';
+  }
+  function packLib() { return window.IPOPack ? Promise.resolve() : new Promise(function (ok, no) { var s = document.createElement("script"); s.src = "/js/pack.js?v=1"; s.onload = ok; s.onerror = no; document.head.appendChild(s); }); }
+  async function getPack(name, btn) {
+    if (!name) return toast("Choose an IPO first.", false);
+    if (btn) btn.disabled = true;
+    try {
+      var r = await sb.rpc("claim_free", { item: "pack", ipo: name });
+      if (r.error) throw r.error;
+      if (!r.data.ok) { toast("You've used your free Study Pack. Get unlimited packs with the <a href=\"/join/\">Founding Pass</a>.", false); return; }
+      toast("Preparing " + esc(name) + ": Excel workbook and PDF…");
+      await packLib();
+      await window.IPOPack.build(name, { member: me.card_no ? "Member No. " + String(me.card_no).padStart(5, "0") : (me.email || user.email) });
+      toast("✓ Downloaded the Study Pack for " + esc(name) + ". Check your Downloads folder.");
+      if (!r.data.already) perks();
+    } catch (e) { console.error(e); toast("Couldn't build the pack. Please try again.", false); }
+    finally { if (btn) btn.disabled = false; }
+  }
+
   /* ---------- study packs & Founding Plus perks ---------- */
   async function perks() {
     var a = await Promise.all([sb.from("pack_claims").select("ipo_name,created_at").eq("user_id", user.id).order("created_at", { ascending: false }),
@@ -246,9 +271,9 @@
     var K = a[0].data || [], E = a[1].data || [], plus = me.sub_plan === "plus" || me.is_owner;
     var yearAgo = new Date(Date.now() - 365 * 864e5), used = E.filter(function (e) { return e.credit_applied && new Date(e.created_at) > yearAgo; })[0];
     var pending = E.filter(function (e) { return e.use_credit && !e.credit_applied; })[0];
-    $("perkbox").innerHTML = "<h3>Your Study Packs</h3>" + (K.length ? "<ul class=\"plist\">" + K.map(function (k) {
-      return '<li><a href="/ipo/' + slug(k.ipo_name) + '/#study">' + esc(k.ipo_name) + '</a> <span class="small">' + fd(new Date(k.created_at)) + '</span> <a class="lnk" href="/ipo/' + slug(k.ipo_name) + '/?pack=1">download again</a></li>';
-    }).join("") + "</ul>" : '<p class="small">No Study Packs yet. Open any IPO page and tap <b>📄 Study Pack</b>: PDF + Excel of the financials, ratios, timeline and peers. Unlimited with your pass.</p>') +
+    $("perkbox").innerHTML = packPicker() + "<h3>Your Study Packs</h3>" + (K.length ? "<ul class=\"plist\">" + K.map(function (k) {
+      return '<li><a href="/ipo/' + slug(k.ipo_name) + '/#study">' + esc(k.ipo_name) + '</a> <span class="small">' + fd(new Date(k.created_at)) + '</span> <button class="lnk" type="button" data-pack="' + esc(k.ipo_name) + '">⬇ download again</button></li>';
+    }).join("") + "</ul>" : '<p class="small">No Study Packs yet. Pick any IPO above, or tap <b>📄 Study Pack</b> on an IPO page.</p>') +
       "<h3>⭐ Founding Plus: ₹500 off a Sinha &amp; Sinha service</h3>" +
       (plus ? "<p>" + (used ? "Used this year on <b>" + esc(used.service) + "</b> (" + fd(new Date(used.created_at)) + "). Your next credit comes with your next paid year." : pending ? "Credit requested for <b>" + esc(pending.service) + "</b>. Our team will apply it on your bill." : "Available: ₹500 off one service this paid year (GST, ROC, audit, IPO readiness and more).") + "</p>" +
         (!used && !pending ? '<a class="jbtn" href="/services/?credit=1#enquire">Request a service with my credit</a>' : "") +
@@ -372,6 +397,8 @@
     if (t.dataset.rcpt != null) return receipt(+t.dataset.rcpt);
     if (act === "csv") return exportCSV();
     if (act === "pdf") return statement();
+    if (act === "pack") return getPack(($("pksel") || {}).value, t);
+    if (t.dataset.pack) return getPack(t.dataset.pack, t);
   });
   document.addEventListener("submit", function (e) { if (e.target.id === "af") saveApp(e); });
   document.addEventListener("change", async function (e) {

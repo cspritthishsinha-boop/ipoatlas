@@ -126,31 +126,14 @@
     if (item === "alert") toast(r.data.already ? "You're already on the allotment alert for " + esc(name) + "." : "✓ Done. We'll email you when " + esc(name) + "'s allotment is out." + paid);
     else makePack(name);
   }
+  function packLib() { return window.IPOPack ? Promise.resolve() : new Promise(function (ok, no) { var s = document.createElement("script"); s.src = "/js/pack.js?v=1"; s.onload = ok; s.onerror = no; document.head.appendChild(s); }); }
   async function makePack(name) {
-    toast("Preparing your Study Pack…");
+    toast("Preparing your Study Pack: Excel workbook and PDF…");
     try {
-      var F = (await fetch("/financials.json").then(function (r) { return r.json(); }))[name];
-      if (F && F.p) {
-        if (!window.XLSX) await new Promise(function (ok, no) { var s = document.createElement("script"); s.src = "https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"; s.onload = ok; s.onerror = no; document.head.appendChild(s); });
-        var P = F.p.split(","), rows = [["IPO Atlas Study Pack", name], ["Source", "Restated financials from the offer document; ₹ crore"], [], ["Item"].concat(P)];
-        var tot = F.R.map(function (r, i) { return F.I && F.I[i] != null ? F.I[i] : (F.O && F.O[i] === r ? null : r); });
-        if (F.O) { rows.push(["Sales (revenue from operations)"].concat(F.O.map(function (x) { return x == null ? "" : x; })));
-          rows.push(["Other income"].concat(F.O.map(function (o, i) { return o != null && tot[i] != null ? +(tot[i] - o).toFixed(2) : ""; })));
-          rows.push(["Total income"].concat(tot.map(function (x) { return x == null ? "" : x; }))); }
-        [[F.O ? null : "Revenue / total income", "R"], ["Profit after tax", "P"], ["Net worth", "N"], ["Total borrowing", "B"], ["Total assets", "A"]].forEach(function (x) { if (x[0] && F[x[1]]) rows.push([x[0]].concat(F[x[1]].map(function (v) { return v == null ? "" : v; }))); });
-        if (F.oi) rows.push(["About other income", F.oi]);
-        rows.push([], ["Ratio"].concat(P));
-        rows.push([F.O ? "Profit margin % (on sales)" : "Profit margin %"].concat(P.map(function (_, i) { var b = F.O && F.O[i] != null ? F.O[i] : F.R[i]; return b ? +(F.P[i] / b * 100).toFixed(1) : ""; })));
-        rows.push(["Debt to equity ×"].concat(P.map(function (_, i) { return F.N && F.B && F.N[i] > 0 ? +(F.B[i] / F.N[i]).toFixed(2) : ""; })));
-        if (F.d) rows.push([], ["Final-day subscription", "QIB", "NII", "Retail", "Total"], ["Times"].concat(F.d));
-        if (F.pe) { rows.push([], ["Listed peer", "P/E", "RoNW %"]); F.pe.forEach(function (p) { rows.push(p); }); }
-        rows.push([], ["ipoatlas.in · information and education only; not investment advice"]);
-        var wb = XLSX.utils.book_new(), ws = XLSX.utils.aoa_to_sheet(rows); ws["!cols"] = [{ wch: 28 }].concat(P.map(function () { return { wch: 14 }; }));
-        XLSX.utils.book_append_sheet(wb, ws, "Study"); XLSX.writeFile(wb, "IPO-Atlas-" + name.replace(/[^A-Za-z0-9]+/g, "-") + "-Study.xlsx");
-      }
-      setTimeout(function () { document.body.classList.add("printpack"); window.print(); setTimeout(function () { document.body.classList.remove("printpack"); }, 500); }, 400);
-      toast("✓ Excel downloaded. Choose <b>Save as PDF</b> in the print window for the PDF.");
-    } catch (e) { toast("Couldn't build the pack. Please try again.", false); }
+      await packLib();
+      await window.IPOPack.build(name, { member: me && me.card_no ? "Member No. " + String(me.card_no).padStart(5, "0") : (user && user.email) || "" });
+      toast("✓ Downloaded: Excel workbook and PDF for " + esc(name) + ". Check your Downloads folder.");
+    } catch (e) { console.error(e); toast("Couldn't build the pack. Please try again.", false); }
   }
 
   document.addEventListener("click", async function (e) {
