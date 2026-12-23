@@ -168,3 +168,11 @@ Never invent figures. Label intraday numbers as intraday. If a source fails, kee
 - `R` stays for backward compatibility, but must equal either `O` or `I` for each period (the audit checks this). Pages and the app compute other income = I − O, base ratios and growth on sales when sales are known for every full year, and flag other income above 10% of total income.
 - Every NEW company (hourly enrichment) must get `O` and `I`. Back-fill listed companies when you touch them; the weekly check adds at least 10 a week, newest listings first.
 - Done for all calendar and pipeline companies on 23 Dec 2026 (Flipkart has no published figures yet).
+
+## Sourced public updates (updates.json, added 23 Dec 2026) — ALL IPOs
+- Public file `updates.json` in the repo root: `{"updated_at": "...", "items": [{time, name, kind, text, src, url}]}`. `time` "YYYY-MM-DDTHH:MM+05:30"; `name` exactly as in data.json (or "Market"); `kind` one of Listing, Subscription, Price band, Dates, Filing (DRHP/SEBI approval), Allotment, Results, News, Correction; `text` 1–3 factual sentences in your own words; `src` the outlet or official page name; `url` the exact page used.
+- EVERY run (hourly, 5:30 pm, on-demand) that records a material IPO event for any company also adds one item here. Always on: listing price (NSE listing/opening price; pre-open indicative price labelled as such), listing-day close, final subscription, price band and lot, dates, allotment finalised, DRHP filed / SEBI approval, withdrawal, RHP changes, results and material company news.
+- Sources: official first (NSE/BSE notices and quote pages, SEBI, RHP/DRHP), then named outlets from the Coverage list. Never an item without `src` and `url`. If two sources disagree, report the official one, or say both values and both sources.
+- Facts only: no GMP, no grey market, no buy/sell/apply words, no forecasts. Label intraday figures "indicative" or "intraday" with the time.
+- Correct mistakes with a new `Correction` item; never silently edit an old one. Keep the 300 most recent items.
+- After editing, run `python3 tools/make_pages.py data.json`: each /ipo/<slug>/ page shows the company's 12 latest items ("Latest updates"), and /ipo-news/ lists the newest 150 with sources. Commit updates.json with the pages.

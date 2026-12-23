@@ -18,6 +18,26 @@ except Exception:
     LM = {}
 
 try:
+    UPDS = sorted(json.load(open("updates.json")).get("items", []), key=lambda x: x.get("time") or "", reverse=True)
+except Exception:
+    UPDS = []
+def fmt_t(t):
+    try:
+        dt = datetime.datetime.fromisoformat(t); return dt.strftime("%d %b %Y, %I:%M %p").replace(" 0", " ") + " IST"
+    except Exception:
+        return esc(t)
+def upd_li(x, show_name=False):
+    nm = (f'<a href="/ipo/{slug(x["name"])}/"><b>{esc(x["name"])}</b></a> · ' if show_name and x.get("name") else "")
+    srcl = (f'<a href="{esc(x["url"])}" rel="noopener nofollow" target="_blank">{esc(x.get("src") or "source")}</a>' if x.get("url") else esc(x.get("src") or ""))
+    return (f'<li style="margin:0 0 10px"><span class="small" style="color:#5b7a72">{fmt_t(x.get("time"))}' + (f' · {esc(x["kind"])}' if x.get("kind") else "") + f'</span><br>{nm}{esc(x.get("text"))}'
+            + (f'<br><span class="small">Source: {srcl}</span>' if srcl else "") + "</li>")
+def upd_card(name):
+    its = [x for x in UPDS if x.get("name") == name][:12]
+    if not its: return ""
+    return ('<section class="card" id="updates"><h2 style="font-family:Source Serif 4,Georgia,serif;font-size:21px;margin:0 0 8px">Latest updates</h2><ul style="list-style:none;padding:0;margin:0">'
+            + "".join(upd_li(x) for x in its) + '</ul><p class="small" style="margin:4px 0 0">Each update names its source. Intraday prices are indicative and may be delayed. Information only, not investment advice. <a href="/ipo-news/">All IPO updates →</a></p></section>')
+
+try:
     FIN = json.load(open("financials.json"))
 except Exception:
     FIN = {}
@@ -135,7 +155,7 @@ def page(name, kind, rows, intro, extra="", info=None, faq=None, desc=None):
 {MENU}
 <header><div class="w"><a href="/">← All IPOs</a><h1>{esc(name)} IPO</h1><p class="sub">{esc(intro)}</p><a class="cmpb" href="/compare/?a={s}">⚖️ Compare with another IPO</a></div></header><style>.cmpb{{display:inline-block;margin-top:12px;border:1px solid rgba(217,164,65,.7);color:#f3c56b!important;border-radius:18px;padding:7px 14px;text-decoration:none;font-weight:600;font-size:14px}}.cmpb:hover{{background:rgba(217,164,65,.12)}}</style>
 <main class="w"><p class="small">Last updated {esc(upd.replace('T',' ').split('+')[0])} IST · sources: offer documents, exchange data as reported, news.</p>
-<div class="card"><table>{trs}</table></div>{extra}{faqhtml}
+<div class="card"><table>{trs}</table></div>{upd_card(name)}{extra}{faqhtml}
 <section id="study"><p class="small">Loading the study…</p></section>{'<section class="card" id="jbox"><h3 style="margin:0 0 8px;font-family:Source Serif 4,Georgia,serif">Never miss a step</h3><p class="small" style="margin:0 0 6px;color:#8a6d2b">🛠️ Payments are being set up. Your first alert and Study Pack are free while we finish.</p><div id="jitems"></div></section>' if kind=="calendar" else ""}<script>window.__IPO={json.dumps(dict(info or {}, name=name, kind=kind))}</script><style>{STUDYCSS}</style><script src="/js/study.js" defer></script>{'<script src="/js/supabase.js"></script><script src="/js/join.js" defer></script>' if kind=="calendar" else ""}
 {ana_html(name, kind, s)}
 <div class="card"><b>Check allotment</b><p class="small" style="margin:4px 0 0">Use the registrar named in the offer document: <a href="https://ipostatus.kfintech.com/" rel="noopener">KFin Technologies</a> · <a href="https://in.mpms.mufg.com/Initial_Offer/public-issues.html" rel="noopener">MUFG Intime</a> · <a href="https://ipo.bigshareonline.com/IPO_Status.html" rel="noopener">Bigshare</a> · <a href="https://www.bseindia.com/investors/appli_check.aspx" rel="noopener">BSE</a></p></div>
@@ -279,12 +299,19 @@ hubs["ipos-this-week/"] = cpage("ipos-this-week/", f"IPOs this week ({_mon.strft
     lead[:155], f"IPOs this week: {_mon.strftime('%d %b')} – {_sun.strftime('%d %b %Y')}", "Every mainboard IPO opening, closing, allotting and listing this week, updated through the week.",
     wk_body, "IPOs this week", itemlist(list(dict.fromkeys(_wk))))
 
+_nl = "".join(upd_li(x, True) for x in UPDS[:150]) or "<li>No updates yet.</li>"
+hubs["ipo-news/"] = cpage("ipo-news/", "IPO news and updates today: listings, subscription, price bands, with sources | IPO Atlas",
+    "Latest Indian mainboard IPO updates: listing prices, subscription, price bands, filings and dates. Every update names its source.",
+    "IPO updates", "Listing prices, subscription, price bands and filings, newest first. Every update names and links its source.",
+    HUBCSS + '<div class="card"><ul style="list-style:none;padding:0;margin:0">' + _nl + '</ul></div><p class="hint">Updates come from exchange notices and pages, offer documents and named news outlets. Intraday prices are indicative and may be delayed. IPO Atlas does not publish GMP. Information and education, not investment advice.</p>',
+    "IPO updates", itemlist(list(dict.fromkeys(x["name"] for x in UPDS if x.get("name")))))
+
 for hp, hh in hubs.items():
     os.makedirs(hp, exist_ok=True)
     open(hp + "index.html", "w").write(hh)
 
 today = datetime.date.today().isoformat()
-urls = [f"{SITE}/", f"{SITE}/upcoming-ipo/", f"{SITE}/ipo-allotment-status/", f"{SITE}/ipo-listing-performance/", f"{SITE}/ipos-this-week/"] + [f"{SITE}/ipo/{s}/" for s in sorted(out)]
+urls = [f"{SITE}/", f"{SITE}/upcoming-ipo/", f"{SITE}/ipo-allotment-status/", f"{SITE}/ipo-listing-performance/", f"{SITE}/ipos-this-week/", f"{SITE}/ipo-news/"] + [f"{SITE}/ipo/{s}/" for s in sorted(out)]
 STATIC = ["subscription/","buyback/","rights-issue/","ncd/","ofs/","calculators/","reports/","reviews/","brokers/","registrars/","lead-managers/","anchor-investors/","podcast/","services/","user-reviews/","compare/","join/","refund/","delivery/","about/","contact/","disclaimer/","privacy/","terms/"]
 urls += [f"{SITE}/{u}" for u in STATIC if f"{SITE}/{u}" not in urls]
 open("sitemap.xml", "w").write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
