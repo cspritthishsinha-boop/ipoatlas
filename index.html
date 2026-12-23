@@ -488,7 +488,7 @@ details.box summary{cursor:pointer;font-weight:600;min-height:32px;display:flex;
    <label class="small" for="cipo">IPO</label><select id="cipo" class="field"><option value="">Choose an IPO with a known lot size</option></select>
    <div style="display:flex;gap:10px"><div style="flex:1"><label class="small" for="cprice">Upper price (Rs)</label><input id="cprice" class="field" type="number" min="1" inputmode="decimal"></div><div style="flex:1"><label class="small" for="clot">Lot size (shares)</label><input id="clot" class="field" type="number" min="1" inputmode="numeric"></div></div>
    <div id="cout" class="calcout"></div>
-   <p class="small">Retail investors can apply for up to Rs 2 lakh. Small HNIs (sNII) apply for more than Rs 2 lakh and up to Rs 10 lakh; big HNIs (bNII) for more than Rs 10 lakh. Always confirm the lot size in the RHP.</p>
+   <p class="small">Retail investors can apply for up to ₹2 lakh. Small HNIs (sNII) apply for more than ₹2 lakh and up to ₹10 lakh; big HNIs (bNII) for more than ₹10 lakh. Always confirm the lot size in the RHP.</p>
   </div>
   <div class="card" style="padding:18px">
    <h3 style="font-size:19px">Anchor lock-in tracker</h3>
@@ -671,7 +671,7 @@ sb.auth.getSession().then(({data})=>refresh(data.session));
  if(sel){(D.upcoming||[]).filter(u=>u.lot&&u.upper).forEach(u=>sel.add(new Option(`${u.name} (Rs ${u.upper} × ${u.lot})`,u.name)));
   const calc=()=>{const p=+pr.value,l=+lt.value;if(!(p>0&&l>0)){out.innerHTML='<div><b>–</b><span>Enter a price and lot size</span></div>';return}
    const one=p*l,rmax=Math.floor(200000/one),sMin=rmax+1,sMax=Math.floor(1000000/one),bMin=sMax+1;
-   out.innerHTML=[[fmtR(one),'Minimum (1 lot, '+l+' shares)'],[rmax+' lots · '+fmtR(rmax*one),'Maximum for retail (up to Rs 2 lakh)'],[sMin+' lots · '+fmtR(sMin*one),'Minimum for small HNI (sNII)'],[bMin+' lots · '+fmtR(bMin*one),'Minimum for big HNI (bNII)']].map(([b,s])=>`<div><b>${b}</b><span>${s}</span></div>`).join('')};
+   out.innerHTML=[[fmtR(one),'Minimum (1 lot, '+l+' shares)'],[rmax+' lots · '+fmtR(rmax*one),'Maximum for retail (up to ₹2 lakh)'],[sMin+' lots · '+fmtR(sMin*one),'Minimum for small HNI (sNII)'],[bMin+' lots · '+fmtR(bMin*one),'Minimum for big HNI (bNII)']].map(([b,s])=>`<div><b>${b}</b><span>${s}</span></div>`).join('')};
   sel.addEventListener('change',()=>{const u=(D.upcoming||[]).find(x=>x.name===sel.value);if(u){pr.value=u.upper;lt.value=u.lot}calc()});[pr,lt].forEach(i=>i.addEventListener('input',calc));
   const first=(D.upcoming||[]).find(u=>u.lot&&u.upper);if(first){sel.value=first.name;pr.value=first.upper;lt.value=first.lot}calc()}
  // add-to-calendar links on calendar rows
@@ -773,7 +773,7 @@ var close=function(){w.hidden=true;try{sessionStorage.setItem(K,"1")}catch(e){}d
 var esc=function(e){if(e.key==="Escape")close()};
 w.addEventListener("click",function(e){if(e.target===w||e.target.closest(".gp-x,.gp-ok"))close()});
 setTimeout(function(){var m=document.getElementById("mod");if(m&&!m.hidden)return;w.hidden=false;document.addEventListener("keydown",esc);w.querySelector(".gp-ok").focus()},1500)})();</script>
-<script src="/js/nav.js?v=1223f" defer></script>
+<script src="/js/nav.js?v=1223g" defer></script>
 <script>
 (function(){var P=new URLSearchParams(location.search),nx=P.get('next'),K='ipoatlas_next';
  if(nx&&/^\/ipo\/[a-z0-9-]+\/$|^\/[a-z0-9-]+\/$|^\/premium\.html$/.test(nx)){try{localStorage.setItem(K,JSON.stringify({u:nx,t:Date.now()}))}catch(e){}}

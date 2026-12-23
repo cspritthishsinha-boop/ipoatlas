@@ -1,3 +1,4 @@
+import re
 """Builds /buyback/, /rights-issue/, /ncd/, /ofs/, /subscription/, /about/, /disclaimer/, /contact/, /privacy/, /terms/."""
 import json, os, sys, datetime
 sys.path.insert(0, os.path.dirname(__file__))
@@ -34,7 +35,7 @@ def pill(o, c, default="Announced"):
 def write(rel, html):
     p = os.path.join(ROOT, rel)
     os.makedirs(os.path.dirname(p), exist_ok=True)
-    open(p, "w").write(html)
+    open(p, "w").write(re.sub(r"(?<![A-Za-z])Rs\.? ?(?=\d)", "₹", html))
 
 
 asof = d(O["updated_at"][:10])

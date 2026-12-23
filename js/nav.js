@@ -96,27 +96,32 @@
     }
     var fd = function (d) { try { return new Date(d).toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" }); } catch (e) { return ""; } };
     /* plans, in order; what each adds over the one before */
-    var PLANS = [
-      ["guest", "Guest", "Free", "IPO pages, calendars and market reports"],
-      ["member", "Free member", "Free", "Calculators, watchlist, one free Study Pack, full analysis free until 31 Mar 2027 (then 3 free)"],
-      ["chai", "Chai Pass", "₹5 / month", "Unlimited analysis (no Study Packs, alerts or comparison)"],
-      ["founding", "Founding Pass", "₹19 / month", "Unlimited analysis, IPO comparison, 5 Study Packs and 5 allotment alerts a month"],
-      ["plus", "Founding Plus", "₹59 / month", "Unlimited Study Packs and alerts, ₹500 off any Sinha & Sinha service, priority replies"]
-    ];
+    var PLANS = {
+      guest: ["Guest", "Free", "IPO pages, calendars, market reports"],
+      member: ["Free member", "Free", "Calculators, watchlist, 1 Study Pack, full analysis free till 31 Mar 2027"],
+      chai: ["Chai Pass", "₹5 / mo", "Unlimited analysis"],
+      founding: ["Founding Pass", "₹19 / mo", "Unlimited analysis, compare, 5 Study Packs + 5 alerts a month"],
+      plus: ["Founding Plus", "₹59 / mo", "Everything unlimited, ₹500 off our services"]
+    };
     var AT = { guest: 0, member: 1, chai: 2, reserved: 3, founding: 3, lapsed: 1 };
     function show(stage, row) {
       var old = document.querySelector(".plan"); if (old) old.remove();
       if (!stage || stage === "none" || AT[stage] == null) return;
-      var at = AT[stage], ni = stage === "guest" ? 1 : at < 3 ? 3 : 4, next = PLANS[ni], label = stage === "reserved" ? "Founding (reserved)" : stage === "lapsed" ? "Pass ended" : PLANS[at][1];
-      var note = stage === "reserved" ? "Founding Pass reserved" + (row && row.founding_no ? " as #" + row.founding_no : "") + " at ₹19 a month for life. Payments open soon; everything is unlocked until then."
-        : stage === "lapsed" ? "Your pass ended" + (row && row.paid_until ? " on " + fd(row.paid_until) : "") + ". Renew to keep alerts and Study Packs."
-        : stage === "guest" ? "Join free in a few seconds with your email." : "";
-      var cta = stage === "guest" ? ["Join free", "/join/"] : stage === "lapsed" ? ["Renew my pass", "/join/#plans"] : ["Get " + next[1] + " · " + next[2], "/join/#plans"];
-      var steps = PLANS.map(function (pl, i) { var cls = i < at ? "done" : i === at ? "here" : i === ni ? "next" : "";
-        return '<li class="' + cls + '"><i>' + (i < at ? "✓" : "") + '</i><div><b>' + pl[1] + '</b><span class="pr">' + pl[2] + "</span>" + (i >= at ? "<small>" + pl[3] + "</small>" : "") + (i === ni && stage !== "guest" ? '<em>Best value</em>' : "") + "</div></li>"; }).join("");
+      var key = stage === "reserved" ? "founding" : stage === "lapsed" ? "member" : stage;
+      var nextKey = key === "guest" ? "member" : key === "founding" ? "plus" : "founding";
+      var label = stage === "reserved" ? "Founding (reserved)" : stage === "lapsed" ? "Pass ended" : PLANS[key][0];
+      var note = stage === "reserved" ? "Reserved" + (row && row.founding_no ? " as #" + row.founding_no : "") + " at ₹19 a month for life. Everything is unlocked until payments open."
+        : stage === "lapsed" ? "Your pass ended" + (row && row.paid_until ? " on " + fd(row.paid_until) : "") + ". Renew to keep alerts and Study Packs." : "";
+      var cta = stage === "guest" ? ["Join free", "/join/"] : stage === "lapsed" ? ["Renew my pass", "/join/#plans"] : ["Get " + PLANS[nextKey][0] + " · " + PLANS[nextKey][1], "/join/#plans"];
+      var main = key === "guest" ? ["member", "founding"] : [key, nextKey];
+      var rowh = function (k) { var cls = k === key ? "here" : k === nextKey ? "next" : "";
+        return '<li class="' + cls + '"><i></i><div><b>' + PLANS[k][0] + (k === key ? ' <u>You</u>' : "") + '</b><span class="pr">' + PLANS[k][1] + '</span><small>' + PLANS[k][2] + "</small></div></li>"; };
+      var steps = (key === "guest" ? '<p class="pyou">You are browsing as a <b>guest</b>: IPO pages, calendars and market reports.</p>' : "") + "<ol>" + main.map(rowh).join("") + "</ol>";
+      var others = ["chai", "plus"].filter(function (k) { return main.indexOf(k) < 0 && k !== key; });
+      var more = '<p class="pgo">More options: ' + others.map(function (k) { return PLANS[k][0] + " <b>" + PLANS[k][1] + "</b>"; }).join(" · ") + (others.length ? " · " : "") + '⚡ <b>₹9 once</b> for 2 IPO picks. <a href="/join/#more">See all</a></p>';
       var el = document.createElement("div"); el.className = "plan";
       el.innerHTML = '<button class="pchip" type="button" aria-expanded="false" aria-haspopup="dialog"><i></i>' + (stage === "guest" ? "" : '<span class="pl">' + label + "</span>") + '<span class="up">' + (stage === "guest" ? "Plans" : "Upgrade") + "</span></button>" +
-        '<div class="ppop" role="dialog" aria-label="Your plan" hidden><div class="phd">Your plan</div><ol>' + steps + "</ol>" + (note ? '<p class="pnote">' + note + "</p>" : "") + '<p class="pgo">⚡ Or pay as you go: <b>₹9 once</b> for 2 IPO picks, each until it lists. <a href="/join/#payg">See how</a></p>' +
+        '<div class="ppop" role="dialog" aria-label="Your plan" hidden><div class="phd">Your plan</div>' + steps + (note ? '<p class="pnote">' + note + "</p>" : "") + more +
         '<a class="pcta" href="' + cta[1] + '">' + cta[0] + ' →</a><div class="plinks"><a href="/join/#plans">Compare all plans</a>' + (stage !== "guest" ? '<a href="/my/">My dashboard</a>' : "") + "</div></div>";
       var chip = el.querySelector(".pchip"), pop = el.querySelector(".ppop");
       chip.addEventListener("click", function (e) { e.stopPropagation(); var o = pop.hidden; pop.hidden = !o; chip.setAttribute("aria-expanded", String(o)); });
@@ -186,12 +191,12 @@
     ".mbar a.mlink.on,.mbar .dd>summary.on{color:#f3c56b;box-shadow:inset 0 -2px 0 #d9a441}.mbar .dd .menu a.on{background:#e4f3ee;font-weight:700}.mbar .mlink.star{color:#f3c56b}.mbar .join.mem{background:#d9a441;color:#0d2b27}.mbar .join.mem:hover{background:#f3c56b}" +
     ".mbar .w:has(.plan) .gs{width:170px}@media(max-width:1380px) and (min-width:961px){.mbar .w:has(.plan) .gs{width:140px}}.plan{position:relative;flex:none}.plan.t1 .pl{display:none}.plan.t2 .pchip{padding:5px}.plan.t2 .up{font-size:0;padding:3px 7px}.plan.t2 .up:after{content:'★';font-size:12px}.pchip{display:inline-flex;align-items:center;gap:7px;background:rgba(255,255,255,.06);border:1px solid rgba(217,164,65,.45);color:#e8f2ee;border-radius:20px;padding:6px 6px 6px 11px;font:600 13px Inter,sans-serif;cursor:pointer;white-space:nowrap}.pchip:hover{border-color:#d9a441;background:rgba(255,255,255,.1)}" +
     ".pchip i{width:7px;height:7px;border-radius:50%;background:#d9a441;box-shadow:0 0 0 3px rgba(217,164,65,.22)}.pchip .up{background:#d9a441;color:#0d2b27;border-radius:14px;padding:3px 9px;font-size:12px;font-weight:700}" +
-    ".ppop{position:absolute;right:0;top:calc(100% + 10px);width:330px;background:#fff;border:1px solid #d9e4e0;border-radius:14px;box-shadow:0 18px 40px rgba(7,32,28,.22);padding:14px 16px 16px;z-index:80;color:#12302b}" +
+    ".ppop{position:absolute;right:0;top:calc(100% + 10px);width:330px;background:#fff;border:1px solid #d9e4e0;border-radius:14px;box-shadow:0 18px 40px rgba(7,32,28,.22);padding:14px 16px 16px;z-index:80;color:#12302b;max-height:calc(100vh - 150px);overflow:auto}" +
     ".ppop .phd{font:700 11px Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#5b6f69;margin-bottom:8px}.ppop ol{list-style:none;margin:0;padding:0}" +
     ".ppop li{position:relative;display:flex;gap:10px;padding:7px 0 7px 0}.ppop li+li:before{content:'';position:absolute;left:8px;top:-7px;height:14px;width:2px;background:#e2ebe8}.ppop li.done+li:before{background:#3FA586}" +
     ".ppop li i{flex:none;width:18px;height:18px;border-radius:50%;border:2px solid #cfdcd7;background:#fff;font:700 10px/14px Inter,sans-serif;font-style:normal;text-align:center;color:#fff;margin-top:1px}.ppop li.done i{background:#3FA586;border-color:#3FA586}.ppop li.here i{border-color:#d9a441;background:#d9a441;box-shadow:0 0 0 4px rgba(217,164,65,.2)}" +
     ".ppop li div{flex:1;min-width:0;font:400 13px/1.35 Inter,sans-serif}.ppop li b{font-weight:700}.ppop li .pr{float:right;color:#5b6f69;font-size:12px;font-weight:600}.ppop li small{display:block;color:#5b6f69;font-size:12px;margin-top:2px}.ppop li.done div{color:#7d918b}" +
-    ".ppop li.next{background:#f6fbf9;border-radius:10px;margin:2px -8px;padding:7px 8px}.ppop li em{display:inline-block;margin-top:4px;font:700 9.5px Inter,sans-serif;font-style:normal;letter-spacing:.06em;text-transform:uppercase;color:#0d2b27;background:#f3c56b;border-radius:10px;padding:2px 7px}.membar a.mtag{text-decoration:none;border:0}" +
+    ".ppop li u{text-decoration:none;font:700 9.5px Inter,sans-serif;letter-spacing:.05em;text-transform:uppercase;background:#f3c56b;color:#0d2b27;border-radius:9px;padding:1px 6px;margin-left:4px;vertical-align:1px}.ppop .pyou{margin:0 0 8px;font:400 12.5px/1.4 Inter,sans-serif;color:#3d5550}.ppop li.next{background:#f6fbf9;border-radius:10px;margin:2px -8px;padding:7px 8px}.ppop li em{display:inline-block;margin-top:4px;font:700 9.5px Inter,sans-serif;font-style:normal;letter-spacing:.06em;text-transform:uppercase;color:#0d2b27;background:#f3c56b;border-radius:10px;padding:2px 7px}.membar a.mtag{text-decoration:none;border:0}" +
     ".ppop .pgo{margin:10px 0 0;font:400 12.5px/1.4 Inter,sans-serif;color:#3d5550;border-top:1px dashed #d9e4e0;padding-top:9px}.ppop .pgo a{color:#1f7a63;font-weight:700}.ppop .pnote{margin:10px 0 0;font:400 12.5px/1.4 Inter,sans-serif;color:#3d5550;background:#fff8e8;border-radius:8px;padding:8px 10px}.ppop .pcta{display:block;text-align:center;margin-top:12px;background:#0d2b27;color:#f3c56b;text-decoration:none;font:700 14px Inter,sans-serif;padding:10px;border-radius:22px}.ppop .pcta:hover{background:#174a42}.ppop .plinks{display:flex;justify-content:center;gap:18px;margin-top:9px}.ppop .plinks a{color:#1f7a63;font:600 12.5px Inter,sans-serif}" +
     "@media(max-width:1240px){.pchip .pl{display:none}.pchip{padding:5px 6px}}@media(max-width:760px){.ppop{position:fixed;left:10px;right:10px;top:auto;bottom:76px;width:auto;max-height:70vh;overflow:auto}}" +
     ".gsh{padding:8px 10px 4px;font:700 11px Inter,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#5b6f69}" +
@@ -217,4 +222,15 @@
         body: JSON.stringify({ p_path: location.pathname, p_ref: ref, p_utm: utm, p_device: dev, p_vid: vid, p_sid: sid, p_new: isNew }) }).catch(function () {});
     }
   } catch (e) {}
+
+  /* show ₹ instead of "Rs" in prices drawn by page scripts */
+  (function () {
+    var RX = /(^|[^A-Za-z])Rs\.? ?(?=\d)/g;
+    function fix(root) {
+      var w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null), n;
+      while ((n = w.nextNode())) { if (n.nodeValue.indexOf("Rs") > -1 && !/^(SCRIPT|STYLE|TEXTAREA)$/.test(n.parentNode.nodeName)) { var v = n.nodeValue.replace(RX, "$1₹"); if (v !== n.nodeValue) n.nodeValue = v; } }
+    }
+    function go() { fix(document.body); try { new MutationObserver(function (ms) { ms.forEach(function (m) { m.addedNodes.forEach(function (a) { if (a.nodeType === 1) fix(a); else if (a.nodeType === 3 && a.parentNode) fix(a.parentNode); }); }); }).observe(document.body, { childList: true, subtree: true }); } catch (e) {} }
+    if (document.body) go(); else document.addEventListener("DOMContentLoaded", go);
+  })();
 })();

@@ -112,14 +112,14 @@ html.phone .gs input{padding-left:30px;padding-right:6px;background-position:10p
  <button class="mtog" type="button" aria-label="Open menu" aria-expanded="false">☰</button>
 </div></nav>
 <header class="ph"><div class="w"><div class="crumb"><a href="/">Home</a> · Others · OFS</div><h1>Offer for sale (OFS)</h1><p>Promoter and government stake sales on the exchange: floor price, stake and the two bidding days.</p></div></header>
-<main class="w"><div class="card scroll"><table><thead><tr><th>Company</th><th>Seller</th><th>Floor price</th><th>Stake offered</th><th>Size</th><th>Non-retail day</th><th>Retail day</th><th>Status</th><th>Source</th></tr></thead><tbody><tr><td><b>Steel Authority of India (SAIL)</b><div class="small">Floor about 8.8% below the 9 Dec close of Rs 162.25. 10% reserved for retail.</div></td><td>Government of India</td><td class="num">₹148</td>
-<td>3.5% base + 3.5% greenshoe</td><td>Up to Rs 4,279 cr</td><td class="num">10 Dec 2026</td><td class="num">11 Dec 2026</td>
+<main class="w"><div class="card scroll"><table><thead><tr><th>Company</th><th>Seller</th><th>Floor price</th><th>Stake offered</th><th>Size</th><th>Non-retail day</th><th>Retail day</th><th>Status</th><th>Source</th></tr></thead><tbody><tr><td><b>Steel Authority of India (SAIL)</b><div class="small">Floor about 8.8% below the 9 Dec close of ₹162.25. 10% reserved for retail.</div></td><td>Government of India</td><td class="num">₹148</td>
+<td>3.5% base + 3.5% greenshoe</td><td>Up to ₹4,279 cr</td><td class="num">10 Dec 2026</td><td class="num">11 Dec 2026</td>
 <td><span class="spill up" data-open="2026-12-10" data-close="2026-12-11" data-def="Announced">Announced</span></td><td class="small">Business Today, Multibagg</td></tr><tr><td><b>Life Insurance Corporation (LIC)</b><div class="small"></div></td><td>Government of India</td><td class="num">₹382</td>
-<td>Up to 6.5%</td><td>Over Rs 31,500 cr raised</td><td class="num">04 Aug 2026</td><td class="num">TBA</td>
+<td>Up to 6.5%</td><td>Over ₹31,500 cr raised</td><td class="num">04 Aug 2026</td><td class="num">TBA</td>
 <td><span class="spill up" data-open="2026-08-04" data-close="2026-08-04" data-def="Announced">Announced</span></td><td class="small">Kotak Neo, NewKerala</td></tr><tr><td><b>Coal India</b><div class="small">Floor about 10% below market.</div></td><td>Government of India</td><td class="num">₹412</td>
-<td>Up to 2%</td><td>About Rs 5,000 cr</td><td class="num">27 May 2026</td><td class="num">29 May 2026</td>
+<td>Up to 2%</td><td>About ₹5,000 cr</td><td class="num">27 May 2026</td><td class="num">29 May 2026</td>
 <td><span class="spill up" data-open="2026-05-27" data-close="2026-05-29" data-def="Announced">Announced</span></td><td class="small">Business Today, Tribune</td></tr><tr><td><b>Indian Railway Finance Corp (IRFC)</b><div class="small"></div></td><td>Government of India</td><td class="num">₹104</td>
-<td>Up to 4%</td><td>Up to Rs 5,430 cr</td><td class="num">25 Feb 2026</td><td class="num">26 Feb 2026</td>
+<td>Up to 4%</td><td>Up to ₹5,430 cr</td><td class="num">25 Feb 2026</td><td class="num">26 Feb 2026</td>
 <td><span class="spill up" data-open="2026-02-25" data-close="2026-02-26" data-def="Announced">Announced</span></td><td class="small">Asianet, Free Press Journal</td></tr></tbody></table></div>
 <p class="small">Compiled from company filings and the news sources named on each row. Last checked 22 Dec 2026. Always confirm dates and prices in the company's offer document before acting.</p>
 <h2>How an OFS works</h2>
@@ -138,7 +138,7 @@ fetch('/data.json',{cache:'no-store'}).then(r=>r.json()).then(D=>{const e=s=>Str
  const h=L.map(r=>`<a class="ti" href="/ipo/${sl(r.name)}/"><b>${e(r.name)}</b><span>₹${(+r.cmp).toLocaleString('en-IN',{maximumFractionDigits:2})}</span><span class="ch ${r.ret>=0?'u':'d'}">${r.ret>=0?'▲':'▼'} ${sg(r.ret)}</span><span class="lg">issue ₹${(+r.issue).toLocaleString('en-IN')}</span></a>`).join('');
  const t=document.getElementById('ttrack');if(t)t.innerHTML=h+h;window.__D=D;document.dispatchEvent(new Event('ipodata'))}).catch(()=>{});
 </script>
-<script src="/js/nav.js?v=1223f" defer></script>
+<script src="/js/nav.js?v=1223g" defer></script>
 <script>(function(){var t=new Date(Date.now()+5.5*3600e3).toISOString().slice(0,10),r=/^\d{4}-\d{2}-\d{2}$/;
 document.querySelectorAll('[data-open]').forEach(function(e){var o=e.dataset.open,c=e.dataset.close,s;
  if(!r.test(o||'')&&!r.test(c||'')){s=e.dataset.def||'Announced';e.className='spill up';e.textContent=s;return}

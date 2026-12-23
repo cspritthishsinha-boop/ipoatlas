@@ -276,7 +276,7 @@ except Exception as _e:
 shutil.rmtree("ipo", ignore_errors=True)
 for s, h in out.items():
     os.makedirs(f"ipo/{s}", exist_ok=True)
-    open(f"ipo/{s}/index.html", "w").write(h)
+    open(f"ipo/{s}/index.html", "w").write(re.sub(r"(?<![A-Za-z])Rs\.? ?(?=\d)", "₹", h))
 
 # ---------------- hub pages (refreshed with every data update) ----------------
 HUBCSS = """<style>.hub{overflow-x:auto}.hub table{min-width:640px}.hub th{background:#0f5c4e;color:#fff;text-align:left;padding:9px 10px;font-weight:600;white-space:nowrap}.hub td{padding:9px 10px;border-bottom:1px solid #eef1f0;white-space:nowrap}.hub td:first-child{white-space:normal;font-weight:600}.hub .pos{color:#1f9d6b}.hub .neg{color:#d4553f}.hint{color:#5b6f69;font-size:13.5px}.kpis3{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin:10px 0 16px}.kpis3 div{background:#fff;border:1px solid #d9e4e0;border-radius:12px;padding:10px 14px}.kpis3 b{display:block;font:700 24px "Source Serif 4",Georgia,serif;color:#0d2b27}</style>"""
@@ -395,7 +395,7 @@ hubs["ipo-report-card/"] = cpage("ipo-report-card/", f"IPO Report Card {datetime
 
 for hp, hh in hubs.items():
     os.makedirs(hp, exist_ok=True)
-    open(hp + "index.html", "w").write(hh)
+    open(hp + "index.html", "w").write(re.sub(r"(?<![A-Za-z])Rs\.? ?(?=\d)", "₹", hh))
 
 today = datetime.date.today().isoformat()
 urls = [f"{SITE}/", f"{SITE}/upcoming-ipo/", f"{SITE}/ipo-allotment-status/", f"{SITE}/ipo-listing-performance/", f"{SITE}/ipos-this-week/", f"{SITE}/ipo-news/", f"{SITE}/ipo-report-card/"] + [f"{SITE}/ipo/{s}/" for s in sorted(out)]
