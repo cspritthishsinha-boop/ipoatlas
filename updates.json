@@ -1,8 +1,21 @@
 {
-  "updated_at": "2026-12-23T09:40+05:30",
-  "items": [
-    {"time": "2026-12-23T09:37+05:30", "name": "Svatantra Microfin", "kind": "Listing",
-     "text": "Listed on NSE and BSE today. In NSE's special pre-open session the indicative price was ₹112.00, ₹2.00 (1.82%) above the ₹110 issue price; pre-open orders were 65.5% buy and 34.5% sell. The final listing price is set at 9:45 am and normal trading starts at 10:00 am.",
-     "src": "NSE quote page", "url": "https://www.nseindia.com/get-quotes/equity?symbol=SVATANTRA"}
-  ]
+ "updated_at": "2026-12-23T10:15+05:30",
+ "items": [
+  {
+   "time": "2026-12-23T10:00+05:30",
+   "name": "Svatantra Microfin",
+   "kind": "Listing",
+   "text": "Listed on NSE at ₹112 per share, ₹2 (1.8%) above the ₹110 issue price. On BSE the listing price was ₹112.10.",
+   "src": "Upstox News; Business Today",
+   "url": "https://upstox.com/news/market-news/ipo/svatantra-microfin-shares-debut-at-nearly-2-premium-on-nse-here-s-how-much-investors-made-per-lot/article-205502/"
+  },
+  {
+   "time": "2026-12-23T09:37+05:30",
+   "name": "Svatantra Microfin",
+   "kind": "Listing",
+   "text": "Listed on NSE and BSE today. In NSE's special pre-open session the indicative price was ₹112.00, ₹2.00 (1.82%) above the ₹110 issue price; pre-open orders were 65.5% buy and 34.5% sell. The final listing price is set at 9:45 am and normal trading starts at 10:00 am.",
+   "src": "NSE quote page",
+   "url": "https://www.nseindia.com/get-quotes/equity?symbol=SVATANTRA"
+  }
+ ]
 }
