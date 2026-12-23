@@ -1,6 +1,22 @@
 {
- "updated_at": "2026-12-23T12:15+05:30",
+ "updated_at": "2026-12-23T13:15+05:30",
  "items": [
+  {
+   "time": "2026-12-23T13:15+05:30",
+   "name": "Supreet Chemicals",
+   "kind": "Subscription",
+   "text": "Day 2, intraday 1:06 pm: subscribed 1.38 times overall (QIB 1.34x, NII 2.00x, retail 1.15x). investorgain showed 1.39x.",
+   "src": "IPOGyani",
+   "url": "https://ipogyani.com/ipo/supreet-chemicals-ipo/subscription"
+  },
+  {
+   "time": "2026-12-23T13:15+05:30",
+   "name": "Sagar Defence Engineering",
+   "kind": "Subscription",
+   "text": "Day 2, intraday 1:06 pm: subscribed 0.18 times overall (retail 0.73x, NII 0.19x, no QIB bids yet).",
+   "src": "IPOGyani",
+   "url": "https://ipogyani.com/ipo/sagar-defence-engineering-ipo/subscription"
+  },
   {
    "time": "2026-12-23T12:15+05:30",
    "name": "Supreet Chemicals",
