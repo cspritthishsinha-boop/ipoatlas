@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-23T13:15+05:30",
+ "updated_at": "2026-12-23T14:15+05:30",
  "items": [
   {
    "time": "2026-12-23T13:15+05:30",
@@ -96,6 +96,30 @@
    "text": "Listed on NSE and BSE today. In NSE's special pre-open session the indicative price was ₹112.00, ₹2.00 (1.82%) above the ₹110 issue price; pre-open orders were 65.5% buy and 34.5% sell. The final listing price is set at 9:45 am and normal trading starts at 10:00 am.",
    "src": "NSE quote page",
    "url": "https://www.nseindia.com/get-quotes/equity?symbol=SVATANTRA"
+  },
+  {
+   "time": "2026-12-23T14:15+05:30",
+   "name": "Supreet Chemicals",
+   "kind": "Subscription",
+   "text": "Day 2, intraday 1:19 pm: subscribed 1.52 times overall (QIB 1.69x, NII 2.07x, retail 1.19x), per NSE data. IPOGyani showed 1.69x at 2:06 pm.",
+   "src": "Upstox (NSE data)",
+   "url": "https://upstox.com/news/market-news/ipo/supreet-chemicals-ipo-subscribed-1-52-times-so-far-on-day-3-check-price-band-lot-size-and-key-dates/article-205532/"
+  },
+  {
+   "time": "2026-12-23T14:15+05:30",
+   "name": "Krishna Buildspace",
+   "kind": "Subscription",
+   "text": "Day 2, intraday 1:15 pm: subscribed 0.81 times overall (QIB 1.00x, NII 0.37x, retail 0.88x). IPOGyani showed 0.85x at 2:01 pm.",
+   "src": "Alphave",
+   "url": "https://www.alphave.in/ipo"
+  },
+  {
+   "time": "2026-12-23T14:15+05:30",
+   "name": "Sagar Defence Engineering",
+   "kind": "Subscription",
+   "text": "Day 2, intraday 2:06 pm: subscribed 0.20 times overall (NII 0.21x, retail 0.79x, no QIB bids yet). FlickOnClick showed 0.20x at 1:46 pm.",
+   "src": "IPOGyani",
+   "url": "https://ipogyani.com/ipo/sagar-defence-engineering-ipo/subscription"
   }
  ]
 }
