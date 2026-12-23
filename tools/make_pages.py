@@ -109,7 +109,7 @@ table{width:100%;border-collapse:collapse;font-size:15px}td{padding:9px 6px;bord
 .small{font-size:13px;color:var(--mute)}footer{background:var(--hd);color:#a9cdc1;font-size:13px;margin-top:30px}footer .w{padding:18px 20px}"""
 
 import re as _re
-TICKCSS = "".join(l+"\n" for l in CCSS.splitlines() if l.startswith((".tick",".tlab",".tvp",".ttrack","@keyframes tscroll",".ti",".ti ","@media (prefers-reduced")))
+TICKCSS = "".join(l+"\n" for l in CCSS.splitlines() if l.startswith((".tick",".tlab",".tvp",".ttrack","@keyframes tscroll",".ti",".ti ","@media (prefers-reduced","@media (hover")))
 
 
 TN9 = ["Sector momentum","Valuation (P/E and P/B)","Return on equity","Profit growth","Low debt","Money to company","Demand","Earnings quality","Concentration & governance"]

@@ -11,11 +11,14 @@ a{color:#1f7a63}
 .tlab{flex:none;display:flex;align-items:center;gap:7px;padding:0 14px;height:100%;background:#0b2d27;color:var(--gold);font-weight:700;letter-spacing:.12em;font-size:11.5px;border-right:1px solid rgba(217,164,65,.35)}
 .tlab i{width:7px;height:7px;border-radius:50%;background:var(--gold)}
 .tvp{flex:1;overflow:hidden;height:100%;mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent)}
-.ttrack{display:flex;width:max-content;height:100%;align-items:center;animation:tscroll 60s linear infinite}.tick:hover .ttrack{animation-play-state:paused}
+.ttrack{display:flex;width:max-content;height:100%;align-items:center;animation:tscroll 60s linear infinite!important}
+.tick.tp .ttrack{animation-play-state:paused!important}
+.tick .tpb{flex:none;width:34px;height:100%;border:0;border-left:1px solid rgba(217,164,65,.35);background:#0b2d27;color:#d9a441;font-size:11px;cursor:pointer}.tick .tpb:focus-visible{outline:2px solid #d9a441;outline-offset:-3px}
+@media (hover:hover){.tick:hover .ttrack{animation-play-state:paused!important}}
 @keyframes tscroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 .ti{display:flex;align-items:center;gap:8px;padding:0 22px;white-space:nowrap;border-right:1px solid rgba(255,255,255,.08);color:inherit;text-decoration:none}.ti b{color:#fff;font-weight:600}
 .ti .ch{font-weight:700;padding:2px 7px;border-radius:6px;font-size:12px}.ti .ch.u{color:#7fe0b5;background:rgba(31,157,107,.18)}.ti .ch.d{color:#ff9d8c;background:rgba(212,85,63,.18)}.ti .lg{color:#8fb3a8;font-size:12px}
-@media (prefers-reduced-motion:reduce){.ttrack{animation:none}.tvp{overflow-x:auto;mask-image:none}}
+@media (prefers-reduced-motion:reduce){.ttrack{animation-duration:120s!important}}
 .dd>summary:after{content:" ▾";color:#8fb3a8}.dd[open]>summary,.dd>summary:hover{background:rgba(255,255,255,.08)}
 header.ph{background:linear-gradient(135deg,#0d2b27,#143c36);color:#fff}header.ph .w{padding:26px 20px 30px}
 header.ph h1{font-family:"Source Serif 4",Georgia,serif;font-size:34px;margin:6px 0 6px;color:#fff}header.ph p{color:#cfe3dc;margin:0;max-width:760px}
@@ -99,7 +102,7 @@ MENU_T = """<nav class="mbar" aria-label="Main"><div class="w">
 </div></nav>"""
 MENU = menu('<a class="join" href="/join/">Join</a>')
 
-TICKER = """<div class="tick" aria-label="Recent IPO prices"><div class="tlab"><i></i>IPO BOARD</div><div class="tvp"><div class="ttrack" id="ttrack"></div></div></div>"""
+TICKER = """<div class="tick" aria-label="Recent IPO prices"><div class="tlab"><i></i>IPO BOARD</div><div class="tvp"><div class="ttrack" id="ttrack"></div></div><button class="tpb" type="button" aria-label="Pause or play the price board" aria-pressed="false" onclick="var k=this.closest('.tick'),p=k.classList.toggle('tp');this.setAttribute('aria-pressed',p);this.textContent=p?'▶':'❚❚'">❚❚</button></div>"""
 
 TICKER_JS = r"""<script>
 fetch('/data.json',{cache:'no-store'}).then(r=>r.json()).then(D=>{const e=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -125,7 +128,7 @@ FOOT = """<footer class="ft"><div class="w">
 
 
 DEVJS = '<script>(function(d){var c=d.documentElement.classList,m=function(q){return matchMedia(q).matches},n=navigator,cn=n.connection||{};\nif(m("(pointer:coarse)"))c.add("touch");if(m("(max-width:760px)"))c.add("phone");\nif(cn.saveData||/(^|-)2g|3g/.test(cn.effectiveType||"")||(n.deviceMemory&&n.deviceMemory<=2)||(n.hardwareConcurrency&&n.hardwareConcurrency<=2)||m("(prefers-reduced-motion:reduce)"))c.add("lite");\nif(/iPhone|iPad|iPod/.test(n.userAgent)||(n.platform==="MacIntel"&&n.maxTouchPoints>1))c.add("ios");if(/Android/.test(n.userAgent))c.add("android");\naddEventListener("resize",function(){c.toggle("phone",m("(max-width:760px)"))},{passive:true})})(document)</script>'
-DEVCSS = '.ttrack{will-change:transform}\nhtml.phone .tvp,html.touch .tvp{-webkit-mask-image:none;mask-image:none}\nhtml.phone nav.nav,html.phone .mbar,html.touch nav.nav,html.touch .mbar{-webkit-backdrop-filter:none;backdrop-filter:none}\nhtml.lite .ttrack{animation:none}html.lite .tvp{overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none}\nhtml.lite .tlab i::after,html.lite .spill i{animation:none!important}\nhtml.touch a,html.touch button,html.touch summary,html.touch label{touch-action:manipulation;-webkit-tap-highlight-color:rgba(63,165,134,.15)}\nhtml.touch input,html.touch select,html.touch textarea{font-size:16px!important}\nhtml.touch .jbtn,html.touch .join,html.touch .tab,html.touch button.btn{min-height:44px}\nhtml.touch .qgrid a:hover,html.touch .sv:hover{transform:none}\nhtml.phone body{-webkit-text-size-adjust:100%;text-size-adjust:100%;overscroll-behavior-y:none}\nhtml.phone .card,html.phone .box{box-shadow:0 1px 3px rgba(15,46,42,.08)}\nhtml.touch .itabs button{min-height:44px}\nhtml.touch a.cl{display:inline-block;padding:10px 0;margin:-10px 0}\nhtml.touch .mtog{min-width:44px;min-height:44px}\nhtml.touch summary{padding-top:8px;padding-bottom:8px}\nhtml.touch .btab a{min-height:48px;justify-content:center}\nhtml.touch .sv a,html.touch .cta a{min-height:44px;display:inline-flex;align-items:center}\nhtml.phone .gs input{padding-left:30px;padding-right:6px;background-position:10px center}\n'
+DEVCSS = '.ttrack{will-change:transform}\nhtml.phone .tvp,html.touch .tvp{-webkit-mask-image:none;mask-image:none}\nhtml.phone nav.nav,html.phone .mbar,html.touch nav.nav,html.touch .mbar{-webkit-backdrop-filter:none;backdrop-filter:none}\nhtml.lite .ttrack{animation-duration:90s!important}\nhtml.lite .tlab i::after,html.lite .spill i{animation:none!important}\nhtml.touch a,html.touch button,html.touch summary,html.touch label{touch-action:manipulation;-webkit-tap-highlight-color:rgba(63,165,134,.15)}\nhtml.touch input,html.touch select,html.touch textarea{font-size:16px!important}\nhtml.touch .jbtn,html.touch .join,html.touch .tab,html.touch button.btn{min-height:44px}\nhtml.touch .qgrid a:hover,html.touch .sv:hover{transform:none}\nhtml.phone body{-webkit-text-size-adjust:100%;text-size-adjust:100%;overscroll-behavior-y:none}\nhtml.phone .card,html.phone .box{box-shadow:0 1px 3px rgba(15,46,42,.08)}\nhtml.touch .itabs button{min-height:44px}\nhtml.touch a.cl{display:inline-block;padding:10px 0;margin:-10px 0}\nhtml.touch .mtog{min-width:44px;min-height:44px}\nhtml.touch summary{padding-top:8px;padding-bottom:8px}\nhtml.touch .btab a{min-height:48px;justify-content:center}\nhtml.touch .sv a,html.touch .cta a{min-height:44px;display:inline-flex;align-items:center}\nhtml.phone .gs input{padding-left:30px;padding-right:6px;background-position:10px center}\n'
 
 def _og(title, desc, url):
     import json as _j

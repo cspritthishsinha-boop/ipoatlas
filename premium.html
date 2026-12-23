@@ -48,7 +48,7 @@ button.on{background:var(--teal);border-color:var(--teal);color:#fff}
 .ttrack{will-change:transform}
 html.phone .tvp,html.touch .tvp{-webkit-mask-image:none;mask-image:none}
 html.phone nav.nav,html.phone .mbar,html.touch nav.nav,html.touch .mbar{-webkit-backdrop-filter:none;backdrop-filter:none}
-html.lite .ttrack{animation:none}html.lite .tvp{overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+html.lite .ttrack{animation-duration:90s!important}
 html.lite .tlab i::after,html.lite .spill i{animation:none!important}
 html.touch a,html.touch button,html.touch summary,html.touch label{touch-action:manipulation;-webkit-tap-highlight-color:rgba(63,165,134,.15)}
 html.touch input,html.touch select,html.touch textarea{font-size:16px!important}
@@ -73,15 +73,17 @@ body{font-feature-settings:"tnum" 1,"lnum" 1}
 .tlab i{width:7px;height:7px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 0 rgba(217,164,65,.7);animation:pulse 2s infinite}
 @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(217,164,65,.6)}70%{box-shadow:0 0 0 8px rgba(217,164,65,0)}100%{box-shadow:0 0 0 0 rgba(217,164,65,0)}}
 .tvp{flex:1;overflow:hidden;height:100%;mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent)}
-.ttrack{display:flex;width:max-content;height:100%;align-items:center;animation:tscroll 60s linear infinite}
-.tick:hover .ttrack{animation-play-state:paused}
+.ttrack{display:flex;width:max-content;height:100%;align-items:center;animation:tscroll 60s linear infinite!important}
+.tick.tp .ttrack{animation-play-state:paused!important}
+.tick .tpb{flex:none;width:34px;height:100%;border:0;border-left:1px solid rgba(217,164,65,.35);background:#0b2d27;color:#d9a441;font-size:11px;cursor:pointer}.tick .tpb:focus-visible{outline:2px solid #d9a441;outline-offset:-3px}
+@media (hover:hover){.tick:hover .ttrack{animation-play-state:paused!important}}
 @keyframes tscroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 .ti{display:flex;align-items:center;gap:8px;padding:0 22px;white-space:nowrap;border-right:1px solid rgba(255,255,255,.08);color:inherit;text-decoration:none}
 .ti b{color:#fff;font-weight:600}.ti .px{color:#cfe3dc}.ti .ch{font-weight:700;padding:2px 7px;border-radius:6px;font-size:12px}
 .ti .ch.u{color:#7fe0b5;background:rgba(31,157,107,.18)}.ti .ch.d{color:#ff9d8c;background:rgba(212,85,63,.18)}.ti .lg{color:#8fb3a8;font-size:12px}
 .tasof{flex:none;padding:0 14px;color:#8fb3a8;font-size:11.5px;border-left:1px solid rgba(255,255,255,.08)}
 @media (max-width:640px){.tasof{display:none}.tlab{padding:0 10px}}
-@media (prefers-reduced-motion:reduce){.ttrack{animation:none}.tvp{overflow-x:auto;mask-image:none}}
+@media (prefers-reduced-motion:reduce){.ttrack{animation-duration:120s!important}}
 .rbar{display:inline-block;position:relative;width:54px;height:6px;margin-right:8px;vertical-align:middle;background:light-dark(#eef3f1,#1b2e2a);border-radius:3px}.rbar i{position:absolute;top:0;bottom:0;border-radius:3px}.rbar:after{content:"";position:absolute;left:50%;top:-2px;bottom:-2px;width:1px;background:var(--mute);opacity:.5}
 .spill{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:600;border-radius:20px;padding:3px 10px;white-space:nowrap}
 .spill.open{background:rgba(31,157,107,.12);color:var(--up)}.spill.open i{width:7px;height:7px;border-radius:50%;background:var(--up);animation:pulse2 1.6s infinite}
@@ -121,7 +123,7 @@ nav a{flex:none;text-decoration:none;color:var(--ink);font-size:14px;font-weight
 nav a:hover{background:var(--mintS)}
 @media(max-width:899px){nav.nav{position:static}}
 </style>
-<div class="tick" id="tick" aria-label="Recent IPO prices"><div class="tlab"><i></i>IPO BOARD</div><div class="tvp"><div class="ttrack" id="ttrack"></div></div><div class="tasof" id="tasof"></div></div>
+<div class="tick" id="tick" aria-label="Recent IPO prices"><div class="tlab"><i></i>IPO BOARD</div><div class="tvp"><div class="ttrack" id="ttrack"></div></div><button class="tpb" type="button" aria-label="Pause or play the price board" aria-pressed="false" onclick="var k=this.closest('.tick'),p=k.classList.toggle('tp');this.setAttribute('aria-pressed',p);this.textContent=p?'▶':'❚❚'">❚❚</button><div class="tasof" id="tasof"></div></div>
 <header><div class="wrap">
  <div class="brand"><span><b>IPO Atlas</b> · Indian mainboard IPOs</span><span style="display:flex;gap:12px;align-items:center;flex-wrap:wrap"><span class="live"><i></i><span id="stamp">Loading data…</span></span><a href="/" style="color:#fff;border:1px solid rgba(255,255,255,.4);border-radius:20px;padding:7px 16px;font-weight:600;font-size:14px;text-decoration:none">← Back to IPO Atlas</a></span></div>
  <div class="hero">
