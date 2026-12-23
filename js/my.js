@@ -56,7 +56,7 @@
     root.innerHTML = '<div class="card">Loading your dashboard…</div>';
     var s = await sb.auth.getSession(); user = s.data.session && s.data.session.user;
     if (!user) { root.innerHTML = signedOut(); return; }
-    var r = await sb.from("subscribers").select("email,plan,sub_plan,paid_until,is_owner,card_no,founding_no,credit,rzp_subscription_id,created_at,digest_opt_out").eq("user_id", user.id).maybeSingle();
+    var r = await sb.from("subscribers").select("email,plan,sub_plan,paid_until,is_owner,card_no,founding_no,credit,rzp_subscription_id,created_at,digest_opt_out,is_tester").eq("user_id", user.id).maybeSingle();
     me = r.data || { email: user.email };
     PASS = !!me.is_owner || (["founding", "founding_y", "plus"].indexOf(me.sub_plan) >= 0 && me.paid_until && new Date(me.paid_until) > new Date());
     if (!PASS) { root.innerHTML = locked(); return; }
@@ -83,7 +83,7 @@
   function shell() {
     var plan = me.is_owner && !me.sub_plan ? "Owner access" : me.sub_plan === "plus" ? "⭐ Founding Plus" : me.sub_plan === "founding_y" ? "🎟️ Founding Pass (yearly)" : "🎟️ Founding Pass";
     return '<section class="myhero"><div><div class="small" style="color:#cfe3dc">Welcome back</div><h2>' + esc((me.email || user.email).split("@")[0]) + '</h2>' +
-      '<div class="chips"><span class="chip gold">' + plan + '</span>' + (me.founding_no ? '<span class="chip">Founding #' + me.founding_no + '</span>' : "") + (me.card_no ? '<span class="chip">Member No. ' + me.card_no + '</span>' : "") +
+      '<div class="chips"><span class="chip gold">' + plan + '</span>' + (me.is_tester ? '<span class="chip">Tester access</span>' : "") + (me.founding_no ? '<span class="chip">Founding #' + me.founding_no + '</span>' : "") + (me.card_no ? '<span class="chip">Member No. ' + me.card_no + '</span>' : "") +
       (me.paid_until ? '<span class="chip">Active till ' + fd(new Date(me.paid_until)) + '</span>' : "") + '</div></div>' +
       '<div class="mytiles" id="tiles"></div></section>' +
       '<nav class="mytabs" aria-label="Dashboard sections"><a href="#news">My news</a><a href="#port">Portfolio</a><a href="#watch">Watchlist</a><a href="#apps">Applications</a><a href="#bill">Membership</a><a href="#perks">Study Packs &amp; perks</a></nav>' +
