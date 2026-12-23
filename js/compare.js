@@ -168,7 +168,7 @@
     out.classList.add("clocked");
     var msg = tier === "guest" ? "Sign in, then get the Founding Pass to compare IPOs side by side." : tier === "chai" ? "Your Chai Pass covers unlimited analysis. IPO comparison comes with the Founding Pass." : "IPO comparison comes with the Founding Pass and Founding Plus.";
     var d = document.createElement("div"); d.id = "clock"; d.className = "card";
-    d.innerHTML = '<div class="clk-i">⚖️</div><h3>Compare any two IPOs side by side</h3><p>' + msg + ' Financials, ratios, demand, valuation and returns, with the better figure highlighted.</p><p><a class="clkb" href="/join/#plans">Get the Founding Pass · ₹19/month →</a></p><p class="small">Also includes 5 Study Packs and 5 allotment alerts a month.</p>';
+    d.innerHTML = '<div class="clk-i">⚖️</div><h3>Compare any two IPOs side by side</h3><p>' + msg + ' Financials, ratios, demand, valuation and returns, with the better figure highlighted.</p><p><a class="clkb" href="/join/#plans">Get the Founding Pass · ₹49/month →</a></p><p class="small">Also includes 5 Study Packs and 5 allotment alerts a month.</p>';
     out.parentNode.insertBefore(d, out);
   }
   function unlock() { var out = $("cout"); if (out) out.classList.remove("clocked"); var d = document.getElementById("clock"); if (d) d.remove(); }

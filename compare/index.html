@@ -128,7 +128,7 @@ table.ct{width:100%;border-collapse:collapse;font-size:14.5px}.ct th{background:
 .cbtn{display:inline-block;background:#fbefd9;color:#7a5410;border:1px solid #f1d9a6;border-radius:16px;padding:6px 12px;text-decoration:none;font-weight:600;font-size:13.5px}
 .clg{display:flex;gap:14px;font-size:13px;color:var(--mute);margin:6px 0}.clg i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:5px;vertical-align:-1px}.lnk{background:none;border:0;color:#1f7a63;text-decoration:underline;cursor:pointer;font:inherit;padding:0}
 @media(max-width:640px){.ct{font-size:13px}.ct td,.ct th{padding:8px}}</style>
-<script src="/js/supabase.js"></script><script src="/js/analysis.js?v=1223d"></script><script src="/js/compare.js?v=1223d2" defer></script></main>
+<script src="/js/supabase.js"></script><script src="/js/analysis.js?v=1223u"></script><script src="/js/compare.js?v=1223u" defer></script></main>
 <footer class="ft"><div class="w">
  <div><b>IPO Atlas</b><p>An investor-education platform on Indian IPOs and other listed securities, prepared in good faith from offer documents, exchange disclosures, SEBI rules and guidelines, applicable laws and published expert views. Not investment advice. Not registered with SEBI.</p><p>Operated by Sinha &amp; Sinha Associates · <a style="display:inline" href="mailto:snsassociates845@gmail.com">snsassociates845@gmail.com</a></p></div>
  <div><b>IPO</b><a href="/upcoming-ipo/">Upcoming IPOs</a><a href="/ipos-this-week/">IPOs this week</a><a href="/ipo-news/">IPO news &amp; updates</a><a href="/subscription/">Live subscription</a><a href="/ipo-listing-performance/">IPO listing gains</a><a href="/ipo-allotment-status/">IPO allotment status</a><a href="/reviews/">IPO reviews</a><a href="/anchor-investors/">Anchor unlocks</a><a href="/brokers/">How to apply</a><a href="/guides/">IPO guides</a></div>
@@ -143,7 +143,7 @@ fetch('/data.json',{cache:'no-store'}).then(r=>r.json()).then(D=>{const e=s=>Str
  const h=L.map(r=>`<a class="ti" href="/ipo/${sl(r.name)}/"><b>${e(r.name)}</b><span>₹${(+r.cmp).toLocaleString('en-IN',{maximumFractionDigits:2})}</span><span class="ch ${r.ret>=0?'u':'d'}">${r.ret>=0?'▲':'▼'} ${sg(r.ret)}</span><span class="lg">issue ₹${(+r.issue).toLocaleString('en-IN')}</span></a>`).join('');
  const t=document.getElementById('ttrack');if(t)t.innerHTML=h+h;window.__D=D;document.dispatchEvent(new Event('ipodata'))}).catch(()=>{});
 </script>
-<script src="/js/nav.js?v=1223t" defer></script>
+<script src="/js/nav.js?v=1223u" defer></script>
 <script>(function(){var t=new Date(Date.now()+5.5*3600e3).toISOString().slice(0,10),r=/^\d{4}-\d{2}-\d{2}$/;
 document.querySelectorAll('[data-open]').forEach(function(e){var o=e.dataset.open,c=e.dataset.close,s;
  if(!r.test(o||'')&&!r.test(c||'')){s=e.dataset.def||'Announced';e.className='spill up';e.textContent=s;return}

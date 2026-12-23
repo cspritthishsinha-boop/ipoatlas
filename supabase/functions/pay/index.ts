@@ -10,9 +10,9 @@ const ONE: Record<string, { amount: number; label: string }> = {
 };
 // Founding prices apply to the first 1,000 members; after that the same plans bill at Atlas Pass prices.
 const PLANS: Record<string, { amount: number; atlas: number; period: string; count: number; name: string; atlasName: string }> = {
-  founding: { amount: 1900, atlas: 2500, period: "monthly", count: 120, name: "IPO Atlas Founding Pass (monthly)", atlasName: "IPO Atlas Pass (monthly)" },
+  founding: { amount: 4900, atlas: 6900, period: "monthly", count: 120, name: "IPO Atlas Founding Pass (monthly)", atlasName: "IPO Atlas Pass (monthly)" },
   chai: { amount: 500, atlas: 500, period: "monthly", count: 120, name: "IPO Atlas Chai Pass (monthly)", atlasName: "IPO Atlas Chai Pass (monthly)" },
-  plus: { amount: 5900, atlas: 5900, period: "monthly", count: 120, name: "IPO Atlas Founding Plus (monthly)", atlasName: "IPO Atlas Founding Plus (monthly)" },
+  plus: { amount: 9900, atlas: 9900, period: "monthly", count: 120, name: "IPO Atlas Founding Plus (monthly)", atlasName: "IPO Atlas Founding Plus (monthly)" },
 };
 const json = (b: unknown, s = 200) => new Response(JSON.stringify(b), { status: s, headers: { ...CORS, "Content-Type": "application/json" } });
 

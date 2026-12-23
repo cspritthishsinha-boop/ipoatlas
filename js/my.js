@@ -68,7 +68,7 @@
     await Promise.all([membership(), watchlist(), PASS ? applications() : lockApps(), perks()]); news();
   }
   function lockApps() {
-    var box = '<div class="mylock" style="padding:6px 0"><p><b>Applications, holdings and your portfolio come with the Founding Pass.</b> Track applications for you and family, money blocked, refunds, allotment, gains and tax year.</p><a class="jbtn" href="/join/#plans">See the Founding Pass · ₹19/month</a></div>';
+    var box = '<div class="mylock" style="padding:6px 0"><p><b>Applications, holdings and your portfolio come with the Founding Pass.</b> Track applications for you and family, money blocked, refunds, allotment, gains and tax year.</p><a class="jbtn" href="/join/#plans">See the Founding Pass · ₹49/month</a></div>';
     APPS = []; var ab = $("appbox"), pb = $("portbox"); if (ab) ab.innerHTML = box; if (pb) pb.innerHTML = box;
     document.querySelectorAll('[data-act="newapp"],[data-act="csv"],[data-act="pdf"]').forEach(function (b) { b.disabled = true; b.title = "Founding Pass"; });
   }
@@ -83,7 +83,7 @@
       '<div><b>👀 Watchlist &amp; alerts</b><span>Follow IPOs, see every key date, allotment and listing alerts by email</span></div>' +
       '<div><b>🧾 Applications &amp; holdings</b><span>Track applications for you and family, money blocked, refunds, allotment and gain since issue</span></div>' +
       '<div><b>📄 Study Packs &amp; perks</b><span>Your Study Packs in one list; Founding Plus ₹500 service credit</span></div></div>' +
-      '<p><a class="jbtn big" href="/join/">See the Founding Pass · ₹19/month</a></p>' +
+      '<p><a class="jbtn big" href="/join/">See the Founding Pass · ₹49/month</a></p>' +
       '<p class="small">Signed in as ' + esc(user.email) + '. Already paid? It can take a minute to show; refresh this page.</p></div>';
   }
   function shell() {
@@ -216,7 +216,7 @@
     var a = await Promise.all([sb.from("rzp_payments").select("payment_id,item,ipo_name,amount,created_at,subscription_id").eq("user_id", user.id).order("created_at", { ascending: false }), sb.rpc("my_referral")]);
     var P = a[0].data || [], ref = a[1].data || {};
     var label = { founding: "Founding Pass (monthly)", founding_y: "Founding Pass (yearly)", plus: "Founding Plus (monthly)", chai: "Chai Pass (monthly)", pass: "Chai Pass", alert: "Allotment alert", pack: "Study Pack", card: "Member Card" };
-    var price = { founding: "₹19/month", founding_y: "₹190/year", plus: "₹59/month", chai: "₹5/month" }[me.sub_plan] || "";
+    var price = { founding: "₹49/month", founding_y: "₹490/year", plus: "₹99/month", chai: "₹5/month" }[me.sub_plan] || "";
     var link = location.origin + "/join/?ref=" + (ref.code || "");
     $("billbox").innerHTML = '<div class="bgrid"><div><span>Plan</span><b>' + esc(QT.tier === "member" ? "Free member" : label[me.sub_plan] || (me.is_owner ? "Owner access" : "–")) + "</b><small>" + price + (me.founding_no ? " · price locked for life" : "") + "</small></div>" +
       "<div><span>Paid up to</span><b>" + (me.paid_until ? fd(new Date(me.paid_until)) : "–") + "</b><small>" + (me.rzp_subscription_id ? "Renews automatically (UPI Autopay / card)" : "Renew from the Join page") + "</small></div>" +
@@ -290,7 +290,7 @@
       (plus ? "<p>" + (used ? "Used this year on <b>" + esc(used.service) + "</b> (" + fd(new Date(used.created_at)) + "). Your next credit comes with your next paid year." : pending ? "Credit requested for <b>" + esc(pending.service) + "</b>. Our team will apply it on your bill." : "Available: ₹500 off one service this paid year (GST, ROC, audit, IPO readiness and more).") + "</p>" +
         (!used && !pending ? '<a class="jbtn" href="/services/?credit=1#enquire">Request a service with my credit</a>' : "") +
         (E.length ? '<details><summary class="small">Your service enquiries</summary><ul class="small">' + E.map(function (e) { return "<li>" + esc(e.service) + " · " + fd(new Date(e.created_at)) + " · " + esc(e.status) + (e.use_credit ? " · ₹500 credit " + (e.credit_applied ? "applied" : "requested") : "") + "</li>"; }).join("") + "</ul></details>" : "")
-        : '<p class="small">Founding Plus (₹59/month) adds ₹500 off one Sinha &amp; Sinha service every paid year. <a href="/join/">Upgrade on the Join page</a>.</p>');
+        : '<p class="small">Founding Plus (₹99/month) adds ₹500 off one Sinha &amp; Sinha service every paid year. <a href="/join/">Upgrade on the Join page</a>.</p>');
   }
 
 

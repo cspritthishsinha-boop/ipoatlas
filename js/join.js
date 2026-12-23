@@ -60,7 +60,7 @@
     counter();
     var st = $("fstate"), ref = $("refbox");
     if (!user) {
-      st.innerHTML = '<button class="jbtn big" id="freserve" type="button">Reserve my Founding spot, free</button><p class="small">Sign in with your email (no password). You pay ₹19 only when payments open, and the price stays locked for life.</p>';
+      st.innerHTML = '<button class="jbtn big" id="freserve" type="button">Reserve my Founding spot, free</button><p class="small">Sign in with your email (no password). You pay ₹49 only when payments open, and the price stays locked for life.</p>';
       ref.innerHTML = '<p class="small">Sign in to get your invite link and wallet.</p>'; cardBox(null); return;
     }
     var s = await sb.from("subscribers").select("founding_no,plan,sub_plan,paid_until,unlimited,card_paid").eq("user_id", user.id).maybeSingle();
@@ -69,19 +69,19 @@
     if (payOn) {
       var paidPlan = active && ["founding", "founding_y", "plus"].indexOf(me.sub_plan) >= 0;
       st.innerHTML = paidPlan ? '<div class="fdone"><span class="badge">★ Founding Member #' + n + (me.sub_plan === "plus" ? " · Plus" : "") + ' · Active</span><p>Price locked for life. Paid up to ' + new Date(me.paid_until).toLocaleDateString("en-IN") + '.</p></div>'
-        : '<button class="jbtn big" data-sub="founding" type="button">' + (n ? "Confirm Founding #" + n + " · ₹19/month" : "Become a Founding Member · ₹19/month") + '</button><p class="small">Billed monthly by UPI Autopay, card or netbanking. Cancel any time. Price locked for life.</p>';
+        : '<button class="jbtn big" data-sub="founding" type="button">' + (n ? "Confirm Founding #" + n + " · ₹49/month" : "Become a Founding Member · ₹49/month") + '</button><p class="small">Billed monthly by UPI Autopay, card or netbanking. Cancel any time. Price locked for life.</p>';
       var pb = $("plusbtn"); if (pb) pb.innerHTML = (active && me.sub_plan === "plus") ? '<span class="jbtn ghost">⭐ Active</span>' : '<button class="jbtn" data-sub="plus" type="button">Get Founding Plus</button>';
     } else
-    st.innerHTML = n ? '<div class="fdone"><span class="badge">★ Founding Member #' + n + '</span><p>Your spot is reserved at <b>₹19 a month, for life</b>. We\'ll email you the day payments open; until then everything stays free.</p></div>'
-      : '<button class="jbtn big" id="freserve" type="button">Reserve my Founding spot, free</button><p class="small">Signed in as ' + esc(user.email) + ". You pay ₹19 only when payments open.</p>";
+    st.innerHTML = n ? '<div class="fdone"><span class="badge">★ Founding Member #' + n + '</span><p>Your spot is reserved at <b>₹49 a month, for life</b>. We\'ll email you the day payments open; until then everything stays free.</p></div>'
+      : '<button class="jbtn big" id="freserve" type="button">Reserve my Founding spot, free</button><p class="small">Signed in as ' + esc(user.email) + ". You pay ₹49 only when payments open.</p>";
     var r = await sb.rpc("my_referral");
     if (r.data) {
       var d = r.data, link = "https://ipoatlas.in/?ref=" + d.code, k = d.joined || 0, cr = d.credit || 0; DUOWALLET = cr; duoBox();
       var msg = encodeURIComponent("I use IPO Atlas to study every IPO before I bid: scores, financials, timelines. Join with my link: " + link);
       ref.innerHTML = '<div class="wal"><div><span class="small">Your wallet</span><b>₹' + cr + '</b></div><div><span class="small">Friends joined</span><b>' + k + '</b></div><div><span class="small">Next goal</span><b>' + (cr >= 19 ? "🎉 A Founding month covered" : "₹" + (19 - cr) + " to a free month") + '</b></div></div>' +
         '<div class="refl"><input readonly value="' + link + '" id="reflink"><button class="jbtn" id="refcopy" type="button">Copy</button><a class="jbtn wa" target="_blank" rel="noopener" href="https://wa.me/?text=' + msg + '">WhatsApp</a></div>' +
-        '<p class="small" style="margin:10px 0 0">Spend your wallet on ⚡ alerts (₹5) and 📄 Study Packs (₹9) right now, and on a month of the ☕ Chai Pass (₹5) or 🎟️ Founding Pass (₹19). Credited when a new friend signs in with your link (up to 20 friends).</p>' +
-        (payOn ? '<p style="margin:10px 0 0">' + (cr >= 5 ? '<button class="jbtn ghost" type="button" data-wallet="chai">Use ₹5 for a month of Chai Pass</button> ' : "") + (cr >= 19 ? '<button class="jbtn" type="button" data-wallet="founding">Use ₹19 for a month of Founding Pass</button>' : "") + "</p>" : "");
+        '<p class="small" style="margin:10px 0 0">Spend your wallet on ⚡ alerts (₹5) and 📄 Study Packs (₹9) right now, and on a month of the ☕ Chai Pass (₹5) or 🎟️ Founding Pass (₹49). Credited when a new friend signs in with your link (up to 20 friends).</p>' +
+        (payOn ? '<p style="margin:10px 0 0">' + (cr >= 5 ? '<button class="jbtn ghost" type="button" data-wallet="chai">Use ₹5 for a month of Chai Pass</button> ' : "") + (cr >= 19 ? '<button class="jbtn" type="button" data-wallet="founding">Use ₹49 for a month of Founding Pass</button>' : "") + "</p>" : "");
       cardBox(d);
     }
   }
@@ -93,7 +93,7 @@
     if (d && d.card_no) showCard();
     if (!d) { cb.innerHTML = '<button class="jbtn big" id="getcard" type="button">Get my Member Card, free at launch</button><p class="small">Sign in with your email. No password, no card details.</p>'; return; }
     if (payOn && !d.card_no) {
-      cb.innerHTML = '<p style="margin:0 0 10px">Your numbered card comes with the <b>Founding Pass</b>.</p><button class="jbtn big" data-sub="founding" type="button">Founding Pass · ₹19/month</button>' + (me.sub_plan === "chai" && me.paid_until && new Date(me.paid_until) > new Date() ? "" : '<p style="margin-top:10px"><button class="jbtn ghost" data-sub="chai" type="button">Just reading? ☕ Chai Pass · ₹5 a month</button></p>');
+      cb.innerHTML = '<p style="margin:0 0 10px">Your numbered card comes with the <b>Founding Pass</b>.</p><button class="jbtn big" data-sub="founding" type="button">Founding Pass · ₹49/month</button>' + (me.sub_plan === "chai" && me.paid_until && new Date(me.paid_until) > new Date() ? "" : '<p style="margin-top:10px"><button class="jbtn ghost" data-sub="chai" type="button">Just reading? ☕ Chai Pass · ₹5 a month</button></p>');
       return;
     }
     if (!d.card_no) { cb.innerHTML = '<button class="jbtn big" id="getcard" type="button">Get my Member Card, free at launch</button><p class="small">Signed in as ' + esc(user.email) + '.</p>'; return; }
@@ -133,7 +133,7 @@
     }
     box.innerHTML = '<div class="ji payg-ji"><div><b>⚡ Pay as you go · ₹9 one time</b><span class="small">2 IPO picks: this one and one more of your choice. Each gets the Study Pack, full analysis and allotment alert until it lists.</span></div>' + payg + "</div>" +
       (Q && Q.free_pack ? '<div class="ji"><div><b>📄 Your free Study Pack</b><span class="small">Every free member gets one Study Pack free.</span></div><button class="jbtn ghost" data-jpack type="button">Use it here</button></div>' : "") +
-      '<p class="small" style="margin:6px 0 0">' + (fnd ? 'You have used this month\'s 5 on your Founding Pass. <a href="/join/#plans">Founding Plus</a> makes them unlimited.' : '5 Study Packs and 5 alerts a month come with the <a href="/join/#plans">₹19 Founding Pass</a>.') + "</p>";
+      '<p class="small" style="margin:6px 0 0">' + (fnd ? 'You have used this month\'s 5 on your Founding Pass. <a href="/join/#plans">Founding Plus</a> makes them unlimited.' : '5 Study Packs and 5 alerts a month come with the <a href="/join/#plans">₹49 Founding Pass</a>.') + "</p>";
   }
   var DUO = {};
   async function loadDuo() { if (!user) { DUO = {}; return; } var d = await sb.rpc("my_duo"); DUO = !d.error && d.data && d.data.picks ? d.data : {}; }
@@ -162,7 +162,7 @@
     if (!r.data.ok) {
       var what = item === "alert" ? "allotment alert" : "Study Pack", price = item === "alert" ? 5 : 9;
       var why = r.data.reason === "quota_used" ? "You've used this month's 5 " + what + "s on the Founding Pass." : item === "alert" ? "Allotment alerts come with the Founding Pass (5 a month) and Founding Plus (unlimited)." : "You've used your free Study Pack.";
-      var up = r.data.reason === "quota_used" ? ' Or <a href="/join/#plans">move to Founding Plus</a> for unlimited.' : ' Or <a href="/join/#plans">get the ₹19 Founding Pass</a>: 5 a month.';
+      var up = r.data.reason === "quota_used" ? ' Or <a href="/join/#plans">move to Founding Plus</a> for unlimited.' : ' Or <a href="/join/#plans">get the ₹49 Founding Pass</a>: 5 a month.';
       var sl2 = String(name).toLowerCase().replace(/&/g, " and ").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
       return toast(why + ' <a class="jbtn" style="text-decoration:none" href="/join/?duo=' + sl2 + '#payg" style="margin-left:6px">₹9 · this + 1 more IPO</a>' + up, false);
     }
@@ -187,7 +187,7 @@
       if (!user) return signin();
       t.disabled = true; var r = await sb.rpc("reserve_founding"); t.disabled = false;
       if (r.error) return toast(esc(r.error.message), false);
-      toast("🎉 You're Founding Member #" + r.data + ". Price locked at ₹19 a month for life."); joinPage();
+      toast("🎉 You're Founding Member #" + r.data + ". Price locked at ₹49 a month for life."); joinPage();
     }
     if (t.id === "getcard") {
       if (!user) return signin();

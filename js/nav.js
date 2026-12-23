@@ -82,7 +82,7 @@
     var ses = null, uid = null;
     try { for (var k2 in localStorage) if (/^sb-.*-auth-token$/.test(k2)) { ses = JSON.parse(localStorage.getItem(k2) || "null"); } } catch (e) {}
     if (member && ses && ses.user) uid = ses.user.id;
-    var LADDER = [["guest", "Guest"], ["member", "Free member"], ["chai", "Chai Pass"], ["founding", "Founding ₹19"], ["plus", "Plus ₹59"]];
+    var LADDER = [["guest", "Guest"], ["member", "Free member"], ["chai", "Chai Pass"], ["founding", "Founding ₹49"], ["plus", "Plus ₹99"]];
     function stageOf(r) {
       if (!r) return "member";
       var active = r.paid_until && new Date(r.paid_until) > new Date();
@@ -100,8 +100,8 @@
       guest: ["Guest", "Free", "IPO pages, calendars, market reports"],
       member: ["Free member", "Free", "Calculators, watchlist, 1 Study Pack, full analysis free till 31 Mar 2027"],
       chai: ["Chai Pass", "₹5 / mo", "Unlimited analysis"],
-      founding: ["Founding Pass", "₹19 / mo", "Unlimited analysis, compare, 5 Study Packs + 5 alerts a month"],
-      plus: ["Founding Plus", "₹59 / mo", "Everything unlimited, ₹500 off our services"]
+      founding: ["Founding Pass", "₹49 / mo", "Unlimited analysis, compare, 5 Study Packs + 5 alerts a month"],
+      plus: ["Founding Plus", "₹99 / mo", "Everything unlimited, ₹500 off our services"]
     };
     var AT = { guest: 0, member: 1, chai: 2, reserved: 3, founding: 3, lapsed: 1 };
     function show(stage, row) {
@@ -110,7 +110,7 @@
       var key = stage === "reserved" ? "founding" : stage === "lapsed" ? "member" : stage;
       var nextKey = key === "guest" ? "member" : key === "founding" ? "plus" : "founding";
       var label = stage === "reserved" ? "Founding (reserved)" : stage === "lapsed" ? "Pass ended" : PLANS[key][0];
-      var note = stage === "reserved" ? "Reserved" + (row && row.founding_no ? " as #" + row.founding_no : "") + " at ₹19 a month for life. Everything is unlocked until payments open."
+      var note = stage === "reserved" ? "Reserved" + (row && row.founding_no ? " as #" + row.founding_no : "") + " at ₹49 a month for life. Everything is unlocked until payments open."
         : stage === "lapsed" ? "Your pass ended" + (row && row.paid_until ? " on " + fd(row.paid_until) : "") + ". Renew to keep alerts and Study Packs." : "";
       var cta = stage === "guest" ? ["Join free", "/join/"] : stage === "lapsed" ? ["Renew my pass", "/join/#plans"] : ["Get " + PLANS[nextKey][0] + " · " + PLANS[nextKey][1], "/join/#plans"];
       var main = key === "guest" ? ["member", "founding"] : [key, nextKey];
