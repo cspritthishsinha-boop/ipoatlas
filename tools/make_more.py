@@ -386,3 +386,39 @@ write("join/index.html", page("join/", "Join IPO Atlas: Founding Members ₹19 a
  "Join IPO Atlas free, or become one of the first 1,000 Founding Members at ₹19 a month for life: allotment alerts, Study Packs, watchlist and more.",
  "Join IPO Atlas", "Free to explore, free to join, and less than a chai for everything else.", body, "Join", EXTRA))
 print("join ok")
+
+# ---------- /my/ personal member dashboard (Founding / Atlas Pass, Founding Plus) ----------
+MYCSS = """<meta name="robots" content="noindex,nofollow"><style>
+.jbtn{display:inline-block;background:#0d2b27;color:#fff;border:1px solid #0d2b27;border-radius:10px;padding:10px 16px;font:600 14px Inter,sans-serif;cursor:pointer;text-decoration:none;min-height:44px}
+.jbtn.big{padding:13px 22px;font-size:15px}.jbtn.sm{padding:6px 10px;min-height:36px;font-size:13px}.jbtn.ghost{background:#fff;color:#0d2b27}
+.lnk{background:none;border:0;color:#1f7a63;font:600 13px Inter,sans-serif;cursor:pointer;padding:6px 4px;text-decoration:underline;min-height:32px}
+.myhero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:20px;align-items:center;background:linear-gradient(135deg,#0d2b27,#1d5a50);color:#fff;border-radius:18px;padding:22px 24px;margin:0 0 14px;box-shadow:0 0 0 2px #d9a441 inset}
+.myhero h2{font:700 28px 'Source Serif 4',Georgia,serif;margin:2px 0 10px;color:#fff}
+.chips{display:flex;gap:6px;flex-wrap:wrap}.chip{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:4px 10px;font-size:12px;font-weight:600}.chip.gold{background:#d9a441;color:#0d2b27;border-color:#d9a441}
+.mytiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}.mytiles div{background:rgba(255,255,255,.1);border-radius:12px;padding:10px 12px}.mytiles span{display:block;font-size:12px;color:#cfe3dc}.mytiles b{display:block;font:700 22px 'Source Serif 4',serif;color:#fff}.mytiles small{font-size:11px;color:#f3c56b}
+.mytabs{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 14px;position:sticky;top:64px;z-index:5;background:var(--bg,#f6faf8);padding:6px 0}.mytabs a{background:#fff;border:1px solid var(--line);border-radius:999px;padding:7px 14px;font-weight:600;font-size:13px;color:#0d2b27;text-decoration:none}
+#my .card{margin:0 0 16px}.sechd{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin:0 0 10px}.sechd h2{margin:0;font:700 21px 'Source Serif 4',serif}
+#my h3{font:700 17px 'Source Serif 4',serif;margin:18px 0 8px}
+.addw{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 12px}.addw select{flex:1;min-width:220px;padding:10px;border:1px solid #d9e4e0;border-radius:10px;font:500 14px Inter,sans-serif;min-height:44px}
+.wrow{display:flex;justify-content:space-between;gap:12px;align-items:center;border-top:1px solid var(--line);padding:10px 0}.wrow a{color:#0d2b27}.wact{display:flex;gap:6px;align-items:center;flex-wrap:wrap;justify-content:flex-end}
+.tag{display:inline-block;background:#eef5f2;border-radius:999px;padding:3px 9px;font-size:12px;font-weight:600}.tag.ok{background:#e3f4ec;color:#1f7a63}
+.sumrow,.bgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:0 0 12px}.sumrow div,.bgrid div{background:#f3f8f6;border-radius:12px;padding:10px 12px}.sumrow span,.bgrid span{display:block;font-size:12px;color:#5b7a72}.sumrow b,.bgrid b{display:block;font:700 19px 'Source Serif 4',serif;color:#0d2b27}.bgrid small{font-size:12px;color:#5b7a72}
+.g{color:#1f7a63}.r{color:#b23a30}.nowrap{white-space:nowrap}.tw{overflow-x:auto}#my table{width:100%;border-collapse:collapse;font-size:14px}#my th{text-align:left;font-size:12px;color:#fff;background:#0d2b27;border-bottom:1px solid var(--line);padding:8px}#my td{border-bottom:1px solid var(--line);padding:8px;vertical-align:top}
+.af{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;background:#f3f8f6;border-radius:12px;padding:14px;margin:0 0 14px}.af label{display:flex;flex-direction:column;font-size:12px;font-weight:600;color:#3d5a53;gap:4px}.af input,.af select{padding:9px;border:1px solid #d9e4e0;border-radius:8px;font:500 14px Inter,sans-serif;min-height:42px}.af .wide{grid-column:1/-1}
+.cardrow{display:grid;grid-template-columns:minmax(0,360px) minmax(0,1fr);gap:20px;align-items:center;margin:6px 0 6px}
+.mcard{position:relative;aspect-ratio:1.586;border-radius:18px;padding:20px 22px;color:#fff;background:linear-gradient(135deg,#0d2b27,#1d5a50);box-shadow:0 0 0 3px #d9a441 inset,0 14px 30px rgba(13,43,39,.3);display:flex;flex-direction:column;justify-content:space-between}
+.mc1{display:flex;justify-content:space-between;align-items:center}.mc1 span{font:700 22px 'Source Serif 4',Georgia,serif}.mc1 i{font-style:normal;color:#f3c56b}.mc1 small{color:#d9a441;letter-spacing:.3em;font-weight:700;font-size:11px}.mc2{font:700 30px 'Source Serif 4',Georgia,serif}.mc3{display:flex;justify-content:space-between;color:#cfe3dc;font-size:13px}.mc4{position:absolute;top:54px;left:22px;color:#d9a441;font-weight:700;font-size:12px;letter-spacing:.1em}
+.refl{display:flex;gap:8px;flex-wrap:wrap}.refl input{flex:1;min-width:200px;padding:10px;border:1px solid #d9e4e0;border-radius:10px;font:600 13px Inter,sans-serif}
+.plist{padding-left:18px;line-height:1.9}.mylock{text-align:center;padding:30px 22px}.mylock h2{font:700 24px 'Source Serif 4',serif}
+.lockgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;text-align:left;margin:16px auto;max-width:760px}.lockgrid div{background:#f3f8f6;border-radius:12px;padding:12px 14px;filter:none}.lockgrid b{display:block}.lockgrid span{font-size:13px;color:#5b7a72}
+.sr{position:absolute;left:-9999px}
+#mytoast{display:none;position:fixed;left:50%;bottom:84px;transform:translateX(-50%);background:#0d2b27;color:#fff;border:1px solid #d9a441;border-radius:12px;padding:12px 16px;z-index:90;max-width:min(520px,92vw)}#mytoast.bad{border-color:#e08a7a}
+@media(max-width:860px){.myhero{grid-template-columns:1fr}.mytiles,.sumrow,.bgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.af{grid-template-columns:1fr 1fr}.cardrow{grid-template-columns:1fr}.lockgrid{grid-template-columns:1fr}.wrow{flex-direction:column;align-items:flex-start}.wact{justify-content:flex-start}}
+@media(max-width:480px){.af{grid-template-columns:1fr}}
+@media(max-width:640px){#appbox thead,#bill thead{display:none}#appbox tr,#bill tbody tr{display:grid;grid-template-columns:1fr 1fr;gap:4px 12px;border-bottom:1px solid var(--line);padding:10px 0}#appbox td,#bill td{border:0;padding:2px 0}#appbox td:first-child{grid-column:1/-1}#appbox td:last-child{grid-column:1/-1}.mytabs{top:56px}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+</style><script src="/js/supabase.js"></script><script src="/js/my.js" defer></script>"""
+write("my/index.html", page("my/", "My dashboard | IPO Atlas",
+ "Your IPO Atlas member dashboard: watchlist and alerts, applications and holdings, membership and Study Packs.",
+ "My dashboard", "Everything for your IPOs and your membership, in one place.", '<div id="my"></div><div id="mytoast" role="status" aria-live="polite"></div>', "My dashboard", MYCSS))
+print("my ok")

@@ -78,7 +78,7 @@ def iso(s):
 def nextwd(dt, n=1):
     while n > 0:
         dt += datetime.timedelta(days=1)
-        if dt.weekday() < 5: n -= 1
+        if dt.weekday() < 5 and dt.strftime("%m-%d") not in ("01-26", "05-01", "08-15", "10-02", "12-25"): n -= 1
     return dt
 def allot_date(name, close):
     a = iso((FIN.get(name, {}).get("t") or {}).get("A"))
@@ -336,7 +336,7 @@ STATIC = ["subscription/","buyback/","rights-issue/","ncd/","ofs/","calculators/
 urls += [f"{SITE}/{u}" for u in STATIC if f"{SITE}/{u}" not in urls]
 open("sitemap.xml", "w").write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
     "".join(f"<url><loc>{u}</loc><lastmod>{today}</lastmod></url>\n" for u in urls) + "</urlset>\n")
-open("robots.txt", "w").write(f"User-agent: *\nAllow: /\nDisallow: /admin/\nDisallow: /app/\nSitemap: {SITE}/sitemap.xml\n")
+open("robots.txt", "w").write(f"User-agent: *\nAllow: /\nDisallow: /admin/\nDisallow: /app/\nDisallow: /my/\nSitemap: {SITE}/sitemap.xml\n")
 print("pages:", len(out))
 
 # ---------------- IndexNow: list pages changed by this run (submitted to Bing by the Supabase 'indexnow' function) ----------------
@@ -344,7 +344,7 @@ try:
     import subprocess, time
     ch = subprocess.run(["git", "status", "--porcelain", "--untracked-files=all"], capture_output=True, text=True).stdout.splitlines()
     paths = sorted({l[3:].strip().strip('"') for l in ch if l[3:].strip().endswith("index.html")})
-    urls = [SITE + "/" + (p[:-len("index.html")] if p != "index.html" else "") for p in paths if not p.startswith(("admin/",))]
+    urls = [SITE + "/" + (p[:-len("index.html")] if p != "index.html" else "") for p in paths if not p.startswith(("admin/", "app/", "my/"))]
     if urls:
         json.dump({"id": int(time.time()), "urls": urls[:10000]}, open("indexnow.json", "w"))
         print("indexnow:", len(urls), "changed pages listed")

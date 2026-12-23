@@ -76,6 +76,7 @@ MENU_T = """<nav class="mbar" aria-label="Main"><div class="w">
   <a href="/ipo-allotment-status/">Allotment status<small>Check with PAN: registrar, BSE, NSE</small></a><a href="/registrars/">Registrars<small>Who handles which IPO</small></a>
   <a href="/brokers/">How to apply<small>Broker app vs bank ASBA</small></a>
   <a href="/premium.html">Full analysis<small>Scores and outlook, free for members</small></a>
+  <a href="/my/">My dashboard<small>Watchlist, applications, membership</small></a>
  </div></details>
  <details class="dd"><summary>Others</summary><div class="menu">
   <a href="/buyback/">Buyback<small>Tender and open-market buybacks</small></a>

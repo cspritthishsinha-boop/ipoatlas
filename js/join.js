@@ -188,6 +188,7 @@
     if (user) { var c = null; try { c = localStorage.getItem("ipoatlas_ref"); } catch (e) {} if (c) { await sb.rpc("set_referrer", { code: c }); try { localStorage.removeItem("ipoatlas_ref"); } catch (e) {} } }
     await loadPayCfg();
     joinPage();
+    try { if (user && (window.__IPO || {}).name && new URLSearchParams(location.search).get("pack") === "1") claim("pack"); } catch (e) {}
     var tb = document.querySelector(".mbar .join");
     if (tb && $("joinpage")) {
       if (user) { tb.textContent = "Signed in"; tb.title = user.email; tb.href = "/premium.html"; }
