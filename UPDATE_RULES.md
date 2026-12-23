@@ -192,3 +192,8 @@ Do this on every run (hourly, 5:30 pm, on-demand) and whenever the owner reports
 - Every latest price shows its "as of" time and "not live", with a "check live price" link out. Keep `cmp`/`ret` fresh through the trading day on each run, and set them to the closing price on the 5:30 pm run.
 - Revisit a licensed feed (via an NSE authorised data vendor, delayed first) once paid plans earn revenue.
 - NSE symbols live in `symbols.json` (name exactly as in data.json → NSE symbol). On listing day add the new company's symbol (from the NSE listing circular or NSE's equity list) so its page links "live price on NSE ↗". For BSE-only companies store {"bse": "<scrip code>"} (e.g. NSE itself: 544937); the page then links "live price on BSE ↗" (bseindia.com/stock-share-price/x/y/<code>/).
+
+## Company gists (about.json), added 23 Dec 2026
+- Every calendar IPO should have an `about.json` entry before it opens: `gist` (one sentence: what the company does), `points` (3–5 short label/value lines: Business, Customers, Order book, Use of money, Watch), `issue` (fresh/OFS split), `mcap` (post-issue market cap at the upper band, Rs crore) and `src` (named sources and the check date).
+- Facts only, from the RHP/DRHP as reported; neutral wording, no advice, no GMP. If a figure is IPO Atlas's own calculation, say so in `src`.
+- Without an entry the Study Pack PDF builds a short summary from the financials automatically.
