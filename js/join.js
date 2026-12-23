@@ -126,7 +126,7 @@
     if (item === "alert") toast(r.data.already ? "You're already on the allotment alert for " + esc(name) + "." : "✓ Done. We'll email you when " + esc(name) + "'s allotment is out." + paid);
     else makePack(name);
   }
-  function packLib() { return window.IPOPack ? Promise.resolve() : new Promise(function (ok, no) { var s = document.createElement("script"); s.src = "/js/pack.js?v=2"; s.onload = ok; s.onerror = no; document.head.appendChild(s); }); }
+  function packLib() { return window.IPOPack ? Promise.resolve() : new Promise(function (ok, no) { var s = document.createElement("script"); s.src = "/js/pack.js?v=3"; s.onload = ok; s.onerror = no; document.head.appendChild(s); }); }
   async function makePack(name) {
     toast("Preparing your Study Pack PDF…");
     try {

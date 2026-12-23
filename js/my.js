@@ -247,7 +247,7 @@
     return '<div class="pkpick"><h3>Download a Study Pack</h3><p class="small">' + (PASS ? "Unlimited with your pass. " : "Your first one is free; after that ₹9 each, or unlimited with the pass. ") + 'Each pack is a designed <b>PDF</b>: key facts, timeline, subscription, financials with charts, ratios, peers and sourced updates.</p>' +
       '<div class="addw"><label class="sr" for="pksel">Choose an IPO</label><select id="pksel"><option value="">Choose an IPO…</option>' + opts + '</select> <button class="jbtn" type="button" data-act="pack">⬇ Download PDF</button></div></div>';
   }
-  function packLib() { return window.IPOPack ? Promise.resolve() : new Promise(function (ok, no) { var s = document.createElement("script"); s.src = "/js/pack.js?v=2"; s.onload = ok; s.onerror = no; document.head.appendChild(s); }); }
+  function packLib() { return window.IPOPack ? Promise.resolve() : new Promise(function (ok, no) { var s = document.createElement("script"); s.src = "/js/pack.js?v=3"; s.onload = ok; s.onerror = no; document.head.appendChild(s); }); }
   async function getPack(name, btn) {
     if (!name) return toast("Choose an IPO first.", false);
     if (btn) btn.disabled = true;
