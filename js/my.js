@@ -251,7 +251,7 @@
     var seen = {}, grp = function (lab, arr) { var o = arr.filter(function (x) { if (seen[x.name]) return false; seen[x.name] = 1; return true; }).map(function (x) { return '<option value="' + esc(x.name) + '">' + esc(x.name) + (F[x.name] ? "" : " (no financials yet)") + "</option>"; }).join(""); return o ? '<optgroup label="' + lab + '">' + o + "</optgroup>" : ""; };
     var mineL = mine().map(function (n) { return { name: n }; });
     var opts = grp("My watchlist &amp; applications", mineL) + grp("IPO calendar", (D.upcoming || [])) + grp("Listed IPOs", (D.listed || []).slice().sort(function (a, b) { return String(b.date).localeCompare(String(a.date)); })) + grp("Pipeline (DRHP filed)", (D.pipeline || []).filter(function (x) { return F[x.name]; }));
-    return '<div class="pkpick"><h3>Download a Study Pack</h3><p class="small">' + (QT.tier === "plus" || QT.tier === "owner" ? "Unlimited with Founding Plus. " : QT.tier === "founding" ? QT.packs_left + " of 5 left this month on your Founding Pass (resets on the 1st); more with ₹9 pay as you go (2 IPOs). " : (QT.free_pack ? "Your first one is free; then " : "") + "₹9 pay as you go for any 2 IPOs (30 days), or 5 a month with the Founding Pass. ") + 'Each pack is a designed <b>PDF</b>: key facts, timeline, subscription, financials with charts, ratios, peers and sourced updates.</p>' +
+    return '<div class="pkpick"><h3>Download a Study Pack</h3><p class="small">' + (QT.tier === "plus" || QT.tier === "owner" ? "Unlimited with Founding Plus. " : QT.tier === "founding" ? QT.packs_left + " of 5 left this month on your Founding Pass (resets on the 1st); more with ₹9 pay as you go (2 IPOs). " : (QT.free_pack ? "Your first one is free; then " : "") + "₹9 pay as you go for 2 IPO picks (until they list), or 5 a month with the Founding Pass. ") + 'Each pack is a designed <b>PDF</b>: key facts, timeline, subscription, financials with charts, ratios, peers and sourced updates.</p>' +
       '<div class="addw"><label class="sr" for="pksel">Choose an IPO</label><select id="pksel"><option value="">Choose an IPO…</option>' + opts + '</select> <button class="jbtn" type="button" data-act="pack">⬇ Download PDF</button></div></div>';
   }
   function packLib() { return window.IPOPack ? Promise.resolve() : new Promise(function (ok, no) { var s = document.createElement("script"); s.src = "/js/pack.js?v=4"; s.onload = ok; s.onerror = no; document.head.appendChild(s); }); }
@@ -278,8 +278,11 @@
     var K = a[0].data || [], E = a[1].data || [], plus = me.sub_plan === "plus" || me.is_owner;
     var yearAgo = new Date(Date.now() - 365 * 864e5), used = E.filter(function (e) { return e.credit_applied && new Date(e.created_at) > yearAgo; })[0];
     var pending = E.filter(function (e) { return e.use_credit && !e.credit_applied; })[0];
-    var dq = await sb.rpc("my_duo"), DU = !dq.error && Array.isArray(dq.data) ? dq.data : [];
-    var duoH = DU.length ? '<div class="pkpick" style="background:#fff8e8;border-color:#ecd9a8"><h3>⚡ Pay as you go</h3>' + DU.map(function (d) { return '<p class="small" style="margin:4px 0">' + d.ipos.map(function (n) { return '<a href="/ipo/' + slug(n) + '/">' + esc(n) + "</a>"; }).join(" + ") + " · Study Pack, full analysis and allotment alert until <b>" + fd(new Date(d.expires_at)) + "</b></p>"; }).join("") + "</div>" : "";
+    var dq = await sb.rpc("my_duo"), DU = !dq.error && dq.data && dq.data.picks ? dq.data : { picks: [], passes: [] };
+    var dleft = (DU.passes || []).reduce(function (a, p) { return a + p.left; }, 0), dpicks = (DU.picks || []).filter(function (k) { return k.live; });
+    var duoH = dleft || dpicks.length ? '<div class="pkpick" style="background:#fff8e8;border-color:#ecd9a8"><h3>⚡ Pay as you go</h3>' +
+      (dpicks.length ? dpicks.map(function (k) { return '<p class="small" style="margin:4px 0"><a href="/ipo/' + slug(k.ipo) + '/"><b>' + esc(k.ipo) + "</b></a> · Study Pack, full analysis and allotment alert " + (k.listed_at_pick ? "for 30 days from " + fd(new Date(k.picked_at)) : "until it lists") + "</p>"; }).join("") : "") +
+      (dleft ? '<p class="small" style="margin:6px 0 0"><b>' + dleft + " pick" + (dleft > 1 ? "s" : "") + " left</b>, to use by " + fd(new Date(DU.passes[0].pick_until)) + ". Open any IPO page and tap <b>Use a pick here</b>. Picks are final.</p>" : "") + "</div>" : "";
     $("perkbox").innerHTML = duoH + packPicker() + "<h3>Your Study Packs</h3>" + (K.length ? "<ul class=\"plist\">" + K.map(function (k) {
       return '<li><a href="/ipo/' + slug(k.ipo_name) + '/#study">' + esc(k.ipo_name) + '</a> <span class="small">' + fd(new Date(k.created_at)) + '</span> <button class="lnk" type="button" data-pack="' + esc(k.ipo_name) + '">⬇ download again</button></li>';
     }).join("") + "</ul>" : '<p class="small">No Study Packs yet. Pick any IPO above, or tap <b>📄 Study Pack</b> on an IPO page.</p>') +
@@ -395,7 +398,7 @@
     if (t.dataset.alert) {
       var a = await sb.rpc("claim_free", { item: "alert", ipo: t.dataset.alert });
       if (a.error || !a.data) return toast("Couldn't switch on the alert. Please try again.", false);
-      if (!a.data.ok) return toast(a.data.reason === "quota_used" ? "You've used this month's 5 allotment alerts. Use <a href=\"/join/?duo=" + slug(t.dataset.alert) + "#payg\">pay as you go (₹9 for 2 IPOs)</a>, or <a href=\"/join/#plans\">move to Founding Plus</a> for unlimited." : "Allotment alerts come with the Founding Pass (5 a month), or use <a href=\"/join/?duo=" + slug(t.dataset.alert) + "#payg\">pay as you go (₹9 for 2 IPOs, 30 days)</a>.", false);
+      if (!a.data.ok) return toast(a.data.reason === "quota_used" ? "You've used this month's 5 allotment alerts. Use <a href=\"/join/?duo=" + slug(t.dataset.alert) + "#payg\">pay as you go (₹9 for 2 IPOs)</a>, or <a href=\"/join/#plans\">move to Founding Plus</a> for unlimited." : "Allotment alerts come with the Founding Pass (5 a month), or use <a href=\"/join/?duo=" + slug(t.dataset.alert) + "#payg\">pay as you go (₹9 for 2 IPO picks)</a>.", false);
       toast("✓ We'll email you when " + esc(t.dataset.alert) + "'s allotment is out, and on listing morning."); return watchlist();
     }
     if (t.dataset.unalert) { await sb.rpc("drop_alert", { ipo: t.dataset.unalert }); toast("Alert turned off."); return watchlist(); }

@@ -113,21 +113,24 @@
   function ipoButtons() {
     var box = $("jitems"); if (!box) return;
     var me2 = window.__IPO || {}, sl = String(me2.name || "").toLowerCase().replace(/&/g, " and ").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
-    var t = Q && Q.tier, unl = t === "plus" || t === "owner", fnd = t === "founding", duo = DUO.some(function (d) { return d.ipos.indexOf(me2.name) >= 0; });
+    var t = Q && Q.tier, unl = t === "plus" || t === "owner", fnd = t === "founding";
+    var pick = (DUO.picks || []).filter(function (k) { return k.ipo === me2.name && k.live; })[0], left = (DUO.passes || []).reduce(function (a, p) { return a + p.left; }, 0);
     var payg = '<a class="jbtn" style="text-decoration:none" href="/join/?duo=' + sl + '#payg">₹9 · this + 1 more IPO</a>';
-    if (duo) { box.innerHTML = '<div class="ji"><div><b>⚡ Pay as you go is active for this IPO</b><span class="small">Study Pack, full analysis and allotment alert, until ' + DUO.filter(function (d) { return d.ipos.indexOf(me2.name) >= 0; }).map(function (d) { return new Date(d.expires_at).toLocaleDateString("en-IN", { day: "numeric", month: "short" }); })[0] + '.</span></div><button class="jbtn" data-jpack type="button">Download Study Pack</button></div>'; return; }
+    if (pick) { box.innerHTML = '<div class="ji"><div><b>⚡ You picked this IPO with pay as you go</b><span class="small">Study Pack, full analysis and allotment alert ' + (pick.listed_at_pick ? "for 30 days from your pick" : "until it lists") + '.</span></div><button class="jbtn" data-jpack type="button">Download Study Pack</button></div>'; return; }
+    if (left > 0 && !unl) { var pu = new Date(DUO.passes[0].pick_until).toLocaleDateString("en-IN", { day: "numeric", month: "short" });
+      box.innerHTML = '<div class="ji payg-ji"><div><b>⚡ You have ' + left + ' pay-as-you-go pick' + (left > 1 ? "s" : "") + ' left</b><span class="small">Use one on this IPO: Study Pack, full analysis and allotment alert until it lists. Picks are final. Use by ' + pu + '.</span></div><button class="jbtn" data-duopick type="button">Use a pick here</button></div>'; return; }
     if (unl || (fnd && (Q.alerts_left > 0 || Q.packs_left > 0))) {
       box.innerHTML = '<div class="ji"><div><b>⚡ Allotment alert</b><span class="small">Email the moment allotment status is out, with the direct link. Listing-morning reminder too.</span></div>' + (unl || Q.alerts_left > 0 ? '<button class="jbtn" data-jalert type="button">Set alert' + (unl ? "" : " · " + Q.alerts_left + " left") + "</button>" : payg) + "</div>" +
         '<div class="ji"><div><b>📄 Study Pack</b><span class="small">This company study as a designed PDF: financials, charts, ratios, timeline, peers.</span></div>' + (unl || Q.packs_left > 0 ? '<button class="jbtn" data-jpack type="button">Download' + (unl ? "" : " · " + Q.packs_left + " left") + "</button>" : payg) + "</div>" +
         (fnd ? '<p class="small" style="margin:6px 0 0">Your Founding Pass includes 5 of each a month. <a href="/join/#plans">Founding Plus</a> makes them unlimited.</p>' : "");
       return;
     }
-    box.innerHTML = '<div class="ji payg-ji"><div><b>⚡ Pay as you go · ₹9 one time</b><span class="small">This IPO and one more of your choice: the Study Pack, the full analysis and the allotment alert for each, for 30 days.</span></div>' + payg + "</div>" +
+    box.innerHTML = '<div class="ji payg-ji"><div><b>⚡ Pay as you go · ₹9 one time</b><span class="small">2 IPO picks: this one and one more of your choice. Each gets the Study Pack, full analysis and allotment alert until it lists.</span></div>' + payg + "</div>" +
       (Q && Q.free_pack ? '<div class="ji"><div><b>📄 Your free Study Pack</b><span class="small">Every free member gets one Study Pack free.</span></div><button class="jbtn ghost" data-jpack type="button">Use it here</button></div>' : "") +
       '<p class="small" style="margin:6px 0 0">' + (fnd ? 'You have used this month\'s 5 on your Founding Pass. <a href="/join/#plans">Founding Plus</a> makes them unlimited.' : '5 Study Packs and 5 alerts a month come with the <a href="/join/#plans">₹19 Founding Pass</a>.') + "</p>";
   }
-  var DUO = [];
-  async function loadDuo() { if (!user) { DUO = []; return; } var d = await sb.rpc("my_duo"); DUO = !d.error && Array.isArray(d.data) ? d.data : []; }
+  var DUO = {};
+  async function loadDuo() { if (!user) { DUO = {}; return; } var d = await sb.rpc("my_duo"); DUO = !d.error && d.data && d.data.picks ? d.data : {}; }
   var Q = null;
   async function loadQuota() { if (!user) { Q = null; return; } var q = await sb.rpc("my_quota"); Q = q.error ? null : q.data; await loadDuo(); }
   /* ---------- Join page: pay as you go (2 IPOs, 30 days) ---------- */
@@ -138,10 +141,11 @@
     if (a.dataset.done) return note0(); a.dataset.done = "1";
     var D = window.__D || await fetch("/data.json").then(function (r) { return r.json(); }).catch(function () { return {}; });
     var sl = function (x) { return String(x).toLowerCase().replace(/&/g, " and ").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, ""); };
-    var cal = (D.upcoming || []).map(function (u) { return u.name; }), lst = (D.listed || []).slice().sort(function (x, y) { return String(y.date).localeCompare(String(x.date)); }).slice(0, 40).map(function (l) { return l.name; });
-    var opts = '<option value="">Choose an IPO…</option><optgroup label="IPO calendar">' + cal.map(function (n) { return '<option value="' + esc(n) + '">' + esc(n) + "</option>"; }).join("") + '</optgroup><optgroup label="Recently listed">' + lst.map(function (n) { return '<option value="' + esc(n) + '">' + esc(n) + "</option>"; }).join("") + "</optgroup>";
+    var cal = (D.upcoming || []).map(function (u) { return u.name; }), pip = (D.pipeline || []).map(function (u) { return u.name; }), lst = (D.listed || []).slice().sort(function (x, y) { return String(y.date).localeCompare(String(x.date)); }).slice(0, 40).map(function (l) { return l.name; });
+    var og = function (lab, arr) { return arr.length ? '<optgroup label="' + lab + '">' + arr.map(function (n) { return '<option value="' + esc(n) + '">' + esc(n) + "</option>"; }).join("") + "</optgroup>" : ""; };
+    var opts = '<option value="">Pick later…</option>' + og("IPO calendar (until listing)", cal) + og("Pipeline (until listing)", pip) + og("Recently listed (30 days)", lst);
     a.innerHTML = opts; b.innerHTML = opts;
-    var pre = new URLSearchParams(location.search).get("duo"); if (pre) { var hit = cal.concat(lst).filter(function (n) { return sl(n) === pre; })[0]; if (hit) a.value = hit; }
+    var pre = new URLSearchParams(location.search).get("duo"); if (pre) { var hit = cal.concat(pip, lst).filter(function (n) { return sl(n) === pre; })[0]; if (hit) a.value = hit; }
     note0();
   }
   async function claim(item) {
@@ -208,16 +212,26 @@
     var dz = t.closest("[data-duo],[data-duo-wallet]");
     if (dz) {
       var A = ($("pga") || {}).value, B = ($("pgb") || {}).value;
-      if (!A || !B || A === B) return toast("Choose two different IPOs first.", false);
+      if (A && A === B) return toast("Choose two different IPOs, or leave one for later.", false);
+      var chosen = [A, B].filter(Boolean);
+      if (chosen.length && !confirm("Your pick" + (chosen.length > 1 ? "s" : "") + ": " + chosen.join(" and ") + ".\n\nPicks are final and can't be changed later. Continue?")) return;
       if (!user) return signin();
       if (!payOn) return toast("Payments open soon. Until then the full analysis and Study Packs are free during launch.", false);
       if (dz.hasAttribute("data-duo-wallet")) {
         var w2 = await sb.rpc("buy_duo", { p_a: A, p_b: B });
         if (w2.error || !w2.data.ok) return toast(w2.data && w2.data.reason === "short" ? "Your wallet doesn't have ₹9 yet." : "Couldn't complete it. Please try again.", false);
-        toast("⚡ Done: " + esc(A) + " and " + esc(B) + " are unlocked till " + new Date(w2.data.expires_at).toLocaleDateString("en-IN", { day: "numeric", month: "short" }) + ". ₹" + w2.data.credit + " left in your wallet.");
+        toast("⚡ Done. " + (chosen.length ? esc(chosen.join(" and ")) + " unlocked until listing. " : "") + (2 - chosen.length ? (2 - chosen.length) + " pick" + (2 - chosen.length > 1 ? "s" : "") + " left to use within 30 days. " : "") + "₹" + w2.data.credit + " left in your wallet.");
         await loadQuota(); return joinPage();
       }
-      return pay({ action: "order", item: "duo", ipo: A + "||" + B }, function () { toast("⚡ Done: " + esc(A) + " and " + esc(B) + " are unlocked for 30 days: Study Pack, full analysis and allotment alert."); loadQuota().then(ipoButtons); joinPage(); });
+      return pay({ action: "order", item: "duo", ipo: (A || "") + "||" + (B || "") }, function () { toast("⚡ Done. " + (chosen.length ? esc(chosen.join(" and ")) + " unlocked until listing. " : "") + (2 - chosen.length ? "Use your " + (2 - chosen.length) + " remaining pick" + (2 - chosen.length > 1 ? "s" : "") + " on any IPO page within 30 days." : "")); loadQuota().then(ipoButtons); joinPage(); });
+    }
+    if (t.closest("[data-duopick]")) {
+      var nm = (window.__IPO || {}).name; if (!nm) return;
+      if (!confirm("Use one pay-as-you-go pick on " + nm + "?\n\nPicks are final and can't be changed later.")) return;
+      var pk = await sb.rpc("pick_duo", { p_ipo: nm });
+      if (pk.error || !pk.data || !pk.data.ok) return toast(pk.data && pk.data.reason === "no_picks" ? "You have no picks left. A new ₹9 payment gives 2 more." : "Couldn't use the pick. Please try again.", false);
+      toast("⚡ " + esc(nm) + " is unlocked until it lists: Study Pack, full analysis and allotment alert." + (pk.data.left ? " " + pk.data.left + " pick left." : ""));
+      await loadQuota(); ipoButtons(); return;
     }
     if (t.closest("[data-jalert]")) claim("alert");
     if (t.closest("[data-jpack]")) claim("pack");

@@ -6,7 +6,7 @@ const CORS = { "Access-Control-Allow-Origin": "*", "Access-Control-Allow-Headers
 const ONE: Record<string, { amount: number; label: string }> = {
   alert: { amount: 500, label: "Allotment alert" },
   pack: { amount: 900, label: "Study Pack" },
-  duo: { amount: 900, label: "Pay as you go: 2 IPOs for 30 days (Study Pack, full analysis, allotment alert)" },
+  duo: { amount: 900, label: "Pay as you go: 2 IPO picks (Study Pack, full analysis, allotment alert until listing)" },
 };
 // Founding prices apply to the first 1,000 members; after that the same plans bill at Atlas Pass prices.
 const PLANS: Record<string, { amount: number; atlas: number; period: string; count: number; name: string; atlasName: string }> = {
@@ -51,8 +51,8 @@ Deno.serve(async (req) => {
     if (p.action === "order") {
       const it = ONE[p.item]; if (!it) return json({ error: "Unknown item" }, 400);
       const ipo = (p.ipo || "").slice(0, 240);
-      if (ipo.length < 2) return json({ error: "Pick an IPO first" }, 400);
-      if (p.item === "duo") { const two = ipo.split("||").map((x) => x.trim()); if (two.length !== 2 || two[0].length < 2 || two[1].length < 2 || two[0] === two[1]) return json({ error: "Pick two different IPOs" }, 400); }
+      if (p.item === "duo") { const two = ipo.split("||").map((x) => x.trim()).filter(Boolean); if (two.length > 2 || (two.length === 2 && two[0] === two[1])) return json({ error: "Pick two different IPOs" }, 400); }
+      else if (ipo.length < 2) return json({ error: "Pick an IPO first" }, 400);
       const o = await rzp("orders", { amount: it.amount, currency: "INR", receipt: `${p.item}-${Date.now()}`, notes: { user_id: user.id, item: p.item, ipo } });
       return json({ key: KID, order_id: o.id, amount: it.amount, description: it.label + (ipo ? ` · ${ipo.replace("||", " + ")}` : ""), email: user.email, mode });
     }

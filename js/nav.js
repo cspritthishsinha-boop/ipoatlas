@@ -116,7 +116,7 @@
         return '<li class="' + cls + '"><i>' + (i < at ? "✓" : "") + '</i><div><b>' + pl[1] + '</b><span class="pr">' + pl[2] + "</span>" + (i >= at ? "<small>" + pl[3] + "</small>" : "") + (i === ni && stage !== "guest" ? '<em>Best value</em>' : "") + "</div></li>"; }).join("");
       var el = document.createElement("div"); el.className = "plan";
       el.innerHTML = '<button class="pchip" type="button" aria-expanded="false" aria-haspopup="dialog"><i></i>' + (stage === "guest" ? "" : '<span class="pl">' + label + "</span>") + '<span class="up">' + (stage === "guest" ? "Plans" : "Upgrade") + "</span></button>" +
-        '<div class="ppop" role="dialog" aria-label="Your plan" hidden><div class="phd">Your plan</div><ol>' + steps + "</ol>" + (note ? '<p class="pnote">' + note + "</p>" : "") + '<p class="pgo">⚡ Or pay as you go: <b>₹9 once</b> for any 2 IPOs, 30 days. <a href="/join/#payg">Pick IPOs</a></p>' +
+        '<div class="ppop" role="dialog" aria-label="Your plan" hidden><div class="phd">Your plan</div><ol>' + steps + "</ol>" + (note ? '<p class="pnote">' + note + "</p>" : "") + '<p class="pgo">⚡ Or pay as you go: <b>₹9 once</b> for 2 IPO picks, each until it lists. <a href="/join/#payg">See how</a></p>' +
         '<a class="pcta" href="' + cta[1] + '">' + cta[0] + ' →</a><div class="plinks"><a href="/join/#plans">Compare all plans</a>' + (stage !== "guest" ? '<a href="/my/">My dashboard</a>' : "") + "</div></div>";
       var chip = el.querySelector(".pchip"), pop = el.querySelector(".ppop");
       chip.addEventListener("click", function (e) { e.stopPropagation(); var o = pop.hidden; pop.hidden = !o; chip.setAttribute("aria-expanded", String(o)); });

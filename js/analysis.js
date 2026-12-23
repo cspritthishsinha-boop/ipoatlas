@@ -129,7 +129,7 @@
       if (slug) {
         var m = await sb.rpc("record_view", { slug: slug });
         if (m.data && !m.data.unlocked) {
-          box.innerHTML = '<div class="wall"><b>You\'ve read your ' + m.data.free + ' free analyses.</b><p>Keep reading every IPO:</p><p><a class="jbtn" href="/join/#plans">☕ Chai Pass · ₹5/month</a> <a class="jbtn" style="background:#d9a441;color:#0d2b27" href="/join/#plans">🎟️ Founding Pass · ₹19/month</a></p><p class="small">Just this IPO? <a href="/join/?duo=' + slug + '#payg">₹9 one time</a> unlocks it and one more for 30 days, with Study Packs and allotment alerts.</p></div>';
+          box.innerHTML = '<div class="wall"><b>You\'ve read your ' + m.data.free + ' free analyses.</b><p>Keep reading every IPO:</p><p><a class="jbtn" href="/join/#plans">☕ Chai Pass · ₹5/month</a> <a class="jbtn" style="background:#d9a441;color:#0d2b27" href="/join/#plans">🎟️ Founding Pass · ₹19/month</a></p><p class="small">Just this IPO? <a href="/join/?duo=' + slug + '#payg">₹9 one time</a> gives 2 IPO picks: this one and one more, each unlocked until it lists, with Study Packs and allotment alerts.</p></div>';
           return;
         }
       }
