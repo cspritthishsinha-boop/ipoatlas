@@ -181,7 +181,7 @@ def page(name, kind, rows, intro, extra="", info=None, faq=None, desc=None, card
             {"@type": "ListItem", "position": 2, "name": "Upcoming IPOs" if kind == "calendar" else "IPO pipeline" if kind == "pipeline" else "Listed IPOs", "item": SITE + ("/upcoming-ipo/" if kind != "listed" else "/ipo-listing-performance/")},
             {"@type": "ListItem", "position": 3, "name": f"{name} IPO", "item": _url}]},
         {"@type": "WebPage", "@id": _url, "url": _url, "name": title, "description": desc, "inLanguage": "en-IN", "dateModified": (upd or "")[:19] or None,
-         "isPartOf": {"@type": "WebSite", "name": "IPO Atlas", "url": SITE + "/"}, "publisher": {"@type": "Organization", "name": "IPO Atlas", "url": SITE + "/"}}]
+         "isPartOf": {"@type": "WebSite", "name": "IPO Atlas", "url": SITE + "/"}, "publisher": {"@type": "Organization", "name": "IPO Atlas", "url": SITE + "/", "sameAs": ["https://t.me/ipoatlasin"]}}]
         + ([{"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": re.sub(r"<[^>]+>", "", a)}} for q, a in faq]}] if faq else [])})
     trs = "".join(f"<tr><td>{esc(k)}</td><td>{v}</td></tr>" for k, v in rows if v not in (None, "", "None"))
     s = slug(name)

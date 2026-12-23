@@ -136,7 +136,7 @@
       box.innerHTML = msgs.map(function (m, i) {
         return '<div class="post"><h3>' + esc(m[0]) + '</h3><textarea readonly rows="' + Math.min(16, m[1].split("\n").length + 1) + '" style="width:100%;font:13.5px/1.45 Inter,sans-serif;padding:10px;border:1px solid #d9e4e0;border-radius:8px">' + esc(m[1]) + '</textarea>' +
           '<div style="display:flex;gap:8px;margin-top:6px"><button class="btn gh pcopy" type="button" data-i="' + i + '">Copy</button><a class="btn" style="text-decoration:none" target="_blank" rel="noopener" href="https://wa.me/?text=' + encodeURIComponent(m[1]) + '">Open in WhatsApp</a><a class="btn gh" style="text-decoration:none" target="_blank" rel="noopener" href="https://t.me/share/url?url=' + encodeURIComponent("https://ipoatlas.in/") + "&text=" + encodeURIComponent(m[1]) + '">Telegram</a></div></div>';
-      }).join("") + '<p class="note">Written fresh from today\'s calendar each time you open this page. Read it before posting; nothing is sent automatically.</p>';
+      }).join("") + '<p class="note"><a href="https://t.me/ipoatlasin" target="_blank" rel="noopener">Open the IPO Atlas Telegram channel ↗</a> to paste and post. Written fresh from today\'s calendar each time you open this page. Read it before posting; nothing is sent automatically.</p>';
       box.querySelectorAll(".pcopy").forEach(function (b) { b.onclick = function () { var ta = b.closest(".post").querySelector("textarea"); ta.select(); try { navigator.clipboard.writeText(ta.value); } catch (e) { document.execCommand("copy"); } toast("Copied"); }; });
     } catch (e) { box.innerHTML = '<p class="note">Could not build today\'s messages.</p>'; }
   }

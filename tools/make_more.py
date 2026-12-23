@@ -356,6 +356,7 @@ body = """<div id="joinpage">
 <div class="mcard demo"><div class="mc1"><span>IPO <i>Atlas</i></span><small>MEMBER</small></div><div class="mc2">No. • • • • •</div><div class="mc3"><span>your name</span><span>ipoatlas.in</span></div></div></div></div>
 
 <script>if(/^#card/.test(location.hash))document.getElementById("cardwrap").hidden=false</script>
+<div class="card" style="display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin:18px 0"><div style="flex:1;min-width:220px"><b>📣 Daily IPO updates on Telegram</b><br><span class="small">Openings, last days, allotment and listing reminders, every market day. Free.</span></div><a class="tgbtn" href="https://t.me/ipoatlasin" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:6px;background:#229ED9;color:#fff;border-radius:18px;padding:6px 13px;font:600 13px Inter,sans-serif;text-decoration:none"><svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M9.8 15.6 9.4 20c.6 0 .9-.3 1.2-.6l2.9-2.8 6 4.4c1.1.6 1.9.3 2.2-1L24 3.6c.4-1.6-.6-2.3-1.7-1.9L1.1 9.9c-1.5.6-1.5 1.5-.3 1.9l5.5 1.7L19 5.6c.6-.4 1.2-.2.7.3"/></svg>Join us on Telegram</a></div>
 <h2 id="wallet">Invite friends, fill your wallet</h2>
 <div class="card"><p style="margin:0 0 10px">Every friend who joins with your link adds <b>₹5 to your wallet</b>. Spend it on alerts and Study Packs now, and on any plan once payments open: ₹5 covers a month of the Chai Pass, ₹49 a month of the Founding Pass.</p><div id="refbox"><p class="small">Loading…</p></div></div>
 
