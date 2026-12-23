@@ -53,6 +53,7 @@
     el.textContent = left.toLocaleString("en-IN"); var bar = $("fbar"); if (bar) bar.style.width = Math.min(100, n / 10) + "%";
     var tk = $("ftaken"); if (tk) tk.textContent = n.toLocaleString("en-IN");
     var w = $("fbarw"); if (w) w.hidden = n < 200; /* show the counter only once 200 spots are taken */
+    if (n >= 200) showCard();
   }
   async function joinPage() {
     if (!$("joinpage")) return;
@@ -84,8 +85,12 @@
       cardBox(d);
     }
   }
+  /* Member Card section stays hidden until 200 members, except for members who already hold a card or arrive via #card */
+  function showCard() { var cw = $("cardwrap"); if (cw) cw.hidden = false; }
+  if (/^#card/.test(location.hash)) showCard();
   function cardBox(d) {
     var cb = $("cardbox"); if (!cb) return;
+    if (d && d.card_no) showCard();
     if (!d) { cb.innerHTML = '<button class="jbtn big" id="getcard" type="button">Get my Member Card, free at launch</button><p class="small">Sign in with your email. No password, no card details.</p>'; return; }
     if (payOn && !d.card_no) {
       cb.innerHTML = '<p style="margin:0 0 10px">Your numbered card comes with the <b>Founding Pass</b>.</p><button class="jbtn big" data-sub="founding" type="button">Founding Pass · ₹19/month</button>' + (me.sub_plan === "chai" && me.paid_until && new Date(me.paid_until) > new Date() ? "" : '<p style="margin-top:10px"><button class="jbtn ghost" data-sub="chai" type="button">Just reading? ☕ Chai Pass · ₹5 a month</button></p>');

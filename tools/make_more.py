@@ -326,14 +326,7 @@ body = """<div id="joinpage">
 <div id="fstate"><p class="small">Loading…</p></div></div>
 <div class="fbadge"><div class="fb-ring"><span>★</span><b>FOUNDING</b><small>MEMBER</small></div></div></div>
 
-<div class="launch">🚀 <b>Launch offer:</b> the full analysis is <b>free for everyone until 31 March 2027</b>. Members who joined before 23 December 2026 keep it free for life, as promised. Member Cards are free during launch.</div>
-
-<h2 id="card">🪪 The IPO Atlas Member Card</h2>
-<div class="cardsec"><div>
-<p class="pp" style="margin:0">Free <small>during launch · included in the Founding Pass</small></p>
-<ul class="ck"><li><b>Your own member number</b> on a card you can download and share</li><li><b>Gold Founding edition</b> for Founding Members</li><li>With <b>⭐ Founding Plus</b>: ₹500 off a Sinha &amp; Sinha service every year</li></ul>
-<div id="cardbox"><p class="small">Loading…</p></div></div>
-<div class="mcard demo"><div class="mc1"><span>IPO <i>Atlas</i></span><small>MEMBER</small></div><div class="mc2">No. 00001</div><div class="mc3"><span>your name</span><span>ipoatlas.in</span></div></div></div>
+<div class="launch">🚀 <b>Launch offer:</b> the full analysis is <b>free for everyone until 31 March 2027</b>. Members who joined before 23 December 2026 keep it free for life, as promised. </div>
 
 <h2 id="plans">Choose how you join</h2>
 <div class="plans two">
@@ -343,7 +336,7 @@ body = """<div id="joinpage">
 <details class="moreplans" id="more"><summary>More options: Visitor · ☕ Chai Pass ₹5 · ⭐ Founding Plus ₹59 · ⚡ Pay as you go ₹9</summary>
 <div class="plans three">
  <div class="pl"><div class="pn">Visitor</div><div class="pp">₹0</div><ul><li>Basic access: IPO calendar &amp; live subscription</li><li>Complete study of every company</li><li class="no">No IPO comparison</li><li>📈 IPO market reports</li><li class="no">No calculators</li></ul><a class="jbtn ghost" href="/#ipos">Start exploring</a></div>
- <div class="pl"><div class="pn">☕ Chai Pass</div><div class="pp">₹5 <small>/month</small></div><ul><li>Everything in Free, including your referral wallet</li><li><b>Unlimited analysis</b>: every IPO, every score, every valuation</li><li class="no">No Study Pack downloads</li><li class="no">No allotment alerts</li><li class="no">No IPO comparison</li></ul><a class="jbtn ghost" href="#cardbox">Free until 31 Mar 2027</a></div>
+ <div class="pl"><div class="pn">☕ Chai Pass</div><div class="pp">₹5 <small>/month</small></div><ul><li>Everything in Free, including your referral wallet</li><li><b>Unlimited analysis</b>: every IPO, every score, every valuation</li><li class="no">No Study Pack downloads</li><li class="no">No allotment alerts</li><li class="no">No IPO comparison</li></ul><a class="jbtn ghost" href="/?signin=1&amp;next=/join/">Free until 31 Mar 2027</a></div>
  <div class="pl"><div class="tagr" style="background:#0d2b27;color:#f3c56b">WITH OUR FIRM</div><div class="pn">⭐ Founding Plus</div><div class="pp">₹59 <small>/month</small></div><ul><li><b>Unlimited analysis</b> and ⚖️ IPO comparison</li><li>📄 <b>Unlimited Study Packs</b></li><li>⚡ <b>Unlimited allotment alerts</b> in your watchlist or portfolio</li><li>Priority replies</li></ul><div class="perk"><div class="perk-s">★</div><div><b>₹500 off</b> any service from <b>Sinha &amp; Sinha Associates</b> every year<span>GST · ROC compliance · audit · IPO readiness</span><a href="/refund/#voucher">*Terms and conditions apply</a></div></div><span id="plusbtn"><a class="jbtn ghost" href="/services/">See our services</a></span></div>
 </div>
 <div class="payg" id="payg"><div class="payg-l"><span class="payg-t">⚡ PAY AS YOU GO · ONE TIME</span><div class="payg-p">₹9 <small>for 2 IPO picks</small></div>
@@ -353,6 +346,14 @@ body = """<div id="joinpage">
 <div class="payg-r"><label>First pick <small>(optional now)</small><select id="pga"><option value="">Loading…</option></select></label><label>Second pick <small>(optional now)</small><select id="pgb"><option value="">Loading…</option></select></label><div id="pgbtn"><button class="jbtn" type="button" data-duo>Pay ₹9 for 2 picks</button></div><p class="small" id="pgnote"></p></div></div>
 </details>
 
+<div id="cardwrap" hidden><h2 id="card">🪪 The IPO Atlas Member Card</h2>
+<div class="cardsec"><div>
+<p class="pp" style="margin:0">Free <small>during launch · included in the Founding Pass</small></p>
+<ul class="ck"><li><b>Your own member number</b> on a card you can download and share</li><li><b>Gold Founding edition</b> for Founding Members</li><li>With <b>⭐ Founding Plus</b>: ₹500 off a Sinha &amp; Sinha service every year</li></ul>
+<div id="cardbox"><p class="small">Loading…</p></div></div>
+<div class="mcard demo"><div class="mc1"><span>IPO <i>Atlas</i></span><small>MEMBER</small></div><div class="mc2">No. • • • • •</div><div class="mc3"><span>your name</span><span>ipoatlas.in</span></div></div></div></div>
+
+<script>if(/^#card/.test(location.hash))document.getElementById("cardwrap").hidden=false</script>
 <h2 id="wallet">Invite friends, fill your wallet</h2>
 <div class="card"><p style="margin:0 0 10px">Every friend who joins with your link adds <b>₹5 to your wallet</b>. Spend it on alerts and Study Packs now, and on any plan once payments open: ₹5 covers a month of the Chai Pass, ₹19 a month of the Founding Pass.</p><div id="refbox"><p class="small">Loading…</p></div></div>
 
@@ -392,7 +393,7 @@ body = """<div id="joinpage">
 @media(max-width:560px){.wal{grid-template-columns:1fr}}
 .faq2 details{border-bottom:1px solid var(--line);padding:10px 0}.faq2 details:last-child{border-bottom:0}.faq2 summary{cursor:pointer;font-weight:600}.faq2 p{margin:8px 0 0;color:#3d5a53}
 #jtoast{display:none;position:fixed;left:50%;bottom:84px;transform:translateX(-50%);background:#0d2b27;color:#fff;border:1px solid #d9a441;border-radius:12px;padding:12px 16px;z-index:90;max-width:min(520px,92vw);box-shadow:0 12px 30px rgba(0,0,0,.25)}#jtoast.bad{border-color:#e08a7a}#jtoast a{color:#f3c56b}</style>
-<script src="/js/supabase.js"></script><script src="/js/join.js" defer></script>"""
+<script src="/js/supabase.js"></script><script src="/js/join.js?v=1223h" defer></script>"""
 write("join/index.html", page("join/", "Join IPO Atlas: Founding Members ₹19 a month for life | IPO Atlas",
  "Join IPO Atlas free, or become one of the first 1,000 Founding Members at ₹19 a month for life: allotment alerts, Study Packs, watchlist and more.",
  "Join IPO Atlas", "Free to explore, free to join, and less than a chai for everything else.", body, "Join", EXTRA + JOIN_NO_CSS))
