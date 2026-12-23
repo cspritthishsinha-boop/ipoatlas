@@ -1,0 +1,37 @@
+{
+  "_note": "Press reading list for /guides/. Add items by hand: title (as published), outlet, date (YYYY-MM-DD), url, why (one line in our own words). Never copy article text. Peers: add only real, approved quotes with the person's consent.",
+  "topics": [
+    {"id": "gmp", "title": "GMP and why SEBI wants it gone", "ours": [["How to judge an IPO without GMP", "/guides/how-to-judge-an-ipo-without-gmp/"]],
+     "press": [
+      {"title": "Advisory regarding unregulated pre-listing premium (GMP) for upcoming IPOs, PR No. 75/2026", "outlet": "SEBI", "date": "2026-11-23", "url": "https://www.sebi.gov.in/sebi_data/attachdocs/nov-2026/1795441481174.pdf", "why": "The regulator's own press release: GMP is unofficial, and intermediaries should stop publishing it."},
+      {"title": "Advisory on publication and dissemination of information relating to Grey Market Premium", "outlet": "SEBI", "date": "2026-12-16", "url": "https://www.sebi.gov.in/sebi_data/attachdocs/dec-2026/1797420314167.pdf", "why": "The follow-up advisory to exchanges, brokers and other regulated entities."},
+      {"title": "Don't rely on grey market premium for IPOs, SEBI asks intermediaries to stop publishing GMP figures", "outlet": "Moneylife", "date": "2026-11-24", "url": "https://www.moneylife.in/article/dont-rely-on-grey-market-premium-for-ipos-sebi-asks-intermediaries-to-stop-publishing-gmp-figures/82261.html", "why": "Plain summary of the November advisory and what it means for investors."},
+      {"title": "SEBI cracks down on IPO grey market premium publicity", "outlet": "Moneylife", "date": "2026-12-17", "url": "https://www.moneylife.in/article/sebi-cracks-down-on-ipo-grey-market-premium-publicity-tells-intermediaries-not-to-publish-gmp-figures/82482.html", "why": "What changed with the December advisory."},
+      {"title": "IPO frenzy: Why retail investors need to look beyond subscription, GMP buzz", "outlet": "Business Standard", "date": "2026-08-26", "url": "https://www.business-standard.com/markets/ipo/ipo-frenzy-why-retail-investors-need-to-look-beyond-subscription-gmp-buzz-126082600720_1.html", "why": "Why heavy subscription and grey-market chatter can mislead small investors."}
+     ]},
+    {"id": "performance", "title": "How recent IPOs have actually done", "ours": [["IPO market report (live figures)", "/reports/"]],
+     "press": [
+      {"title": "Blockbuster IPOs, lacklustre returns: 7 of 11 trade below issue price", "outlet": "Business Standard", "date": "2026-09-30", "url": "https://www.business-standard.com/amp/markets/news/blockbuster-ipos-lacklustre-returns-7-of-11-trade-below-issue-price-126093000224_1.html", "why": "Most of India's biggest IPOs since 2021 sit below their offer price; pricing is the key concern."},
+      {"title": "Nifty IPO index up 19.5% in 2026 as broad market slips, shows data", "outlet": "Business Standard", "date": "2026-09-28", "url": "https://www.business-standard.com/markets/news/nifty-ipo-index-is-up-19-5-ytd-as-the-broad-market-slips-126092801118_1.html", "why": "The other side: new listings as a group have beaten the Nifty this year."},
+      {"title": "40 of 53 listings in 2026 trade above IPO price; 3 double investors' money", "outlet": "Business Standard", "date": "2026-08-26", "url": "https://www.business-standard.com/markets/news/40-of-53-listings-in-2026-trade-above-ipo-price-3-double-investors-money-126082600631_1.html", "why": "Mid-year scorecard of 2026 listings, winners and laggards."},
+      {"title": "52 of 112 FY26 IPOs below issue price; analysts advise selective buying", "outlet": "Business Standard", "date": "2026-05-04", "url": "https://www.business-standard.com/markets/ipo/over-50-fy26-ipos-fall-below-issue-price-analysts-advise-selective-buying-126050400834_1.html", "why": "Nearly half of last financial year's mainboard IPOs fell below their offer price."},
+      {"title": "What should you do with your loss-making investments in SME IPOs?", "outlet": "Business Standard", "date": "2026-10-08", "url": "https://www.business-standard.com/amp/finance/personal-finance/what-should-you-do-with-your-loss-making-investments-in-sme-ipos-126100801592_1.html", "why": "About half of 2026's SME IPOs trade below issue; how to think about weak holdings."}
+     ]},
+    {"id": "apply", "title": "Applying, UPI mandate and allotment", "ours": [["UPI mandate not received", "/guides/upi-mandate-not-received/"], ["\u201cNo record found\u201d in IPO allotment", "/guides/ipo-allotment-no-record-found/"], ["IPO allotment status links", "/ipo-allotment-status/"]],
+     "press": [
+      {"title": "Subscribed to Fabtech Tech IPO? Here's how to check allotment status online", "outlet": "Business Standard", "date": "2025-10-03", "url": "https://www.business-standard.com/amp/markets/ipo/subscribed-to-fabtech-tech-ipo-here-s-how-to-check-allotment-status-online-direct-links-latest-gmp-125100300156_1.html", "why": "Step-by-step walk-through of the BSE, NSE and registrar status pages (applies to any IPO)."},
+      {"title": "What should I do if I have not received the IPO mandate?", "outlet": "Upstox help centre", "date": "", "url": "https://upstox.com/help-center/248994", "why": "A broker's own checklist, including the 5 pm mandate cut-off on the closing day."},
+      {"title": "Why is the IPO allotment status not available on the RTA's portal?", "outlet": "Zerodha support", "date": "", "url": "https://support.zerodha.com/category/console/ipo/articles/ipo-allotment-rta", "why": "Why registrars sometimes show \u201cNo records found\u201d for applications that were not allotted."}
+     ]},
+    {"id": "lockin", "title": "After listing: anchor lock-ins", "ours": [["Anchor lock-in calendar", "/anchor-investors/"]],
+     "press": [
+      {"title": "23 companies to see IPO lock-in expiry by Nov-end; Jio Platforms in focus", "outlet": "Business Standard", "date": "2026-11-16", "url": "https://www.business-standard.com/amp/markets/news/23-companies-to-see-ipo-lock-in-expiry-by-nov-end-jio-platforms-in-focus-126111600876_1.html", "why": "Which recent listings had anchor shares unlocking, and how they were trading."},
+      {"title": "Anchor lock-in expiry to unlock $24 billion worth shares by March 2026", "outlet": "Business Standard", "date": "2025-12-18", "url": "https://www.business-standard.com/amp/markets/news/anchor-lock-in-expiry-to-unlock-24-billion-worth-shares-by-march-2026-125121800262_1.html", "why": "Why the market watches lock-in dates and what an unlock can mean for price."}
+     ]},
+    {"id": "tax", "title": "Tax on listing gains", "ours": [["Listing gain and tax calculator", "/calculators/#gain"]],
+     "press": [
+      {"title": "India leads global IPOs: tax impact decoded", "outlet": "Business Standard", "date": "2024-11-12", "url": "https://www.business-standard.com/finance/personal-finance/india-leads-global-ipos-raising-4-3-bn-in-q3-2024-tax-impact-decoded-124111200638_1.html", "why": "Worked example: listing-day profit is a short-term gain taxed at 20%; long-term gains above \u20b91.25 lakh at 12.5%."}
+     ]}
+  ],
+  "peers": []
+}
