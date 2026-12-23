@@ -80,6 +80,66 @@
   }
 
   /* ---------- dashboard ---------- */
+
+  // ---------- Monday scorecard ----------
+  async function loadScore() {
+    var box = $("score"); if (!box) return;
+    var r = await sb.rpc("admin_scorecard", { p_weeks: 8 });
+    if (r.error) { box.innerHTML = '<p class="note">' + esc(r.error.message) + "</p>"; return; }
+    var W = r.data.weeks || [], pc = function (a, b) { return b ? (100 * a / b).toFixed(1) + "%" : "–"; };
+    box.innerHTML = '<table><tr><th>Week from</th><th class=n>Visitors</th><th class=n>New</th><th class=n>Joined</th><th class=n>Join rate</th><th class=n>Members</th><th class=n>Came back in 30 days</th><th class=n>WhatsApp followers</th><th class=n>Events</th><th>Notes</th><th></th></tr>' +
+      W.map(function (x, i) {
+        return '<tr data-ws="' + x.ws + '"><td>' + dt(x.ws) + (i === 0 ? ' <span class="tag">this week</span>' : "") + '</td><td class=n>' + num(x.visitors) + '</td><td class=n>' + num(x.new_visitors) + '</td><td class=n>' + num(x.joins) + '</td><td class=n>' + pc(x.joins, x.new_visitors) +
+          '</td><td class=n>' + num(x.members_end) + '</td><td class=n>' + pc(x.returned, x.new_visitors) + (x.return_partial ? ' <small title="30 days not over yet">so far</small>' : "") +
+          '</td><td class=n><input class="wf" type="number" min="0" value="' + (x.whatsapp_followers == null ? "" : x.whatsapp_followers) + '" style="width:80px"></td><td class=n><input class="we" type="number" min="0" value="' + (x.events == null ? "" : x.events) + '" style="width:60px"></td><td><input class="wn" maxlength="500" value="' + esc(x.notes || "") + '" style="width:160px"></td><td><button class="btn gh wsave" type="button">Save</button></td></tr>';
+      }).join("") + "</table>" +
+      '<p class="note">Join rate = members who joined that week ÷ first-time visitors that week. "Came back in 30 days" = first-time visitors that week who returned within 30 days. WhatsApp followers and events are typed in by you each Monday.</p>';
+  }
+  app.addEventListener("click", async function (e) {
+    var b = e.target.closest && e.target.closest(".wsave"); if (!b) return;
+    var tr = b.closest("tr"), v = function (c) { var x = tr.querySelector(c).value; return x === "" ? null : +x; };
+    var r = await sb.rpc("admin_week_note", { p_week: tr.dataset.ws, p_followers: v(".wf"), p_events: v(".we"), p_notes: tr.querySelector(".wn").value });
+    toast(r.error ? r.error.message : "Saved");
+  });
+
+  // ---------- Ready-to-post messages (WhatsApp / Telegram) ----------
+  async function loadPosts() {
+    var box = $("posts"); if (!box) return;
+    try {
+      var D = await (await fetch("/data.json", { cache: "no-cache" })).json();
+      var t = new Date(Date.now() + 5.5 * 36e5).toISOString().slice(0, 10);
+      var sl = function (s) { return String(s).toLowerCase().replace(/&/g, " and ").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, ""); };
+      var link = function (u) { return "https://ipoatlas.in/ipo/" + sl(u.name) + "/?utm_source=whatsapp"; };
+      var band = function (u) { return u.band ? String(u.band).replace(/Rs\.? ?/g, "₹") : "price band to be announced"; };
+      var U = D.upcoming || [], msgs = [];
+      var opens = U.filter(function (u) { return u.open === t; }), closes = U.filter(function (u) { return u.close === t; });
+      var nextWd = function (d) { var x = new Date(d + "T00:00:00Z"); do { x.setUTCDate(x.getUTCDate() + 1); } while (x.getUTCDay() === 0 || x.getUTCDay() === 6); return x.toISOString().slice(0, 10); };
+      var allot = U.filter(function (u) { return /^\d{4}-\d\d-\d\d$/.test(u.close || "") && nextWd(u.close) === t; }), lists = U.filter(function (u) { return u.listing === t; });
+      var live = U.filter(function (u) { return u.open && u.open < t && u.close > t; });
+      var line = function (u) { return "• *" + u.name + "*: " + band(u) + (u.lot ? ", lot " + u.lot + " shares" : "") + "\n  " + link(u); };
+      var head = "📅 *IPO Atlas · " + new Date(t + "T00:00:00").toLocaleDateString("en-IN", { weekday: "long", day: "numeric", month: "short" }) + "*\n";
+      var foot = "\n\nFacts from offer documents and exchange filings. Information and education only, not investment advice. No GMP.";
+      var day = [];
+      if (opens.length) day.push("🟢 *Opens today*\n" + opens.map(line).join("\n"));
+      if (closes.length) day.push("⏰ *Last day to apply (UPI mandate by 5 pm)*\n" + closes.map(line).join("\n"));
+      if (live.length) day.push("📝 *Still open*\n" + live.map(line).join("\n"));
+      if (allot.length) day.push("🎯 *Allotment today*\n" + allot.map(function (u) { return "• " + u.name + ": check status https://ipoatlas.in/ipo-allotment-status/"; }).join("\n"));
+      if (lists.length) day.push("🔔 *Listing today*\n" + lists.map(function (u) { return "• " + u.name + "\n  " + link(u); }).join("\n"));
+      msgs.push(["Today's IPO roundup", day.length ? head + "\n" + day.join("\n\n") + foot : head + "\nNo IPO opens, closes, allots or lists today. Full calendar: https://ipoatlas.in/upcoming-ipo/" + foot]);
+      var L = (D.listed || []).filter(function (x) { return x.ret != null; });
+      if (L.length) {
+        var below = L.filter(function (x) { return x.ret < 0; }).length;
+        msgs.push(["Report Card (good for Mondays)", "📊 *IPO Report Card*\n" + below + " of " + L.length + " recent mainboard IPOs trade below their issue price (" + Math.round(100 * below / L.length) + "%).\nA strong listing day is not the same as a good investment.\n\nMonth by month: https://ipoatlas.in/ipo-report-card/?utm_source=whatsapp" + foot]);
+      }
+      if (closes.length || opens.length) msgs.push(["Explainer to pair with it", "❓ *UPI mandate not received?*\nYour IPO bid only counts once you approve the mandate in your UPI app, before 5 pm on the closing day. What to check, step by step:\nhttps://ipoatlas.in/guides/upi-mandate-not-received/?utm_source=whatsapp" + foot]);
+      box.innerHTML = msgs.map(function (m, i) {
+        return '<div class="post"><h3>' + esc(m[0]) + '</h3><textarea readonly rows="' + Math.min(16, m[1].split("\n").length + 1) + '" style="width:100%;font:13.5px/1.45 Inter,sans-serif;padding:10px;border:1px solid #d9e4e0;border-radius:8px">' + esc(m[1]) + '</textarea>' +
+          '<div style="display:flex;gap:8px;margin-top:6px"><button class="btn gh pcopy" type="button" data-i="' + i + '">Copy</button><a class="btn" style="text-decoration:none" target="_blank" rel="noopener" href="https://wa.me/?text=' + encodeURIComponent(m[1]) + '">Open in WhatsApp</a><a class="btn gh" style="text-decoration:none" target="_blank" rel="noopener" href="https://t.me/share/url?url=' + encodeURIComponent("https://ipoatlas.in/") + "&text=" + encodeURIComponent(m[1]) + '">Telegram</a></div></div>';
+      }).join("") + '<p class="note">Written fresh from today\'s calendar each time you open this page. Read it before posting; nothing is sent automatically.</p>';
+      box.querySelectorAll(".pcopy").forEach(function (b) { b.onclick = function () { var ta = b.closest(".post").querySelector("textarea"); ta.select(); try { navigator.clipboard.writeText(ta.value); } catch (e) { document.execCommand("copy"); } toast("Copied"); }; });
+    } catch (e) { box.innerHTML = '<p class="note">Could not build today\'s messages.</p>'; }
+  }
+
   async function load() {
     var days = +$("range").value;
     var r = await sb.rpc("admin_stats", { p_days: days });
@@ -110,10 +170,12 @@
       '<p class="note">Unlimited reading: ' + num(m.unlimited) + " · Member Cards: " + num(m.cards) + " · Joined by referral: " + num(m.referred) + " · Wallet credit outstanding: ₹" + num(m.wallet_total) + "</p></div>" +
       '<div class="card"><h3>Revenue by item · ' + days + ' days</h3>' + ((d.revenue || []).length ? "<table><tr><th>Item</th><th>Mode</th><th class=n>Sales</th><th class=n>Amount</th></tr>" + d.revenue.map(function (x) { return "<tr><td>" + esc(ITEM[x.item] || x.item) + '</td><td><span class="tag ' + (x.mode === "test" ? "test" : "paid") + '">' + x.mode + '</span></td><td class="n">' + num(x.n) + '</td><td class="n">' + rs(x.paise) + "</td></tr>"; }).join("") + "</table>" : '<p class="note">No payments yet.</p>') +
       '<h3 style="margin-top:14px">Latest payments</h3>' + ((d.payments || []).length ? "<table><tr><th>When</th><th>Member</th><th>Item</th><th class=n>Amount</th></tr>" + d.payments.map(function (p) { return "<tr><td>" + dt(p.created_at) + "</td><td>" + esc(p.email) + "</td><td>" + esc(ITEM[p.item] || p.item) + (p.ipo_name ? " · " + esc(p.ipo_name) : "") + (p.mode === "test" ? ' <span class="tag test">test</span>' : "") + '</td><td class="n">' + rs(p.amount) + "</td></tr>"; }).join("") + "</table>" : '<p class="note">None yet.</p>') + "</div></div>" +
+      '<h2 class="s">Monday scorecard</h2><div class="card" style="overflow-x:auto" id="score"><p class="note">Loading…</p></div>' +
+      '<h2 class="s">Ready-to-post messages</h2><div class="card" id="posts"><p class="note">Loading…</p></div>' +
       '<div class="card ops" style="margin-top:14px"><h3>To do</h3>⚡ Alerts waiting to send: <b>' + num(d.alerts.pending) + "</b> of " + num(d.alerts.total) + " · 📩 Open service enquiries: <b>" + num(d.enquiries.open) + "</b> (" + num(d.enquiries.n) + ' in this period) · ⭐ Reviews to approve: <b>' + num(d.reviews_pending) + '</b> <a href="/user-reviews/">open reviews</a></div>' +
       '<h2 class="s">All members</h2><div class="card"><div class="tools"><input id="q" type="search" placeholder="Search by email"><button class="btn gh" id="csv" type="button">Download CSV</button></div><div id="mtab"><p class="note">Loading…</p></div>' +
       '<p class="note">Footfall is counted anonymously: a random visitor number kept in the browser, no cookies, no IP addresses. Your own visits on this browser are not counted.</p></div>';
-    loadMembers();
+    loadMembers(); loadScore(); loadPosts();
   }
   function kp(label, big, small) { return '<div class="k"><span>' + label + "</span><b>" + big + "</b><small>" + small + "</small></div>"; }
   async function loadMembers() {

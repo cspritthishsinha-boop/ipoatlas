@@ -97,8 +97,8 @@
     var fd = function (d) { try { return new Date(d).toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" }); } catch (e) { return ""; } };
     /* plans, in order; what each adds over the one before */
     var PLANS = [
-      ["guest", "Guest", "Free", "IPO pages, calendars, calculators and reports"],
-      ["member", "Free member", "Free", "Watchlist, one free Study Pack, full analysis free during launch (then 3 free)"],
+      ["guest", "Guest", "Free", "IPO pages, calendars and market reports"],
+      ["member", "Free member", "Free", "Calculators, watchlist, one free Study Pack, full analysis free until 31 Mar 2027 (then 3 free)"],
       ["chai", "Chai Pass", "₹5 / month", "Unlimited analysis (no Study Packs, alerts or comparison)"],
       ["founding", "Founding Pass", "₹19 / month", "Unlimited analysis, IPO comparison, 5 Study Packs and 5 allotment alerts a month"],
       ["plus", "Founding Plus", "₹59 / month", "Unlimited Study Packs and alerts, ₹500 off any Sinha & Sinha service, priority replies"]
@@ -144,12 +144,12 @@
   })();
   /* calculators and reports are for signed-in members (free); visitors see a join card */
   (function () {
-    if (member || !/^\/(calculators|reports)\//.test(P)) return;
+    if (member || !/^\/calculators\//.test(P)) return;
     var main = document.querySelector("main"); if (!main) return;
-    var what = /^\/calculators\//.test(P) ? "IPO calculators" : "IPO market reports";
+    var what = "IPO calculators";
     main.classList.add("vlock"); main.setAttribute("aria-hidden", "true"); main.setAttribute("inert", "");
     var c = document.createElement("div"); c.className = "vcard";
-    c.innerHTML = '<div class="vic">🔓</div><h3>' + what + ' are free for members</h3><p>Join free with your email in a few seconds to use every calculator and report, save a watchlist and get your first Study Pack free.</p><p><a class="vbtn" href="/?signin=1&next=' + encodeURIComponent(P) + '">Join free</a> <a class="vlnk" href="/join/#plans">See all plans</a></p>';
+    c.innerHTML = '<div class="vic">🔓</div><h3>' + what + ' are free for members</h3><p>Join free with your email in a few seconds to use every calculator, save a watchlist and get your first Study Pack free.</p><p><a class="vbtn" href="/?signin=1&next=' + encodeURIComponent(P) + '">Join free</a> <a class="vlnk" href="/join/#plans">See all plans</a></p>';
     main.parentNode.insertBefore(c, main);
     var st2 = document.createElement("style");
     st2.textContent = "main.vlock{filter:blur(5px);opacity:.45;max-height:420px;overflow:hidden;user-select:none;-webkit-mask-image:linear-gradient(#000 45%,transparent);mask-image:linear-gradient(#000 45%,transparent)}.vcard{max-width:560px;margin:28px auto 16px;text-align:center;background:linear-gradient(180deg,#fffaf0,#fff);border:1px solid #ecd9a8;border-radius:16px;padding:26px 22px;box-shadow:0 18px 40px rgba(7,32,28,.10)}.vcard .vic{font-size:28px}.vcard h3{margin:6px 0 8px;font:700 21px 'Source Serif 4',Georgia,serif;color:#0d2b27}.vcard p{color:#3d5550;font:400 15px/1.5 Inter,sans-serif}.vbtn{display:inline-block;background:#0d2b27;color:#f3c56b;text-decoration:none;font:700 14px Inter,sans-serif;padding:11px 22px;border-radius:22px}.vbtn:hover{background:#174a42}.vlnk{margin-left:12px;color:#1f7a63;font:600 14px Inter,sans-serif}";

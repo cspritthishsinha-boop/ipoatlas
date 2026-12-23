@@ -52,6 +52,7 @@
     var r = await sb.rpc("founding_count"); var n = r.data || 0, left = Math.max(0, 1000 - n);
     el.textContent = left.toLocaleString("en-IN"); var bar = $("fbar"); if (bar) bar.style.width = Math.min(100, n / 10) + "%";
     var tk = $("ftaken"); if (tk) tk.textContent = n.toLocaleString("en-IN");
+    var w = $("fbarw"); if (w) w.hidden = n < 200; /* show the counter only once 200 spots are taken */
   }
   async function joinPage() {
     if (!$("joinpage")) return;
@@ -238,6 +239,7 @@
   });
 
   ipoButtons(); duoBox();
+  (function () { var mp = $("more"); if (mp && (/^#(payg|more)/.test(location.hash) || /[?&]duo=/.test(location.search))) { mp.open = true; setTimeout(function () { var t = $("payg"); if (t) t.scrollIntoView({ block: "center" }); }, 300); } })();
   sb.auth.getSession().then(async function (s) {
     user = s.data.session ? s.data.session.user : null;
     if (user) { var c = null; try { c = localStorage.getItem("ipoatlas_ref"); } catch (e) {} if (c) { await sb.rpc("set_referrer", { code: c }); try { localStorage.removeItem("ipoatlas_ref"); } catch (e) {} } }

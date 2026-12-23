@@ -230,3 +230,12 @@ Do this on every run (hourly, 5:30 pm, on-demand) and whenever the owner reports
 - It replaces the old ₹5 single alert and ₹9 single Study Pack. Founding Pass members use it once their 5 a month are used.
 - Database: `payg_passes` (slots, pick_until), `payg_picks` (ipo_name, slug, listed_at_pick, picked_at); `private.ipo_unlisted()`, `private.pick_live()`, `private.add_pick()`, `private.grant_duo(uid, payment, a, b)`; RPCs `pick_duo(ipo)`, `buy_duo(a, b)` (wallet; only once payments are open for the user), `my_duo()` → {passes:[{pick_until,left}], picks:[{ipo,slug,picked_at,listed_at_pick,live}]}. `admin_grant` item `duo` takes ipo "A||B" (either may be empty). `record_view` and `claim_free` honour live picks.
 - UI: Join page #payg (two optional pickers, ?duo=<slug> preselects, confirm before final picks), IPO pages ("Use a pick here" when picks remain, "₹9 · this + 1 more IPO" otherwise), dashboard Study Packs section, analysis paywall, plan panel, refund policy.
+
+## Growth batch (23 Dec 2026, evening)
+- **Launch offer**: full analysis free for everyone until 31 Mar 2027 (site_config paywall.launch_until). Members who joined before 23 Dec 2026 19:15 IST keep it for life. After that, 3 free analyses, then Chai/Founding/Plus or ₹9 picks.
+- **Join page**: Free + Founding shown first; Visitor, Chai, Plus and ₹9 pay-as-you-go sit under "More options". Founding counter stays hidden until 200 spots are taken. Market reports open to visitors again; only calculators need a free account.
+- **IPO pages**: WhatsApp / Telegram / copy-link share bar, About-the-company card from about.json, and a per-IPO share image at /og/ipo/<slug>.png (tools/og_images.py; only redrawn when its facts change; listed images show issue price, listing-day gain and sector, never a live price).
+- **IPO Report Card** (/ipo-report-card/): built daily by make_pages from the listed tracker; headline = share of listed IPOs below issue price, month table, share image /og/report-card.png. Always show sample size and price date.
+- **Guides** (/guides/): written in make_others.py (GUIDES list). Add new guides there; keep them factual, no tips, no GMP.
+- **Calendar widget** (/widget/, /widget/calendar.html): reads /data.json; free for blogs with the credit line kept.
+- **Owner dashboard**: Monday scorecard (admin_scorecard RPC; WhatsApp followers, events and notes typed in by the owner, saved via admin_week_note) and ready-to-post WhatsApp/Telegram messages built from today's calendar. Nothing is posted automatically.

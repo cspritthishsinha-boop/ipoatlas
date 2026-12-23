@@ -127,7 +127,7 @@
     try {
       var slug = (location.pathname.match(/\/ipo\/([a-z0-9-]+)\//) || [])[1];
       if (slug) {
-        var m = await sb.rpc("record_view", { slug: slug });
+        var m = await sb.rpc("record_view", { slug: slug }); window.__RV = m.data || null;
         if (m.data && !m.data.unlocked) {
           box.innerHTML = '<div class="wall"><b>You\'ve read your ' + m.data.free + ' free analyses.</b><p>Keep reading every IPO:</p><p><a class="jbtn" href="/join/#plans">☕ Chai Pass · ₹5/month</a> <a class="jbtn" style="background:#d9a441;color:#0d2b27" href="/join/#plans">🎟️ Founding Pass · ₹19/month</a></p><p class="small">Just this IPO? <a href="/join/?duo=' + slug + '#payg">₹9 one time</a> gives 2 IPO picks: this one and one more, each unlocked until it lists, with Study Packs and allotment alerts.</p></div>';
           return;
@@ -135,5 +135,6 @@
       }
     } catch (e) {}
     try { render(D, u); } catch (e) { box.innerHTML = '<p class="small">The analysis could not be shown. Please open <a href="/premium.html">the full analysis page</a>.</p>'; }
+    try { if (window.__RV && window.__RV.launch_until && !window.__RV.lifetime && new Date() <= new Date(window.__RV.launch_until)) box.insertAdjacentHTML("afterbegin", '<p class="small" style="background:#fff8e8;border:1px solid #ecd9a8;border-radius:10px;padding:8px 12px;margin:0 0 12px">🚀 Launch offer: full analysis is free for everyone until <b>31 March 2027</b>. After that, members get 3 free, then any plan or a ₹9 pay-as-you-go pick.</p>'); } catch (e) {}
   });
 })();
