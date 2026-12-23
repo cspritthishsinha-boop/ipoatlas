@@ -17,8 +17,15 @@ def asof_txt():
         dt = datetime.datetime.fromisoformat(upd); return dt.strftime("%d %b, %I:%M %p").lstrip("0").replace(" 0", " ") + " IST"
     except Exception:
         return esc(upd)
+try:
+    SYMS = {k: v for k, v in json.load(open("symbols.json")).items() if not k.startswith("_")}
+except Exception:
+    SYMS = {}
 def live_links(name):
-    q = urllib.parse.quote_plus(name + " share price NSE")
+    sym = SYMS.get(name)
+    if sym:
+        return (f' <span class="small">· <a href="https://www.nseindia.com/get-quotes/equity?symbol={urllib.parse.quote(sym)}" target="_blank" rel="noopener nofollow">live price on NSE ↗</a> ({esc(sym)})</span>')
+    q = urllib.parse.quote_plus(name + " share price")
     return (f' <span class="small">· live price: <a href="https://www.google.com/search?q={q}" target="_blank" rel="noopener nofollow">check now ↗</a></span>')
 try:
     LM = json.load(open("lead-managers.json"))
