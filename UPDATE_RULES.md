@@ -197,3 +197,8 @@ Do this on every run (hourly, 5:30 pm, on-demand) and whenever the owner reports
 - Every calendar IPO should have an `about.json` entry before it opens: `gist` (one sentence: what the company does), `points` (3–5 short label/value lines: Business, Customers, Order book, Use of money, Watch), `issue` (fresh/OFS split), `mcap` (post-issue market cap at the upper band, Rs crore) and `src` (named sources and the check date).
 - Facts only, from the RHP/DRHP as reported; neutral wording, no advice, no GMP. If a figure is IPO Atlas's own calculation, say so in `src`.
 - Without an entry the Study Pack PDF builds a short summary from the financials automatically.
+
+## Site navigation, updated 23 Dec 2026
+- The top menu lives in `tools/chrome.py` (MENU_T). Top level: IPO ▾, Others ▾, All IPOs, ★ Full analysis, Calculators, Reports, Company ▾ (Services, user reviews, briefings, news are inside menus). Keep it short enough to fit on one line at 1280px.
+- After changing the menu, rebuild (make_others, make_more, make_pages) and run `python3 tools/apply_menu.py`, which copies the menu onto static pages (index.html, premium.html) and keeps the homepage's own sign-in button.
+- `js/nav.js` adds, on every page: the highlighted current section, a member shortcut bar under the menu for signed-in users (Full analysis, All IPOs, This week, My dashboard, Study Packs, IPO news, Reports, Calculators), "Recently viewed" IPOs in the search box, the phone tab bar (5th tab is ★ Analysis for members), a reading-progress bar and a back-to-top button.
