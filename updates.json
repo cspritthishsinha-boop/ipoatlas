@@ -1,6 +1,14 @@
 {
- "updated_at": "2026-12-23T10:15+05:30",
+ "updated_at": "2026-12-23T10:21+05:30",
  "items": [
+  {
+   "time": "2026-12-23T10:21+05:30",
+   "name": "Svatantra Microfin",
+   "kind": "Subscription",
+   "text": "Final subscription is reported as 2.31 times (retail 1.14x, QIBs excluding anchors 5.36x) by Business Standard; Chittorgarh shows 2.45 times. IPO Atlas shows 2.45x until the exchange figure is confirmed.",
+   "src": "Business Standard",
+   "url": "https://www.business-standard.com/markets/news/svatantra-microfin-shares-see-muted-debut-list-at-nearly-2-premium-126122300156_1.html"
+  },
   {
    "time": "2026-12-23T10:00+05:30",
    "name": "Svatantra Microfin",
