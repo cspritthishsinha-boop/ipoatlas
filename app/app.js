@@ -217,7 +217,7 @@
       var L = u;
       s += '<div class="facts"><div><span>Issue price</span><b>' + inr(L.issue, 2) + '</b></div><div><span>Listing gain</span><b class="' + (L.lg == null ? "" : L.lg >= 0 ? "g" : "r") + '">' + (L.lg == null ? "Awaited" : pc(L.lg, 1)) + '</b></div><div><span>Last price</span><b>' + inr(L.cmp, 2) + "</b>" + (L.adj ? '<span style="text-transform:none;letter-spacing:0">' + esc(L.adj_note) + "</span>" : "") + "</div></div>" +
         (L.ret == null ? '<p class="note" style="margin:12px 0 0">Listing price and return will appear once trading confirms them.</p>' : '<div class="result"><span class="note">Return since issue</span><b class="' + (L.ret >= 0 ? "g" : "r") + '">' + pc(L.ret, 1) + '</b><span class="note">₹10,000 at issue price would now be worth about ' + inr(10000 * (1 + L.ret / 100)) + " (before charges and tax).</span></div>") +
-        '<p class="note">Listed ' + fdw(pd(L.date)) + ". Last price as of " + asOf() + ".</p></div>";
+        '<p class="note">Listed ' + fdw(pd(L.date)) + ". Last price as of " + asOf() + " (not live). " + '<a href="https://www.google.com/search?q=' + encodeURIComponent(u.name + " share price NSE") + '" target="_blank" rel="noopener nofollow">Check live price ↗</a></p></div>';
       s += updBlock(u) + finBlock(u) + footLinks(u); main.innerHTML = s; return;
     }
     var p = priceOf(u), pl = plan(u.lot, p), T = u.T;

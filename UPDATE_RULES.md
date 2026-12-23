@@ -186,3 +186,8 @@ When news changes an IPO's state, apply it EVERYWHERE in the same run, never in 
 5. **The app** (/app/) and the homepage read data.json and updates.json live (the app re-checks every 5 minutes), so step 4 updates them too. If app code changes, bump `V` in app/sw.js so installed copies refresh.
 6. Every page and the app must cope with null `lg`/`cmp`/`ret` (shown as "Awaited"/"–", never NaN). Check one IPO page and the app view after a listing.
 Do this on every run (hourly, 5:30 pm, on-demand) and whenever the owner reports news in chat.
+
+## Prices are "as of", never "live" (23 Dec 2026)
+- IPO Atlas has no licensed real-time feed. NSE charges for real-time or delayed display on a public website and, separately, an app; TradingView's free widgets do not carry NSE or BSE stocks (tested 23 Dec: "only available on TradingView"). Never scrape NSE/BSE or broker apps, and never use anyone's broker login.
+- Every latest price shows its "as of" time and "not live", with a "check live price" link out. Keep `cmp`/`ret` fresh through the trading day on each run, and set them to the closing price on the 5:30 pm run.
+- Revisit a licensed feed (via an NSE authorised data vendor, delayed first) once paid plans earn revenue.

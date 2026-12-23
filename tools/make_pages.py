@@ -1,7 +1,7 @@
 """Build one static page per IPO (calendar, pipeline and listed) plus sitemap.xml and robots.txt.
 Usage (from the repository root): python3 tools/make_pages.py data.json
 Reads only the public (free-tier) data.json. Pages hold basic facts; analysis stays premium."""
-import json, re, sys, html, os, shutil, datetime
+import json, urllib.parse, re, sys, html, os, shutil, datetime
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from chrome import MENU, NAVCSS, TICKER, TICKER_JS, DEVJS, DEVCSS, CSS as CCSS, page as cpage
 
@@ -12,6 +12,14 @@ d = json.load(open(sys.argv[1]))
 esc = lambda s: html.escape(str(s if s is not None else ""))
 slug = lambda s: re.sub(r"^-|-$", "", re.sub(r"[^a-z0-9]+", "-", str(s).lower().replace("&", " and ")))
 upd = d.get("updated_at") or ""
+def asof_txt():
+    try:
+        dt = datetime.datetime.fromisoformat(upd); return dt.strftime("%d %b, %I:%M %p").lstrip("0").replace(" 0", " ") + " IST"
+    except Exception:
+        return esc(upd)
+def live_links(name):
+    q = urllib.parse.quote_plus(name + " share price NSE")
+    return (f' <span class="small">· live price: <a href="https://www.google.com/search?q={q}" target="_blank" rel="noopener nofollow">check now ↗</a></span>')
 try:
     LM = json.load(open("lead-managers.json"))
 except Exception:
@@ -203,7 +211,7 @@ for l in d.get("listed", []):
         continue
     sg = lambda v: f"{'+' if v > 0 else ''}{v}%"
     rows = [("Sector", esc(l.get("sector"))), ("Listed on", dm(l.get("date"))), ("Issue price", f"Rs {l['issue']}"),
-            ("Listing-day gain", sg(l["lg"]) if l.get("lg") is not None else ""), ("Latest price", f"Rs {l['cmp']}" if l.get("cmp") else ""),
+            ("Listing-day gain", sg(l["lg"]) if l.get("lg") is not None else ""), ("Latest price", (f"Rs {l['cmp']} <span class=\"small\">(as of {asof_txt()}, not live)</span>" + live_links(l["name"])) if l.get("cmp") else ""),
             ("Return from issue price", sg(l["ret"]) if l.get("ret") is not None else "")]
     _sec = [x["ret"] for x in d.get("listed", []) if x.get("sector") == l.get("sector") and x.get("ret") is not None]
     if len(_sec) >= 3 and l.get("ret") is not None:
@@ -259,7 +267,7 @@ avg = lambda a: round(sum(a) / len(a), 1) if a else 0
 li_rows = "".join(f"<tr><td>{lnk(x['name'])}</td><td>{dm(x.get('date'))}</td><td>Rs {x.get('issue')}</td><td>{sgn(x.get('lg'))}</td><td>{('Rs ' + str(x['cmp'])) if x.get('cmp') else '–'}</td><td>{sgn(x.get('ret'))}</td><td>{esc(x.get('sector'))}</td></tr>" for x in L)
 hubs["ipo-listing-performance/"] = cpage("ipo-listing-performance/", "IPO listing gains and returns: every recent Indian mainboard IPO | IPO Atlas",
     f"Listing-day gain and return since issue for {len(L)} recent mainboard IPOs in India. Average listing gain {avg(lgs)}%, {sum(1 for v in rets if v > 0)} of {len(rets)} trading above issue price.",
-    "IPO listing performance", f"Listing-day gain and return since issue for {len(L)} recent mainboard IPOs.",
+    "IPO listing performance", f"Listing-day gain and return since issue for {len(L)} recent mainboard IPOs. Latest prices as of {asof_txt()} (updated through the trading day, not live).",
     HUBCSS + f'<div class="kpis3"><div><span class="hint">IPOs tracked</span><b>{len(L)}</b></div><div><span class="hint">Average listing gain</span><b>{avg(lgs)}%</b></div><div><span class="hint">Average return since issue</span><b>{avg(rets)}%</b></div><div><span class="hint">Above issue price</span><b>{sum(1 for v in rets if v > 0)} of {len(rets)}</b></div></div>'
     + '<div class="card hub"><table><tr><th>Company</th><th>Listed</th><th>Issue price</th><th>Listing gain</th><th>Latest price</th><th>Return</th><th>Sector</th></tr>' + li_rows + '</table></div><p class="hint">Prices as reported, may be delayed. Past listing performance does not indicate future returns. Information and education, not investment advice.</p>',
     "IPO listing performance", itemlist([x["name"] for x in L]))
