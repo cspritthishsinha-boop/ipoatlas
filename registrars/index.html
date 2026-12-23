@@ -90,7 +90,6 @@ html.phone .gs input{padding-left:30px;padding-right:6px;background-position:10p
   <a href="/reviews/">IPO reviews<small>Every issue on the same nine tests</small></a>
   <a href="/compare/">Compare two IPOs<small>Side by side · with the Founding Pass</small></a>
   <a href="/ipo-listing-performance/">Listed IPO tracker<small>Listing gain and return to date</small></a>
-  <a href="/ipo-report-card/">IPO Report Card<small>How recent IPOs actually did, month by month</small></a>
   <a href="/guides/">IPO guides<small>UPI mandate, allotment, judging without GMP</small></a>
   <a href="/lead-managers/">Lead manager track record<small>How each bank's IPOs performed</small></a>
   <a href="/anchor-investors/">Anchor unlocks<small>When anchor lock-ins end</small></a>
@@ -127,7 +126,7 @@ html.phone .gs input{padding-left:30px;padding-right:6px;background-position:10p
 <div class="lock"><b>New:</b> see how the IPOs each merchant banker brought to market have performed. <a href="/lead-managers/">Lead manager track record →</a></div></main>
 <footer class="ft"><div class="w">
  <div><b>IPO Atlas</b><p>Every Indian mainboard IPO, from SEBI draft filing to listing. Information and education only; not investment advice. Not registered with SEBI.</p><p>Operated by Sinha &amp; Sinha Associates · <a style="display:inline" href="mailto:snsassociates845@gmail.com">snsassociates845@gmail.com</a></p></div>
- <div><b>IPO</b><a href="/upcoming-ipo/">Upcoming IPOs</a><a href="/ipos-this-week/">IPOs this week</a><a href="/ipo-news/">IPO news &amp; updates</a><a href="/subscription/">Live subscription</a><a href="/ipo-listing-performance/">IPO listing gains</a><a href="/ipo-allotment-status/">IPO allotment status</a><a href="/reviews/">IPO reviews</a><a href="/anchor-investors/">Anchor unlocks</a><a href="/brokers/">How to apply</a><a href="/ipo-report-card/">IPO Report Card</a><a href="/guides/">IPO guides</a></div>
+ <div><b>IPO</b><a href="/upcoming-ipo/">Upcoming IPOs</a><a href="/ipos-this-week/">IPOs this week</a><a href="/ipo-news/">IPO news &amp; updates</a><a href="/subscription/">Live subscription</a><a href="/ipo-listing-performance/">IPO listing gains</a><a href="/ipo-allotment-status/">IPO allotment status</a><a href="/reviews/">IPO reviews</a><a href="/anchor-investors/">Anchor unlocks</a><a href="/brokers/">How to apply</a><a href="/guides/">IPO guides</a></div>
  <div><b>Tools</b><a href="/compare/">Compare IPOs</a><a href="/services/">Services</a><a href="/user-reviews/">User reviews</a><a href="/calculators/">Calculators</a><a href="/reports/">IPO market report</a><a href="/podcast/">Briefings</a><a href="/widget/">Free IPO calendar widget</a></div>
  <div><b>Others</b><a href="/buyback/">Buyback</a><a href="/rights-issue/">Rights issue</a><a href="/ncd/">NCD</a><a href="/ofs/">OFS</a></div>
  <div><b>Company</b><a href="/about/">About</a><a href="/contact/">Contact us</a><a href="/disclaimer/">Disclaimer</a><a href="/privacy/">Privacy policy</a><a href="/terms/">Terms of use</a><a href="/refund/">Refund policy</a><a href="/delivery/">Delivery policy</a><a href="/#faq">FAQ</a></div>
@@ -139,7 +138,7 @@ fetch('/data.json',{cache:'no-store'}).then(r=>r.json()).then(D=>{const e=s=>Str
  const h=L.map(r=>`<a class="ti" href="/ipo/${sl(r.name)}/"><b>${e(r.name)}</b><span>₹${(+r.cmp).toLocaleString('en-IN',{maximumFractionDigits:2})}</span><span class="ch ${r.ret>=0?'u':'d'}">${r.ret>=0?'▲':'▼'} ${sg(r.ret)}</span><span class="lg">issue ₹${(+r.issue).toLocaleString('en-IN')}</span></a>`).join('');
  const t=document.getElementById('ttrack');if(t)t.innerHTML=h+h;window.__D=D;document.dispatchEvent(new Event('ipodata'))}).catch(()=>{});
 </script>
-<script src="/js/nav.js?v=1223k" defer></script>
+<script src="/js/nav.js?v=1223l" defer></script>
 <script>(function(){var t=new Date(Date.now()+5.5*3600e3).toISOString().slice(0,10),r=/^\d{4}-\d{2}-\d{2}$/;
 document.querySelectorAll('[data-open]').forEach(function(e){var o=e.dataset.open,c=e.dataset.close,s;
  if(!r.test(o||'')&&!r.test(c||'')){s=e.dataset.def||'Announced';e.className='spill up';e.textContent=s;return}

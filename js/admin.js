@@ -129,7 +129,7 @@
       var L = (D.listed || []).filter(function (x) { return x.ret != null; });
       if (L.length) {
         var below = L.filter(function (x) { return x.ret < 0; }).length;
-        msgs.push(["Report Card (good for Mondays)", "📊 *IPO Report Card*\n" + below + " of " + L.length + " recent mainboard IPOs trade below their issue price (" + Math.round(100 * below / L.length) + "%).\nA strong listing day is not the same as a good investment.\n\nMonth by month: https://ipoatlas.in/ipo-report-card/?utm_source=whatsapp" + foot]);
+        msgs.push(["Report Card (good for Mondays)", "📊 *IPO Report Card*\n" + below + " of " + L.length + " recent mainboard IPOs trade below their issue price (" + Math.round(100 * below / L.length) + "%).\nA strong listing day is not the same as a good investment.\n\nMonth by month: https://ipoatlas.in/reports/?utm_source=whatsapp" + foot]);
       }
       if (closes.length || opens.length) msgs.push(["Explainer to pair with it", "❓ *UPI mandate not received?*\nYour IPO bid only counts once you approve the mandate in your UPI app, before 5 pm on the closing day. What to check, step by step:\nhttps://ipoatlas.in/guides/upi-mandate-not-received/?utm_source=whatsapp" + foot]);
       box.innerHTML = msgs.map(function (m, i) {

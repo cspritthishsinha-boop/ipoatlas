@@ -269,7 +269,7 @@ GUIDES = [
 <h2>4. Who is bidding?</h2><p>Exchange subscription data shows demand from qualified institutions (QIB), non-institutional investors (NII) and retail, day by day. Institutional demand is published by the exchanges; GMP is not.</p>
 <h2>5. What does the company itself say could go wrong?</h2><p>Read the <b>risk factors</b> section: customer concentration, pending cases, related-party dealings, debt and cash flow. These are disclosed by the company and verified by the lead managers.</p>
 <p class="warn">These checks are for understanding a company, not a recommendation to apply or avoid. Read the offer document before investing.</p>
-<p>Try it on a live IPO from the <a href="/upcoming-ipo/">IPO calendar</a>, or see how past IPOs did in the <a href="/ipo-report-card/">IPO Report Card</a>.</p>""" + GFOOT),
+<p>Try it on a live IPO from the <a href="/upcoming-ipo/">IPO calendar</a>, or see how past IPOs did in the <a href="/reports/">IPO Report Card</a>.</p>""" + GFOOT),
 ]
 for gslug, title, desc, h1, sub, body in GUIDES:
     write(f"guides/{gslug}/index.html", page(f"guides/{gslug}/", title + " | IPO Atlas", desc, h1, sub, GCSS + body, "Guides"))

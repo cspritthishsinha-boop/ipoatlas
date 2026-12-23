@@ -80,17 +80,19 @@ write("calculators/index.html", page("calculators/", "IPO calculators: allotment
  "Calculators built for IPO investors", "Nine calculators for the questions IPO investors actually ask: how much to apply, the odds of allotment, what you keep after tax.", body, "Tools · Calculators", EXTRA))
 
 # ---------------- Reports ----------------
-body = FMT + """<div class="stats" id="rk"></div>
+body = FMT + """<div class="card rhead" id="report-card"><div><span class="rk-k">THE HEADLINE</span><h2 id="rhh" style="margin:6px 0 8px">How recent IPOs really did</h2><p id="rhp" style="margin:0 0 12px">Loading…</p><div class="rsh"><a class="shb wa" id="rwa" target="_blank" rel="noopener" href="#">Share on WhatsApp</a><a class="shb" href="/og/report-card.png" download="IPO-Atlas-Report-Card.png">Download the chart</a></div></div><img src="/og/report-card.png" alt="IPO Report Card chart" loading="lazy"></div>
+<div class="stats" id="rk"></div>
 <h2>Month by month</h2><p class="small">Mainboard listings in each month, with the average listing-day gain and the share still trading above issue price today.</p>
 <div class="card scroll"><table><thead><tr><th>Month</th><th>Listings</th><th>Avg listing gain</th><th>Avg return to date</th><th>Above issue today</th><th>Best</th><th>Weakest</th></tr></thead><tbody id="rm"></tbody></table></div>
 <h2>By sector</h2><p class="small">Average return from issue price, by sector. Bar to the right of the centre line is a gain.</p><div class="card bars" id="rs"></div>
 <h2>How listings were spread</h2><p class="small">Number of IPOs in each band of return from issue price.</p><div class="card bars" id="rd"></div>
 <h2>Top and bottom five</h2><div class="cgrid"><div class="card"><b>Best return to date</b><div id="rt5"></div></div><div class="card"><b>Weakest return to date</b><div id="rb5"></div></div></div>
-<div class="lock"><b>Want the reasons behind the numbers?</b> Members see each IPO's scores, valuation against peers and what analysts said before listing. <a href="/#pricing">Join free →</a></div>
+<div class="lock"><b>Want the reasons behind the numbers?</b> Members see each IPO's scores, valuation against peers and what analysts said before listing. <a href="/join/">Join free →</a></div>
 <script>
 document.addEventListener('ipodata',()=>{const D=window.__D,L=D.listed.filter(r=>r.issue&&r.cmp!=null);const av=a=>a.length?a.reduce((s,x)=>s+x,0)/a.length:0;const sg=v=>v==null?'–':(v>0?'+':'')+v.toFixed(1)+'%';const cl=v=>v>=0?'pos':'neg';
  const up=L.filter(r=>r.ret>0).length,med=[...L.map(r=>r.ret)].sort((a,b)=>a-b)[Math.floor(L.length/2)];
  $('rk').innerHTML=`<div><b>${L.length}</b><span>mainboard listings tracked</span></div><div><b class="${cl(av(L.map(r=>r.lg)))}">${sg(av(L.map(r=>r.lg)))}</b><span>average listing-day gain</span></div><div><b class="${cl(med)}">${sg(med)}</b><span>median return to date</span></div><div><b>${Math.round(up/L.length*100)}%</b><span>trading above issue price</span></div>`;
+ {const bl=L.filter(r=>r.ret<0),dp=bl.filter(r=>r.ret<-25),pc=Math.round(100*bl.length/(L.length||1));$('rhh').textContent=bl.length+' of '+L.length+' recent IPOs trade below their issue price';$('rhp').innerHTML='That is <b>'+pc+'%</b>. '+dp.length+' of them are down more than 25%. A strong listing day is not the same as a good investment. <span class="small">Prices as last updated, not live.</span>';$('rwa').href='https://wa.me/?text='+encodeURIComponent('IPO Report Card: '+bl.length+' of '+L.length+' recent IPOs trade below issue price. https://ipoatlas.in/reports/?utm_source=whatsapp')}
  const M={};L.forEach(r=>{(M[r.date.slice(0,7)]??=[]).push(r)});
  $('rm').innerHTML=Object.keys(M).sort().reverse().map(k=>{const a=M[k],b=[...a].sort((x,y)=>y.ret-x.ret);const lab=new Date(k+'-01T00:00:00Z').toLocaleDateString('en-IN',{month:'short',year:'numeric',timeZone:'UTC'});
   return `<tr><td><b>${lab}</b></td><td>${a.length}</td><td class="${cl(av(a.map(r=>r.lg)))}">${sg(av(a.map(r=>r.lg)))}</td><td class="${cl(av(a.map(r=>r.ret)))}">${sg(av(a.map(r=>r.ret)))}</td><td>${a.filter(r=>r.ret>0).length} of ${a.length}</td><td>${E(b[0].name)} <span class="pos">${sg(b[0].ret)}</span></td><td>${E(b.at(-1).name)} <span class="${cl(b.at(-1).ret)}">${sg(b.at(-1).ret)}</span></td></tr>`}).join('');
@@ -101,7 +103,7 @@ document.addEventListener('ipodata',()=>{const D=window.__D,L=D.listed.filter(r=
  const so=[...L].sort((a,b)=>b.ret-a.ret),li=r=>`<div style="display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid #eef1f0"><a href="/ipo/${SL(r.name)}/">${E(r.name)}</a><span class="${cl(r.ret)}"><b>${sg(r.ret)}</b></span></div>`;
  $('rt5').innerHTML=so.slice(0,5).map(li).join('');$('rb5').innerHTML=so.slice(-5).reverse().map(li).join('');
 });
-</script><style>.pos{color:#1f9d6b}.neg{color:#d4553f}</style>"""
+</script><style>.pos{color:#1f9d6b}.neg{color:#d4553f}.rhead{display:grid;grid-template-columns:1.1fr 1fr;gap:20px;align-items:center;margin-bottom:16px}.rhead img{width:100%;border-radius:12px}.rk-k{font:700 11px Inter,sans-serif;letter-spacing:.08em;color:#1f7a63}.rhead h2{font:700 24px 'Source Serif 4',Georgia,serif}.rhead h2:after{display:none}.rsh{display:flex;gap:8px;flex-wrap:wrap}.shb{display:inline-block;border-radius:18px;padding:8px 14px;font:600 13.5px Inter,sans-serif;text-decoration:none;border:1px solid #d9e4e0;color:#0d2b27}.shb.wa{background:#1f9d55;color:#fff;border-color:#1f9d55}@media(max-width:760px){.rhead{grid-template-columns:1fr}}</style>"""
 write("reports/index.html", page("reports/", "Indian IPO market report: listing gains, returns by month and sector | IPO Atlas",
  "A live report on Indian mainboard IPOs: listings by month, average listing gain, return to date, sector performance and the best and weakest listings.",
  "IPO market report", "How recent Indian mainboard IPOs have actually done: by month, by sector, and from best to worst. Rebuilt every time prices update.", body, "Reports", EXTRA))

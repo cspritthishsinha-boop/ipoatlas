@@ -382,23 +382,14 @@ try:
          f"{len(_below)} of {len(_L)} mainboard IPOs trade below issue price (prices as of {datetime.date.today():%d %b %Y})")
 except Exception as _e:
     print("report card image skipped:", _e)
-hubs["ipo-report-card/"] = cpage("ipo-report-card/", f"IPO Report Card {datetime.date.today():%B %Y}: {_pct}% of recent IPOs trade below issue price | IPO Atlas",
-    f"{len(_below)} of {len(_L)} recent Indian mainboard IPOs trade below their issue price. Month-by-month listing gains, returns, best and worst, with sample size and date.",
-    "IPO Report Card", f"How recent Indian mainboard IPOs have actually done, month by month. Sample: {len(_L)} listings, prices as of {_asof} (not live).",
-    HUBCSS + f"""<div class="card rc-hero"><div><span class="rc-k">THE HEADLINE</span><h2>{len(_below)} of {len(_L)} recent IPOs trade below their issue price</h2>
-<p>That is <b>{_pct}%</b>. {len(_deep)} of them are down more than 25%. A strong listing day is not the same as a good investment.</p></div><img src="/og/report-card.png" alt="IPO Report Card chart: {_pct}% of recent IPOs below issue price" loading="lazy"></div>
-<div class="rc-share"><a class="shb wa" target="_blank" rel="noopener" href="https://wa.me/?text={urllib.parse.quote(f'IPO Report Card: {len(_below)} of {len(_L)} recent IPOs trade below issue price. {SITE}/ipo-report-card/')}">Share on WhatsApp</a><a class="shb" href="/og/report-card.png" download="IPO-Atlas-Report-Card.png">Download the chart</a></div>
-<div class="card scroll"><table><thead><tr><th>Month listed</th><th>IPOs</th><th>Avg listing-day gain</th><th>At or above issue today</th><th>Best since issue</th><th>Weakest since issue</th></tr></thead><tbody>{_rows}</tbody></table></div>
-<p class="hint">Method: every mainboard IPO in the IPO Atlas listed tracker with a known latest price ({len(_L)} listings). Return = latest price against issue price, adjusted for splits and bonuses where noted on the IPO page. Prices are as of {_asof} and not live. Updated automatically every day; the headline is published monthly. Journalists and bloggers may quote it with a link to this page. Information and education only, not investment advice. IPO Atlas does not publish GMP.</p>
-<style>.rc-hero{{display:grid;grid-template-columns:1.1fr 1fr;gap:20px;align-items:center}}.rc-hero img{{width:100%;border-radius:12px}}.rc-k{{font:700 11px Inter,sans-serif;letter-spacing:.08em;color:#1f7a63}}.rc-hero h2{{font:700 26px 'Source Serif 4',Georgia,serif;margin:6px 0 8px}}.rc-share{{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 14px}}.shb{{display:inline-block;border-radius:18px;padding:8px 14px;font:600 13.5px Inter,sans-serif;text-decoration:none;border:1px solid #d9e4e0;color:#0d2b27}}.shb.wa{{background:#1f9d55;color:#fff;border-color:#1f9d55}}.pos{{color:#1f9d6b}}.neg{{color:#d4553f}}@media(max-width:760px){{.rc-hero{{grid-template-columns:1fr}}}}</style>""",
-    "IPO Report Card")
+hubs["ipo-report-card/"] = f"""<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>IPO Report Card | IPO Atlas</title><link rel="canonical" href="{SITE}/reports/"><meta name="robots" content="noindex,follow"><meta http-equiv="refresh" content="0;url=/reports/#report-card"></head><body><p>The IPO Report Card is now part of the <a href="/reports/#report-card">IPO market report</a>.</p></body></html>"""
 
 for hp, hh in hubs.items():
     os.makedirs(hp, exist_ok=True)
     open(hp + "index.html", "w").write(re.sub(r"(?<![A-Za-z])Rs\.? ?(?=\d)", "₹", hh))
 
 today = datetime.date.today().isoformat()
-urls = [f"{SITE}/", f"{SITE}/upcoming-ipo/", f"{SITE}/ipo-allotment-status/", f"{SITE}/ipo-listing-performance/", f"{SITE}/ipos-this-week/", f"{SITE}/ipo-news/", f"{SITE}/ipo-report-card/"] + [f"{SITE}/ipo/{s}/" for s in sorted(out)]
+urls = [f"{SITE}/", f"{SITE}/upcoming-ipo/", f"{SITE}/ipo-allotment-status/", f"{SITE}/ipo-listing-performance/", f"{SITE}/ipos-this-week/", f"{SITE}/ipo-news/"] + [f"{SITE}/ipo/{s}/" for s in sorted(out)]
 STATIC = ["subscription/","buyback/","rights-issue/","ncd/","ofs/","calculators/","reports/","reviews/","brokers/","registrars/","lead-managers/","anchor-investors/","podcast/","services/","user-reviews/","compare/","join/","refund/","delivery/","about/","contact/","disclaimer/","privacy/","terms/","guides/","guides/upi-mandate-not-received/","guides/ipo-allotment-no-record-found/","guides/how-to-judge-an-ipo-without-gmp/","widget/"]
 urls += [f"{SITE}/{u}" for u in STATIC if f"{SITE}/{u}" not in urls]
 open("sitemap.xml", "w").write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +

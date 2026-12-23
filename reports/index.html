@@ -90,7 +90,6 @@ html.phone .gs input{padding-left:30px;padding-right:6px;background-position:10p
   <a href="/reviews/">IPO reviews<small>Every issue on the same nine tests</small></a>
   <a href="/compare/">Compare two IPOs<small>Side by side · with the Founding Pass</small></a>
   <a href="/ipo-listing-performance/">Listed IPO tracker<small>Listing gain and return to date</small></a>
-  <a href="/ipo-report-card/">IPO Report Card<small>How recent IPOs actually did, month by month</small></a>
   <a href="/guides/">IPO guides<small>UPI mandate, allotment, judging without GMP</small></a>
   <a href="/lead-managers/">Lead manager track record<small>How each bank's IPOs performed</small></a>
   <a href="/anchor-investors/">Anchor unlocks<small>When anchor lock-ins end</small></a>
@@ -120,17 +119,19 @@ html.phone .gs input{padding-left:30px;padding-right:6px;background-position:10p
 <main class="w"><script>const INR=v=>'₹'+Math.round(v).toLocaleString('en-IN'),INR2=v=>'₹'+(+v).toLocaleString('en-IN',{maximumFractionDigits:2}),$=i=>document.getElementById(i),V=i=>+$(i).value||0;
 const E=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const SL=s=>String(s).toLowerCase().replace(/&/g,' and ').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
-function bind(ids,fn){ids.forEach(i=>$(i).addEventListener('input',fn));fn()}</script><div class="stats" id="rk"></div>
+function bind(ids,fn){ids.forEach(i=>$(i).addEventListener('input',fn));fn()}</script><div class="card rhead" id="report-card"><div><span class="rk-k">THE HEADLINE</span><h2 id="rhh" style="margin:6px 0 8px">How recent IPOs really did</h2><p id="rhp" style="margin:0 0 12px">Loading…</p><div class="rsh"><a class="shb wa" id="rwa" target="_blank" rel="noopener" href="#">Share on WhatsApp</a><a class="shb" href="/og/report-card.png" download="IPO-Atlas-Report-Card.png">Download the chart</a></div></div><img src="/og/report-card.png" alt="IPO Report Card chart" loading="lazy"></div>
+<div class="stats" id="rk"></div>
 <h2>Month by month</h2><p class="small">Mainboard listings in each month, with the average listing-day gain and the share still trading above issue price today.</p>
 <div class="card scroll"><table><thead><tr><th>Month</th><th>Listings</th><th>Avg listing gain</th><th>Avg return to date</th><th>Above issue today</th><th>Best</th><th>Weakest</th></tr></thead><tbody id="rm"></tbody></table></div>
 <h2>By sector</h2><p class="small">Average return from issue price, by sector. Bar to the right of the centre line is a gain.</p><div class="card bars" id="rs"></div>
 <h2>How listings were spread</h2><p class="small">Number of IPOs in each band of return from issue price.</p><div class="card bars" id="rd"></div>
 <h2>Top and bottom five</h2><div class="cgrid"><div class="card"><b>Best return to date</b><div id="rt5"></div></div><div class="card"><b>Weakest return to date</b><div id="rb5"></div></div></div>
-<div class="lock"><b>Want the reasons behind the numbers?</b> Members see each IPO's scores, valuation against peers and what analysts said before listing. <a href="/#pricing">Join free →</a></div>
+<div class="lock"><b>Want the reasons behind the numbers?</b> Members see each IPO's scores, valuation against peers and what analysts said before listing. <a href="/join/">Join free →</a></div>
 <script>
 document.addEventListener('ipodata',()=>{const D=window.__D,L=D.listed.filter(r=>r.issue&&r.cmp!=null);const av=a=>a.length?a.reduce((s,x)=>s+x,0)/a.length:0;const sg=v=>v==null?'–':(v>0?'+':'')+v.toFixed(1)+'%';const cl=v=>v>=0?'pos':'neg';
  const up=L.filter(r=>r.ret>0).length,med=[...L.map(r=>r.ret)].sort((a,b)=>a-b)[Math.floor(L.length/2)];
  $('rk').innerHTML=`<div><b>${L.length}</b><span>mainboard listings tracked</span></div><div><b class="${cl(av(L.map(r=>r.lg)))}">${sg(av(L.map(r=>r.lg)))}</b><span>average listing-day gain</span></div><div><b class="${cl(med)}">${sg(med)}</b><span>median return to date</span></div><div><b>${Math.round(up/L.length*100)}%</b><span>trading above issue price</span></div>`;
+ {const bl=L.filter(r=>r.ret<0),dp=bl.filter(r=>r.ret<-25),pc=Math.round(100*bl.length/(L.length||1));$('rhh').textContent=bl.length+' of '+L.length+' recent IPOs trade below their issue price';$('rhp').innerHTML='That is <b>'+pc+'%</b>. '+dp.length+' of them are down more than 25%. A strong listing day is not the same as a good investment. <span class="small">Prices as last updated, not live.</span>';$('rwa').href='https://wa.me/?text='+encodeURIComponent('IPO Report Card: '+bl.length+' of '+L.length+' recent IPOs trade below issue price. https://ipoatlas.in/reports/?utm_source=whatsapp')}
  const M={};L.forEach(r=>{(M[r.date.slice(0,7)]??=[]).push(r)});
  $('rm').innerHTML=Object.keys(M).sort().reverse().map(k=>{const a=M[k],b=[...a].sort((x,y)=>y.ret-x.ret);const lab=new Date(k+'-01T00:00:00Z').toLocaleDateString('en-IN',{month:'short',year:'numeric',timeZone:'UTC'});
   return `<tr><td><b>${lab}</b></td><td>${a.length}</td><td class="${cl(av(a.map(r=>r.lg)))}">${sg(av(a.map(r=>r.lg)))}</td><td class="${cl(av(a.map(r=>r.ret)))}">${sg(av(a.map(r=>r.ret)))}</td><td>${a.filter(r=>r.ret>0).length} of ${a.length}</td><td>${E(b[0].name)} <span class="pos">${sg(b[0].ret)}</span></td><td>${E(b.at(-1).name)} <span class="${cl(b.at(-1).ret)}">${sg(b.at(-1).ret)}</span></td></tr>`}).join('');
@@ -141,10 +142,10 @@ document.addEventListener('ipodata',()=>{const D=window.__D,L=D.listed.filter(r=
  const so=[...L].sort((a,b)=>b.ret-a.ret),li=r=>`<div style="display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid #eef1f0"><a href="/ipo/${SL(r.name)}/">${E(r.name)}</a><span class="${cl(r.ret)}"><b>${sg(r.ret)}</b></span></div>`;
  $('rt5').innerHTML=so.slice(0,5).map(li).join('');$('rb5').innerHTML=so.slice(-5).reverse().map(li).join('');
 });
-</script><style>.pos{color:#1f9d6b}.neg{color:#d4553f}</style></main>
+</script><style>.pos{color:#1f9d6b}.neg{color:#d4553f}.rhead{display:grid;grid-template-columns:1.1fr 1fr;gap:20px;align-items:center;margin-bottom:16px}.rhead img{width:100%;border-radius:12px}.rk-k{font:700 11px Inter,sans-serif;letter-spacing:.08em;color:#1f7a63}.rhead h2{font:700 24px 'Source Serif 4',Georgia,serif}.rhead h2:after{display:none}.rsh{display:flex;gap:8px;flex-wrap:wrap}.shb{display:inline-block;border-radius:18px;padding:8px 14px;font:600 13.5px Inter,sans-serif;text-decoration:none;border:1px solid #d9e4e0;color:#0d2b27}.shb.wa{background:#1f9d55;color:#fff;border-color:#1f9d55}@media(max-width:760px){.rhead{grid-template-columns:1fr}}</style></main>
 <footer class="ft"><div class="w">
  <div><b>IPO Atlas</b><p>Every Indian mainboard IPO, from SEBI draft filing to listing. Information and education only; not investment advice. Not registered with SEBI.</p><p>Operated by Sinha &amp; Sinha Associates · <a style="display:inline" href="mailto:snsassociates845@gmail.com">snsassociates845@gmail.com</a></p></div>
- <div><b>IPO</b><a href="/upcoming-ipo/">Upcoming IPOs</a><a href="/ipos-this-week/">IPOs this week</a><a href="/ipo-news/">IPO news &amp; updates</a><a href="/subscription/">Live subscription</a><a href="/ipo-listing-performance/">IPO listing gains</a><a href="/ipo-allotment-status/">IPO allotment status</a><a href="/reviews/">IPO reviews</a><a href="/anchor-investors/">Anchor unlocks</a><a href="/brokers/">How to apply</a><a href="/ipo-report-card/">IPO Report Card</a><a href="/guides/">IPO guides</a></div>
+ <div><b>IPO</b><a href="/upcoming-ipo/">Upcoming IPOs</a><a href="/ipos-this-week/">IPOs this week</a><a href="/ipo-news/">IPO news &amp; updates</a><a href="/subscription/">Live subscription</a><a href="/ipo-listing-performance/">IPO listing gains</a><a href="/ipo-allotment-status/">IPO allotment status</a><a href="/reviews/">IPO reviews</a><a href="/anchor-investors/">Anchor unlocks</a><a href="/brokers/">How to apply</a><a href="/guides/">IPO guides</a></div>
  <div><b>Tools</b><a href="/compare/">Compare IPOs</a><a href="/services/">Services</a><a href="/user-reviews/">User reviews</a><a href="/calculators/">Calculators</a><a href="/reports/">IPO market report</a><a href="/podcast/">Briefings</a><a href="/widget/">Free IPO calendar widget</a></div>
  <div><b>Others</b><a href="/buyback/">Buyback</a><a href="/rights-issue/">Rights issue</a><a href="/ncd/">NCD</a><a href="/ofs/">OFS</a></div>
  <div><b>Company</b><a href="/about/">About</a><a href="/contact/">Contact us</a><a href="/disclaimer/">Disclaimer</a><a href="/privacy/">Privacy policy</a><a href="/terms/">Terms of use</a><a href="/refund/">Refund policy</a><a href="/delivery/">Delivery policy</a><a href="/#faq">FAQ</a></div>
@@ -156,7 +157,7 @@ fetch('/data.json',{cache:'no-store'}).then(r=>r.json()).then(D=>{const e=s=>Str
  const h=L.map(r=>`<a class="ti" href="/ipo/${sl(r.name)}/"><b>${e(r.name)}</b><span>₹${(+r.cmp).toLocaleString('en-IN',{maximumFractionDigits:2})}</span><span class="ch ${r.ret>=0?'u':'d'}">${r.ret>=0?'▲':'▼'} ${sg(r.ret)}</span><span class="lg">issue ₹${(+r.issue).toLocaleString('en-IN')}</span></a>`).join('');
  const t=document.getElementById('ttrack');if(t)t.innerHTML=h+h;window.__D=D;document.dispatchEvent(new Event('ipodata'))}).catch(()=>{});
 </script>
-<script src="/js/nav.js?v=1223k" defer></script>
+<script src="/js/nav.js?v=1223l" defer></script>
 <script>(function(){var t=new Date(Date.now()+5.5*3600e3).toISOString().slice(0,10),r=/^\d{4}-\d{2}-\d{2}$/;
 document.querySelectorAll('[data-open]').forEach(function(e){var o=e.dataset.open,c=e.dataset.close,s;
  if(!r.test(o||'')&&!r.test(c||'')){s=e.dataset.def||'Announced';e.className='spill up';e.textContent=s;return}
