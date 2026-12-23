@@ -411,6 +411,10 @@ MYCSS = """<meta name="robots" content="noindex,nofollow"><style>
 .refl{display:flex;gap:8px;flex-wrap:wrap}.refl input{flex:1;min-width:200px;padding:10px;border:1px solid #d9e4e0;border-radius:10px;font:600 13px Inter,sans-serif}
 .plist{padding-left:18px;line-height:1.9}.mylock{text-align:center;padding:30px 22px}.mylock h2{font:700 24px 'Source Serif 4',serif}
 .lockgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;text-align:left;margin:16px auto;max-width:760px}.lockgrid div{background:#f3f8f6;border-radius:12px;padding:12px 14px;filter:none}.lockgrid b{display:block}.lockgrid span{font-size:13px;color:#5b7a72}
+.evl,.nwl{list-style:none;padding:0;margin:0}.evl li{display:flex;gap:12px;border-top:1px solid var(--line);padding:8px 0}.evd{flex:0 0 120px;color:#5b7a72;font-size:13px}.nwl li{border-top:1px solid var(--line);padding:9px 0}.nwl a,.evl a{color:#0d2b27}
+.pbar{display:inline-block;width:60px;height:6px;background:#e3ece8;border-radius:3px;vertical-align:middle;overflow:hidden}.pbar i{display:block;height:100%}.pbar i.u{background:#1f9d6b}.pbar i.d{background:#d4553f}
+.tgl{display:inline-flex;align-items:center;gap:8px;font-weight:600;cursor:pointer;min-height:44px}.tgl input{width:22px;height:22px;accent-color:#1f7a63}
+@media(max-width:640px){#portbox thead{display:none}#portbox .pt tr{display:grid;grid-template-columns:1fr 1fr;gap:4px 12px;border-bottom:1px solid var(--line);padding:10px 0}#portbox .pt td{border:0;padding:2px 0}#portbox .pt td:first-child{grid-column:1/-1}.evd{flex-basis:90px}}
 .sr{position:absolute;left:-9999px}
 #mytoast{display:none;position:fixed;left:50%;bottom:84px;transform:translateX(-50%);background:#0d2b27;color:#fff;border:1px solid #d9a441;border-radius:12px;padding:12px 16px;z-index:90;max-width:min(520px,92vw)}#mytoast.bad{border-color:#e08a7a}
 @media(max-width:860px){.myhero{grid-template-columns:1fr}.mytiles,.sumrow,.bgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.af{grid-template-columns:1fr 1fr}.cardrow{grid-template-columns:1fr}.lockgrid{grid-template-columns:1fr}.wrow{flex-direction:column;align-items:flex-start}.wact{justify-content:flex-start}}
@@ -419,6 +423,6 @@ MYCSS = """<meta name="robots" content="noindex,nofollow"><style>
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
 </style><script src="/js/supabase.js"></script><script src="/js/my.js" defer></script>"""
 write("my/index.html", page("my/", "My dashboard | IPO Atlas",
- "Your IPO Atlas member dashboard: watchlist and alerts, applications and holdings, membership and Study Packs.",
+ "Your IPO Atlas member dashboard: news and dates for your IPOs, portfolio and exports, watchlist and alerts, applications, membership and Study Packs.",
  "My dashboard", "Everything for your IPOs and your membership, in one place.", '<div id="my"></div><div id="mytoast" role="status" aria-live="polite"></div>', "My dashboard", MYCSS))
 print("my ok")

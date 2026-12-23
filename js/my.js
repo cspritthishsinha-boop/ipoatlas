@@ -6,7 +6,7 @@
   var root = $("my"); if (!root) return;
   if (!window.supabase) { root.innerHTML = '<div class="card">Could not load sign-in. Please refresh.</div>'; return; }
   var sb = window.supabase.createClient("https://ykxbypjgkrcfuddtkwks.supabase.co", "sb_publishable_Hl1g73gVKz87w1tx9UCwag_LHuMW8UK");
-  var user = null, me = {}, D = null, F = {}, SY = {}, BY = {}, PASS = false;
+  var user = null, me = {}, D = null, F = {}, SY = {}, UPD = [], BY = {}, PASS = false;
   var CAT = { retail: "Retail (up to ₹2 lakh)", shni: "Small HNI (₹2–10 lakh)", bhni: "Big HNI (above ₹10 lakh)", employee: "Employee", shareholder: "Shareholder", policyholder: "Policyholder" };
   var ST = { applied: "Applied", allotted: "Allotted", not_allotted: "Not allotted", withdrawn: "Withdrawn", sold: "Sold" };
 
@@ -18,6 +18,7 @@
   var today = function () { var t = new Date(); t.setHours(0, 0, 0, 0); return t; };
   var HOL = ["01-26", "05-01", "08-15", "10-02", "12-25"]; /* fixed-date exchange holidays */
   var nextwd = function (d, n) { var x = new Date(d); n = n || 1; while (n > 0) { x.setDate(x.getDate() + 1); var md = String(x.getMonth() + 1).padStart(2, "0") + "-" + String(x.getDate()).padStart(2, "0"); if (x.getDay() % 6 && HOL.indexOf(md) < 0) n--; } return x; };
+  var prevwd = function (d) { var x = new Date(d); do { x.setDate(x.getDate() - 1); var md = String(x.getMonth() + 1).padStart(2, "0") + "-" + String(x.getDate()).padStart(2, "0"); if (x.getDay() % 6 && HOL.indexOf(md) < 0) break; } while (true); return x; };
   var slug = function (n) { return String(n).toLowerCase().replace(/&/g, " and ").replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, ""); };
   var asOf = function () { var u = D && D.updated_at; try { return new Date(u).toLocaleString("en-IN", { day: "numeric", month: "short", hour: "numeric", minute: "2-digit", timeZone: "Asia/Kolkata" }) + " IST"; } catch (e) { return ""; } };
   function toast(t, ok) { var el = $("mytoast"); el.className = ok === false ? "bad" : ""; el.innerHTML = t; el.style.display = "block"; clearTimeout(el._t); el._t = setTimeout(function () { el.style.display = "none"; }, 5000); }
@@ -35,7 +36,7 @@
       var f = F[u.name] || {}, t = f.t || {}, close = pd(u.close), allot = pd(t.A) || (close ? nextwd(close) : null);
       BY[u.name] = { name: u.name, kind: "calendar", status: u.status, open: pd(u.open), close: close, allot: allot, refund: allot ? nextwd(allot) : null, listing: pd(u.listing), price: u.upper, lot: u.lot, band: u.band, sub: u.sub };
     });
-    (D.listed || []).forEach(function (l) { if (!BY[l.name]) BY[l.name] = { name: l.name, kind: "listed", status: "Listed", listing: pd(l.date), price: l.issue, issue: l.issue, lg: l.lg, cmp: l.cmp, ret: l.ret }; });
+    (D.listed || []).forEach(function (l) { if (!BY[l.name]) { var ld = pd(l.date); BY[l.name] = { name: l.name, kind: "listed", status: "Listed", listing: ld, allot: ld ? prevwd(prevwd(ld)) : null, allotApprox: true, price: l.issue, issue: l.issue, lg: l.lg, cmp: l.cmp, ret: l.ret, sector: l.sector }; } });
     (D.pipeline || []).forEach(function (p) { if (!BY[p.name]) BY[p.name] = { name: p.name, kind: "pipeline", status: p.stage || "In the pipeline", expected: p.expected }; });
   }
   function nextStep(i) {
@@ -55,15 +56,15 @@
     root.innerHTML = '<div class="card">Loading your dashboard…</div>';
     var s = await sb.auth.getSession(); user = s.data.session && s.data.session.user;
     if (!user) { root.innerHTML = signedOut(); return; }
-    var r = await sb.from("subscribers").select("email,plan,sub_plan,paid_until,is_owner,card_no,founding_no,credit,rzp_subscription_id,created_at").eq("user_id", user.id).maybeSingle();
+    var r = await sb.from("subscribers").select("email,plan,sub_plan,paid_until,is_owner,card_no,founding_no,credit,rzp_subscription_id,created_at,digest_opt_out").eq("user_id", user.id).maybeSingle();
     me = r.data || { email: user.email };
     PASS = !!me.is_owner || (["founding", "founding_y", "plus"].indexOf(me.sub_plan) >= 0 && me.paid_until && new Date(me.paid_until) > new Date());
     if (!PASS) { root.innerHTML = locked(); return; }
     var j = function (u) { return fetch(u, { cache: "no-cache" }).then(function (x) { return x.json(); }); };
-    var got = await Promise.all([j("/data.json"), j("/financials.json").catch(function () { return {}; }), j("/symbols.json").catch(function () { return {}; })]);
-    D = got[0]; F = got[1] || {}; SY = got[2] || {}; buildIndex();
+    var got = await Promise.all([j("/data.json"), j("/financials.json").catch(function () { return {}; }), j("/symbols.json").catch(function () { return {}; }), j("/updates.json").catch(function () { return {}; })]);
+    D = got[0]; F = got[1] || {}; SY = got[2] || {}; UPD = ((got[3] && got[3].items) || []).slice().sort(function (a, b) { return String(b.time).localeCompare(String(a.time)); }); buildIndex();
     root.innerHTML = shell();
-    await Promise.all([membership(), watchlist(), applications(), perks()]);
+    await Promise.all([membership(), watchlist(), applications(), perks()]); news();
   }
   function signedOut() {
     return '<div class="card mylock"><h2>Your IPO Atlas dashboard</h2><p>Sign in with your email to open your dashboard. No password needed.</p><a class="jbtn big" href="/?signin=1&next=%2Fmy%2F">Sign in</a></div>';
@@ -85,7 +86,9 @@
       '<div class="chips"><span class="chip gold">' + plan + '</span>' + (me.founding_no ? '<span class="chip">Founding #' + me.founding_no + '</span>' : "") + (me.card_no ? '<span class="chip">Member No. ' + me.card_no + '</span>' : "") +
       (me.paid_until ? '<span class="chip">Active till ' + fd(new Date(me.paid_until)) + '</span>' : "") + '</div></div>' +
       '<div class="mytiles" id="tiles"></div></section>' +
-      '<nav class="mytabs" aria-label="Dashboard sections"><a href="#watch">Watchlist</a><a href="#apps">Applications</a><a href="#bill">Membership</a><a href="#perks">Study Packs &amp; perks</a></nav>' +
+      '<nav class="mytabs" aria-label="Dashboard sections"><a href="#news">My news</a><a href="#port">Portfolio</a><a href="#watch">Watchlist</a><a href="#apps">Applications</a><a href="#bill">Membership</a><a href="#perks">Study Packs &amp; perks</a></nav>' +
+      '<section class="card" id="news"><div class="sechd"><h2>📰 My news &amp; dates</h2></div><div id="newsbox">Loading…</div></section>' +
+      '<section class="card" id="port"><div class="sechd"><h2>📈 Portfolio</h2><div class="nowrap"><button class="jbtn ghost sm" type="button" data-act="csv">⬇ Excel (CSV)</button> <button class="jbtn ghost sm" type="button" data-act="pdf">🖨 PDF statement</button></div></div><div id="portbox">Loading…</div></section>' +
       '<section class="card" id="watch"><div class="sechd"><h2>👀 Watchlist &amp; alerts</h2></div><div id="watchbox">Loading…</div></section>' +
       '<section class="card" id="apps"><div class="sechd"><h2>🧾 My applications &amp; holdings</h2><button class="jbtn" type="button" data-act="newapp">+ Add application</button></div><div id="appform" hidden></div><div id="appbox">Loading…</div></section>' +
       '<section class="card" id="bill"><div class="sechd"><h2>🪪 Membership &amp; billing</h2></div><div id="billbox">Loading…</div></section>' +
@@ -104,7 +107,7 @@
   async function watchlist() {
     var a = await Promise.all([sb.from("member_watchlist").select("ipo_name,created_at").eq("user_id", user.id).order("created_at", { ascending: false }),
       sb.from("alert_requests").select("ipo_name,kind,sent_at,listing_sent_at,created_at").eq("user_id", user.id).order("created_at", { ascending: false })]);
-    W = a[0].data || []; A = a[1].data || [];
+    W = a[0].data || []; A = a[1].data || []; setTimeout(news, 0);
     T.watch = W.length; T.alerts = A.length; tiles();
     var alertOn = {}; A.forEach(function (x) { alertOn[x.ipo_name] = x; });
     var names = Object.keys(BY).sort(function (x, y) { return order(BY[x]) - order(BY[y]) || x.localeCompare(y); });
@@ -151,7 +154,7 @@
         "<td>" + res + (when ? '<div class="small">' + when + "</div>" : "") + "</td>" +
         '<td class="nowrap"><button class="lnk" type="button" data-edit="' + a.id + '">edit</button> <button class="lnk" type="button" data-del="' + a.id + '">delete</button></td></tr>';
     }).join("");
-    T.blocked = tb; T.value = any ? tv : 0; T.gain = any ? tv - ti : null; tiles();
+    T.blocked = tb; T.value = any ? tv : 0; T.gain = any ? tv - ti : null; tiles(); portfolio(); news();
     $("appbox").innerHTML = (APPS.length ? '<div class="sumrow"><div><span>Money blocked</span><b>' + inr(tb) + '</b></div><div><span>Holdings at latest price</span><b>' + (any ? inr(tv) : "–") + '</b></div><div><span>Gain vs issue (unsold)</span><b class="' + (tv - ti >= 0 ? "g" : "r") + '">' + (any ? (tv - ti >= 0 ? "+" : "−") + inr(Math.abs(tv - ti)) : "–") + '</b></div><div><span>Booked (sold)</span><b class="' + (tr >= 0 ? "g" : "r") + '">' + (anyR ? (tr >= 0 ? "+" : "−") + inr(Math.abs(tr)) : "–") + "</b></div></div>" +
       '<div class="tw"><table><thead><tr><th>IPO · applicant</th><th>Bid</th><th>Amount</th><th>Result</th><th></th></tr></thead><tbody>' + rows + "</tbody></table></div>"
       : '<p class="small">No applications yet. Add the IPOs you (or your family) applied for to see money blocked, refund dates, allotment results and gains in one place.</p>') +
@@ -171,6 +174,7 @@
       '<label>Status<select id="afst">' + Object.keys(ST).map(function (k) { return '<option value="' + k + '"' + (k === (a.status || "applied") ? " selected" : "") + ">" + ST[k] + "</option>"; }).join("") + "</select></label>" +
       '<label>Shares allotted<input id="afsh" type="number" min="0" value="' + (a.shares_allotted == null ? "" : a.shares_allotted) + '"></label>' +
       '<label>Sold at (₹/share)<input id="afsp" type="number" min="0.01" step="0.01" value="' + (a.sold_price || "") + '"></label>' +
+      '<label>Sold on (date)<input id="afso" type="date" value="' + (a.sold_on || "") + '"></label>' +
       '<label class="wide">Note<input id="afno" maxlength="120" value="' + esc(a.note || "") + '" placeholder="e.g. applied via my broker app"></label>' +
       '<div class="wide"><button class="jbtn" type="submit">' + (a.id ? "Save changes" : "Add application") + '</button> <button class="lnk" type="button" data-act="cancelapp">Cancel</button> <span class="small" id="afcalc"></span></div></form>';
     var calc = function () {
@@ -190,10 +194,11 @@
     var num = function (id) { var v = $(id).value; return v === "" ? null : +v; };
     var i = BY[$("afn").value] || {};
     var row = { ipo_name: $("afn").value, applicant: $("afa").value.trim() || "Self", category: $("afc").value, lots: num("afl"), lot_size: num("afs") || i.lot || null, price: num("afp") || i.price || null,
-      status: $("afst").value, shares_allotted: num("afsh"), sold_price: num("afsp"), note: $("afno").value.trim() || null };
+      status: $("afst").value, shares_allotted: num("afsh"), sold_price: num("afsp"), sold_on: $("afso").value || null, note: $("afno").value.trim() || null };
     if (!row.ipo_name) return toast("Choose the IPO.", false);
     if (row.status === "allotted" || row.status === "sold") { if (!row.shares_allotted) return toast("Enter the number of shares allotted.", false); }
     if (row.status === "sold" && !row.sold_price) return toast("Enter the price you sold at.", false);
+    if (row.status === "sold" && !row.sold_on) return toast("Enter the date you sold, so the statement can show the holding period.", false);
     var id = $("afid").value, r = id ? await sb.from("member_applications").update(row).eq("id", +id) : await sb.from("member_applications").insert(row);
     if (r.error) return toast("Couldn't save: " + esc(r.error.message), false);
     $("appform").hidden = true; toast("✓ Saved."); applications();
@@ -214,6 +219,7 @@
       '<div class="mc2">' + (ref.card_no || me.card_no ? "No. " + (ref.card_no || me.card_no) : "No. —") + '</div><div class="mc3"><span>' + esc((me.email || user.email).split("@")[0]) + "</span><span>ipoatlas.in</span></div></div>" +
       '<div><p class="small">Your numbered Member Card.' + (ref.card_no || me.card_no ? "" : " Claim your number on the Join page.") + '</p><a class="jbtn ghost" href="/join/#card">Download card</a>' +
       '<p class="small" style="margin-top:14px">Your invite link (₹5 to your wallet for each friend who joins, up to 20):</p><div class="refl"><input id="reflink" readonly value="' + esc(link) + '"><button class="jbtn" type="button" data-act="copyref">Copy</button></div></div></div>' +
+      "<h3>📬 Weekly email digest</h3><p class=\"small\">Every Sunday evening: your week ahead, your holdings, news on your IPOs and the market week.</p><label class=\"tgl\"><input type=\"checkbox\" id=\"dig\"" + (me.digest_opt_out ? "" : " checked") + "> <span>" + (me.digest_opt_out ? "Off" : "On") + "</span></label>" +
       "<h3>Payments &amp; receipts</h3>" + (P.length ? '<div class="tw"><table><thead><tr><th>Date</th><th>For</th><th>Amount</th><th>Payment ID</th><th></th></tr></thead><tbody>' + P.map(function (p, k) {
         return "<tr><td>" + fd(new Date(p.created_at)) + "</td><td>" + esc(label[p.item] || p.item) + (p.ipo_name ? " · " + esc(p.ipo_name) : "") + "</td><td>" + inr((p.amount || 0) / 100, 2) + '</td><td class="small">' + esc(p.payment_id) + '</td><td><button class="lnk" type="button" data-rcpt="' + k + '">receipt</button></td></tr>';
       }).join("") + "</tbody></table></div>" : '<p class="small">No payments yet.</p>') +
@@ -250,6 +256,98 @@
         : '<p class="small">Founding Plus (₹59/month) adds ₹500 off one Sinha &amp; Sinha service every paid year. <a href="/join/">Upgrade on the Join page</a>.</p>');
   }
 
+
+  /* ---------- my news & dates ---------- */
+  function mine() { var m = {}; W.forEach(function (w) { m[w.ipo_name] = 1; }); APPS.forEach(function (a) { m[a.ipo_name] = 1; }); return Object.keys(m); }
+  function news() {
+    var box = $("newsbox"); if (!box) return;
+    var names = mine(), t = today(), wk = new Date(t); wk.setDate(wk.getDate() + 7);
+    var ev = [];
+    names.forEach(function (n) {
+      var i = BY[n]; if (!i || i.kind !== "calendar") return;
+      [[i.open, "opens for bidding"], [i.close, "last day to bid"], [i.allot, "allotment status out"], [i.refund, "refunds / shares credited"], [i.listing, "lists on NSE/BSE"]].forEach(function (x) {
+        if (x[0] && x[0] >= t && x[0] <= wk) ev.push({ d: x[0], n: n, t: x[1] });
+      });
+    });
+    ev.sort(function (a, b) { return a.d - b.d; });
+    var since = new Date(t); since.setDate(since.getDate() - 30);
+    var it = UPD.filter(function (x) { return names.indexOf(x.name) >= 0 && pd(x.time) >= since; }).slice(0, 12);
+    var dl = function (d) { var diff = Math.round((d - t) / 864e5); return diff === 0 ? "<b>Today</b>" : diff === 1 ? "Tomorrow" : d.toLocaleDateString("en-IN", { weekday: "short", day: "numeric", month: "short" }); };
+    box.innerHTML = (!names.length ? '<p class="small">Add IPOs to your watchlist or log an application, and their key dates and sourced news will appear here.</p>' :
+      "<h3>Next 7 days</h3>" + (ev.length ? '<ul class="evl">' + ev.map(function (e) { return '<li><span class="evd">' + dl(e.d) + '</span><span><a href="/ipo/' + slug(e.n) + '/"><b>' + esc(e.n) + "</b></a> " + e.t + "</span></li>"; }).join("") + "</ul>" : '<p class="small">No key dates for your IPOs in the next 7 days.</p>') +
+      "<h3>Latest updates on your IPOs</h3>" + (it.length ? '<ul class="nwl">' + it.map(function (x) {
+        return '<li><div class="small">' + esc(String(x.time).replace("T", " ").slice(0, 16)) + " IST" + (x.kind ? " · " + esc(x.kind) : "") + '</div><a href="/ipo/' + slug(x.name) + '/"><b>' + esc(x.name) + "</b></a>: " + esc(x.text) + (x.url ? ' <span class="small">Source: <a href="' + esc(x.url) + '" target="_blank" rel="noopener nofollow">' + esc(x.src || "source") + " ↗</a></span>" : "") + "</li>";
+      }).join("") + "</ul>" : '<p class="small">No updates on your IPOs in the last 30 days. <a href="/ipo-news/">See all IPO news →</a></p>')) +
+      '<p class="small">Every update names its source. <a href="/ipo-news/">All IPO news →</a></p>';
+  }
+
+  /* ---------- portfolio ---------- */
+  var fy = function (d) { if (!d) return ""; var y = d.getMonth() >= 3 ? d.getFullYear() : d.getFullYear() - 1; return "FY" + String(y + 1).slice(2) + " (Apr " + y + "–Mar " + (y + 1) + ")"; };
+  function lots() {
+    return APPS.filter(function (a) { return (a.status === "allotted" || a.status === "sold") && a.shares_allotted; }).map(function (a) {
+      var c = appCalc(a), i = c.i, sh = +a.shares_allotted, inv = c.price ? sh * c.price : null;
+      var acq = i.allot || null, sold = a.status === "sold", sd = sold ? pd(a.sold_on) : null;
+      var days = acq ? Math.round(((sd || today()) - acq) / 864e5) : null;
+      var lt = acq ? (function () { var y = new Date(acq); y.setFullYear(y.getFullYear() + 1); return (sd || today()) > y; })() : null;
+      var px = sold ? +a.sold_price : (i.cmp != null ? +i.cmp : null), val = px != null ? sh * px : null;
+      return { a: a, i: i, sh: sh, price: c.price, inv: inv, px: px, val: val, gain: val != null && inv != null ? val - inv : null, pct: px != null && c.price ? (px / c.price - 1) * 100 : null, sold: sold, sd: sd, acq: acq, days: days, lt: lt };
+    });
+  }
+  function portfolio() {
+    var box = $("portbox"); if (!box) return;
+    var L = lots(), open = L.filter(function (x) { return !x.sold; }), done = L.filter(function (x) { return x.sold; });
+    if (!L.length) { box.innerHTML = '<p class="small">Once you mark an application as <b>Allotted</b> (with the shares you got) or <b>Sold</b>, it shows here with its value, gain and holding period. Use the export buttons for an Excel file or a PDF statement.</p>'; return; }
+    var sum = function (a, k) { return a.reduce(function (s, x) { return s + (x[k] || 0); }, 0); };
+    var oi = sum(open, "inv"), ov = sum(open.filter(function (x) { return x.val != null; }), "val"), oiv = sum(open.filter(function (x) { return x.val != null; }), "inv");
+    var dg = sum(done, "gain");
+    var bar = function (p) { if (p == null) return ""; var w = Math.min(100, Math.abs(p)); return '<span class="pbar"><i class="' + (p >= 0 ? "u" : "d") + '" style="width:' + w + '%"></i></span>'; };
+    var row = function (x) {
+      return "<tr><td><a href=\"/ipo/" + slug(x.a.ipo_name) + '/">' + esc(x.a.ipo_name) + '</a><div class="small">' + esc(x.a.applicant) + (x.i.kind === "listed" ? " · " + liveLink(x.a.ipo_name) : "") + "</div></td>" +
+        "<td>" + x.sh + '<div class="small">@ ' + inr(x.price, 2) + "</div></td><td>" + inr(x.inv) + "</td>" +
+        "<td>" + (x.px != null ? inr(x.px, 2) : "–") + '<div class="small">' + (x.sold ? "sold " + fd(x.sd) : "as of " + esc(asOf())) + "</div></td>" +
+        "<td>" + inr(x.val) + "</td>" +
+        '<td class="' + (x.gain >= 0 ? "g" : "r") + '">' + (x.gain == null ? "–" : (x.gain >= 0 ? "+" : "−") + inr(Math.abs(x.gain))) + "<div>" + sg(x.pct) + " " + bar(x.pct) + "</div></td>" +
+        "<td>" + (x.days != null ? x.days + " days" : "–") + '<div class="small">' + (x.lt == null ? "" : x.lt ? "long term" : "short term") + (x.i.allotApprox ? " · approx." : "") + "</div></td></tr>";
+    };
+    var head = "<thead><tr><th>IPO · holder</th><th>Shares</th><th>Invested</th><th>Price</th><th>Value</th><th>Gain</th><th>Held</th></tr></thead>";
+    var byFy = {}; done.forEach(function (x) { var k = fy(x.sd) || "Date not entered"; byFy[k] = byFy[k] || { st: 0, lt: 0, n: 0 }; byFy[k][x.lt ? "lt" : "st"] += x.gain || 0; byFy[k].n++; });
+    box.innerHTML = '<div class="sumrow"><div><span>Invested (holding)</span><b>' + inr(oi) + '</b></div><div><span>Value now</span><b>' + (open.length ? inr(ov) : "–") + '</b></div><div><span>Unrealised gain</span><b class="' + (ov - oiv >= 0 ? "g" : "r") + '">' + (open.length ? (ov - oiv >= 0 ? "+" : "−") + inr(Math.abs(ov - oiv)) + " (" + sg(oiv ? (ov / oiv - 1) * 100 : null) + ")" : "–") + '</b></div><div><span>Realised gain (sold)</span><b class="' + (dg >= 0 ? "g" : "r") + '">' + (done.length ? (dg >= 0 ? "+" : "−") + inr(Math.abs(dg)) : "–") + "</b></div></div>" +
+      (open.length ? "<h3>Holding</h3><div class=\"tw\"><table class=\"pt\">" + head + "<tbody>" + open.map(row).join("") + "</tbody></table></div>" : "") +
+      (done.length ? "<h3>Sold</h3><div class=\"tw\"><table class=\"pt\">" + head + "<tbody>" + done.map(row).join("") + "</tbody></table></div>" +
+        "<h3>Gains by financial year (for your CA)</h3><div class=\"tw\"><table><thead><tr><th>Financial year of sale</th><th>Short-term gain</th><th>Long-term gain</th><th>Sales</th></tr></thead><tbody>" +
+        Object.keys(byFy).sort().map(function (k) { var v = byFy[k]; return "<tr><td>" + esc(k) + '</td><td class="' + (v.st >= 0 ? "g" : "r") + '">' + inr(v.st) + '</td><td class="' + (v.lt >= 0 ? "g" : "r") + '">' + inr(v.lt) + "</td><td>" + v.n + "</td></tr>"; }).join("") + "</tbody></table></div>" : "") +
+      '<p class="small">Held for more than 12 months from allotment counts as long term for listed shares; otherwise short term. Allotment dates of older listings are approximate (two working days before listing). Figures are before brokerage, charges and tax, and are not tax advice. Need help with your return? <a href="/services/">Sinha &amp; Sinha Associates</a> can help.</p>';
+  }
+
+  /* ---------- exports ---------- */
+  function exportCSV() {
+    if (!APPS.length) return toast("Nothing to export yet. Add an application first.", false);
+    var q = function (v) { v = v == null ? "" : String(v); return /[",\n]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v; };
+    var iso = function (d) { return d ? d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0") : ""; };
+    var L = {}; lots().forEach(function (x) { L[x.a.id] = x; });
+    var rows = [["IPO", "Applicant", "Category", "Lots", "Lot size", "Price per share", "Amount applied", "Status", "Shares allotted", "Allotment date", "Allotment date approx.", "Latest price", "Price as of", "Value at latest price", "Unrealised gain", "Sold price", "Sold on", "Realised gain", "Holding days", "Term", "Financial year of sale", "Note"]];
+    APPS.forEach(function (a) {
+      var c = appCalc(a), x = L[a.id] || {};
+      rows.push([a.ipo_name, a.applicant, CAT[a.category] || a.category, a.lots, c.lot || "", c.price || "", c.amt != null ? Math.round(c.amt) : "", ST[a.status], a.shares_allotted || "", iso(x.acq), x.i && x.i.allotApprox ? "yes" : "", c.i.cmp != null ? c.i.cmp : "", asOf(),
+        !x.sold && x.val != null ? Math.round(x.val) : "", !x.sold && x.gain != null ? Math.round(x.gain) : "", a.sold_price || "", a.sold_on || "", x.sold && x.gain != null ? Math.round(x.gain) : "", x.days != null ? x.days : "", x.lt == null ? "" : x.lt ? "Long term" : "Short term", x.sold ? fy(x.sd) : "", a.note || ""]);
+    });
+    var csv = "\ufeff" + rows.map(function (r) { return r.map(q).join(","); }).join("\r\n");
+    var b = new Blob([csv], { type: "text/csv;charset=utf-8" }), u = URL.createObjectURL(b), el = document.createElement("a");
+    el.href = u; el.download = "IPO Atlas applications " + iso(new Date()) + ".csv"; document.body.appendChild(el); el.click(); setTimeout(function () { URL.revokeObjectURL(u); el.remove(); }, 1000);
+    toast("✓ Downloaded. It opens in Excel or Google Sheets.");
+  }
+  function statement() {
+    if (!APPS.length) return toast("Nothing to put in a statement yet. Add an application first.", false);
+    var w = window.open("", "_blank"); if (!w) return toast("Allow pop-ups to open the statement.", false);
+    var port = $("portbox") ? $("portbox").innerHTML : "", apps = $("appbox") ? $("appbox").innerHTML : "";
+    var clean = function (h) { return h.replace(/<button[^>]*>.*?<\/button>/g, "").replace(/<a [^>]*>(.*?)<\/a>/g, "$1"); };
+    w.document.write('<!DOCTYPE html><html><head><meta charset="utf-8"><title>IPO Atlas statement</title><style>body{font:13px/1.5 Arial,sans-serif;color:#0d2b27;max-width:900px;margin:30px auto;padding:0 18px}h1{font:700 24px Georgia,serif;margin:0}h2{font:700 17px Georgia,serif;margin:22px 0 8px;border-bottom:2px solid #d9a441;padding-bottom:4px}h3{font-size:14px;margin:14px 0 6px}table{width:100%;border-collapse:collapse;margin:6px 0}th{background:#0d2b27;color:#fff;text-align:left;padding:6px;font-size:12px}td{border-bottom:1px solid #d9e4e0;padding:6px;vertical-align:top}.small{font-size:11px;color:#5b7a72}.g{color:#1f7a63}.r{color:#b23a30}.sumrow{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.sumrow div{background:#f3f8f6;border-radius:8px;padding:8px}.sumrow span{display:block;font-size:11px;color:#5b7a72}.sumrow b{font-size:15px}.pbar{display:none}.top{display:flex;justify-content:space-between;align-items:flex-end}@media print{button{display:none}}</style></head><body>' +
+      '<div class="top"><div><h1>IPO <span style="color:#b8862b">Atlas</span> · Member statement</h1><div class="small">' + esc(me.email || user.email) + (me.card_no ? " · Member No. " + esc(me.card_no) : "") + "</div></div><div class=\"small\">Prepared " + fd(new Date()) + "<br>Prices as of " + esc(asOf()) + "</div></div>" +
+      "<h2>Portfolio</h2>" + clean(port) + "<h2>All applications</h2>" + clean(apps) +
+      '<p class="small" style="margin-top:20px">Prepared from the details you entered on ipoatlas.in and public price data (not live). Before brokerage, charges and tax; not tax or investment advice. IPO Atlas, run by Sinha &amp; Sinha Associates, Kolkata · snsassociates845@gmail.com.</p><p><button onclick="print()">Print / Save as PDF</button></p></body></html>');
+    w.document.close();
+  }
+
   /* ---------- actions ---------- */
   document.addEventListener("click", async function (e) {
     var t = e.target.closest("button,a"); if (!t || !root.contains(t)) return;
@@ -272,8 +370,16 @@
     if (t.dataset.del) { if (!confirm("Delete this application from your list?")) return; await sb.from("member_applications").delete().eq("id", +t.dataset.del); toast("Deleted."); return applications(); }
     if (act === "copyref") { var inp = $("reflink"); inp.select(); try { await navigator.clipboard.writeText(inp.value); } catch (er) { document.execCommand("copy"); } return toast("✓ Invite link copied."); }
     if (t.dataset.rcpt != null) return receipt(+t.dataset.rcpt);
+    if (act === "csv") return exportCSV();
+    if (act === "pdf") return statement();
   });
   document.addEventListener("submit", function (e) { if (e.target.id === "af") saveApp(e); });
+  document.addEventListener("change", async function (e) {
+    if (e.target.id !== "dig") return;
+    var on = e.target.checked, r = await sb.rpc("set_digest", { p_on: on });
+    if (r.error) { e.target.checked = !on; return toast("Couldn't change the digest setting. Please try again.", false); }
+    me.digest_opt_out = !on; e.target.nextElementSibling.textContent = on ? "On" : "Off"; toast(on ? "✓ Weekly digest switched on." : "Weekly digest switched off.");
+  });
   sb.auth.onAuthStateChange(function (ev) { if (ev === "SIGNED_IN" && !user) load(); if (ev === "SIGNED_OUT") { user = null; root.innerHTML = signedOut(); } });
   load();
 })();
