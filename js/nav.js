@@ -283,4 +283,44 @@
     /* the browser's Back/Forward can show a cached copy of the page without re-running scripts: refresh the pill */
     window.addEventListener("pageshow", function (e) { if (e.persisted) { var T2 = place(load(), true); save(T2); draw(T2); } });
   })();
+
+  /* members must accept the disclaimer and terms once per version (stored in the database) */
+  (function () {
+    var TV = 1, URL = "https://ykxbypjgkrcfuddtkwks.supabase.co", KEY = "sb_publishable_Hl1g73gVKz87w1tx9UCwag_LHuMW8UK";
+    if (/^\/(admin|app)\//.test(location.pathname) || /^\/(disclaimer|terms|privacy)\//.test(location.pathname)) return;
+    var tok = null; try { var s0 = JSON.parse(localStorage.getItem("sb-ykxbypjgkrcfuddtkwks-auth-token") || "null"); if (s0 && s0.access_token && s0.expires_at * 1000 > Date.now()) tok = s0.access_token; } catch (e) {}
+    if (!tok) return;
+    try { if (+localStorage.getItem("ia_terms_v") >= TV) return; } catch (e) {}
+    var rpc = function (fn, body) { return fetch(URL + "/rest/v1/rpc/" + fn, { method: "POST", headers: { apikey: KEY, Authorization: "Bearer " + tok, "Content-Type": "application/json" }, body: JSON.stringify(body || {}) }).then(function (r) { if (!r.ok) throw r; return r.json(); }); };
+    var done = function () { try { localStorage.setItem("ia_terms_v", String(TV)); localStorage.removeItem("ia_terms_pre"); } catch (e) {} };
+    rpc("my_terms").then(function (v) {
+      if (+v >= TV) return done();
+      var pre = 0; try { pre = +localStorage.getItem("ia_terms_pre") || 0; } catch (e) {}
+      if (pre && Date.now() - pre < 864e5) { return rpc("accept_terms", { p_version: TV, p_ua: navigator.userAgent }).then(done); } /* ticked the box on the sign-in form */
+      show();
+    }).catch(function () {});
+    function show() {
+      var w = document.createElement("div"); w.className = "tmod"; w.setAttribute("role", "dialog"); w.setAttribute("aria-modal", "true"); w.setAttribute("aria-labelledby", "tmh");
+      w.innerHTML = '<div class="tbox"><h3 id="tmh">Before you continue</h3><p>Please read and accept how IPO Atlas works. You only need to do this once.</p><ul>' +
+        "<li><b>Education only.</b> IPO Atlas is an investor-education platform on IPOs and other listed securities, prepared in good faith from public documents, laws, regulations and published expert views.</li>" +
+        "<li><b>Scores are learning tools.</b> Scores, levels and outlooks are not research, ratings, recommendations or advice, and are not a reason to apply for, buy, hold or sell any security.</li>" +
+        "<li><b>Not registered with SEBI</b> as a research analyst or investment adviser. Your investment decisions are your own; consult a SEBI-registered adviser if you need advice.</li>" +
+        "<li><b>Data can be delayed or wrong.</b> Always check the offer document and exchange notices before you act.</li></ul>" +
+        '<label class="tck"><input type="checkbox" id="tagree"><span>I have read and understood the <a href="/disclaimer/" target="_blank" rel="noopener">Disclaimer</a>, <a href="/terms/" target="_blank" rel="noopener">Terms of use</a> and <a href="/privacy/" target="_blank" rel="noopener">Privacy policy</a>, and I agree to them.</span></label>' +
+        '<div class="tbtn"><button type="button" class="tok" id="tok" disabled>Agree and continue</button><button type="button" class="tno" id="tno">Sign out</button></div><p class="terr" id="terr" role="status"></p></div>';
+      document.body.appendChild(w); document.documentElement.style.overflow = "hidden";
+      var st = document.createElement("style");
+      st.textContent = ".tmod{position:fixed;inset:0;z-index:200;background:rgba(7,25,22,.72);display:flex;align-items:center;justify-content:center;padding:16px}.tbox{background:#fff;color:#12302b;max-width:560px;width:100%;max-height:calc(100vh - 32px);overflow:auto;border-radius:16px;padding:22px 24px;box-shadow:0 24px 60px rgba(0,0,0,.35);border-top:4px solid #d9a441;font:400 14.5px/1.55 Inter,sans-serif}" +
+        ".tbox h3{font:700 22px 'Source Serif 4',Georgia,serif;margin:0 0 6px}.tbox ul{padding-left:18px;margin:10px 0 14px}.tbox li{margin:0 0 8px}.tck{display:flex;gap:10px;align-items:flex-start;background:#f6fbf9;border:1px solid #cfe6dd;border-radius:10px;padding:12px;cursor:pointer}.tck input{width:18px;height:18px;margin-top:2px;flex:none;accent-color:#1f7a63}.tck a{color:#1f7a63;font-weight:600}" +
+        ".tbtn{display:flex;gap:10px;margin-top:14px;flex-wrap:wrap}.tok{flex:1;border:0;border-radius:22px;padding:11px 18px;background:#0d2b27;color:#f3c56b;font:700 14.5px Inter,sans-serif;cursor:pointer}.tok[disabled]{opacity:.4;cursor:not-allowed}.tno{border:1px solid #d9e4e0;border-radius:22px;padding:11px 18px;background:#fff;color:#0d2b27;font:600 14px Inter,sans-serif;cursor:pointer}.terr{color:#c0392b;font-size:13px;margin:8px 0 0}";
+      document.head.appendChild(st);
+      var cb = w.querySelector("#tagree"), ok = w.querySelector("#tok");
+      cb.onchange = function () { ok.disabled = !cb.checked; };
+      ok.onclick = function () { ok.disabled = true; ok.textContent = "Saving…";
+        rpc("accept_terms", { p_version: TV, p_ua: navigator.userAgent }).then(function () { done(); w.remove(); document.documentElement.style.overflow = ""; })
+          .catch(function () { ok.disabled = false; ok.textContent = "Agree and continue"; w.querySelector("#terr").textContent = "Couldn't save just now. Check your connection and try again."; }); };
+      w.querySelector("#tno").onclick = function () { try { for (var k in localStorage) if (/^sb-.*-auth-token$/.test(k)) localStorage.removeItem(k); localStorage.removeItem("ia_terms_v"); } catch (e) {} location.href = "/"; };
+      setTimeout(function () { cb.focus(); }, 50);
+    }
+  })();
 })();

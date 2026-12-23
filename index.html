@@ -598,10 +598,10 @@ if(!window.supabase){document.addEventListener('click',e=>{if(e.target.closest('
 const sb=window.supabase.createClient(SB_URL,SB_KEY);
 let user=null,sub=null,pending=null;
 const signInBox=(why)=>open(`<h3 id="mt">${why||'Unlock the full analysis'}</h3><p>Create your free IPO Atlas account, or sign in. Enter your email and we will send a sign-in code. No password, no card.</p>
- <form id="sf"><label class="small" for="se">Email</label><input class="field" id="se" type="email" required autocomplete="email" placeholder="you@example.com"><button class="btn" type="submit" style="width:100%">Continue</button><p class="small" id="smsg" role="status" style="margin:10px 0 0"></p></form>
- <p class="small" style="margin-top:10px">By continuing you agree to receive sign-in emails from IPO Atlas. Information and education only; not investment advice.</p>`);
+ <form id="sf"><label class="small" for="se">Email</label><input class="field" id="se" type="email" required autocomplete="email" placeholder="you@example.com"><label class="small" style="display:flex;gap:8px;align-items:flex-start;margin:4px 0 12px;line-height:1.45;cursor:pointer"><input type="checkbox" id="sagree" required style="width:16px;height:16px;margin-top:2px;flex:none;accent-color:#1f7a63"> <span>I have read and understood the <a href="/disclaimer/" target="_blank" rel="noopener">Disclaimer</a>, <a href="/terms/" target="_blank" rel="noopener">Terms of use</a> and <a href="/privacy/" target="_blank" rel="noopener">Privacy policy</a>, and I agree that IPO Atlas is for education only and is not investment advice.</span></label><button class="btn" type="submit" style="width:100%">Continue</button><p class="small" id="smsg" role="status" style="margin:10px 0 0"></p></form>
+ <p class="small" style="margin-top:10px">We will also send you sign-in emails. Information and education only; not investment advice.</p>`);
 document.addEventListener('submit',async e=>{
- if(e.target.id==='sf'){e.preventDefault();const em=$('se').value.trim();$('smsg').textContent='Sending…';
+ if(e.target.id==='sf'){e.preventDefault();const em=$('se').value.trim();if(!$('sagree').checked){$('smsg').innerHTML='<span class="err">Please tick the box to accept the Disclaimer and Terms.</span>';return}try{localStorage.setItem('ia_terms_pre',String(Date.now()))}catch(_){}$('smsg').textContent='Sending…';
   const {error}=await sb.auth.signInWithOtp({email:em,options:{emailRedirectTo:location.origin+location.pathname}});
   if(error){$('smsg').innerHTML=`<span class="err">${esc(error.message)}</span>`;return}
   open(`<h3 id="mt">Check your email</h3><p>We sent a sign-in email to <b>${esc(em)}</b>. It can take a minute; check spam too.</p>
@@ -772,7 +772,7 @@ var close=function(){w.hidden=true;try{sessionStorage.setItem(K,"1")}catch(e){}d
 var esc=function(e){if(e.key==="Escape")close()};
 w.addEventListener("click",function(e){if(e.target===w||e.target.closest(".gp-x,.gp-ok"))close()});
 setTimeout(function(){var m=document.getElementById("mod");if(m&&!m.hidden)return;w.hidden=false;document.addEventListener("keydown",esc);w.querySelector(".gp-ok").focus()},1500)})();</script>
-<script src="/js/nav.js?v=1223l" defer></script>
+<script src="/js/nav.js?v=1223t" defer></script>
 <script>
 (function(){var P=new URLSearchParams(location.search),nx=P.get('next'),K='ipoatlas_next';
  if(nx&&/^\/ipo\/[a-z0-9-]+\/$|^\/[a-z0-9-]+\/$|^\/premium\.html$/.test(nx)){try{localStorage.setItem(K,JSON.stringify({u:nx,t:Date.now()}))}catch(e){}}
