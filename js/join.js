@@ -60,7 +60,7 @@
     counter();
     var st = $("fstate"), ref = $("refbox");
     if (!user) {
-      st.innerHTML = '<button class="jbtn big" id="freserve" type="button">Reserve my Founding spot, free</button><p class="small">Sign in with your email (no password). You pay ₹49 only when payments open, and the price stays locked for life.</p>';
+      st.innerHTML = '<button class="jbtn big" id="freserve" type="button">Reserve my Founding spot, free</button><p class="small">Sign in with your email (no password). You pay ₹49 only when payments open. The early-bird price is open to everyone who joins by 31 March 2027.</p>';
       ref.innerHTML = '<p class="small">Sign in to get your invite link and wallet.</p>'; cardBox(null); return;
     }
     var s = await sb.from("subscribers").select("founding_no,plan,sub_plan,paid_until,unlimited,card_paid").eq("user_id", user.id).maybeSingle();
@@ -68,11 +68,11 @@
     var n = s.data && s.data.founding_no;
     if (payOn) {
       var paidPlan = active && ["founding", "founding_y", "plus"].indexOf(me.sub_plan) >= 0;
-      st.innerHTML = paidPlan ? '<div class="fdone"><span class="badge">★ Founding Member #' + n + (me.sub_plan === "plus" ? " · Plus" : "") + ' · Active</span><p>Price locked for life. Paid up to ' + new Date(me.paid_until).toLocaleDateString("en-IN") + '.</p></div>'
-        : '<button class="jbtn big" data-sub="founding" type="button">' + (n ? "Confirm Founding #" + n + " · ₹49/month" : "Become a Founding Member · ₹49/month") + '</button><p class="small">Billed monthly by UPI Autopay, card or netbanking. Cancel any time. Price locked for life.</p>';
+      st.innerHTML = paidPlan ? '<div class="fdone"><span class="badge">★ Founding Member #' + n + (me.sub_plan === "plus" ? " · Plus" : "") + ' · Active</span><p>Early-bird price. Paid up to ' + new Date(me.paid_until).toLocaleDateString("en-IN") + '.</p></div>'
+        : '<button class="jbtn big" data-sub="founding" type="button">' + (n ? "Confirm Founding #" + n + " · ₹49/month" : "Become a Founding Member · ₹49/month") + '</button><p class="small">Billed monthly by UPI Autopay, card or netbanking. Cancel any time.</p>';
       var pb = $("plusbtn"); if (pb) pb.innerHTML = (active && me.sub_plan === "plus") ? '<span class="jbtn ghost">⭐ Active</span>' : '<button class="jbtn" data-sub="plus" type="button">Get Founding Plus</button>';
     } else
-    st.innerHTML = n ? '<div class="fdone"><span class="badge">★ Founding Member #' + n + '</span><p>Your spot is reserved at <b>₹49 a month, for life</b>. We\'ll email you the day payments open; until then everything stays free.</p></div>'
+    st.innerHTML = n ? '<div class="fdone"><span class="badge">★ Founding Member #' + n + '</span><p>Your spot is reserved at the <b>early-bird price of ₹49 a month</b>. We\'ll email you the day payments open; until then everything stays free.</p></div>'
       : '<button class="jbtn big" id="freserve" type="button">Reserve my Founding spot, free</button><p class="small">Signed in as ' + esc(user.email) + ". You pay ₹49 only when payments open.</p>";
     var r = await sb.rpc("my_referral");
     if (r.data) {
@@ -187,7 +187,7 @@
       if (!user) return signin();
       t.disabled = true; var r = await sb.rpc("reserve_founding"); t.disabled = false;
       if (r.error) return toast(esc(r.error.message), false);
-      toast("🎉 You're Founding Member #" + r.data + ". Price locked at ₹49 a month for life."); joinPage();
+      toast("🎉 You're Founding Member #" + r.data + ". Early-bird price: ₹49 a month."); joinPage();
     }
     if (t.id === "getcard") {
       if (!user) return signin();

@@ -218,7 +218,7 @@
     var label = { founding: "Founding Pass (monthly)", founding_y: "Founding Pass (yearly)", plus: "Founding Plus (monthly)", chai: "Chai Pass (monthly)", pass: "Chai Pass", alert: "Allotment alert", pack: "Study Pack", card: "Member Card" };
     var price = { founding: "₹49/month", founding_y: "₹490/year", plus: "₹99/month", chai: "₹5/month" }[me.sub_plan] || "";
     var link = location.origin + "/join/?ref=" + (ref.code || "");
-    $("billbox").innerHTML = '<div class="bgrid"><div><span>Plan</span><b>' + esc(QT.tier === "member" ? "Free member" : label[me.sub_plan] || (me.is_owner ? "Owner access" : "–")) + "</b><small>" + price + (me.founding_no ? " · price locked for life" : "") + "</small></div>" +
+    $("billbox").innerHTML = '<div class="bgrid"><div><span>Plan</span><b>' + esc(QT.tier === "member" ? "Free member" : label[me.sub_plan] || (me.is_owner ? "Owner access" : "–")) + "</b><small>" + price + (me.founding_no ? " · early-bird price" : "") + "</small></div>" +
       "<div><span>Paid up to</span><b>" + (me.paid_until ? fd(new Date(me.paid_until)) : "–") + "</b><small>" + (me.rzp_subscription_id ? "Renews automatically (UPI Autopay / card)" : "Renew from the Join page") + "</small></div>" +
       "<div><span>Member since</span><b>" + (me.created_at ? fd(new Date(me.created_at)) : "–") + "</b><small>" + esc(me.email || user.email) + "</small></div>" +
       "<div><span>Wallet</span><b>" + inr(ref.credit || 0) + "</b><small>" + (ref.joined || 0) + " friends joined with your link</small></div></div>" +

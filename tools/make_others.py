@@ -193,7 +193,7 @@ CO = {
 <p>Questions: <a href="mailto:{EMAIL}">{EMAIL}</a></p></div>"""),
  "refund": ("Refund and cancellation policy", "How cancellations and refunds work for IPO Atlas paid features.",
   f"""<div class="card"><p class="small">Last updated 22 December 2026. Operator: {OPERATOR}, Kolkata, India.</p>
-<p><b>Free features.</b> Browsing and member sign-up are free, and members get 3 full analyses free. Everyone who joins before payments open keeps unlimited reading for life. Nothing is charged without your clear confirmation at checkout.</p>
+<p><b>Free features.</b> Browsing and member sign-up are free, and members get 3 full analyses free. The full analysis is free for everyone until 31 March 2027 (launch offer); members who joined before 23 December 2026 keep unlimited reading, as promised at the time. Nothing is charged without your clear confirmation at checkout.</p>
 <p><b>☕ Chai Pass (₹5/month).</b> Unlocks unlimited reading immediately for the month paid, so that month is not refundable once active, except for a duplicate or failed payment. Cancel any time to stop the next renewal.</p>
 
 <div id="voucher"><p><b>★ ₹500 service voucher (Founding Plus): terms and conditions.</b></p><ol>
@@ -206,7 +206,7 @@ CO = {
 <li>Sinha &amp; Sinha Associates may decline an engagement under its professional rules; the voucher then stays unused for that period.</li></ol></div>
 <p><b>Wallet credit.</b> Referral credit is a promotional balance for IPO Atlas features. It is not cash, cannot be withdrawn or transferred, and is not refundable.</p>
 <p><b>⚡ Pay as you go (₹9, one time).</b> Gives 2 IPO picks, to be used within 30 days of payment. Each picked IPO includes its Study Pack, full analysis and allotment alert, and stays unlocked until that IPO lists (for an IPO that has already listed, 30 days from the pick). A pick is final: it cannot be changed or moved to another company, and new IPOs need a new payment. Unused picks lapse after 30 days. Because access is delivered instantly, the payment is not refundable once a pick is used; if an alert is not sent because of our error, or a picked IPO is withdrawn before allotment, we refund the ₹9 in full.</p>
-<p><b>🎟️ Founding Pass (₹49/month), Atlas Pass (₹69/month, after the first 1,000 members) and ⭐ Founding Plus (₹99/month).</b> All plans are billed monthly. You can cancel any time from your account or by writing to us. Cancelling stops the next renewal; you keep access until the end of the month already paid. No partial refunds for a month already started. The Founding Pass includes 5 Study Packs and 5 allotment alerts a calendar month; unused ones do not carry over.</p>
+<p><b>🎟️ Founding Pass (₹49/month early-bird price for members who join by 31 March 2027; ₹69/month from 1 April 2027) and ⭐ Founding Plus (₹99/month).</b> All plans are billed monthly. You can cancel any time from your account or by writing to us. Cancelling stops the next renewal; you keep access until the end of the month already paid. No partial refunds for a month already started. The Founding Pass includes 5 Study Packs and 5 allotment alerts a calendar month; unused ones do not carry over.</p>
 <p><b>Duplicate or failed payments.</b> If you are charged twice or a payment fails but money is debited, write to us with the transaction reference and we refund it within 7 working days.</p>
 <p><b>How refunds are paid.</b> To the original payment method, through our payment gateway. Banks may take 5–7 working days to show it.</p>
 <p>Contact: <a href="mailto:{EMAIL}">{EMAIL}</a></p></div>"""),

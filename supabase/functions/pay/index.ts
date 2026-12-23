@@ -8,7 +8,8 @@ const ONE: Record<string, { amount: number; label: string }> = {
   pack: { amount: 900, label: "Study Pack" },
   duo: { amount: 900, label: "Pay as you go: 2 IPO picks (Study Pack, full analysis, allotment alert until listing)" },
 };
-// Founding prices apply to the first 1,000 members; after that the same plans bill at Atlas Pass prices.
+// Early-bird prices apply to subscriptions started by 31 Mar 2027 (IST); from 1 Apr 2027 new subscriptions bill at Atlas Pass prices.
+const EARLY_BIRD_END = Date.parse("2027-03-31T23:59:59+05:30");
 const PLANS: Record<string, { amount: number; atlas: number; period: string; count: number; name: string; atlasName: string }> = {
   founding: { amount: 4900, atlas: 6900, period: "monthly", count: 120, name: "IPO Atlas Founding Pass (monthly)", atlasName: "IPO Atlas Pass (monthly)" },
   chai: { amount: 500, atlas: 500, period: "monthly", count: 120, name: "IPO Atlas Chai Pass (monthly)", atlasName: "IPO Atlas Chai Pass (monthly)" },
@@ -58,9 +59,7 @@ Deno.serve(async (req) => {
     }
     if (p.action === "subscribe") {
       const pl = PLANS[p.plan]; if (!pl) return json({ error: "Unknown plan" }, 400);
-      const { data: me } = await admin.from("subscribers").select("founding_no").eq("user_id", user.id).maybeSingle();
-      const { data: taken } = await admin.rpc("founding_count");
-      const atlas = !me?.founding_no && (taken || 0) >= 1000;
+      const atlas = Date.now() > EARLY_BIRD_END;
       const key = atlas ? p.plan + "_atlas" : p.plan, amount = atlas ? pl.atlas : pl.amount, pname = atlas ? pl.atlasName : pl.name;
       const ck = `rzp_plans_${mode}`;
       const { data: pr } = await admin.from("site_config").select("value").eq("key", ck).maybeSingle();

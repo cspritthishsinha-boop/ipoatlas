@@ -110,7 +110,7 @@
       var key = stage === "reserved" ? "founding" : stage === "lapsed" ? "member" : stage;
       var nextKey = key === "guest" ? "member" : key === "founding" ? "plus" : "founding";
       var label = stage === "reserved" ? "Founding (reserved)" : stage === "lapsed" ? "Pass ended" : PLANS[key][0];
-      var note = stage === "reserved" ? "Reserved" + (row && row.founding_no ? " as #" + row.founding_no : "") + " at ₹49 a month for life. Everything is unlocked until payments open."
+      var note = stage === "reserved" ? "Reserved" + (row && row.founding_no ? " as #" + row.founding_no : "") + " at the early-bird price of ₹49 a month. Everything is unlocked until payments open."
         : stage === "lapsed" ? "Your pass ended" + (row && row.paid_until ? " on " + fd(row.paid_until) : "") + ". Renew to keep alerts and Study Packs." : "";
       var cta = stage === "guest" ? ["Join free", "/join/"] : stage === "lapsed" ? ["Renew my pass", "/join/#plans"] : ["Get " + PLANS[nextKey][0] + " · " + PLANS[nextKey][1], "/join/#plans"];
       var main = key === "guest" ? ["member", "founding"] : [key, nextKey];
