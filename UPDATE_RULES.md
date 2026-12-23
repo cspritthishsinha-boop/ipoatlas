@@ -223,3 +223,8 @@ Do this on every run (hourly, 5:30 pm, on-demand) and whenever the owner reports
 - Update 23 Dec 2026 (evening): Visitors (not signed in) get basic access only: IPO calendar, live subscription and the complete study of every company. Calculators (/calculators/) and reports (/reports/) are blurred behind a "Join free" card (js/nav.js); comparison stays Founding-only. Free members get calculators and reports.
 - The referral wallet works for every plan, including the Chai Pass: `public.wallet_plan(p_plan)` spends ₹5 for a month of Chai or ₹19 for a month of Founding (only once payments are open for that user).
 - The ₹500 Founding Plus voucher is shown as a starred gold box on the Join page with "*Terms and conditions apply" linking to /refund/#voucher, where the 7 conditions are listed.
+
+## Pay as you go (owner decision, 23 Dec 2026 evening)
+- ₹9 one time = any 2 IPOs the member chooses, for 30 days: the Study Pack (report), the full analysis and the allotment alert for each. It replaces the old ₹5 single alert and ₹9 single Study Pack. Founding Pass members use it once their 5 a month are used.
+- Database: table `payg_passes` (ipos, slugs, expires_at), `private.grant_duo()`, wallet purchase `public.buy_duo(a, b)` (only once payments are open for the user), `public.my_duo()`; `admin_grant` handles item `duo` with ipo "A||B"; `record_view` unlocks the 2 IPO pages while active; a duo Study Pack can be re-downloaded only while the 30 days run. The pay function sells item `duo` (₹9).
+- Shown on: the Join page (#payg card with two IPO pickers, ?duo=<slug> preselects), IPO pages (₹9 · this + 1 more IPO), the analysis paywall, dashboard messages and active passes, the plan panel, and the refund policy.
