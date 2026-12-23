@@ -127,7 +127,7 @@ function bind(ids,fn){ids.forEach(i=>$(i).addEventListener('input',fn));fn()}</s
 <p class="small">Lead managers and registrars are taken from each IPO's offer document as reported on public IPO detail pages. Spotted an error? <a href="/contact/">Tell us</a>.</p>
 <script>
 let LM=null;fetch('/lead-managers.json').then(r=>r.json()).then(j=>{LM=j;go()});document.addEventListener('ipodata',go);
-function go(){if(!LM||!window.__D)return;const D=window.__D,av=a=>a.reduce((s,x)=>s+x,0)/(a.length||1),sg=v=>(v>0?'+':'')+v.toFixed(1)+'%',cl=v=>v>=0?'pos':'neg';
+function go(){if(!LM||!window.__D)return;const D=window.__D,av=a=>a.reduce((s,x)=>s+x,0)/(a.length||1),sg=v=>v==null?'–':(v>0?'+':'')+v.toFixed(1)+'%',cl=v=>v>=0?'pos':'neg';
  const B={};D.listed.forEach(r=>{const m=LM[r.name];if(!m)return;m.lm.forEach(b=>{(B[b]??=[]).push(r)})});
  const rows=Object.entries(B).map(([b,a])=>({b,a,n:a.length,lg:av(a.map(r=>r.lg)),ret:av(a.map(r=>r.ret)),lu:a.filter(r=>r.lg>0).length,up:a.filter(r=>r.ret>0).length}));
  const cov=D.listed.filter(r=>LM[r.name]).length;
@@ -152,7 +152,7 @@ function go(){if(!LM||!window.__D)return;const D=window.__D,av=a=>a.reduce((s,x)
 <script>
 fetch('/data.json',{cache:'no-store'}).then(r=>r.json()).then(D=>{const e=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
  const sl=s=>String(s).toLowerCase().replace(/&/g,' and ').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');const sg=v=>(v>0?'+':'')+(+v).toFixed(1)+'%';
- const L=[...D.listed].sort((a,b)=>b.date.localeCompare(a.date)).slice(0,15);
+ const L=[...D.listed].filter(r=>r.cmp!=null&&r.ret!=null).sort((a,b)=>b.date.localeCompare(a.date)).slice(0,15);
  const h=L.map(r=>`<a class="ti" href="/ipo/${sl(r.name)}/"><b>${e(r.name)}</b><span>₹${(+r.cmp).toLocaleString('en-IN',{maximumFractionDigits:2})}</span><span class="ch ${r.ret>=0?'u':'d'}">${r.ret>=0?'▲':'▼'} ${sg(r.ret)}</span><span class="lg">issue ₹${(+r.issue).toLocaleString('en-IN')}</span></a>`).join('');
  const t=document.getElementById('ttrack');if(t)t.innerHTML=h+h;window.__D=D;document.dispatchEvent(new Event('ipodata'))}).catch(()=>{});
 </script>

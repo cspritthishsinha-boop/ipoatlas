@@ -47,8 +47,8 @@ js=r'''
 (function(){const go=()=>{if(!window.__D)return setTimeout(go,300);const D=window.__D;
  const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
  const slug=s=>String(s).toLowerCase().replace(/&/g,' and ').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
- const L=[...D.listed].sort((a,b)=>b.date.localeCompare(a.date)).slice(0,15);
- const sg=v=>(v>0?'+':'')+v.toFixed(1)+'%';
+ const L=[...D.listed].filter(r=>r.cmp!=null&&r.ret!=null).sort((a,b)=>b.date.localeCompare(a.date)).slice(0,15);
+ const sg=v=>v==null?'–':(v>0?'+':'')+v.toFixed(1)+'%';
  const item=r=>`<a class="ti" href="ipo/${slug(r.name)}/"><b>${esc(r.name)}</b><span class="px">₹${(+r.cmp).toLocaleString('en-IN',{maximumFractionDigits:2})}</span><span class="ch ${r.ret>=0?'u':'d'}">${r.ret>=0?'▲':'▼'} ${sg(r.ret)}</span><span class="lg">issue ₹${(+r.issue).toLocaleString('en-IN')} · listing ${sg(r.lg)}</span></a>`;
  const html=L.map(item).join('');const t=document.getElementById('ttrack');if(t)t.innerHTML=html+html;
  const a=document.getElementById('tasof');if(a)a.textContent='Last 15 listings · prices as of '+D.as_of;

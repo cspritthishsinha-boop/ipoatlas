@@ -122,7 +122,7 @@ function bind(ids,fn){ids.forEach(i=>$(i).addEventListener('input',fn));fn()}</s
 <p class="small">Dates are estimates: allotment is taken as two days before listing and lock-ins run 30 and 90 days from allotment. The exact dates are in each company's anchor allotment filing.</p></div>
 <script>
 document.addEventListener('ipodata',()=>{const D=window.__D,now=new Date(new Date(Date.now()+5.5*3600e3).toISOString().slice(0,10)+'T00:00:00Z');const add=(d,n)=>{const x=new Date(d);x.setUTCDate(x.getUTCDate()+n);return x};
- const fd=d=>d.toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric',timeZone:'UTC'}),sg=v=>(v>0?'+':'')+v.toFixed(1)+'%';const ev=[];
+ const fd=d=>d.toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric',timeZone:'UTC'}),sg=v=>v==null?'–':(v>0?'+':'')+v.toFixed(1)+'%';const ev=[];
  D.listed.forEach(r=>{const al=add(new Date(r.date+'T00:00:00Z'),-2);[[30,'50% (30 days)'],[90,'Remaining 50% (90 days)']].forEach(([n,l])=>{const d=add(al,n),dd=Math.round((d-now)/864e5);if(dd>=0&&dd<=60)ev.push({r,l,d,dd})})});
  ev.sort((a,b)=>a.d-b.d);$('ab').innerHTML=ev.map(e=>`<tr><td><a href="/ipo/${SL(e.r.name)}/"><b>${E(e.r.name)}</b></a></td><td>${fd(new Date(e.r.date+'T00:00:00Z'))}</td><td>${e.l}</td><td><b>${fd(e.d)}</b></td><td>${e.dd===0?'Today':e.dd+' days'}</td><td class="${e.r.ret>=0?'pos':'neg'}">${sg(e.r.ret)}</td></tr>`).join('')||'<tr><td colspan="6">No unlocks in the next 60 days.</td></tr>';
  const w=ev.filter(e=>e.dd<=7).length;$('ak').innerHTML=`<div><b>${w}</b><span>unlocks in the next 7 days</span></div><div><b>${ev.length}</b><span>unlocks in the next 60 days</span></div><div><b>${ev.filter(e=>e.r.ret<0).length}</b><span>of those already below issue price</span></div>`;
@@ -138,7 +138,7 @@ document.addEventListener('ipodata',()=>{const D=window.__D,now=new Date(new Dat
 <script>
 fetch('/data.json',{cache:'no-store'}).then(r=>r.json()).then(D=>{const e=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
  const sl=s=>String(s).toLowerCase().replace(/&/g,' and ').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');const sg=v=>(v>0?'+':'')+(+v).toFixed(1)+'%';
- const L=[...D.listed].sort((a,b)=>b.date.localeCompare(a.date)).slice(0,15);
+ const L=[...D.listed].filter(r=>r.cmp!=null&&r.ret!=null).sort((a,b)=>b.date.localeCompare(a.date)).slice(0,15);
  const h=L.map(r=>`<a class="ti" href="/ipo/${sl(r.name)}/"><b>${e(r.name)}</b><span>₹${(+r.cmp).toLocaleString('en-IN',{maximumFractionDigits:2})}</span><span class="ch ${r.ret>=0?'u':'d'}">${r.ret>=0?'▲':'▼'} ${sg(r.ret)}</span><span class="lg">issue ₹${(+r.issue).toLocaleString('en-IN')}</span></a>`).join('');
  const t=document.getElementById('ttrack');if(t)t.innerHTML=h+h;window.__D=D;document.dispatchEvent(new Event('ipodata'))}).catch(()=>{});
 </script>

@@ -124,7 +124,7 @@ function bind(ids,fn){ids.forEach(i=>$(i).addEventListener('input',fn));fn()}</s
 <h2>Top and bottom five</h2><div class="cgrid"><div class="card"><b>Best return to date</b><div id="rt5"></div></div><div class="card"><b>Weakest return to date</b><div id="rb5"></div></div></div>
 <div class="lock"><b>Want the reasons behind the numbers?</b> Members see each IPO's scores, valuation against peers and what analysts said before listing. <a href="/#pricing">Join free →</a></div>
 <script>
-document.addEventListener('ipodata',()=>{const D=window.__D,L=D.listed.filter(r=>r.issue&&r.cmp!=null);const av=a=>a.length?a.reduce((s,x)=>s+x,0)/a.length:0;const sg=v=>(v>0?'+':'')+v.toFixed(1)+'%';const cl=v=>v>=0?'pos':'neg';
+document.addEventListener('ipodata',()=>{const D=window.__D,L=D.listed.filter(r=>r.issue&&r.cmp!=null);const av=a=>a.length?a.reduce((s,x)=>s+x,0)/a.length:0;const sg=v=>v==null?'–':(v>0?'+':'')+v.toFixed(1)+'%';const cl=v=>v>=0?'pos':'neg';
  const up=L.filter(r=>r.ret>0).length,med=[...L.map(r=>r.ret)].sort((a,b)=>a-b)[Math.floor(L.length/2)];
  $('rk').innerHTML=`<div><b>${L.length}</b><span>mainboard listings tracked</span></div><div><b class="${cl(av(L.map(r=>r.lg)))}">${sg(av(L.map(r=>r.lg)))}</b><span>average listing-day gain</span></div><div><b class="${cl(med)}">${sg(med)}</b><span>median return to date</span></div><div><b>${Math.round(up/L.length*100)}%</b><span>trading above issue price</span></div>`;
  const M={};L.forEach(r=>{(M[r.date.slice(0,7)]??=[]).push(r)});
@@ -148,7 +148,7 @@ document.addEventListener('ipodata',()=>{const D=window.__D,L=D.listed.filter(r=
 <script>
 fetch('/data.json',{cache:'no-store'}).then(r=>r.json()).then(D=>{const e=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
  const sl=s=>String(s).toLowerCase().replace(/&/g,' and ').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');const sg=v=>(v>0?'+':'')+(+v).toFixed(1)+'%';
- const L=[...D.listed].sort((a,b)=>b.date.localeCompare(a.date)).slice(0,15);
+ const L=[...D.listed].filter(r=>r.cmp!=null&&r.ret!=null).sort((a,b)=>b.date.localeCompare(a.date)).slice(0,15);
  const h=L.map(r=>`<a class="ti" href="/ipo/${sl(r.name)}/"><b>${e(r.name)}</b><span>₹${(+r.cmp).toLocaleString('en-IN',{maximumFractionDigits:2})}</span><span class="ch ${r.ret>=0?'u':'d'}">${r.ret>=0?'▲':'▼'} ${sg(r.ret)}</span><span class="lg">issue ₹${(+r.issue).toLocaleString('en-IN')}</span></a>`).join('');
  const t=document.getElementById('ttrack');if(t)t.innerHTML=h+h;window.__D=D;document.dispatchEvent(new Event('ipodata'))}).catch(()=>{});
 </script>

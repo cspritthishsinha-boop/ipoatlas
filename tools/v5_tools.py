@@ -41,7 +41,7 @@ js=r'''
 (function(){const go=()=>{if(!window.__D)return setTimeout(go,300);const D=window.__D;
  const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
  const fmtR=v=>'Rs '+Math.round(v).toLocaleString('en-IN');const sg=v=>(v>0?'+':'')+v;
- const L=[...D.listed].sort((a,b)=>b.date.localeCompare(a.date));
+ const L=[...D.listed].filter(r=>r.cmp!=null&&r.ret!=null).sort((a,b)=>b.date.localeCompare(a.date));
  // scorecard
  const last=L.slice(0,50),up=last.filter(r=>r.ret>0).length,avg=last.reduce((s,r)=>s+r.ret,0)/(last.length||1),lg=last.reduce((s,r)=>s+r.lg,0)/(last.length||1),neg=last.filter(r=>r.lg<0).length;
  const s4=document.getElementById('score4');if(s4)s4.innerHTML=[[`${up} / ${last.length}`,'Last 50 listings trading above issue price'],[sg(Math.round(avg*10)/10)+'%','Average return from issue price, last 50'],[sg(Math.round(lg*10)/10)+'%','Average listing-day gain, last 50'],[`${neg}`,'Of the last 50 listed below their issue price']].map(([b,s])=>`<div><b>${b}</b><span>${s}</span></div>`).join('');

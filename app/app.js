@@ -16,7 +16,7 @@
   var RETAIL_CAP = 200000, SNII_CAP = 1000000; // SEBI ICDR: retail up to ₹2 lakh; small NII above ₹2 lakh up to ₹10 lakh; big NII above ₹10 lakh
   var REGURL = { kfin: "https://ipostatus.kfintech.com/", mufg: "https://in.mpms.mufg.com/Initial_Offer/public-issues.html", "link intime": "https://in.mpms.mufg.com/Initial_Offer/public-issues.html",
     bigshare: "https://ipo.bigshareonline.com/ipo_status.html", skyline: "https://www.skylinerta.com/ipo.php", cameo: "https://ipostatus1.cameoindia.com/", purva: "https://www.purvashare.com/investor-service/ipo-query", maashitla: "https://maashitla.com/allotment-status/public-issues" };
-  var D = null, F = {}, LM = {}, ALL = [], BY = {};
+  var D = null, F = {}, LM = {}, UP = [], ALL = [], BY = {};
 
   /* ---------- dates (all in IST) ---------- */
   function ist() { var n = new Date(); return new Date(n.getTime() + (n.getTimezoneOffset() + 330) * 60000); }
@@ -136,7 +136,7 @@
   function listedRow(u) {
     var lst = u.kind === "listed" ? u : u.lst;
     if (!lst) return issueCard(u);
-    return '<a class="card" href="#/ipo/' + u.slug + '"><div class="row"><div><div class="nm">' + esc(u.name) + '</div><div class="sub">Listed ' + fd(pd(lst.date)) + " · issue " + inr(lst.issue, 2) + '</div></div><div style="text-align:right"><b class="' + (lst.lg >= 0 ? "g" : "r") + '">' + pc(lst.lg, 1) + '</b><div class="sub">on listing</div></div></div></a>';
+    return '<a class="card" href="#/ipo/' + u.slug + '"><div class="row"><div><div class="nm">' + esc(u.name) + '</div><div class="sub">Listed ' + fd(pd(lst.date)) + " · issue " + inr(lst.issue, 2) + '</div></div><div style="text-align:right"><b class="' + (lst.lg == null ? "" : lst.lg >= 0 ? "g" : "r") + '">' + (lst.lg == null ? "Listed today" : pc(lst.lg, 1)) + '</b><div class="sub">' + (lst.lg == null ? "price awaited" : "on listing") + '</div></div></div></a>';
   }
   function setTitle(t, back) { titleEl.innerHTML = t; $("#back").hidden = !back; document.title = (t.replace(/<[^>]+>/g, "") || "IPO Atlas") + " · IPO Atlas"; }
   function setTab(t) { $$(".tabs a").forEach(function (a) { if (a.dataset.tab === t) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current"); }); }
@@ -211,14 +211,14 @@
       s += '<div class="facts"><div><span>Stage</span><b>' + esc(u.stage) + '</b></div><div><span>Size</span><b>' + (u.size ? cr(u.size) : "–") + '</b></div><div><span>Fresh issue</span><b>' + (u.fresh_pct != null ? u.fresh_pct + "%" : "–") + "</b></div></div>" +
         (u.note ? '<p style="margin:12px 0 0">' + esc(u.note) + "</p>" : "") + '<p class="note">Filed ' + (u.date ? fd(pd(u.date)) : "") + (u.source ? ' · <a href="' + esc(u.source) + '" target="_blank" rel="noopener">source ↗</a>' : "") + "</p></div>";
       s += '<div class="card"><h3>What happens next</h3><p class="note" style="margin:0">After the draft prospectus (DRHP) is filed, SEBI reviews it and may give observations. Once approved, the company has 12 months to launch. Price band, dates and lot size come only in the final prospectus (RHP).</p></div>';
-      s += finBlock(u) + footLinks(u); main.innerHTML = s; return;
+      s += updBlock(u) + finBlock(u) + footLinks(u); main.innerHTML = s; return;
     }
     if (u.kind === "listed") {
       var L = u;
-      s += '<div class="facts"><div><span>Issue price</span><b>' + inr(L.issue, 2) + '</b></div><div><span>Listing gain</span><b class="' + (L.lg >= 0 ? "g" : "r") + '">' + pc(L.lg, 1) + '</b></div><div><span>Last price</span><b>' + inr(L.cmp, 2) + "</b>" + (L.adj ? '<span style="text-transform:none;letter-spacing:0">' + esc(L.adj_note) + "</span>" : "") + "</div></div>" +
-        '<div class="result"><span class="note">Return since issue</span><b class="' + (L.ret >= 0 ? "g" : "r") + '">' + pc(L.ret, 1) + '</b><span class="note">₹10,000 at issue price would now be worth about ' + inr(10000 * (1 + L.ret / 100)) + " (before charges and tax).</span></div>" +
+      s += '<div class="facts"><div><span>Issue price</span><b>' + inr(L.issue, 2) + '</b></div><div><span>Listing gain</span><b class="' + (L.lg == null ? "" : L.lg >= 0 ? "g" : "r") + '">' + (L.lg == null ? "Awaited" : pc(L.lg, 1)) + '</b></div><div><span>Last price</span><b>' + inr(L.cmp, 2) + "</b>" + (L.adj ? '<span style="text-transform:none;letter-spacing:0">' + esc(L.adj_note) + "</span>" : "") + "</div></div>" +
+        (L.ret == null ? '<p class="note" style="margin:12px 0 0">Listing price and return will appear once trading confirms them.</p>' : '<div class="result"><span class="note">Return since issue</span><b class="' + (L.ret >= 0 ? "g" : "r") + '">' + pc(L.ret, 1) + '</b><span class="note">₹10,000 at issue price would now be worth about ' + inr(10000 * (1 + L.ret / 100)) + " (before charges and tax).</span></div>") +
         '<p class="note">Listed ' + fdw(pd(L.date)) + ". Last price as of " + asOf() + ".</p></div>";
-      s += finBlock(u) + footLinks(u); main.innerHTML = s; return;
+      s += updBlock(u) + finBlock(u) + footLinks(u); main.innerHTML = s; return;
     }
     var p = priceOf(u), pl = plan(u.lot, p), T = u.T;
     s += '<div class="facts"><div><span>Price band</span><b>' + esc((u.band || "TBA").replace(/^Rs\s*/, "₹")) + '</b></div><div><span>Lot</span><b>' + (u.lot ? u.lot + " shares" : "TBA") + '</b></div><div><span>Issue size</span><b>' + (u.size ? cr(u.size) : "–") + "</b></div></div>" +
@@ -245,7 +245,7 @@
       if (dd && dd[2] != null) { var odds = dd[2] <= 1 ? 100 : 100 / dd[2]; s += '<div class="result"><span class="note">Your retail allotment chance (estimate)</span><b>' + (odds >= 100 ? "Very likely" : "About " + (odds >= 10 ? Math.round(odds) : odds.toFixed(1)) + "%") + '</b><span class="note">' + (odds >= 100 ? "Retail was not fully subscribed, so every valid bid should get shares." : "Roughly 1 in " + Math.round(dd[2]) + " minimum-lot applications. Applying for more lots doesn't improve retail odds when it's oversubscribed.") + '</span></div><div class="formula">Method: SEBI gives each successful retail applicant one minimum lot by lottery. If everyone applied for one lot, chance = 1 ÷ retail subscription. Many apply for more, so the real figure is usually a little better.</div>'; }
       s += '<p class="note" style="margin:8px 0 0">' + (dd ? "Final-day subscription." : "Latest overall subscription; category split appears after close.") + "</p></div>";
     }
-    s += finBlock(u) + regBlock(u) + footLinks(u);
+    s += updBlock(u) + finBlock(u) + regBlock(u) + footLinks(u);
     main.innerHTML = s;
     var fm = $("#myform"), amt = function () { var n = Math.floor(+$("#mlots").value); $("#mamt").textContent = pl && n >= 1 ? n * u.lot + " shares · " + inr(n * pl.lv) + " blocked at the upper price" + (pl.rOk && n > pl.rMax ? " · above the retail limit of " + pl.rMax + " lots" : "") : ""; };
     $("#addmy").onclick = function () { fm.hidden = !fm.hidden; this.setAttribute("aria-expanded", !fm.hidden); if (!fm.hidden) { amt(); $("#mwho").focus(); } };
@@ -262,6 +262,14 @@
     return '<div class="cta" style="margin:4px 0 8px"><a class="btn gold" href="' + SITE + "/ipo/" + u.slug + '/">Full analysis on ipoatlas.in ↗</a><a class="btn gh" href="' + SITE + "/compare/?a=" + u.slug + '">Compare ↗</a></div><p class="note">Not investment advice. Figures from the prospectus and exchange filings.</p>';
   }
   var EXPL = { pm: "Of every ₹100 the company earns, how much is profit.", roe: "Profit earned on the owners' money. 15%+ is generally strong.", de: "Borrowings compared with net worth. Below 1× is comfortable.", rc: "Average yearly growth in revenue / total income." };
+  function updBlock(u) {
+    var its = (UP || []).filter(function (x) { return x.name === u.name; }).slice(0, 8);
+    if (!its.length) return "";
+    return '<div class="card"><h3>Latest updates</h3>' + its.map(function (x) {
+      var t = String(x.time || "").replace("T", " ").slice(0, 16), src = x.url ? '<a href="' + esc(x.url) + '" target="_blank" rel="noopener nofollow">' + esc(x.src || "source") + " ↗</a>" : esc(x.src || "");
+      return '<div style="margin:0 0 12px"><div class="sub">' + esc(t) + " IST" + (x.kind ? " · " + esc(x.kind) : "") + '</div><div>' + esc(x.text) + '</div>' + (src ? '<div class="note">Source: ' + src + "</div>" : "") + "</div>";
+    }).join("") + '<p class="note" style="margin:0">Every update names its source. Intraday prices are indicative.</p></div>';
+  }
   function finBlock(u) {
     var x = fin(u.name); if (!x) return "";
     var s = '<div class="card"><h3>Financial health <span class="sub">' + esc(x.lab) + "</span></h3>" +
@@ -423,10 +431,11 @@
 
   /* ---------- data ---------- */
   function j(u) { return fetch(u, { cache: "no-store" }).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }); }
-  Promise.all([j("/data.json"), j("/financials.json").catch(function () { return {}; }), j("/lead-managers.json").catch(function () { return {}; })])
-    .then(function (r) { D = r[0]; F = r[1] || {}; LM = r[2] || {}; build(); route(); })
+  Promise.all([j("/data.json"), j("/financials.json").catch(function () { return {}; }), j("/lead-managers.json").catch(function () { return {}; }), j("/updates.json").catch(function () { return {}; })])
+    .then(function (r) { D = r[0]; F = r[1] || {}; LM = r[2] || {}; UP = sortUp(r[3]); build(); route(); })
     .catch(function () { main.innerHTML = '<div class="card empty"><p><b>Can\'t load IPO data</b></p><p class="note">Check your connection and try again.</p><button class="btn" type="button" onclick="location.reload()">Retry</button></div>'; });
   // refresh every 5 minutes while open
-  setInterval(function () { if (document.visibilityState === "visible") j("/data.json").then(function (d) { D = d; build(); route.nav = false; route(); }).catch(function () {}); }, 300000);
+  function sortUp(o) { return ((o && o.items) || []).slice().sort(function (a, b) { return String(b.time).localeCompare(String(a.time)); }); }
+  setInterval(function () { if (document.visibilityState === "visible") Promise.all([j("/data.json"), j("/updates.json").catch(function () { return null; })]).then(function (r) { D = r[0]; if (r[1]) UP = sortUp(r[1]); build(); route.nav = false; route(); }).catch(function () {}); }, 300000);
   if ("serviceWorker" in navigator) window.addEventListener("load", function () { navigator.serviceWorker.register("/app/sw.js", { scope: "/app/" }).catch(function () {}); });
 })();

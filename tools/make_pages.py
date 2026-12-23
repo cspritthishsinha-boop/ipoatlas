@@ -206,7 +206,7 @@ for l in d.get("listed", []):
             ("Listing-day gain", sg(l["lg"]) if l.get("lg") is not None else ""), ("Latest price", f"Rs {l['cmp']}" if l.get("cmp") else ""),
             ("Return from issue price", sg(l["ret"]) if l.get("ret") is not None else "")]
     _sec = [x["ret"] for x in d.get("listed", []) if x.get("sector") == l.get("sector") and x.get("ret") is not None]
-    if len(_sec) >= 3:
+    if len(_sec) >= 3 and l.get("ret") is not None:
         _s = sorted(_sec); _m = (_s[len(_s)//2] if len(_s) % 2 else (_s[len(_s)//2-1] + _s[len(_s)//2]) / 2)
         rows += [("Sector comparison", f"Median return of {len(_sec)} recent {esc(l.get('sector'))} IPOs: {sg(round(_m,1))} · this IPO: {sg(l['ret'])}" + (" (ahead of its sector)" if l['ret'] > _m else " (behind its sector)"))]
     if l["name"] in LM:

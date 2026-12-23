@@ -176,3 +176,13 @@ Never invent figures. Label intraday numbers as intraday. If a source fails, kee
 - Facts only: no GMP, no grey market, no buy/sell/apply words, no forecasts. Label intraday figures "indicative" or "intraday" with the time.
 - Correct mistakes with a new `Correction` item; never silently edit an old one. Keep the 300 most recent items.
 - After editing, run `python3 tools/make_pages.py data.json`: each /ipo/<slug>/ page shows the company's 12 latest items ("Latest updates"), and /ipo-news/ lists the newest 150 with sources. Commit updates.json with the pages.
+
+## News moves the whole site and the app at once (added 23 Dec 2026, owner's standing rule)
+When news changes an IPO's state, apply it EVERYWHERE in the same run, never in one place only:
+1. **Master data** (artifact data.json): move the issue to its new list and status (pipeline → upcoming when the band is out; upcoming status Upcoming → Open → Closed, awaiting listing; → `listed` on listing day). On listing day move it at once with `issue` and `date`; leave `lg`, `cmp`, `ret` as null until the NSE listing price is confirmed, then fill them (pre-open indicative prices are NOT the listing price). Fill `sub`/`qib` and `financials.json` `d` and `t` as figures arrive.
+2. **updates.json**: one sourced item (see "Sourced public updates").
+3. **changes** and **log** in the master data.
+4. **Rebuild and publish**: make_public → make_pages → make_others → make_more → make_pages again (for the IndexNow list); `tools/audit.py` must pass; commit and push. This refreshes the calendar, /upcoming-ipo/, /ipo-listing-performance/, /ipos-this-week/, /ipo-news/, /subscription/, the anchor calendar, the ticker and every /ipo/<slug>/ page.
+5. **The app** (/app/) and the homepage read data.json and updates.json live (the app re-checks every 5 minutes), so step 4 updates them too. If app code changes, bump `V` in app/sw.js so installed copies refresh.
+6. Every page and the app must cope with null `lg`/`cmp`/`ret` (shown as "Awaited"/"–", never NaN). Check one IPO page and the app view after a listing.
+Do this on every run (hourly, 5:30 pm, on-demand) and whenever the owner reports news in chat.
