@@ -623,13 +623,22 @@ $('look').addEventListener('change',e=>{look=+e.target.value;all()});
 ['fsec','fret'].forEach(i=>$(i).addEventListener('change',drawListed));$('fq').addEventListener('input',drawListed);
 document.querySelectorAll('#alltab th').forEach(th=>th.addEventListener('click',()=>{const k=th.dataset.k;sd=k===sk?-sd:(k==='name'||k==='sector'?1:-1);sk=k;drawListed()}));
 addEventListener('claude:export',e=>{e.detail.setRows('#alltab',D.listed.map(r=>({Company:r.name,Sector:r.sector,Listed:r.date,'Issue Rs':r.issue,'Listing gain %':r.lg,'CMP Rs':r.cmp,'Return %':r.ret})))});
-(async()=>{try{
+(async()=>{
+ const offline=m=>{$('stamp').textContent='Connection problem.';document.querySelector('main').innerHTML='<div class="wrap" style="padding:40px 20px;max-width:640px"><h2>Couldn\'t reach IPO Atlas</h2><p>The analysis didn\'t load because the connection dropped or was too slow'+(m?' ('+m+')':'')+'. Your access is fine.</p><p><button type="button" onclick="location.reload()" style="background:#0d2b27;color:#f3c56b;border:0;border-radius:22px;padding:10px 20px;font:700 14px Inter,sans-serif;cursor:pointer">Try again</button></p></div>'};
+ let done=false;const wd=setTimeout(()=>{if(!done)offline('it took too long')},20000);
+ try{
  const sb=window.supabase.createClient('https://ykxbypjgkrcfuddtkwks.supabase.co','sb_publishable_Hl1g73gVKz87w1tx9UCwag_LHuMW8UK');
  const {data:{session}}=await sb.auth.getSession();
- if(!session){location.replace('/#pricing');return}
- const {data,error}=await sb.from('premium_data').select('data').eq('id','full').maybeSingle();
- if(error||!data){$('stamp').textContent='Premium access needed.';document.querySelector('main').innerHTML='<div class="wrap" style="padding:40px 20px"><h2>Premium access needed</h2><p>Sign in to your free IPO Atlas account to see this page. <a href="/#pricing">See plans</a></p></div>';return}
- boot(data.data)}catch(err){$('stamp').textContent='Could not load data: '+err.message}})();
+ if(!session){location.replace('/?signin=1&next=/premium.html');return}
+ let r=null;
+ for(let k=0;k<3;k++){ /* retry twice on a network error before giving up */
+  r=await sb.from('premium_data').select('data').eq('id','full').maybeSingle();
+  if(!r.error||!/fetch|network|timeout|load failed/i.test(r.error.message||''))break;
+  await new Promise(z=>setTimeout(z,1500*(k+1)));
+ }
+ if(r.error&&/fetch|network|timeout|load failed/i.test(r.error.message||'')){done=true;clearTimeout(wd);return offline()}
+ if(r.error||!r.data){done=true;clearTimeout(wd);$('stamp').textContent='Premium access needed.';document.querySelector('main').innerHTML='<div class="wrap" style="padding:40px 20px"><h2>Premium access needed</h2><p>Sign in to your free IPO Atlas account to see this page. <a href="/join/">See plans</a></p></div>';return}
+ done=true;clearTimeout(wd);boot(r.data.data)}catch(err){done=true;clearTimeout(wd);offline(err&&err.message)}})();
 }
 
 (function(){const q=document.getElementById('cq');if(!q)return;
@@ -660,5 +669,5 @@ const st=document.getElementById('stamp'),cs=document.getElementById('cstamp');c
  const a=document.getElementById('tasof');if(a)a.textContent='Last 15 listings · prices as of '+D.as_of;
 };go()})();
 </script>
-<script src="/js/nav.js?v=1223j" defer></script></body>
+<script src="/js/nav.js?v=1223k" defer></script></body>
 </html>

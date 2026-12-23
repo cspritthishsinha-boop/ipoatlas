@@ -230,7 +230,10 @@
       var w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null), n;
       while ((n = w.nextNode())) { if (n.nodeValue.indexOf("Rs") > -1 && !/^(SCRIPT|STYLE|TEXTAREA)$/.test(n.parentNode.nodeName)) { var v = n.nodeValue.replace(RX, "$1₹"); if (v !== n.nodeValue) n.nodeValue = v; } }
     }
-    function go() { fix(document.body); try { new MutationObserver(function (ms) { ms.forEach(function (m) { m.addedNodes.forEach(function (a) { if (a.nodeType === 1) fix(a); else if (a.nodeType === 3 && a.parentNode) fix(a.parentNode); }); }); }).observe(document.body, { childList: true, subtree: true }); } catch (e) {} }
+    /* batch changes and only look at new content that contains "Rs", so busy pages stay fast */
+    var Q = [], qd = false;
+    function flush() { qd = false; var q = Q; Q = []; for (var i = 0; i < q.length; i++) if (q[i].isConnected) fix(q[i]); }
+    function go() { fix(document.body); try { new MutationObserver(function (ms) { for (var i = 0; i < ms.length; i++) { var ad = ms[i].addedNodes; for (var j = 0; j < ad.length; j++) { var a = ad[j], el = a.nodeType === 1 ? a : a.nodeType === 3 ? a.parentNode : null; if (el && (a.textContent || "").indexOf("Rs") > -1) Q.push(el); } } if (Q.length && !qd) { qd = true; requestAnimationFrame(flush); } }).observe(document.body, { childList: true, subtree: true }); } catch (e) {} }
     if (document.body) go(); else document.addEventListener("DOMContentLoaded", go);
   })();
 
