@@ -203,7 +203,7 @@ CO = {
   f"""<div class="card"><p class="small">Last updated 22 December 2026. Operator: {OPERATOR}, Kolkata, India.</p>
 <p><b>Nothing is shipped.</b> IPO Atlas sells digital services only. No physical goods are delivered.</p>
 <p><b>Instant access.</b> The ☕ Chai Pass, 🎟️ Founding / Atlas Pass and ⭐ Founding Plus (with its numbered Member Card) are activated on your IPO Atlas account as soon as the payment is confirmed, usually within a minute. You sign in with the same email you paid with.</p>
-<p><b>📄 Study Packs</b> download in your browser immediately (Excel, plus a PDF from the print window).</p>
+<p><b>📄 Study Packs</b> download in your browser immediately as a designed PDF.</p>
 <p><b>⚡ Allotment alerts</b> are emailed on the allotment date of the IPO you chose (after 6 pm IST), with a listing-day reminder on the listing morning.</p>
 <p><b>Didn't get access?</b> Write to <a href="mailto:{EMAIL}">{EMAIL}</a> with your payment reference and we will fix it within one working day, or refund you as set out in our <a href="/refund/">refund policy</a>.</p></div>"""),
  "privacy": ("Privacy policy", "How IPO Atlas handles your personal information.",

@@ -292,8 +292,9 @@
     build: async function (name, opt) {
       opt = opt || {}; var C = await data(), I = facts(name, C);
       if (!I.kind && !I.F) throw new Error("No data for " + name);
-      if (opt.xlsx !== false) await xlsx(I, opt);
-      if (opt.pdf !== false) await new Promise(function (ok) { setTimeout(ok, 600); }).then(function () { return pdf(I, opt); });
+      /* Excel is switched off for now (owner, 23 Dec); pass {xlsx:true} to add it back */
+      if (opt.xlsx === true) { await xlsx(I, opt); await new Promise(function (ok) { setTimeout(ok, 600); }); }
+      if (opt.pdf !== false) await pdf(I, opt);
       return I;
     },
     names: async function () { var C = await data(), o = {}; (C.D.upcoming || []).concat(C.D.listed || []).forEach(function (x) { o[x.name] = 1; }); Object.keys(C.F).forEach(function (k) { o[k] = 1; }); return Object.keys(o).sort(); },

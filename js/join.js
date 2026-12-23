@@ -112,7 +112,7 @@
   function ipoButtons() {
     var box = $("jitems"); if (!box) return;
     box.innerHTML = '<div class="ji"><div><b>⚡ Allotment alert</b><span class="small">Email the moment allotment status is out, with the direct link. Listing-morning reminder too.</span></div><button class="jbtn" data-jalert type="button">₹5 · first one free</button></div>' +
-      '<div class="ji"><div><b>📄 Study Pack</b><span class="small">This company study as a PDF and an Excel sheet: financials, ratios, timeline, peers.</span></div><button class="jbtn" data-jpack type="button">₹9 · first one free</button></div>' +
+      '<div class="ji"><div><b>📄 Study Pack</b><span class="small">This company study as a designed PDF: financials, charts, ratios, timeline, peers.</span></div><button class="jbtn" data-jpack type="button">₹9 · first one free</button></div>' +
       '<p class="small" style="margin:6px 0 0">Or get them all with the <a href="/join/">Founding Member Pass at ₹19 a month for life</a>.</p>';
   }
   async function claim(item) {
@@ -128,11 +128,11 @@
   }
   function packLib() { return window.IPOPack ? Promise.resolve() : new Promise(function (ok, no) { var s = document.createElement("script"); s.src = "/js/pack.js?v=1"; s.onload = ok; s.onerror = no; document.head.appendChild(s); }); }
   async function makePack(name) {
-    toast("Preparing your Study Pack: Excel workbook and PDF…");
+    toast("Preparing your Study Pack PDF…");
     try {
       await packLib();
       await window.IPOPack.build(name, { member: me && me.card_no ? "Member No. " + String(me.card_no).padStart(5, "0") : (user && user.email) || "" });
-      toast("✓ Downloaded: Excel workbook and PDF for " + esc(name) + ". Check your Downloads folder.");
+      toast("✓ Downloaded the Study Pack PDF for " + esc(name) + ". Check your Downloads folder.");
     } catch (e) { console.error(e); toast("Couldn't build the pack. Please try again.", false); }
   }
 
