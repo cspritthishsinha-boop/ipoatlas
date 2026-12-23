@@ -16,7 +16,7 @@
   var RETAIL_CAP = 200000, SNII_CAP = 1000000; // SEBI ICDR: retail up to ₹2 lakh; small NII above ₹2 lakh up to ₹10 lakh; big NII above ₹10 lakh
   var REGURL = { kfin: "https://ipostatus.kfintech.com/", mufg: "https://in.mpms.mufg.com/Initial_Offer/public-issues.html", "link intime": "https://in.mpms.mufg.com/Initial_Offer/public-issues.html",
     bigshare: "https://ipo.bigshareonline.com/ipo_status.html", skyline: "https://www.skylinerta.com/ipo.php", cameo: "https://ipostatus1.cameoindia.com/", purva: "https://www.purvashare.com/investor-service/ipo-query", maashitla: "https://maashitla.com/allotment-status/public-issues" };
-  var D = null, F = {}, LM = {}, UP = [], ALL = [], BY = {};
+  var D = null, F = {}, LM = {}, SY = {}, UP = [], ALL = [], BY = {};
 
   /* ---------- dates (all in IST) ---------- */
   function ist() { var n = new Date(); return new Date(n.getTime() + (n.getTimezoneOffset() + 330) * 60000); }
@@ -294,7 +294,7 @@
       var L = u;
       s += '<div class="facts"><div><span>Issue price</span><b>' + inr(L.issue, 2) + '</b></div><div><span>Listing gain</span><b class="' + (L.lg == null ? "" : L.lg >= 0 ? "g" : "r") + '">' + (L.lg == null ? "Awaited" : pc(L.lg, 1)) + '</b></div><div><span>Last price</span><b>' + inr(L.cmp, 2) + "</b>" + (L.adj ? '<span style="text-transform:none;letter-spacing:0">' + esc(L.adj_note) + "</span>" : "") + "</div></div>" +
         (L.ret == null ? '<p class="note" style="margin:12px 0 0">Listing price and return will appear once trading confirms them.</p>' : '<div class="result"><span class="note">Return since issue</span><b class="' + (L.ret >= 0 ? "g" : "r") + '">' + pc(L.ret, 1) + '</b><span class="note">₹10,000 at issue price would now be worth about ' + inr(10000 * (1 + L.ret / 100)) + " (before charges and tax).</span></div>") +
-        '<p class="note">Listed ' + fdw(pd(L.date)) + ". Last price as of " + asOf() + " (not live). " + '<a href="https://www.google.com/search?q=' + encodeURIComponent(u.name + " share price NSE") + '" target="_blank" rel="noopener nofollow">Check live price ↗</a></p></div>';
+        '<p class="note">Listed ' + fdw(pd(L.date)) + ". Last price as of " + asOf() + " (not live). " + liveLink(u) + '</p></div>';
       s += updBlock(u) + finBlock(u) + footLinks(u); main.innerHTML = s; return;
     }
     var p = priceOf(u), pl = plan(u.lot, p), T = u.T;
@@ -347,6 +347,12 @@
       var t = String(x.time || "").replace("T", " ").slice(0, 16), src = x.url ? '<a href="' + esc(x.url) + '" target="_blank" rel="noopener nofollow">' + esc(x.src || "source") + " ↗</a>" : esc(x.src || "");
       return '<div style="margin:0 0 12px"><div class="sub">' + esc(t) + " IST" + (x.kind ? " · " + esc(x.kind) : "") + '</div><div>' + esc(x.text) + '</div>' + (src ? '<div class="note">Source: ' + src + "</div>" : "") + "</div>";
     }).join("") + '<p class="note" style="margin:0">Every update names its source. Intraday prices are indicative.</p></div>';
+  }
+  // Official quote page: NSE symbol, or BSE scrip code for BSE-only companies; a search only when we have neither.
+  function liveLink(u) {
+    var y = SY[u.name], nse = typeof y === "string" && y ? y : null, bse = y && y.bse ? y.bse : null;
+    var url = nse ? "https://www.nseindia.com/get-quotes/equity?symbol=" + encodeURIComponent(nse) : bse ? "https://www.bseindia.com/stock-share-price/x/y/" + encodeURIComponent(bse) + "/" : "https://www.google.com/search?q=" + encodeURIComponent(u.name + " share price NSE");
+    return '<a href="' + url + '" target="_blank" rel="noopener nofollow">' + (nse ? "Live price on NSE" : bse ? "Live price on BSE" : "Check live price") + " ↗</a>";
   }
   function finBlock(u) {
     var x = fin(u.name); if (!x) return "";
@@ -511,8 +517,8 @@
 
   /* ---------- data ---------- */
   function j(u) { return fetch(u, { cache: "no-store" }).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }); }
-  Promise.all([j("/data.json"), j("/financials.json").catch(function () { return {}; }), j("/lead-managers.json").catch(function () { return {}; }), j("/updates.json").catch(function () { return {}; })])
-    .then(function (r) { D = r[0]; F = r[1] || {}; LM = r[2] || {}; UP = sortUp(r[3]); build(); route(); })
+  Promise.all([j("/data.json"), j("/financials.json").catch(function () { return {}; }), j("/lead-managers.json").catch(function () { return {}; }), j("/updates.json").catch(function () { return {}; }), j("/symbols.json").catch(function () { return {}; })])
+    .then(function (r) { D = r[0]; F = r[1] || {}; LM = r[2] || {}; UP = sortUp(r[3]); SY = r[4] || {}; build(); route(); })
     .catch(function () { main.innerHTML = '<div class="card empty"><p><b>Can\'t load IPO data</b></p><p class="note">Check your connection and try again.</p><button class="btn" type="button" onclick="location.reload()">Retry</button></div>'; });
   // refresh every 5 minutes while open
   function sortUp(o) { return ((o && o.items) || []).slice().sort(function (a, b) { return String(b.time).localeCompare(String(a.time)); }); }
@@ -527,7 +533,7 @@
       var changed = r[0].updated_at !== D.updated_at, up = r[1] ? sortUp(r[1]) : UP, k = key();
       if (!changed && k === seen && !pending && JSON.stringify(up) === JSON.stringify(UP)) return;
       seen = k; UP = up;
-      return (changed ? j("/financials.json").catch(function () { return F; }) : Promise.resolve(F)).then(function (f) { D = r[0]; F = f; redraw(); });
+      return (changed ? Promise.all([j("/financials.json").catch(function () { return F; }), j("/symbols.json").catch(function () { return SY; })]) : Promise.resolve([F, SY])).then(function (x) { D = r[0]; F = x[0]; SY = x[1]; redraw(); });
     }).catch(function () {});
   }
   setInterval(function () { if (document.visibilityState === "visible") refresh(); }, 300000);

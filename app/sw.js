@@ -1,8 +1,8 @@
 /* IPO Atlas app: offline support. Shell = cache first; data = network first, saved copy when offline. */
-const V = "atlas-app-v4";
+const V = "atlas-app-v5";
 const DC = "atlas-data"; // kept across app updates, so offline data survives a new version
 const SHELL = ["/app/", "/app/index.html", "/app/app.css", "/app/app.js", "/app/manifest.webmanifest", "/app/icons/icon-192.png"];
-const DATA = ["/data.json", "/financials.json", "/lead-managers.json", "/updates.json"];
+const DATA = ["/data.json", "/financials.json", "/lead-managers.json", "/updates.json", "/symbols.json"];
 self.addEventListener("install", (e) => { e.waitUntil(caches.open(V).then((c) => c.addAll(SHELL.map((u) => new Request(u, { cache: "reload" })))).then(() => self.skipWaiting())); });
 self.addEventListener("activate", (e) => { e.waitUntil(caches.keys().then((ks) => Promise.all(ks.filter((k) => k.startsWith("atlas-") && k !== V && k !== DC).map((k) => caches.delete(k)))).then(() => self.clients.claim())); });
 self.addEventListener("fetch", (e) => {
