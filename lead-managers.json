@@ -992,5 +992,12 @@
   "lm": [],
   "src": "registrar per RHP as reported by brokers (verified 23 Dec 2026)",
   "reg": "MUFG Intime India"
+ },
+ "Sillverton Industries": {
+  "lm": [
+   "Pantomath Capital Advisors"
+  ],
+  "reg": "Bigshare Services",
+  "src": "chittorgarh / investorgain (RHP)"
  }
 }

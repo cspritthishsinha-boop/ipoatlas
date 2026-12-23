@@ -1,6 +1,30 @@
 {
- "updated_at": "2026-12-23T14:15+05:30",
+ "updated_at": "2026-12-23T15:20+05:30",
  "items": [
+  {
+   "time": "2026-12-23T15:20+05:30",
+   "name": "Sillverton Industries",
+   "kind": "Listing",
+   "text": "Shares listed on NSE at Rs 71 on 23 Dec 2026, 1.39% below the Rs 72 issue price; BSE trading opened at Rs 70.90. The issue was subscribed 7.48 times (QIB 3.23x, NII 16.18x, retail 6.09x).",
+   "src": "Upstox",
+   "url": "https://upstox.com/news/market-news/ipo/sillverton-industries-shares-list-at-over-1-discount-on-nse-here-s-how-much-investors-lost-per-lot/article-205506/"
+  },
+  {
+   "time": "2026-12-23T15:20+05:30",
+   "name": "Supreet Chemicals",
+   "kind": "Subscription",
+   "text": "Day 2, intraday 3:16 pm: subscribed 1.96 times overall (QIB 1.84x, NII 3.04x, retail 1.56x). ipoplatform showed 2.07x at 3:14 pm.",
+   "src": "IPOGyani",
+   "url": "https://ipogyani.com/ipo/supreet-chemicals-ipo/subscription"
+  },
+  {
+   "time": "2026-12-23T15:20+05:30",
+   "name": "Krishna Buildspace",
+   "kind": "Subscription",
+   "text": "Day 2, intraday 3:16 pm: subscribed 0.91 times overall (QIB 1.00x, NII 0.50x, retail 1.03x). ipoplatform showed 0.86x.",
+   "src": "IPOGyani",
+   "url": "https://ipogyani.com/ipo/krishna-buildspace-ipo/subscription"
+  },
   {
    "time": "2026-12-23T13:15+05:30",
    "name": "Supreet Chemicals",
