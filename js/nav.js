@@ -323,4 +323,43 @@
       setTimeout(function () { cb.focus(); }, 50);
     }
   })();
+
+  /* press reading: homepage runner + "From the press" on topic pages (data: /content/press_feed.json) */
+  (function () {
+    var P = location.pathname;
+    var MAP = { "/ipo-news/": ["news", "gmp"], "/subscription/": ["subscription"], "/ipo-listing-performance/": ["listing", "performance"], "/ipo-allotment-status/": ["allotment"],
+      "/reviews/": ["reviews"], "/anchor-investors/": ["anchor"], "/brokers/": ["apply", "allotment"], "/upcoming-ipo/": ["news", "subscription"], "/reports/": ["performance", "listing"] };
+    var home = P === "/" || P === "/index.html";
+    if (!home && !MAP[P]) return;
+    var e = function (x) { return String(x == null ? "" : x).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); };
+    var dm = function (d) { if (!/^\d{4}-\d\d-\d\d$/.test(d || "")) return ""; var x = new Date(d + "T00:00:00"); return x.getDate() + " " + ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"][x.getMonth()] + (x.getFullYear() !== new Date().getFullYear() ? " " + x.getFullYear() : ""); };
+    fetch("/content/press_feed.json", { cache: "no-cache" }).then(function (r) { return r.json(); }).then(function (F) {
+      var it = (F.items || []).filter(function (x) { return x.url && x.title; }).sort(function (a, b) { return String(b.date || "0").localeCompare(String(a.date || "0")); });
+      var st = document.createElement("style");
+      st.textContent = ".prun{background:#0b2420;border-top:1px solid rgba(217,164,65,.35);border-bottom:1px solid rgba(217,164,65,.35);display:flex;align-items:stretch;overflow:hidden;font:500 13.5px Inter,sans-serif}" +
+        ".prun .pl{flex:none;display:flex;align-items:center;gap:6px;padding:0 14px;background:#d9a441;color:#0d2b27;font:800 11px Inter,sans-serif;letter-spacing:.08em}.prun .pv{flex:1;overflow:hidden;position:relative;-webkit-mask-image:linear-gradient(90deg,transparent,#000 3%,#000 97%,transparent);mask-image:linear-gradient(90deg,transparent,#000 3%,#000 97%,transparent)}" +
+        ".prun .pt{display:inline-flex;gap:34px;white-space:nowrap;padding:11px 0;animation:prun 90s linear infinite}.prun:hover .pt,.prun.paused .pt{animation-play-state:paused}.prun a{color:#e8f4f0;text-decoration:none}.prun a:hover{color:#f3c56b;text-decoration:underline}.prun a b{color:#f3c56b;font-weight:700;margin-right:6px}.prun a small{color:#8fb5aa;margin-left:6px}" +
+        ".prun .pm{flex:none;display:flex;align-items:center;gap:4px;padding:0 10px;border-left:1px solid rgba(255,255,255,.1)}.prun .pm a,.prun .pm button{color:#f3c56b;background:none;border:0;font:600 12.5px Inter,sans-serif;cursor:pointer;padding:6px}" +
+        "@keyframes prun{from{transform:translateX(0)}to{transform:translateX(-50%)}}@media(prefers-reduced-motion:reduce){.prun .pt{animation:none}.prun .pv{overflow-x:auto}}@media(max-width:760px){.prun .pl span{display:none}.prun .pm a{display:none}}" +
+        ".pcard{max-width:1100px;margin:22px auto;padding:0 20px}.pcard>div{background:#fff;border:1px solid #d9e4e0;border-radius:14px;padding:16px 18px}.pcard h3{font:700 19px 'Source Serif 4',Georgia,serif;margin:0 0 2px;color:#0d2b27}.pcard ul{list-style:none;padding:0;margin:8px 0 0}.pcard li{padding:10px 0;border-bottom:1px solid #eef3f1}.pcard li:last-child{border:0}" +
+        ".pcard li a{font-weight:700;color:#0d2b27;text-decoration:none}.pcard li a:hover{text-decoration:underline}.pcard li a:after{content:' \\2197';color:#3FA586;font-weight:400}.pcard .pm2{display:block;font:600 12px Inter,sans-serif;color:#1f7a63;margin-top:2px}.pcard .pw{display:block;color:#5b6f69;font-size:13.5px;margin-top:2px}.pcard .pf{font-size:12.5px;color:#5b6f69;margin:10px 0 0}";
+      document.head.appendChild(st);
+      if (home) {
+        var top = it.filter(function (x) { return x.date; }).slice(0, 10); if (!top.length) return;
+        var one = top.map(function (x) { return '<a href="' + e(x.url) + '" target="_blank" rel="noopener" title="' + e(x.why) + '"><b>' + e(x.outlet) + '</b>' + e(x.title) + "<small>" + dm(x.date) + "</small></a>"; }).join("");
+        var bar = document.createElement("div"); bar.className = "prun"; bar.setAttribute("aria-label", "In the press");
+        bar.innerHTML = '<div class="pl">📰<span> IN THE PRESS</span></div><div class="pv"><div class="pt">' + one + one + '</div></div><div class="pm"><button type="button" aria-label="Pause">❚❚</button><a href="/guides/">More reading →</a></div>';
+        bar.querySelector("button").onclick = function () { var p = bar.classList.toggle("paused"); this.textContent = p ? "▶" : "❚❚"; this.setAttribute("aria-label", p ? "Play" : "Pause"); };
+        var h = document.querySelector("header"); if (h && h.parentNode) h.parentNode.insertBefore(bar, h.nextSibling);
+        return;
+      }
+      var tags = MAP[P], pick = it.filter(function (x) { return (x.tags || []).some(function (t) { return tags.indexOf(t) >= 0; }); }).slice(0, 4);
+      if (!pick.length) return;
+      var c = document.createElement("section"); c.className = "pcard";
+      c.innerHTML = '<div><h3>📰 From the press</h3><p class="small" style="margin:0;color:#5b6f69">Hand-picked reporting and official notices on this topic. Links open the original source.</p><ul>' +
+        pick.map(function (x) { return '<li><a href="' + e(x.url) + '" target="_blank" rel="noopener">' + e(x.title) + '</a><span class="pm2">' + e(x.outlet) + (x.date ? " · " + dm(x.date) : "") + '</span><span class="pw">' + e(x.why) + "</span></li>"; }).join("") +
+        '</ul><p class="pf">Views in these articles are the publishers\' and the people they quote, not IPO Atlas\'s. <a href="/guides/">More reading in IPO guides →</a></p></div>';
+      var f = document.querySelector("footer"); if (f && f.parentNode) f.parentNode.insertBefore(c, f);
+    }).catch(function () {});
+  })();
 })();
