@@ -69,11 +69,11 @@
   });
   /* members: swap Join for the dashboard, and add a quick bar under the menu */
   var bar = document.querySelector(".mbar");
-  if (member && bar) {
+  if (member && bar && P !== "/my/" && P !== "/my/index.html") {
     var j = bar.querySelector("a.join"); if (j) { j.href = "/my/"; j.textContent = "My dashboard"; j.classList.add("mem"); }
-    var links = [["★", "Full analysis", "/premium.html"], ["📋", "All IPOs", "/upcoming-ipo/"], ["🗓️", "This week", "/ipos-this-week/"], ["📊", "My dashboard", "/my/"], ["📄", "Study Packs", "/my/#perks"], ["📰", "IPO news", "/ipo-news/"], ["📈", "Reports", "/reports/"], ["🧮", "Calculators", "/calculators/"]];
-    var qb = document.createElement("div"); qb.className = "membar"; qb.setAttribute("role", "navigation"); qb.setAttribute("aria-label", "Member shortcuts");
-    qb.innerHTML = '<div class="w"><span class="mtag">Member</span>' + links.map(function (l) { var on = P === l[2].split("#")[0] && (l[2].indexOf("#") < 0 || location.hash === "#" + l[2].split("#")[1]); return '<a href="' + l[2] + '"' + (on ? ' class="on" aria-current="page"' : "") + "><span>" + l[0] + "</span>" + l[1] + "</a>"; }).join("") + "</div>";
+    var links = [["📰", "My news & dates", "/my/#news"], ["👀", "Watchlist", "/my/#watch"], ["🧾", "Applications", "/my/#apps"], ["📈", "Portfolio", "/my/#port"], ["📄", "Study Packs", "/my/#perks"], ["🪪", "Membership", "/my/#bill"]];
+    var qb = document.createElement("div"); qb.className = "membar"; qb.setAttribute("role", "navigation"); qb.setAttribute("aria-label", "My account");
+    qb.innerHTML = '<div class="w"><span class="mtag">My account</span>' + links.map(function (l) { var on = P === "/my/" && location.hash === "#" + l[2].split("#")[1]; return '<a href="' + l[2] + '"' + (on ? ' class="on" aria-current="page"' : "") + "><span>" + l[0] + "</span>" + l[1] + "</a>"; }).join("") + "</div>";
     bar.parentNode.insertBefore(qb, bar.nextSibling);
   }
   /* recently viewed IPOs (kept on this device only) */
