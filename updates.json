@@ -1,6 +1,38 @@
 {
- "updated_at": "2026-12-23T10:21+05:30",
+ "updated_at": "2026-12-23T11:15+05:30",
  "items": [
+  {
+   "time": "2026-12-23T11:15+05:30",
+   "name": "Supreet Chemicals",
+   "kind": "Subscription",
+   "text": "Day 2, intraday 11:06 am: subscribed 1.01 times overall (QIB 1.34x, NII 1.08x, retail 0.79x). Investorgain showed 1.03x at 10:50 am.",
+   "src": "IPOGyani",
+   "url": "https://ipogyani.com/ipo/supreet-chemicals-ipo/subscription"
+  },
+  {
+   "time": "2026-12-23T11:15+05:30",
+   "name": "Krishna Buildspace",
+   "kind": "Subscription",
+   "text": "Day 2, intraday 10:50 am: subscribed 0.63 times overall (QIB 0.74x, NII 0.33x, retail 0.69x). INDmoney showed 0.61x at 10:38 am.",
+   "src": "Investorgain",
+   "url": "https://www.investorgain.com/report/ipo-subscription-live/333/"
+  },
+  {
+   "time": "2026-12-23T11:15+05:30",
+   "name": "Sagar Defence Engineering",
+   "kind": "Subscription",
+   "text": "Day 2, intraday 10:56 am: subscribed 0.14 times overall (QIB 0x, NII 0.13x, retail 0.55x, employees 1.73x).",
+   "src": "Groww",
+   "url": "https://groww.in/ipo/sagar-defence-engineering-ipo"
+  },
+  {
+   "time": "2026-12-23T11:15+05:30",
+   "name": "Sagar Defence Engineering",
+   "kind": "News",
+   "text": "SEBI said it is examining reports that mutual fund managers held personal pre-IPO stakes in the company while their fund houses' schemes took part in the anchor book. The DRHP states the scheme managers were not the individuals holding personal stakes.",
+   "src": "Business Today",
+   "url": "https://www.businesstoday.in/markets/ipo-corner/story/sagar-defence-ipo-sebi-examining-potential-conflict-of-interest-in-fund-managers-personal-stakes-in-firm-575159-2026-12-22"
+  },
   {
    "time": "2026-12-23T10:21+05:30",
    "name": "Svatantra Microfin",
