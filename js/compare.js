@@ -113,6 +113,7 @@
     /* members: scores */
     var sa2 = PREM && PREM[A.name], sb2 = PREM && PREM[B.name];
     sec("IPO Atlas score (members)");
+    rows.push('<tr><td colspan="3" class="small" style="background:#fff8e8;color:#5a4612;line-height:1.5">⚖️ <b>Educational scores only.</b> The scores, levels and listing outlooks on IPO Atlas are learning tools. They apply a fixed, published method to public information so readers can see how an IPO may be studied. They are not investment research, a rating, a recommendation or advice of any kind, and must not be read, relied on or used as a reason to apply for, buy, hold or sell any security. IPO Atlas is not registered with SEBI as a research analyst or investment adviser. Read the offer document, make your own decision and, if you need advice, consult a SEBI-registered adviser.</td></tr>');
     if (!PREM) rows.push('<tr><td>Score, nine tests, valuation</td><td colspan="2"><a class="cbtn" href="/?signin=1&amp;next=' + encodeURIComponent(url) + '">🔒 Join free to compare scores</a></td></tr>');
     else {
       var sc = function (x) { return x ? "<b>" + x.score + "</b>/100 · " + esc(x.lab) : '<span class="small">Not on the current calendar</span>'; };

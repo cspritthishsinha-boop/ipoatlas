@@ -89,9 +89,11 @@
     var kc = R.k.c == null ? "a" : R.k.c >= .15 ? "g" : R.k.c > -.15 ? "a" : "r";
     var oc = R.ol.lab === "Positive" ? "g" : R.ol.lab === "Neutral" ? "a" : "r";
     var passes = R.t.filter(function (v) { return v === 1; }).length, fails = R.t.filter(function (v) { return v === 0; }).length;
+    var SD = '<div class="sdisc" style="margin:12px 0;padding:10px 14px;border-radius:10px;background:#fff8e8;border:1px solid #f0d9a4;color:#5a4612;font:400 13px/1.5 Inter,sans-serif">⚖️ <b>Educational scores only.</b> The scores, levels and listing outlooks on IPO Atlas are learning tools. They apply a fixed, published method to public information so readers can see how an IPO may be studied. They are not investment research, a rating, a recommendation or advice of any kind, and must not be read, relied on or used as a reason to apply for, buy, hold or sell any security. IPO Atlas is not registered with SEBI as a research analyst or investment adviser. Read the offer document, make your own decision and, if you need advice, consult a SEBI-registered adviser.</div>';
     var h = '<div class="ahero"><div class="aring">' + ring(R.score) + '</div><div><div class="small" style="letter-spacing:.06em;text-transform:uppercase">IPO Atlas assessment</div><h2 class="ah">' + esc(L[0]) + "</h2>" +
       '<p class="small" style="margin:4px 0 10px">Passes ' + passes + " of 9 tests" + (fails ? ", fails " + fails : "") + ". Weights follow today's <b>" + R.regime + "</b> market." + (R.adj.length ? " Assessment " + R.adj.join(" and ") + "." : "") + "</p>" +
       '<div class="atags">' + tag("Valuation: " + x.verdict, vc) + tag("Analysts: " + R.k.lab + (R.k.n ? " (" + R.k.n + ")" : ""), kc) + tag("Listing outlook: " + R.ol.lab, oc) + "</div></div></div>";
+    h += SD;
     h += "<h3>The nine tests, in plain words</h3><div class='atests'>" + TN.map(function (n, i) {
       return '<div class="at"><div><b>' + n + '</b><span class="small">' + TIP[i] + '</span><span class="ard">' + esc(R.reads[i]) + "</span></div><div style='text-align:right'>" + dot(R.t[i]) + '<span class="small">weight ' + R.W[i] + "</span></div></div>";
     }).join("") + "</div>";
@@ -109,6 +111,7 @@
     }).join("") + "</div><p class='small'>Weighted by each source's track record (tier A counts most). Shown for information; IPO Atlas does not endorse any view.</p>" : "<p class='small'>No published views collected yet.</p>");
     if (u.note) h += "<h3>Our notes</h3><div class='anote'>" + esc(u.note) + "</div>";
     h += "<p class='small' style='margin-top:14px'>Data as of " + esc(D.updated_at || D.as_of) + ". Analysis for information and education, not a recommendation to apply. <a href='/premium.html'>Compare with all IPOs →</a></p>";
+    h += SD;
     box.innerHTML = h; box.classList.add("on");
   }
 

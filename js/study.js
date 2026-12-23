@@ -132,7 +132,8 @@
     var ck = [[F.useS ? "Sales growing" : "Revenue growing", rc != null ? rc > 0 : null], ["Profitable in every year shown", allProfit], ["Profit growing faster than revenue", pcg != null && rc != null ? pcg > rc : null],
       ["Return on equity 15% or more", lr.roe != null ? lr.roe >= 15 : null], ["Borrowing below 1× own funds", lr.de != null ? lr.de < 1 : null], ["Profit margin improving", !tiny && lr.pm != null && fr.pm != null && yrs > 0 ? lr.pm > fr.pm : null]];
     var score = ck.filter(function (c) { return c[1] === true; }).length, known = ck.filter(function (c) { return c[1] !== null; }).length;
-    var head = '<div class="fhero"><div class="fdots">' + ck.map(function (c) { return '<i class="' + (c[1] === true ? "y" : c[1] === false ? "n" : "") + '"></i>'; }).join("") + '</div><div><b>' + score + " of " + known + "</b> financial health checks passed</div></div>";
+    var head = '<div class="fhero"><div class="fdots">' + ck.map(function (c) { return '<i class="' + (c[1] === true ? "y" : c[1] === false ? "n" : "") + '"></i>'; }).join("") + '</div><div><b>' + score + " of " + known + "</b> financial health checks passed</div></div>" +
+      '<p class="small" style="margin:6px 0 10px;color:#7a6a3e">⚖️ Educational checklist only, not a rating, recommendation or investment advice. <a href="/disclaimer/#scores">Read the disclaimer</a></p>';
     var checks = '<ul class="fck">' + ck.map(function (c) { return '<li class="' + (c[1] === true ? "y" : c[1] === false ? "n" : "u") + '">' + (c[1] === true ? "✓" : c[1] === false ? "✗" : "–") + " " + c[0] + "</li>"; }).join("") + "</ul>";
 
     /* charts (full years, oldest -> newest) */
