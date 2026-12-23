@@ -1,5 +1,5 @@
 {
-"_note": "NSE trading symbols for listed IPOs, from NSE's equity list (EQUITY_L.csv). Used for 'check live price' links. Add new listings on listing day.",
+"_note": "NSE trading symbol per listed IPO (from NSE's equity list), or {\"bse\": code} for companies listed only on BSE. Used for 'live price' links. Add new listings on listing day.",
 "Svatantra Microfin": "SVATANTRA",
 "Oravel Stays (OYO)": "PRISMOYO",
 "Atomberg Technologies": "ATOMBERG",
@@ -105,5 +105,8 @@
 "Waterways Leisure Tourism": "CORDELIA",
 "Advit Jewels": "RAMBHAJO",
 "Turtlemint Fintech": "TURTLEMINT",
-"Jindal Supreme (India)": "JSIPL"
+"Jindal Supreme (India)": "JSIPL",
+"National Stock Exchange": {
+"bse": "544937"
+}
 }

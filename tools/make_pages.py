@@ -23,6 +23,11 @@ except Exception:
     SYMS = {}
 def live_links(name):
     sym = SYMS.get(name)
+    if isinstance(sym, dict) and sym.get("bse"):
+        code = urllib.parse.quote(str(sym["bse"]))
+        return (f' <span class="small">· <a href="https://www.bseindia.com/stock-share-price/x/y/{code}/" target="_blank" rel="noopener nofollow">live price on BSE ↗</a> (BSE {esc(str(sym["bse"]))})</span>')
+    if isinstance(sym, dict):
+        sym = sym.get("nse")
     if sym:
         return (f' <span class="small">· <a href="https://www.nseindia.com/get-quotes/equity?symbol={urllib.parse.quote(sym)}" target="_blank" rel="noopener nofollow">live price on NSE ↗</a> ({esc(sym)})</span>')
     q = urllib.parse.quote_plus(name + " share price")
