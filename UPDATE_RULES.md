@@ -239,3 +239,4 @@ Do this on every run (hourly, 5:30 pm, on-demand) and whenever the owner reports
 - **Guides** (/guides/): written in make_others.py (GUIDES list). Add new guides there; keep them factual, no tips, no GMP.
 - **Calendar widget** (/widget/, /widget/calendar.html): reads /data.json; free for blogs with the credit line kept.
 - **Owner dashboard**: Monday scorecard (admin_scorecard RPC; WhatsApp followers, events and notes typed in by the owner, saved via admin_week_note) and ready-to-post WhatsApp/Telegram messages built from today's calendar. Nothing is posted automatically.
+- **Back / Forward pill** (js/nav.js, bottom-left on every page except /admin/ and /app/): remembers this tab's pages in sessionStorage and names the page Back goes to ("‹ Carlsberg India IPO"). Compare page also links to both IPO pages under the pickers.

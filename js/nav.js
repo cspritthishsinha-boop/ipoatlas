@@ -233,4 +233,35 @@
     function go() { fix(document.body); try { new MutationObserver(function (ms) { ms.forEach(function (m) { m.addedNodes.forEach(function (a) { if (a.nodeType === 1) fix(a); else if (a.nodeType === 3 && a.parentNode) fix(a.parentNode); }); }); }).observe(document.body, { childList: true, subtree: true }); } catch (e) {} }
     if (document.body) go(); else document.addEventListener("DOMContentLoaded", go);
   })();
+
+  /* page-by-page Back / Forward for this browsing session */
+  (function () {
+    if (/^\/(admin|app)\//.test(location.pathname)) return;
+    var K = "ia_trail", here = location.pathname + location.search;
+    var name = function () { var t = (document.title || "").split(" | ")[0].split(/: | — | – /)[0].trim(); return t.length > 34 ? t.slice(0, 32) + "…" : t || "previous page"; };
+    var T; try { T = JSON.parse(sessionStorage.getItem(K) || "null"); } catch (e) {}
+    if (!T || !Array.isArray(T.s)) T = { s: [], i: -1 };
+    var nav = (performance.getEntriesByType && performance.getEntriesByType("navigation")[0] || {}).type;
+    var cur = T.s[T.i];
+    if (cur && cur.u === here) { cur.t = name(); }
+    else if (nav === "back_forward" && T.s[T.i - 1] && T.s[T.i - 1].u === here) T.i--;
+    else if (nav === "back_forward" && T.s[T.i + 1] && T.s[T.i + 1].u === here) T.i++;
+    else { T.s = T.s.slice(0, T.i + 1); T.s.push({ u: here, t: name() }); if (T.s.length > 40) T.s.shift(); T.i = T.s.length - 1; }
+    try { sessionStorage.setItem(K, JSON.stringify(T)); } catch (e) {}
+    var prev = T.s[T.i - 1], next = T.s[T.i + 1];
+    if (!prev && !next) return;
+    var b = document.createElement("div"); b.className = "pgnav"; b.setAttribute("role", "navigation"); b.setAttribute("aria-label", "Page history");
+    b.innerHTML = '<button type="button" class="pgb" ' + (prev ? 'title="Back to ' + prev.t.replace(/"/g, "&quot;") + '"' : "disabled") + '><span>‹</span>' + (prev ? '<em>' + prev.t.replace(/</g, "&lt;") + "</em>" : "<em>Back</em>") + '</button>' +
+      '<button type="button" class="pgf" ' + (next ? 'title="Forward to ' + next.t.replace(/"/g, "&quot;") + '"' : "disabled") + ' aria-label="Forward"><span>›</span></button>';
+    var go = function (d) { var t = T.s[T.i + d]; if (!t) return; if (history.length > 1) { history.go(d); setTimeout(function () { if (location.pathname + location.search === here) location.href = t.u; }, 400); } else location.href = t.u; };
+    b.querySelector(".pgb").onclick = function () { go(-1); };
+    b.querySelector(".pgf").onclick = function () { go(1); };
+    document.body.appendChild(b);
+    var st = document.createElement("style");
+    st.textContent = ".pgnav{position:fixed;left:18px;bottom:22px;z-index:55;display:flex;border-radius:24px;background:#0d2b27;border:1px solid rgba(217,164,65,.6);box-shadow:0 8px 22px rgba(7,32,28,.28);overflow:hidden}" +
+      ".pgnav button{border:0;background:none;color:#f3c56b;cursor:pointer;display:flex;align-items:center;gap:6px;font:600 13px Inter,sans-serif;padding:0 12px;height:42px}.pgnav button span{font:700 22px/1 Inter,sans-serif;margin-top:-2px}" +
+      ".pgnav button em{font-style:normal;color:#e8f4f0;max-width:230px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.pgnav .pgf{border-left:1px solid rgba(255,255,255,.14)}.pgnav button:hover:not([disabled]){background:#174a42}.pgnav button[disabled]{opacity:.35;cursor:default}" +
+      "@media(max-width:760px){.pgnav{left:12px;bottom:80px}.pgnav button{height:40px;padding:0 10px}.pgnav button em{max-width:150px;font-size:12.5px}}@media print{.pgnav{display:none}}";
+    document.head.appendChild(st);
+  })();
 })();

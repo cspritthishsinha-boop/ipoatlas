@@ -310,7 +310,7 @@ table.ct{width:100%;border-collapse:collapse;font-size:14.5px}.ct th{background:
 .cbtn{display:inline-block;background:#fbefd9;color:#7a5410;border:1px solid #f1d9a6;border-radius:16px;padding:6px 12px;text-decoration:none;font-weight:600;font-size:13.5px}
 .clg{display:flex;gap:14px;font-size:13px;color:var(--mute);margin:6px 0}.clg i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:5px;vertical-align:-1px}.lnk{background:none;border:0;color:#1f7a63;text-decoration:underline;cursor:pointer;font:inherit;padding:0}
 @media(max-width:640px){.ct{font-size:13px}.ct td,.ct th{padding:8px}}</style>
-<script src="/js/supabase.js"></script><script src="/js/analysis.js"></script><script src="/js/compare.js" defer></script>"""
+<script src="/js/supabase.js"></script><script src="/js/analysis.js"></script><script src="/js/compare.js?v=1223i" defer></script>"""
 write("compare/index.html", page("compare/", "Compare two IPOs side by side: financials, demand, returns | IPO Atlas",
  "Compare any two Indian IPOs side by side: price, demand by investor category, listing gain, revenue and profit growth, margins, ROE, debt and financial health checks.",
  "Compare two IPOs", "Pick any two IPOs, current, listed or in the pipeline, and see them side by side.", body, "Tools · Compare", EXTRA))

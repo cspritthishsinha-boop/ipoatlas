@@ -58,6 +58,9 @@
     var sa = $("ca").value, sb = $("cb").value;
     var url = location.pathname + (sa || sb ? "?a=" + sa + (sb ? "&b=" + sb : "") : "");
     history.replaceState(null, "", url);
+    var op = $("copen"); if (!op) { op = document.createElement("div"); op.id = "copen"; op.style.cssText = "display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:-6px 4px 14px;font:600 13.5px Inter,sans-serif"; var cp = document.querySelector(".cpick"); if (cp) cp.parentNode.insertBefore(op, cp.nextSibling); }
+    var lk = function (sel) { var o = sel.options[sel.selectedIndex]; return sel.value && o ? '<a href="/ipo/' + sel.value + '/" style="color:#1f7a63">Open ' + esc(o.textContent) + ' page →</a>' : "<span></span>"; };
+    op.innerHTML = lk($("ca")) + lk($("cb"));
     if (!sa || !sb) { $("cout").innerHTML = '<div class="card ce"><div style="font-size:30px">⚖️</div><p>Choose two IPOs above to compare them side by side.</p><div class="sug" id="sug"></div></div>'; suggest(); return; }
     if (sa === sb) { $("cout").innerHTML = '<div class="card ce"><p>Pick two different IPOs.</p></div>'; return; }
     var A = ITEMS.filter(function (i) { return i.s === sa; })[0], B = ITEMS.filter(function (i) { return i.s === sb; })[0];
