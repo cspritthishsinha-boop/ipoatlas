@@ -76,9 +76,10 @@
     if (r.data) {
       var d = r.data, link = "https://ipoatlas.in/?ref=" + d.code, k = d.joined || 0, cr = d.credit || 0;
       var msg = encodeURIComponent("I use IPO Atlas to study every IPO before I bid: scores, financials, timelines. Join with my link: " + link);
-      ref.innerHTML = '<div class="wal"><div><span class="small">Your wallet</span><b>₹' + cr + '</b></div><div><span class="small">Friends joined</span><b>' + k + '</b></div><div><span class="small">Next goal</span><b>' + (cr >= 20 ? "🎉 A Founding month covered" : "₹" + (20 - cr) + " to a free month") + '</b></div></div>' +
+      ref.innerHTML = '<div class="wal"><div><span class="small">Your wallet</span><b>₹' + cr + '</b></div><div><span class="small">Friends joined</span><b>' + k + '</b></div><div><span class="small">Next goal</span><b>' + (cr >= 19 ? "🎉 A Founding month covered" : "₹" + (19 - cr) + " to a free month") + '</b></div></div>' +
         '<div class="refl"><input readonly value="' + link + '" id="reflink"><button class="jbtn" id="refcopy" type="button">Copy</button><a class="jbtn wa" target="_blank" rel="noopener" href="https://wa.me/?text=' + msg + '">WhatsApp</a></div>' +
-        '<p class="small" style="margin:10px 0 0">Spend your wallet on ⚡ alerts (₹5) and 📄 Study Packs (₹9) right now; later on the Pass. Credited when a new friend signs in with your link (up to 20 friends).</p>';
+        '<p class="small" style="margin:10px 0 0">Spend your wallet on ⚡ alerts (₹5) and 📄 Study Packs (₹9) right now, and on a month of the ☕ Chai Pass (₹5) or 🎟️ Founding Pass (₹19). Credited when a new friend signs in with your link (up to 20 friends).</p>' +
+        (payOn ? '<p style="margin:10px 0 0">' + (cr >= 5 ? '<button class="jbtn ghost" type="button" data-wallet="chai">Use ₹5 for a month of Chai Pass</button> ' : "") + (cr >= 19 ? '<button class="jbtn" type="button" data-wallet="founding">Use ₹19 for a month of Founding Pass</button>' : "") + "</p>" : "");
       cardBox(d);
     }
   }
@@ -168,6 +169,15 @@
       joinPage(); }); }
     if (t.id === "dlcard") { var cb = $("cardbox"); if (cb && cb._d) drawCard(cb._d); }
     if (t.id === "refcopy") { var i = $("reflink"); i.select(); try { navigator.clipboard.writeText(i.value); } catch (x) { document.execCommand("copy"); } t.textContent = "Copied ✓"; }
+    var wb = t.closest("[data-wallet]");
+    if (wb) {
+      var plw = wb.getAttribute("data-wallet"); wb.disabled = true;
+      var w = await sb.rpc("wallet_plan", { p_plan: plw }); wb.disabled = false;
+      if (w.error) return toast("Something went wrong. Please try again.", false);
+      if (!w.data.ok) return toast(w.data.reason === "short" ? "Your wallet doesn't have enough yet." : w.data.reason === "higher_plan" ? "You're already on a higher plan." : "Wallet payments open with payments.", false);
+      toast((plw === "chai" ? "☕ Chai Pass" : "🎟️ Founding Pass") + " active till " + new Date(w.data.paid_until).toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" }) + ". ₹" + w.data.credit + " left in your wallet.");
+      return joinPage();
+    }
     if (t.closest("[data-jalert]")) claim("alert");
     if (t.closest("[data-jpack]")) claim("pack");
   });

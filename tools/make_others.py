@@ -192,7 +192,14 @@ CO = {
 <p><b>Free features.</b> Browsing and member sign-up are free, and members get 3 full analyses free. Everyone who joins before payments open keeps unlimited reading for life. Nothing is charged without your clear confirmation at checkout.</p>
 <p><b>☕ Chai Pass (₹5/month).</b> Unlocks unlimited reading immediately for the month paid, so that month is not refundable once active, except for a duplicate or failed payment. Cancel any time to stop the next renewal.</p>
 
-<p><b>₹500 service voucher (Founding Plus).</b> Usable once per paid year on a Sinha &amp; Sinha professional service; not cash, not transferable, and lapses if unused.</p>
+<div id="voucher"><p><b>★ ₹500 service voucher (Founding Plus): terms and conditions.</b></p><ol>
+<li>Available to members with an active, paid ⭐ Founding Plus plan.</li>
+<li>One voucher of ₹500 for every 12 months of membership, usable from the first paid month. Unused vouchers lapse at the end of each 12-month period and do not carry over.</li>
+<li>To use it, quote your IPO Atlas Member No. when you send an enquiry on the <a href="/services/">Services page</a>, before the engagement is confirmed. ₹500 is taken off the professional fee of that service.</li>
+<li>It applies to Sinha &amp; Sinha Associates' professional fees only, not to government or statutory fees, taxes or out-of-pocket costs.</li>
+<li>It cannot be exchanged for cash, transferred, split across services or combined with another discount.</li>
+<li>If the plan is cancelled or lapses, an unused voucher ends with it.</li>
+<li>Sinha &amp; Sinha Associates may decline an engagement under its professional rules; the voucher then stays unused for that period.</li></ol></div>
 <p><b>Wallet credit.</b> Referral credit is a promotional balance for IPO Atlas features. It is not cash, cannot be withdrawn or transferred, and is not refundable.</p>
 <p><b>One-time purchases (₹5 Allotment Alert, ₹9 Study Pack).</b> These are delivered instantly or on the event (allotment), so they are not refundable once delivered. If an alert you paid for is not sent because of our error, or an IPO is withdrawn before allotment, we refund it in full.</p>
 <p><b>🎟️ Founding Pass (₹19/month), Atlas Pass (₹25/month, after the first 1,000 members) and ⭐ Founding Plus (₹59/month).</b> All plans are billed monthly. You can cancel any time from your account or by writing to us. Cancelling stops the next renewal; you keep access until the end of the month already paid. No partial refunds for a month already started. The Founding Pass includes 5 Study Packs and 5 allotment alerts a calendar month; unused ones do not carry over.</p>

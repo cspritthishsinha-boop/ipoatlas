@@ -11,7 +11,7 @@ num=lambda s: [float(x.replace(",","")) for x in re.findall(r"-?\d[\d,]*(?:\.\d+
 async def main():
     global ok
     async with async_playwright() as p:
-        b=await p.chromium.launch(); pg=await b.new_page()
+        b=await p.chromium.launch(); ctx=await b.new_context(); await ctx.add_init_script("localStorage.setItem('sb-test-auth-token', JSON.stringify({refresh_token:'t',expires_at:9999999999}))"); pg=await ctx.new_page()  # signed-in view: calculators are for members
         await pg.goto("http://localhost:8765/calculators/"); await pg.wait_for_timeout(300)
         async def setv(i,v): await pg.fill('#'+i,str(v)); await pg.dispatch_event('#'+i,'input')
         # application amount: many lot/price pairs incl. exact-boundary cases
