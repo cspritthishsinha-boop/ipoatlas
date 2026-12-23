@@ -158,6 +158,26 @@
     render();
   }
 
+  /* IPO comparison is part of the Founding Pass (Rs 19) and Founding Plus (Rs 59) */
+  function lock(tier) {
+    var out = $("cout"); if (!out || document.getElementById("clock")) return;
+    out.classList.add("clocked");
+    var msg = tier === "guest" ? "Sign in, then get the Founding Pass to compare IPOs side by side." : tier === "chai" ? "Your Chai Pass covers unlimited analysis. IPO comparison comes with the Founding Pass." : "IPO comparison comes with the Founding Pass and Founding Plus.";
+    var d = document.createElement("div"); d.id = "clock"; d.className = "card";
+    d.innerHTML = '<div class="clk-i">⚖️</div><h3>Compare any two IPOs side by side</h3><p>' + msg + ' Financials, ratios, demand, valuation and returns, with the better figure highlighted.</p><p><a class="clkb" href="/join/#plans">Get the Founding Pass · ₹19/month →</a></p><p class="small">Also includes 5 Study Packs and 5 allotment alerts a month.</p>';
+    out.parentNode.insertBefore(d, out);
+  }
+  function unlock() { var out = $("cout"); if (out) out.classList.remove("clocked"); var d = document.getElementById("clock"); if (d) d.remove(); }
+  async function gate() {
+    if (!window.supabase) return lock("guest");
+    var sbc = window.supabase.createClient("https://ykxbypjgkrcfuddtkwks.supabase.co", "sb_publishable_Hl1g73gVKz87w1tx9UCwag_LHuMW8UK");
+    var s = await sbc.auth.getSession(); if (!s.data.session) return lock("guest");
+    var q = await sbc.rpc("my_quota"); if (q.error || !q.data) return lock("member");
+    if (q.data.compare) unlock(); else lock(q.data.tier);
+  }
+  var st = document.createElement("style"); st.textContent = "#cout.clocked{filter:blur(5px);pointer-events:none;user-select:none;max-height:240px;overflow:hidden;opacity:.5;-webkit-mask-image:linear-gradient(#000 40%,transparent);mask-image:linear-gradient(#000 40%,transparent)}#clock{text-align:center;padding:26px 20px;border:1px solid #ecd9a8;background:linear-gradient(180deg,#fffaf0,#fff);margin:0 auto 16px;max-width:600px;box-shadow:0 18px 40px rgba(7,32,28,.10)}.clkb{display:inline-block;background:#0d2b27;color:#f3c56b;text-decoration:none;font:700 14px Inter,sans-serif;padding:11px 20px;border-radius:22px}.clkb:hover{background:#174a42}#clock .clk-i{font-size:30px}#clock h3{margin:6px 0 8px}";
+  document.head.appendChild(st);
+
   Promise.all([fetch("/data.json").then(function (r) { return r.json(); }), fetch("/financials.json").then(function (r) { return r.json(); }).catch(function () { return {}; })]).then(function (x) {
     D = x[0]; F = x[1];
     var t = new Date(Date.now() + 5.5 * 36e5).toISOString().slice(0, 10);
@@ -166,7 +186,7 @@
     D.pipeline.forEach(function (p) { ITEMS.push(Object.assign({}, p, { kind: "pipeline", s: slug(p.name) })); });
     var q = new URLSearchParams(location.search), qa = q.get("a") || "", qb = q.get("b") || "";
     if (qa && !qb) { var me = ITEMS.filter(function (i) { return i.s === qa; })[0]; if (me) { var alt = ITEMS.filter(function (i) { return i.s !== qa && i.kind === me.kind && (i.sector === me.sector); })[0] || ITEMS.filter(function (i) { return i.s !== qa && i.kind === me.kind; })[0]; if (alt) qb = alt.s; } }
-    fill($("ca"), qa); fill($("cb"), qb); render(); loadPrem();
+    fill($("ca"), qa); fill($("cb"), qb); render(); loadPrem(); gate();
     $("ca").onchange = render; $("cb").onchange = render;
     document.addEventListener("click", function (e) {
       if (e.target.id === "cswap") { var a = $("ca").value; $("ca").value = $("cb").value; $("cb").value = a; render(); }

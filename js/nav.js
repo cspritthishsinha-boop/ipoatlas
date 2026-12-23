@@ -88,6 +88,7 @@
       var active = r.paid_until && new Date(r.paid_until) > new Date();
       if (r.is_owner || (r.sub_plan === "plus" && active)) return "none";
       if (/^founding/.test(r.sub_plan || "") && active) return "founding";
+      if (r.sub_plan === "chai" && active) return "chai";
       if (r.sub_plan && !active) return "lapsed";
       if (r.founding_no) return "reserved";
       if (r.unlimited) return "chai";
@@ -96,11 +97,11 @@
     var fd = function (d) { try { return new Date(d).toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" }); } catch (e) { return ""; } };
     /* plans, in order; what each adds over the one before */
     var PLANS = [
-      ["guest", "Guest", "Free", "Browse IPO pages, calendars and calculators"],
-      ["member", "Free member", "Free", "Watchlist, one free Study Pack, full analysis free during launch"],
-      ["chai", "Chai Pass", "₹5 once", "Unlimited analysis for life"],
-      ["founding", "Founding Pass", "₹19 / month", "Unlimited allotment alerts, every Study Pack, watchlist alerts, Compare 3"],
-      ["plus", "Founding Plus", "₹59 / month", "₹500 off a Sinha & Sinha service every year, priority replies"]
+      ["guest", "Guest", "Free", "IPO pages, calendars, calculators and reports"],
+      ["member", "Free member", "Free", "Watchlist, one free Study Pack, full analysis free during launch (then 3 free)"],
+      ["chai", "Chai Pass", "₹5 / month", "Unlimited analysis (no Study Packs, alerts or comparison)"],
+      ["founding", "Founding Pass", "₹19 / month", "Unlimited analysis, IPO comparison, 5 Study Packs and 5 allotment alerts a month"],
+      ["plus", "Founding Plus", "₹59 / month", "Unlimited Study Packs and alerts, ₹500 off any Sinha & Sinha service, priority replies"]
     ];
     var AT = { guest: 0, member: 1, chai: 2, reserved: 3, founding: 3, lapsed: 1 };
     function show(stage, row) {

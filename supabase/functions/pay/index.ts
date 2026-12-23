@@ -1,17 +1,16 @@
-// IPO Atlas payments via Razorpay: one-time orders (chai, alert, pack), monthly subscriptions (card, founding),
+// IPO Atlas payments via Razorpay: one-time orders (alert, pack), monthly subscriptions (chai, founding, plus),
 // and signature verification that activates the purchase. Keys come from Edge Function secrets only.
 import { createClient } from "jsr:@supabase/supabase-js@2";
 
 const CORS = { "Access-Control-Allow-Origin": "*", "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type", "Access-Control-Allow-Methods": "POST, OPTIONS" };
 const ONE: Record<string, { amount: number; label: string }> = {
-  chai: { amount: 500, label: "Chai Pass: unlimited analysis for life" },
   alert: { amount: 500, label: "Allotment alert" },
   pack: { amount: 900, label: "Study Pack" },
 };
 // Founding prices apply to the first 1,000 members; after that the same plans bill at Atlas Pass prices.
 const PLANS: Record<string, { amount: number; atlas: number; period: string; count: number; name: string; atlasName: string }> = {
   founding: { amount: 1900, atlas: 2500, period: "monthly", count: 120, name: "IPO Atlas Founding Pass (monthly)", atlasName: "IPO Atlas Pass (monthly)" },
-  founding_y: { amount: 19000, atlas: 24900, period: "yearly", count: 10, name: "IPO Atlas Founding Pass (yearly)", atlasName: "IPO Atlas Pass (yearly)" },
+  chai: { amount: 500, atlas: 500, period: "monthly", count: 120, name: "IPO Atlas Chai Pass (monthly)", atlasName: "IPO Atlas Chai Pass (monthly)" },
   plus: { amount: 5900, atlas: 5900, period: "monthly", count: 120, name: "IPO Atlas Founding Plus (monthly)", atlasName: "IPO Atlas Founding Plus (monthly)" },
 };
 const json = (b: unknown, s = 200) => new Response(JSON.stringify(b), { status: s, headers: { ...CORS, "Content-Type": "application/json" } });
@@ -51,7 +50,7 @@ Deno.serve(async (req) => {
     if (p.action === "order") {
       const it = ONE[p.item]; if (!it) return json({ error: "Unknown item" }, 400);
       const ipo = (p.ipo || "").slice(0, 120);
-      if (p.item !== "chai" && ipo.length < 2) return json({ error: "Pick an IPO first" }, 400);
+      if (ipo.length < 2) return json({ error: "Pick an IPO first" }, 400);
       const o = await rzp("orders", { amount: it.amount, currency: "INR", receipt: `${p.item}-${Date.now()}`, notes: { user_id: user.id, item: p.item, ipo } });
       return json({ key: KID, order_id: o.id, amount: it.amount, description: it.label + (ipo ? ` · ${ipo}` : ""), email: user.email, mode });
     }

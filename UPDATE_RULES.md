@@ -208,3 +208,15 @@ Do this on every run (hourly, 5:30 pm, on-demand) and whenever the owner reports
 - Stages come from the member's own `subscribers` row: guest, member, chai (`unlimited`), reserved (`founding_no`, no active pass), founding (active founding/founding_y), lapsed. If the row can't be read, signed-in users see nothing.
 - For members the menu's "My dashboard" button is replaced by the chip; the "My account" bar's label links to the dashboard.
 - Keep prices and wording in line with the Join page; change both together.
+
+## Plans and limits (owner decision, 23 Dec 2026) — all plans billed monthly
+| Plan | Price | What it includes |
+|---|---|---|
+| Free member | ₹0 | Watchlist; one free Study Pack (lifetime); full analysis free during launch, then 3 full analyses free |
+| ☕ Chai Pass | ₹5/month (sub_plan `chai`) | Unlimited analysis only: no Study Packs, no alerts, no comparison |
+| 🎟️ Founding Pass | ₹19/month, locked for the first 1,000 (then ₹25) | Unlimited analysis, IPO comparison, 5 Study Packs and 5 allotment alerts per calendar month (IST), dashboard incl. applications/portfolio, Member Card |
+| ⭐ Founding Plus | ₹59/month | Unlimited analysis, comparison, Study Packs and alerts; ₹500 off any Sinha & Sinha service a year; priority replies |
+- Pay-as-you-go for everyone: alert ₹5, Study Pack ₹9 (wallet or payment). Founding members use it once their 5 a month are used. No yearly plans.
+- Enforced in Supabase: `private.tier()`, `public.my_quota()` (tier, compare, packs_left, alerts_left, free_pack), `public.claim_free()` (quota per IST month via `via='pass'`), `public.record_view()` (active chai/founding/plus unlock reading), watchlist insert open to all signed-in users. The pay function bills `chai` as a monthly subscription; `founding_y` is no longer offered.
+- Compare (/compare/) is locked with an upgrade card unless `my_quota().compare` is true.
+- When prices or limits change, update together: tools/make_more.py (Join page), tools/make_others.py (refund/delivery), js/nav.js (plan chip), js/join.js, js/my.js, js/compare.js, js/analysis.js, the SQL functions above and supabase/functions/pay.

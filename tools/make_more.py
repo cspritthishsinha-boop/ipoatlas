@@ -316,10 +316,11 @@ write("compare/index.html", page("compare/", "Compare two IPOs side by side: fin
 print("compare ok")
 
 # ---------------- Join (pricing) ----------------
+JOIN_NO_CSS = "<style>.pl li.no{list-style:none;margin-left:-16px;color:#8a9893}.pl li.no:before{content:'✕ ';color:#c0574a}</style>"
 body = """<div id="joinpage">
 <div class="paynote"><b>🛠️ Payments are being set up.</b> We are completing verification with our payment partner, Razorpay. Until it is done, nothing on IPO Atlas will charge you: Founding spots, Member Cards and your free alert and Study Pack are yours at no cost. Thank you for bearing with us.</div>
 <div class="fhero2"><div><span class="fl">FOUNDING MEMBERS · FIRST 1,000 ONLY</span><h2>₹19 a month. <span>For life.</span></h2>
-<p>Less than a cutting chai, locked forever. Founding Members get every alert, every Study Pack, a gold numbered Member Card and every tool IPO Atlas adds, at ₹19 a month (or ₹190 a year) for as long as they stay.</p>
+<p>Less than a cutting chai, locked forever. Founding Members get unlimited analysis, IPO comparison, 5 Study Packs and 5 allotment alerts every month and a gold numbered Member Card, at ₹19 a month for as long as they stay.</p>
 <div class="fbarw"><div class="fbar"><i id="fbar"></i></div><span><b id="fcount">1,000</b> of 1,000 spots left · <span id="ftaken">0</span> reserved</span></div>
 <div id="fstate"><p class="small">Loading…</p></div></div>
 <div class="fbadge"><div class="fb-ring"><span>★</span><b>FOUNDING</b><small>MEMBER</small></div></div></div>
@@ -335,24 +336,25 @@ body = """<div id="joinpage">
 
 <h2 id="plans">Choose how you join</h2>
 <div class="plans">
- <div class="pl"><div class="pn">Visitor</div><div class="pp">₹0</div><ul><li>IPO calendar &amp; live subscription</li><li>Complete study of every company</li><li>Compare, calculators, reports</li></ul><a class="jbtn ghost" href="/#ipos">Start exploring</a></div>
- <div class="pl"><div class="pn">Member</div><div class="pp">₹0 <small>email sign-in</small></div><ul><li>Everything for visitors</li><li><b>3 full analyses free</b>: score, nine tests, valuation, outlook</li><li>One free ⚡ alert, one free 📄 Study Pack</li><li>Your referral wallet</li></ul><a class="jbtn ghost" href="/?signin=1&amp;next=/join/">Join free</a></div>
- <div class="pl"><div class="pn">☕ Chai Pass</div><div class="pp">₹5 <small>once</small></div><ul><li><b>Unlimited analysis, for life</b></li><li>Every IPO, every score, every valuation</li><li>Less than a cutting chai</li></ul><a class="jbtn ghost" href="#cardbox">Free during launch</a></div>
- <div class="pl gold"><div class="tagr">FIRST 1,000 · BEST VALUE</div><div class="pn">🎟️ Founding Pass</div><div class="pp">₹19 <small>/month, for life</small></div><div class="fpp">or <b>₹190 a year</b> (2 months free). After the first 1,000: ₹25/month or ₹249/year</div><ul><li>Everything in the Chai Pass</li><li>Unlimited ⚡ allotment alerts</li><li>Every 📄 Study Pack</li><li>Watchlist alerts: opens, closes, lists, anchor unlock</li><li>Compare 3 IPOs · Excel · no ads</li><li>🪪 Gold numbered Member Card</li></ul><a class="jbtn" href="#top" onclick="var b=document.querySelector('#fstate button');if(b)b.click();return false">Become a Founder</a></div>
- <div class="pl"><div class="tagr" style="background:#0d2b27;color:#f3c56b">WITH OUR FIRM</div><div class="pn">⭐ Founding Plus</div><div class="pp">₹59 <small>/month</small></div><ul><li>Everything in the Founding Pass</li><li><b>₹500 off a Sinha &amp; Sinha service every year</b>: GST, ROC compliance, audit, IPO readiness</li><li>Priority reply on service enquiries</li></ul><span id="plusbtn"><a class="jbtn ghost" href="/services/">See our services</a></span></div>
+ <div class="pl"><div class="pn">Visitor</div><div class="pp">₹0</div><ul><li>IPO calendar &amp; live subscription</li><li>Complete study of every company</li><li>Calculators and reports</li></ul><a class="jbtn ghost" href="/#ipos">Start exploring</a></div>
+ <div class="pl"><div class="pn">Free member</div><div class="pp">₹0 <small>email sign-in</small></div><ul><li>Everything for visitors</li><li>👀 Watchlist</li><li>One free 📄 IPO Study Pack</li><li><b>Full analysis free during the IPO Atlas launch</b>; after launch, 3 full IPO analyses free</li><li>Your referral wallet</li></ul><a class="jbtn ghost" href="/?signin=1&amp;next=/join/">Join free</a></div>
+ <div class="pl"><div class="pn">☕ Chai Pass</div><div class="pp">₹5 <small>/month</small></div><ul><li>Everything in Free</li><li><b>Unlimited analysis</b>: every IPO, every score, every valuation</li><li class="no">No Study Pack downloads</li><li class="no">No allotment alerts</li><li class="no">No IPO comparison</li></ul><a class="jbtn ghost" href="#cardbox">Free during launch</a></div>
+ <div class="pl gold"><div class="tagr">FIRST 1,000 · BEST VALUE</div><div class="pn">🎟️ Founding Pass</div><div class="pp">₹19 <small>/month, for life</small></div><div class="fpp">Price locked for the first 1,000 members. After that: ₹25/month</div><ul><li><b>Unlimited analysis</b></li><li>⚖️ IPO comparison</li><li>📄 <b>5 Study Packs</b> a month</li><li>⚡ <b>5 allotment alerts</b> a month, for IPOs in your watchlist or portfolio</li><li>Your dashboard: watchlist, applications, portfolio</li><li>🪪 Gold numbered Member Card</li></ul><a class="jbtn" href="#top" onclick="var b=document.querySelector('#fstate button');if(b)b.click();return false">Become a Founder</a></div>
+ <div class="pl"><div class="tagr" style="background:#0d2b27;color:#f3c56b">WITH OUR FIRM</div><div class="pn">⭐ Founding Plus</div><div class="pp">₹59 <small>/month</small></div><ul><li><b>Unlimited analysis</b> and ⚖️ IPO comparison</li><li>📄 <b>Unlimited Study Packs</b></li><li>⚡ <b>Unlimited allotment alerts</b> in your watchlist or portfolio</li><li><b>₹500 off any service</b> from Sinha &amp; Sinha Associates every year: GST, ROC compliance, audit, IPO readiness</li><li>Priority replies</li></ul><span id="plusbtn"><a class="jbtn ghost" href="/services/">See our services</a></span></div>
 </div>
-<p class="small" style="margin-top:10px">Not ready for a pass? Pay as you go: ⚡ allotment alert ₹5 · 📄 Study Pack ₹9, from your wallet or paid directly. Open any <a href="/#ipos">IPO page</a> to use them.</p>
+<p class="small" style="margin-top:10px">Need one more? Pay as you go on any plan: ⚡ allotment alert ₹5 · 📄 Study Pack ₹9, from your wallet or paid directly. Founding Pass members use this once their 5 a month are used. Open any <a href="/#ipos">IPO page</a> to use them.</p>
 
 <h2 id="wallet">Invite friends, fill your wallet</h2>
 <div class="card"><p style="margin:0 0 10px">Every friend who joins with your link adds <b>₹5 to your wallet</b>. Spend it on alerts and Study Packs now; ₹20 covers a month of the Founding Pass.</p><div id="refbox"><p class="small">Loading…</p></div></div>
 
 <h2>Good to know</h2>
 <div class="card faq2">
-<details><summary>When do I pay?</summary><p>Not today. Payments open in a few days (UPI, cards and UPI Autopay via Razorpay). Reserved Founding Members get an email to confirm at ₹19 a month (or ₹190 a year), and the price is locked for life.</p></details>
-<details><summary>Is it all free right now?</summary><p>Yes. Until payments open, members read every analysis free, and everyone who joins in this period keeps unlimited reading for life. Member Cards are free during launch too. After launch, members get 3 analyses free, then unlimited reading with the ₹5 Chai Pass (once) or any Founding plan.</p></details>
-<details><summary>How does the wallet work?</summary><p>You get ₹5 for every new friend who signs in with your link (up to 20 friends). Use it for ⚡ alerts (₹5) and 📄 Study Packs (₹9) now, and for the Pass once payments open. Wallet credit is not cash and cannot be withdrawn.</p></details>
+<details><summary>When do I pay?</summary><p>Not today. Payments open in a few days (UPI, cards and UPI Autopay via Razorpay). Reserved Founding Members get an email to confirm at ₹19 a month, and the price is locked for life. All plans are billed monthly; cancel any time.</p></details>
+<details><summary>Is it all free right now?</summary><p>Yes. Until payments open, members read every analysis free, and everyone who joins in this period keeps unlimited reading for life. Member Cards are free during launch too. After launch, free members get 3 full analyses free, then unlimited reading with the ₹5 a month Chai Pass or any Founding plan.</p></details>
+<details><summary>How does the wallet work?</summary><p>You get ₹5 for every new friend who signs in with your link (up to 20 friends). Use it for ⚡ alerts (₹5) and 📄 Study Packs (₹9) now, and for any plan once payments open. Wallet credit is not cash and cannot be withdrawn.</p></details>
 <details><summary>What exactly am I paying for?</summary><p>Convenience and data: unlimited reading, alerts, downloadable Study Packs, a watchlist, Excel and an ad-free view. Founding Plus adds a yearly ₹500 discount on our firm's professional services. IPO Atlas does not sell recommendations or tips.</p></details>
 <details><summary>How do I use the ₹500 Founding Plus voucher?</summary><p>Once a year, quote your Member No. when you send an enquiry on our <a href="/services/">Services page</a>. ₹500 comes off that service's fee. It cannot be exchanged for cash.</p></details>
+<details><summary>How do the monthly limits work?</summary><p>The Founding Pass includes 5 Study Packs and 5 allotment alerts each calendar month; unused ones do not carry over, and the count resets on the 1st. Need more? Buy extras at ₹9 a pack or ₹5 an alert, or move to Founding Plus for unlimited. Your dashboard shows how many you have left.</p></details>
 <details><summary>Can I cancel?</summary><p>Yes, any time, from your account. See our <a href="/refund/">refund and cancellation policy</a>.</p></details>
 <details><summary>Is my payment safe?</summary><p>Payments will run through a regulated payment gateway. IPO Atlas never sees or stores your card or UPI PIN.</p></details>
 </div>
@@ -384,7 +386,7 @@ body = """<div id="joinpage">
 <script src="/js/supabase.js"></script><script src="/js/join.js" defer></script>"""
 write("join/index.html", page("join/", "Join IPO Atlas: Founding Members ₹19 a month for life | IPO Atlas",
  "Join IPO Atlas free, or become one of the first 1,000 Founding Members at ₹19 a month for life: allotment alerts, Study Packs, watchlist and more.",
- "Join IPO Atlas", "Free to explore, free to join, and less than a chai for everything else.", body, "Join", EXTRA))
+ "Join IPO Atlas", "Free to explore, free to join, and less than a chai for everything else.", body, "Join", EXTRA + JOIN_NO_CSS))
 print("join ok")
 
 # ---------- /my/ personal member dashboard (Founding / Atlas Pass, Founding Plus) ----------

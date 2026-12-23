@@ -83,7 +83,7 @@ html.phone .gs input{padding-left:30px;padding-right:6px;background-position:10p
 <a href="/ipos-this-week/">IPOs this week<small>What opens, closes, allots and lists</small></a>
   <a href="/subscription/">Live subscription<small>Times subscribed, through the day</small></a>
   <a href="/reviews/">IPO reviews<small>Every issue on the same nine tests</small></a>
-  <a href="/compare/">Compare two IPOs<small>Side by side: financials, demand, returns</small></a>
+  <a href="/compare/">Compare two IPOs<small>Side by side · with the Founding Pass</small></a>
   <a href="/ipo-listing-performance/">Listed IPO tracker<small>Listing gain and return to date</small></a>
   <a href="/lead-managers/">Lead manager track record<small>How each bank's IPOs performed</small></a>
   <a href="/anchor-investors/">Anchor unlocks<small>When anchor lock-ins end</small></a>
@@ -112,12 +112,12 @@ html.phone .gs input{padding-left:30px;padding-right:6px;background-position:10p
 <header class="ph"><div class="w"><div class="crumb"><a href="/">Home</a> · Company</div><h1>Refund and cancellation policy</h1><p>How cancellations and refunds work for IPO Atlas paid features.</p></div></header>
 <main class="w"><div class="card"><p class="small">Last updated 22 December 2026. Operator: Sinha & Sinha Associates, Kolkata, India.</p>
 <p><b>Free features.</b> Browsing and member sign-up are free, and members get 3 full analyses free. Everyone who joins before payments open keeps unlimited reading for life. Nothing is charged without your clear confirmation at checkout.</p>
-<p><b>☕ Chai Pass (₹5, one time).</b> Unlocks unlimited reading immediately, so it is not refundable once active, except for a duplicate or failed payment.</p>
+<p><b>☕ Chai Pass (₹5/month).</b> Unlocks unlimited reading immediately for the month paid, so that month is not refundable once active, except for a duplicate or failed payment. Cancel any time to stop the next renewal.</p>
 
 <p><b>₹500 service voucher (Founding Plus).</b> Usable once per paid year on a Sinha &amp; Sinha professional service; not cash, not transferable, and lapses if unused.</p>
 <p><b>Wallet credit.</b> Referral credit is a promotional balance for IPO Atlas features. It is not cash, cannot be withdrawn or transferred, and is not refundable.</p>
 <p><b>One-time purchases (₹5 Allotment Alert, ₹9 Study Pack).</b> These are delivered instantly or on the event (allotment), so they are not refundable once delivered. If an alert you paid for is not sent because of our error, or an IPO is withdrawn before allotment, we refund it in full.</p>
-<p><b>🎟️ Founding Pass (₹19/month or ₹190/year), Atlas Pass (₹25/month or ₹249/year) and ⭐ Founding Plus (₹59/month).</b> You can cancel any time from your account or by writing to us. Cancelling stops the next renewal; you keep access until the end of the period already paid. Yearly plans cancelled within 7 days of the first payment are refunded in full; after that, no partial refunds.</p>
+<p><b>🎟️ Founding Pass (₹19/month), Atlas Pass (₹25/month, after the first 1,000 members) and ⭐ Founding Plus (₹59/month).</b> All plans are billed monthly. You can cancel any time from your account or by writing to us. Cancelling stops the next renewal; you keep access until the end of the month already paid. No partial refunds for a month already started. The Founding Pass includes 5 Study Packs and 5 allotment alerts a calendar month; unused ones do not carry over.</p>
 <p><b>Duplicate or failed payments.</b> If you are charged twice or a payment fails but money is debited, write to us with the transaction reference and we refund it within 7 working days.</p>
 <p><b>How refunds are paid.</b> To the original payment method, through our payment gateway. Banks may take 5–7 working days to show it.</p>
 <p>Contact: <a href="mailto:snsassociates845@gmail.com">snsassociates845@gmail.com</a></p></div></main>
@@ -135,7 +135,7 @@ fetch('/data.json',{cache:'no-store'}).then(r=>r.json()).then(D=>{const e=s=>Str
  const h=L.map(r=>`<a class="ti" href="/ipo/${sl(r.name)}/"><b>${e(r.name)}</b><span>₹${(+r.cmp).toLocaleString('en-IN',{maximumFractionDigits:2})}</span><span class="ch ${r.ret>=0?'u':'d'}">${r.ret>=0?'▲':'▼'} ${sg(r.ret)}</span><span class="lg">issue ₹${(+r.issue).toLocaleString('en-IN')}</span></a>`).join('');
  const t=document.getElementById('ttrack');if(t)t.innerHTML=h+h;window.__D=D;document.dispatchEvent(new Event('ipodata'))}).catch(()=>{});
 </script>
-<script src="/js/nav.js?v=1223b" defer></script>
+<script src="/js/nav.js?v=1223c" defer></script>
 <script>(function(){var t=new Date(Date.now()+5.5*3600e3).toISOString().slice(0,10),r=/^\d{4}-\d{2}-\d{2}$/;
 document.querySelectorAll('[data-open]').forEach(function(e){var o=e.dataset.open,c=e.dataset.close,s;
  if(!r.test(o||'')&&!r.test(c||'')){s=e.dataset.def||'Announced';e.className='spill up';e.textContent=s;return}

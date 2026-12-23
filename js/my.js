@@ -6,7 +6,7 @@
   var root = $("my"); if (!root) return;
   if (!window.supabase) { root.innerHTML = '<div class="card">Could not load sign-in. Please refresh.</div>'; return; }
   var sb = window.supabase.createClient("https://ykxbypjgkrcfuddtkwks.supabase.co", "sb_publishable_Hl1g73gVKz87w1tx9UCwag_LHuMW8UK");
-  var user = null, me = {}, D = null, F = {}, SY = {}, UPD = [], BY = {}, PASS = false;
+  var user = null, me = {}, D = null, F = {}, SY = {}, UPD = [], BY = {}, PASS = false, QT = {};
   var CAT = { retail: "Retail (up to ₹2 lakh)", shni: "Small HNI (₹2–10 lakh)", bhni: "Big HNI (above ₹10 lakh)", employee: "Employee", shareholder: "Shareholder", policyholder: "Policyholder" };
   var ST = { applied: "Applied", allotted: "Allotted", not_allotted: "Not allotted", withdrawn: "Withdrawn", sold: "Sold" };
 
@@ -59,12 +59,18 @@
     var r = await sb.from("subscribers").select("email,plan,sub_plan,paid_until,is_owner,card_no,founding_no,credit,rzp_subscription_id,created_at,digest_opt_out,is_tester").eq("user_id", user.id).maybeSingle();
     me = r.data || { email: user.email };
     PASS = !!me.is_owner || (["founding", "founding_y", "plus"].indexOf(me.sub_plan) >= 0 && me.paid_until && new Date(me.paid_until) > new Date());
-    if (!PASS) { root.innerHTML = locked(); return; }
+    var q = await sb.rpc("my_quota"); QT = q.error ? { tier: PASS ? "founding" : "member" } : q.data;
+    if (!q.error && q.data) PASS = ["owner", "plus", "founding"].indexOf(q.data.tier) >= 0;
     var j = function (u) { return fetch(u, { cache: "no-cache" }).then(function (x) { return x.json(); }); };
     var got = await Promise.all([j("/data.json"), j("/financials.json").catch(function () { return {}; }), j("/symbols.json").catch(function () { return {}; }), j("/updates.json").catch(function () { return {}; })]);
     D = got[0]; F = got[1] || {}; SY = got[2] || {}; UPD = ((got[3] && got[3].items) || []).slice().sort(function (a, b) { return String(b.time).localeCompare(String(a.time)); }); buildIndex();
     root.innerHTML = shell();
-    await Promise.all([membership(), watchlist(), applications(), perks()]); news();
+    await Promise.all([membership(), watchlist(), PASS ? applications() : lockApps(), perks()]); news();
+  }
+  function lockApps() {
+    var box = '<div class="mylock" style="padding:6px 0"><p><b>Applications, holdings and your portfolio come with the Founding Pass.</b> Track applications for you and family, money blocked, refunds, allotment, gains and tax year.</p><a class="jbtn" href="/join/#plans">See the Founding Pass · ₹19/month</a></div>';
+    APPS = []; var ab = $("appbox"), pb = $("portbox"); if (ab) ab.innerHTML = box; if (pb) pb.innerHTML = box;
+    document.querySelectorAll('[data-act="newapp"],[data-act="csv"],[data-act="pdf"]').forEach(function (b) { b.disabled = true; b.title = "Founding Pass"; });
   }
   function signedOut() {
     return '<div class="card mylock"><h2>Your IPO Atlas dashboard</h2><p>Sign in with your email to open your dashboard. No password needed.</p><a class="jbtn big" href="/?signin=1&next=%2Fmy%2F">Sign in</a></div>';
@@ -81,10 +87,11 @@
       '<p class="small">Signed in as ' + esc(user.email) + '. Already paid? It can take a minute to show; refresh this page.</p></div>';
   }
   function shell() {
-    var plan = me.is_owner && !me.sub_plan ? "Owner access" : me.sub_plan === "plus" ? "⭐ Founding Plus" : me.sub_plan === "founding_y" ? "🎟️ Founding Pass (yearly)" : "🎟️ Founding Pass";
+    var plan = { owner: "Owner access", plus: "⭐ Founding Plus", founding: "🎟️ Founding Pass", chai: "☕ Chai Pass", member: "Free member" }[QT.tier] || "Free member";
     return '<section class="myhero"><div><div class="small" style="color:#cfe3dc">Welcome back</div><h2>' + esc((me.email || user.email).split("@")[0]) + '</h2>' +
       '<div class="chips"><span class="chip gold">' + plan + '</span>' + (me.is_tester ? '<span class="chip">Tester access</span>' : "") + (me.founding_no ? '<span class="chip">Founding #' + me.founding_no + '</span>' : "") + (me.card_no ? '<span class="chip">Member No. ' + me.card_no + '</span>' : "") +
-      (me.paid_until ? '<span class="chip">Active till ' + fd(new Date(me.paid_until)) + '</span>' : "") + '</div></div>' +
+      (me.paid_until && new Date(me.paid_until) > new Date() ? '<span class="chip">Active till ' + fd(new Date(me.paid_until)) + '</span>' : "") +
+      (QT.tier === "founding" ? '<span class="chip">📄 ' + QT.packs_left + ' of 5 Study Packs left</span><span class="chip">⚡ ' + QT.alerts_left + ' of 5 alerts left</span>' : "") + '</div></div>' +
       '<div class="mytiles" id="tiles"></div></section>' +
       '<nav class="mytabs" aria-label="Dashboard sections"><a href="#news">My news</a><a href="#port">Portfolio</a><a href="#watch">Watchlist</a><a href="#apps">Applications</a><a href="#bill">Membership</a><a href="#perks">Study Packs &amp; perks</a></nav>' +
       '<section class="card" id="news"><div class="sechd"><h2>📰 My news &amp; dates</h2></div><div id="newsbox">Loading…</div></section>' +
@@ -208,10 +215,10 @@
   async function membership() {
     var a = await Promise.all([sb.from("rzp_payments").select("payment_id,item,ipo_name,amount,created_at,subscription_id").eq("user_id", user.id).order("created_at", { ascending: false }), sb.rpc("my_referral")]);
     var P = a[0].data || [], ref = a[1].data || {};
-    var label = { founding: "Founding Pass (monthly)", founding_y: "Founding Pass (yearly)", plus: "Founding Plus (monthly)", pass: "Chai Pass", alert: "Allotment alert", pack: "Study Pack", card: "Member Card" };
-    var price = { founding: "₹19/month", founding_y: "₹190/year", plus: "₹59/month" }[me.sub_plan] || "";
+    var label = { founding: "Founding Pass (monthly)", founding_y: "Founding Pass (yearly)", plus: "Founding Plus (monthly)", chai: "Chai Pass (monthly)", pass: "Chai Pass", alert: "Allotment alert", pack: "Study Pack", card: "Member Card" };
+    var price = { founding: "₹19/month", founding_y: "₹190/year", plus: "₹59/month", chai: "₹5/month" }[me.sub_plan] || "";
     var link = location.origin + "/join/?ref=" + (ref.code || "");
-    $("billbox").innerHTML = '<div class="bgrid"><div><span>Plan</span><b>' + esc(label[me.sub_plan] || (me.is_owner ? "Owner access" : "–")) + "</b><small>" + price + (me.founding_no ? " · price locked for life" : "") + "</small></div>" +
+    $("billbox").innerHTML = '<div class="bgrid"><div><span>Plan</span><b>' + esc(QT.tier === "member" ? "Free member" : label[me.sub_plan] || (me.is_owner ? "Owner access" : "–")) + "</b><small>" + price + (me.founding_no ? " · price locked for life" : "") + "</small></div>" +
       "<div><span>Paid up to</span><b>" + (me.paid_until ? fd(new Date(me.paid_until)) : "–") + "</b><small>" + (me.rzp_subscription_id ? "Renews automatically (UPI Autopay / card)" : "Renew from the Join page") + "</small></div>" +
       "<div><span>Member since</span><b>" + (me.created_at ? fd(new Date(me.created_at)) : "–") + "</b><small>" + esc(me.email || user.email) + "</small></div>" +
       "<div><span>Wallet</span><b>" + inr(ref.credit || 0) + "</b><small>" + (ref.joined || 0) + " friends joined with your link</small></div></div>" +
@@ -244,7 +251,7 @@
     var seen = {}, grp = function (lab, arr) { var o = arr.filter(function (x) { if (seen[x.name]) return false; seen[x.name] = 1; return true; }).map(function (x) { return '<option value="' + esc(x.name) + '">' + esc(x.name) + (F[x.name] ? "" : " (no financials yet)") + "</option>"; }).join(""); return o ? '<optgroup label="' + lab + '">' + o + "</optgroup>" : ""; };
     var mineL = mine().map(function (n) { return { name: n }; });
     var opts = grp("My watchlist &amp; applications", mineL) + grp("IPO calendar", (D.upcoming || [])) + grp("Listed IPOs", (D.listed || []).slice().sort(function (a, b) { return String(b.date).localeCompare(String(a.date)); })) + grp("Pipeline (DRHP filed)", (D.pipeline || []).filter(function (x) { return F[x.name]; }));
-    return '<div class="pkpick"><h3>Download a Study Pack</h3><p class="small">' + (PASS ? "Unlimited with your pass. " : "Your first one is free; after that ₹9 each, or unlimited with the pass. ") + 'Each pack is a designed <b>PDF</b>: key facts, timeline, subscription, financials with charts, ratios, peers and sourced updates.</p>' +
+    return '<div class="pkpick"><h3>Download a Study Pack</h3><p class="small">' + (QT.tier === "plus" || QT.tier === "owner" ? "Unlimited with Founding Plus. " : QT.tier === "founding" ? QT.packs_left + " of 5 left this month on your Founding Pass (resets on the 1st); extras ₹9 each. " : (QT.free_pack ? "Your first one is free; " : "") + "₹9 each, or 5 a month with the Founding Pass. ") + 'Each pack is a designed <b>PDF</b>: key facts, timeline, subscription, financials with charts, ratios, peers and sourced updates.</p>' +
       '<div class="addw"><label class="sr" for="pksel">Choose an IPO</label><select id="pksel"><option value="">Choose an IPO…</option>' + opts + '</select> <button class="jbtn" type="button" data-act="pack">⬇ Download PDF</button></div></div>';
   }
   function packLib() { return window.IPOPack ? Promise.resolve() : new Promise(function (ok, no) { var s = document.createElement("script"); s.src = "/js/pack.js?v=4"; s.onload = ok; s.onerror = no; document.head.appendChild(s); }); }
@@ -254,12 +261,12 @@
     try {
       var r = await sb.rpc("claim_free", { item: "pack", ipo: name });
       if (r.error) throw r.error;
-      if (!r.data.ok) { toast("You've used your free Study Pack. Get unlimited packs with the <a href=\"/join/\">Founding Pass</a>.", false); return; }
+      if (!r.data.ok) { toast((r.data.reason === "quota_used" ? "You've used this month's 5 Study Packs. Open the IPO page to buy one for ₹9, or <a href=\"/join/#plans\">move to Founding Plus</a> for unlimited." : "You've used your free Study Pack. Open the IPO page to buy one for ₹9, or get 5 a month with the <a href=\"/join/#plans\">Founding Pass</a>."), false); return; }
       toast("Preparing the Study Pack PDF for " + esc(name) + "…");
       await packLib();
       await window.IPOPack.build(name, { member: me.card_no ? "Member No. " + String(me.card_no).padStart(5, "0") : (me.email || user.email) });
       toast("✓ Downloaded the Study Pack for " + esc(name) + ". Check your Downloads folder.");
-      if (!r.data.already) perks();
+      if (!r.data.already) { var q2 = await sb.rpc("my_quota"); if (!q2.error) QT = q2.data; perks(); }
     } catch (e) { console.error(e); toast("Couldn't build the pack. Please try again.", false); }
     finally { if (btn) btn.disabled = false; }
   }
@@ -385,7 +392,8 @@
     if (t.dataset.unwatch) { await sb.from("member_watchlist").delete().eq("user_id", user.id).eq("ipo_name", t.dataset.unwatch); return watchlist(); }
     if (t.dataset.alert) {
       var a = await sb.rpc("claim_free", { item: "alert", ipo: t.dataset.alert });
-      if (a.error || !a.data || !a.data.ok) return toast("Couldn't switch on the alert. Please try again.", false);
+      if (a.error || !a.data) return toast("Couldn't switch on the alert. Please try again.", false);
+      if (!a.data.ok) return toast(a.data.reason === "quota_used" ? "You've used this month's 5 allotment alerts. Buy one for ₹5 on the IPO page, or <a href=\"/join/#plans\">move to Founding Plus</a> for unlimited." : "Allotment alerts come with the Founding Pass (5 a month). Buy one for ₹5 on the IPO page, or <a href=\"/join/#plans\">see the plans</a>.", false);
       toast("✓ We'll email you when " + esc(t.dataset.alert) + "'s allotment is out, and on listing morning."); return watchlist();
     }
     if (t.dataset.unalert) { await sb.rpc("drop_alert", { ipo: t.dataset.unalert }); toast("Alert turned off."); return watchlist(); }

@@ -8,7 +8,7 @@
   var rs = function (paise) { return "₹" + (Number(paise || 0) / 100).toLocaleString("en-IN", { maximumFractionDigits: 2 }); };
   var dt = function (s) { return s ? new Date(s).toLocaleDateString("en-IN", { day: "2-digit", month: "short", year: "2-digit" }) : "–"; };
   var toast = function (m) { var t = $("toast"); t.textContent = m; t.style.display = "block"; clearTimeout(t._h); t._h = setTimeout(function () { t.style.display = "none"; }, 3000); };
-  var ITEM = { chai: "☕ Chai Pass", alert: "⚡ Alert", pack: "📄 Study Pack", founding: "🎟️ Founding (monthly)", founding_y: "🎟️ Founding (yearly)", plus: "⭐ Founding Plus" };
+  var ITEM = { chai: "☕ Chai Pass (monthly)", alert: "⚡ Alert", pack: "📄 Study Pack", founding: "🎟️ Founding (monthly)", founding_y: "🎟️ Founding (yearly)", plus: "⭐ Founding Plus" };
 
   /* ---------- sign-in (email code) ---------- */
   function gate(msg) {
@@ -125,6 +125,7 @@
     var active = x.paid_until && new Date(x.paid_until) > new Date();
     if (x.is_owner) return '<span class="tag">Owner</span>';
     if (active && x.sub_plan === "plus") return '<span class="tag plus">⭐ Plus</span>';
+    if (active && x.sub_plan === "chai") return '<span class="tag paid">☕ Chai</span>';
     if (active && x.sub_plan) return '<span class="tag paid">🎟️ ' + (x.sub_plan === "founding_y" ? "Founding yearly" : "Founding") + "</span>";
     if (x.founding_no) return '<span class="tag">Reserved #' + x.founding_no + "</span>";
     return '<span class="tag">Free</span>';

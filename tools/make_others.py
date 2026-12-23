@@ -190,12 +190,12 @@ CO = {
  "refund": ("Refund and cancellation policy", "How cancellations and refunds work for IPO Atlas paid features.",
   f"""<div class="card"><p class="small">Last updated 22 December 2026. Operator: {OPERATOR}, Kolkata, India.</p>
 <p><b>Free features.</b> Browsing and member sign-up are free, and members get 3 full analyses free. Everyone who joins before payments open keeps unlimited reading for life. Nothing is charged without your clear confirmation at checkout.</p>
-<p><b>☕ Chai Pass (₹5, one time).</b> Unlocks unlimited reading immediately, so it is not refundable once active, except for a duplicate or failed payment.</p>
+<p><b>☕ Chai Pass (₹5/month).</b> Unlocks unlimited reading immediately for the month paid, so that month is not refundable once active, except for a duplicate or failed payment. Cancel any time to stop the next renewal.</p>
 
 <p><b>₹500 service voucher (Founding Plus).</b> Usable once per paid year on a Sinha &amp; Sinha professional service; not cash, not transferable, and lapses if unused.</p>
 <p><b>Wallet credit.</b> Referral credit is a promotional balance for IPO Atlas features. It is not cash, cannot be withdrawn or transferred, and is not refundable.</p>
 <p><b>One-time purchases (₹5 Allotment Alert, ₹9 Study Pack).</b> These are delivered instantly or on the event (allotment), so they are not refundable once delivered. If an alert you paid for is not sent because of our error, or an IPO is withdrawn before allotment, we refund it in full.</p>
-<p><b>🎟️ Founding Pass (₹19/month or ₹190/year), Atlas Pass (₹25/month or ₹249/year) and ⭐ Founding Plus (₹59/month).</b> You can cancel any time from your account or by writing to us. Cancelling stops the next renewal; you keep access until the end of the period already paid. Yearly plans cancelled within 7 days of the first payment are refunded in full; after that, no partial refunds.</p>
+<p><b>🎟️ Founding Pass (₹19/month), Atlas Pass (₹25/month, after the first 1,000 members) and ⭐ Founding Plus (₹59/month).</b> All plans are billed monthly. You can cancel any time from your account or by writing to us. Cancelling stops the next renewal; you keep access until the end of the month already paid. No partial refunds for a month already started. The Founding Pass includes 5 Study Packs and 5 allotment alerts a calendar month; unused ones do not carry over.</p>
 <p><b>Duplicate or failed payments.</b> If you are charged twice or a payment fails but money is debited, write to us with the transaction reference and we refund it within 7 working days.</p>
 <p><b>How refunds are paid.</b> To the original payment method, through our payment gateway. Banks may take 5–7 working days to show it.</p>
 <p>Contact: <a href="mailto:{EMAIL}">{EMAIL}</a></p></div>"""),
