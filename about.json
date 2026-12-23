@@ -622,5 +622,337 @@
   "issue": "Offer for sale only, INR 2,830.8 crore",
   "mcap": 20032,
   "src": "RHP as reported by Angel One, IPOji and Finology Ticker; market cap from Finology's 30.49 crore shares at INR 657 (checked 23 Dec 2026)"
+ },
+ "Swara Baby Products": {
+  "gist": "Swara Baby Products makes disposable hygiene products such as baby diapers, adult diapers, sanitary napkins and panty liners, mostly under contract for other brands, and also sells its own Cuddles and Shields brands. It has four factories, all in Madhya Pradesh.",
+  "points": [
+   [
+    "Customers",
+    "The top 10 customers provided 80.31% of revenue from operations in FY26. The largest customer is Brainbees Solutions, the parent of FirstCry, which is also one of the promoters and a selling shareholder."
+   ],
+   [
+    "Use of money",
+    "The company receives the INR 500 crore fresh issue: INR 198.2 crore for a new factory at Pithampur, Madhya Pradesh, and INR 127.5 crore to repay its own and its subsidiaries' loans. The rest is for possible acquisitions and general purposes."
+   ],
+   [
+    "Selling shareholders",
+    "Brainbees Solutions and Anadya Bon Merchari LLP receive the INR 300 crore offer for sale, not the company."
+   ],
+   [
+    "Ownership",
+    "The promoters owned 100% of the company before the IPO. Their stake falls to about 75% after the issue."
+   ]
+  ],
+  "issue": "Fresh INR 500 crore + offer for sale INR 300 crore",
+  "mcap": 3211,
+  "src": "RHP as reported by Zerodha, Kotak Neo, Anand Rathi and IPOji (checked 23 Dec 2026)"
+ },
+ "Monomark Engineering": {
+  "gist": "Monomark Engineering (India) runs and maintains plant and machinery for industrial companies, and also fabricates metal parts and carries out installation and expansion projects. Its fabrication workshop is in Chittorgarh, Rajasthan, and it works at sites in several Indian states and in the UAE.",
+  "points": [
+   [
+    "Customers",
+    "Its clients are mainly in the metals, cement, ports and engineering industries."
+   ],
+   [
+    "Use of money",
+    "This is a fresh issue only, so all INR 175.5 crore goes to the company. INR 120 crore is for working capital and the rest is for general corporate purposes and issue expenses. No existing shareholder sells shares."
+   ],
+   [
+    "Ownership",
+    "The promoters' stake falls from 91.37% to 65.69% because 2.70 crore new shares are issued."
+   ]
+  ],
+  "issue": "Fresh issue only, INR 175.5 crore",
+  "mcap": 624,
+  "src": "RHP as reported by Zerodha, Kotak Neo, Chittorgarh, Finology Ticker and DSIJ; market cap is IPO Atlas's calculation of 9.60 crore post-issue shares x INR 65, in line with Finology (checked 23 Dec 2026)"
+ },
+ "Matangi Rubber": {
+  "gist": "Matangi Rubber makes tyre flaps, butyl inner tubes, tyres for two- and three-wheelers, and rubber compounds, much of it under contract for tyre companies. It runs five plants in Selaqui (Uttarakhand), Bhind (Madhya Pradesh) and Gummidipoondi (Tamil Nadu).",
+  "points": [
+   [
+    "Customers",
+    "JK Tyre and Industries provided 59.56% of revenue from operations in FY26. The top 10 customers together provided 96.04% of revenue from operations in FY26."
+   ],
+   [
+    "Use of money",
+    "The company receives the INR 99.1 crore fresh issue: INR 45 crore to repay loans, INR 19.06 crore for a rubber recycling plant and INR 8.44 crore for a solid tyre plant, both at Bhind. The rest is for general purposes."
+   ],
+   [
+    "Selling shareholders",
+    "Existing shareholders receive the INR 26.06 crore offer for sale. That money does not go to the company."
+   ],
+   [
+    "Ownership",
+    "The promoters' stake falls from 81.11% to 60.01%."
+   ]
+  ],
+  "issue": "Fresh INR 99.1 crore + offer for sale INR 26.06 crore",
+  "mcap": 492,
+  "src": "RHP as reported by Zerodha, DSIJ, Anand Rathi and Finology Ticker; market cap is IPO Atlas's calculation of 2,86,17,281 post-issue shares x INR 172 (checked 23 Dec 2026)"
+ },
+ "Foodlink F&B Holdings": {
+  "gist": "Foodlink F&B Holdings (India) caters luxury weddings, corporate and sports events, and runs banquet venues. It also runs casual dining restaurants and cloud kitchens under brands such as China Bistro and Art of Dum, in India and the UAE.",
+  "points": [
+   [
+    "Business",
+    "In FY26, event catering provided 52.89% of revenue, restaurants and cloud kitchens 24.17%, and banquets 22.51%. FY26 revenue was INR 567.5 crore and net profit was INR 29.1 crore."
+   ],
+   [
+    "Use of money",
+    "The company receives the INR 192 crore fresh issue: INR 21.4 crore for a central kitchen in Rajasthan, INR 41.5 crore for two banquet venues, INR 50.81 crore for four UAE restaurants and INR 21 crore to repay loans."
+   ],
+   [
+    "Selling shareholders",
+    "Existing shareholders receive the INR 168.76 crore offer for sale, which is 88.35 lakh shares at INR 191. That money does not go to the company."
+   ],
+   [
+    "Watch",
+    "In the six months to September 2026, the company reported a loss of INR 16.15 crore on revenue of INR 219.8 crore."
+   ]
+  ],
+  "issue": "Fresh INR 192 crore + offer for sale INR 168.76 crore",
+  "mcap": 1189,
+  "src": "RHP as reported by Zerodha, DSIJ, Ventura Securities and Finology Ticker (checked 23 Dec 2026)"
+ },
+ "Mahanadi Coalfields": {
+  "gist": "Mahanadi Coalfields is a government-controlled company, wholly owned by Coal India, that mines non-coking (thermal) coal in the Talcher and Ib Valley coalfields of Odisha. It mainly supplies power utilities and industrial customers under long-term fuel supply agreements.",
+  "points": [
+   [
+    "Business",
+    "It produced 218.31 million tonnes of coal in FY26, about 21% of India's domestic coal output that year. As of 30 June 2026 it ran 17 mines and a coal washery in Ib Valley."
+   ],
+   [
+    "Use of money",
+    "This is an offer for sale only, so the company receives nothing. Coal India receives all the money from selling 66.18 crore shares, about 10% of the company, with INR 6 per share off for eligible employees."
+   ],
+   [
+    "Ownership",
+    "Coal India's stake falls from 100% to about 90%."
+   ]
+  ],
+  "issue": "Offer for sale only, INR 8,981 crore",
+  "mcap": 90010,
+  "src": "RHP as reported by Angel One, Business News Today and Anand Rathi (checked 23 Dec 2026)"
+ },
+ "Crystal Crop Protection": {
+  "gist": "Crystal Crop Protection, set up in 1994, makes and sells crop protection chemicals (herbicides, fungicides, insecticides and bio-based products) and seeds for field crops, vegetables and flowers under the Crystal and Saffire brands. It runs six crop protection plants, three seed processing units and an R&D centre in Sonipat, Haryana.",
+  "points": [
+   [
+    "Business",
+    "Crop protection and natural crop solutions made up 80.4% of revenue from operations in FY26, and seeds made up 19.0%. Revenue from operations was INR 3,152 crore in FY26, with a profit of INR 144.9 crore."
+   ],
+   [
+    "Customers",
+    "The company sells through about 14,700 active distributors across 23 states and four union territories, and also exports. It has no long-term contracts with most of its customers and distributors."
+   ],
+   [
+    "Use of money",
+    "The company receives the INR 354.8 crore fresh issue, mainly to repay its own loans and those of its subsidiary Saffire Crop Science, with the rest for acquisitions not yet chosen and general purposes. The INR 100.7 crore offer for sale goes to the promoter group, not the company."
+   ]
+  ],
+  "issue": "Fresh INR 354.8 crore + offer for sale INR 100.7 crore",
+  "mcap": 4438,
+  "src": "RHP as reported by Anand Rathi, Kotak Neo, PL Capital and Multibagg (checked 23 Dec 2026)"
+ },
+ "Bombay Coated & Special Steels": {
+  "gist": "Bombay Coated & Special Steels, set up in 2019, cuts and shapes steel coils into slit coils, blanks and embossed parts for manufacturers. It has four plants in Wada and Bhiwandi (Maharashtra), Ghiloth (Rajasthan) and Sri City (Andhra Pradesh).",
+  "points": [
+   [
+    "Customers",
+    "It supplies makers of home appliances, cars, electrical equipment and ventilation systems. Named customers include Haier Appliances India, IFB Refrigeration, Dixon Electro Manufacturing and Amber Enterprises India."
+   ],
+   [
+    "Use of money",
+    "The whole INR 183 crore goes to the company: INR 125 crore to repay loans, INR 15.8 crore to buy equipment it now leases from Siemens Financial Services, and the rest for general purposes. No existing shareholder sells shares."
+   ],
+   [
+    "Ownership",
+    "The promoters' stake falls from 97.78% to 63.03% after the issue."
+   ],
+   [
+    "Watch",
+    "Total income was INR 1,270 crore in FY26 and profit was INR 30.5 crore, so profit was about 2.4% of total income."
+   ]
+  ],
+  "issue": "Fresh issue only, INR 183 crore",
+  "mcap": 515,
+  "src": "RHP as reported by Chittorgarh and Anand Rathi; market cap is IPO Atlas's calculation of 6.28 crore post-issue shares x INR 82 (checked 23 Dec 2026)"
+ },
+ "M.K.Sons Fine Jewels": {
+  "gist": "M.K.Sons Fine Jewels, set up in 2012, sells gold, diamond and cubic zirconia jewellery through five showrooms in Mumbai and Ahmedabad. It does not make jewellery itself and buys finished pieces from outside vendors in Western India.",
+  "points": [
+   [
+    "Business",
+    "Its showrooms are at Bandra, Andheri and Zaveri Bazaar in Mumbai and C.G. Road and Sindhu Bhavan Road in Ahmedabad. Total income was INR 538.9 crore in FY26, up from INR 351.3 crore in FY25, and profit was INR 51.8 crore in FY26."
+   ],
+   [
+    "Use of money",
+    "The company receives the INR 220.3 crore fresh issue: INR 152.8 crore for a new showroom in Maharashtra and a larger showroom in Gujarat, INR 30 crore to repay loans, and the rest for general purposes. Promoter Ramchand Murlidhar Raimalani receives the INR 55.1 crore offer for sale."
+   ],
+   [
+    "Ownership",
+    "The promoters owned 100% of the company before the issue and own 69.80% after it."
+   ]
+  ],
+  "issue": "Fresh INR 220.3 crore + offer for sale INR 55.1 crore",
+  "mcap": 912,
+  "src": "RHP as reported by Chittorgarh and Anand Rathi; market cap is IPO Atlas's calculation of 5.63 crore post-issue shares x INR 162 (checked 23 Dec 2026)"
+ },
+ "SFC Environmental Tech": {
+  "gist": "SFC Environmental Technologies, set up in 2005 and based in Navi Mumbai, supplies technology and equipment to treat, recycle and reuse wastewater, mainly using its own C-Tech sequencing batch reactor process. It also runs solid waste treatment plants in Goa.",
+  "points": [
+   [
+    "Business",
+    "It had 728 wastewater treatment installations as of 31 July 2026. Wastewater treatment made up about 67.5% of its INR 803.6 crore revenue from operations in FY26, and profit in FY26 was INR 160.2 crore."
+   ],
+   [
+    "Customers",
+    "It mainly sells to contractors that build municipal and industrial wastewater projects, such as Enviro Control, Vishvaraj Environment, Ramky Infrastructure and EMS Limited. Most of its customers have no long-term contracts."
+   ],
+   [
+    "Use of money",
+    "The company receives the INR 150 crore fresh issue: INR 42.2 crore to repay loans of the company and its subsidiary Vasudha Waste Treatment, INR 74.9 crore for working capital, and the rest for general purposes. Nine selling shareholders, including two promoters, receive the INR 517.5 crore offer for sale."
+   ],
+   [
+    "Ownership",
+    "The promoters own about 41.2% of the company after the issue. About 78% of the INR 667.5 crore raised in the IPO goes to the selling shareholders, not the company."
+   ]
+  ],
+  "issue": "Fresh INR 150 crore + offer for sale INR 517.5 crore",
+  "mcap": 3233,
+  "src": "RHP as reported by Chittorgarh, Finology, Kotak Neo and 5paisa; market cap is IPO Atlas's calculation of 9.80 crore post-issue shares x INR 330 (checked 23 Dec 2026)"
+ },
+ "BLS Polymers": {
+  "gist": "BLS Polymers makes plastic compounds that are used to insulate and coat wires, cables and underground pipelines. It makes them at a single plant of about 24,220 square metres in Goa.",
+  "points": [
+   [
+    "Customers",
+    "It serves more than 190 customers in power, telecom, railways, water, and oil and gas. It also exports to countries including Bangladesh, Egypt, Saudi Arabia, the UAE, the USA and Zambia."
+   ],
+   [
+    "Use of money",
+    "The whole INR 255 crore goes to the company: INR 77.6 crore to expand the Goa plant, INR 89.5 crore for working capital, and the rest for general purposes. No existing shareholder sells shares."
+   ],
+   [
+    "Ownership",
+    "The promoters, the Aggarwal family, own 71.53% of the company after the issue."
+   ],
+   [
+    "Watch",
+    "Total income rose about 5%, from INR 336.7 crore in FY25 to INR 354.4 crore in FY26. Profit rose from INR 21.1 crore to INR 27.0 crore over the same period."
+   ]
+  ],
+  "issue": "Fresh issue only, INR 255 crore",
+  "mcap": 930,
+  "src": "RHP as reported by Chittorgarh, Kotak Neo and 5paisa; market cap is IPO Atlas's calculation of 6.20 crore post-issue shares x INR 150 (checked 23 Dec 2026)"
+ },
+ "EAAA India Alternatives": {
+  "gist": "EAAA India Alternatives, set up in 2008 and part of the Edelweiss group, is an alternative investment manager that runs funds investing in Indian real assets and private credit.",
+  "points": [
+   [
+    "Business",
+    "The company manages money in two areas, real assets and private credit, and also offers portfolio management services. Its total income was INR 963.76 crore in FY26."
+   ],
+   [
+    "Customers",
+    "Its investors are domestic and global institutions, high-net-worth and ultra-high-net-worth individuals, and family offices."
+   ],
+   [
+    "Use of money",
+    "The company gets no money from the IPO. The whole INR 1,200 crore is an offer for sale, and it goes to the promoter Edelweiss Securities and Investments, the only selling shareholder."
+   ],
+   [
+    "Ownership",
+    "The promoters' stake falls from 95.03% before the issue to 83.88% after it."
+   ]
+  ],
+  "issue": "Offer for sale only, INR 1,200 crore",
+  "mcap": 10765,
+  "src": "RHP as reported by Chittorgarh, 5paisa and Energetica India; market cap is 6,46,55,246 post-issue shares x INR 1,665, matching Chittorgarh's figure (checked 23 Dec 2026)"
+ },
+ "Jio Platforms": {
+  "gist": "Jio Platforms is the telecom and digital services arm of Reliance Industries, offering mobile connectivity, fixed broadband, cloud computing and enterprise technology services in India, largely through its subsidiary Reliance Jio Infocomm.",
+  "points": [
+   [
+    "Business",
+    "Reliance Jio Infocomm, its main subsidiary, provides the mobile and broadband services. Jio Platforms reported total income of INR 1,49,759 crore and a profit of INR 30,053 crore in FY26."
+   ],
+   [
+    "Use of money",
+    "The company receives all of the roughly INR 30,188 crore, since the issue is fresh shares only. Up to INR 27,500 crore will repay borrowings of Reliance Jio Infocomm, and the rest goes to general corporate purposes."
+   ],
+   [
+    "Ownership",
+    "Reliance Industries is the promoter and keeps control after the issue. Eligible employees could buy at INR 54 a share below the issue price."
+   ]
+  ],
+  "issue": "Fresh issue only, INR 30,188 crore",
+  "mcap": 1030491,
+  "src": "RHP as reported by Chittorgarh, HDFC Sky and Business Today; market cap is 9,20,90,30,830 post-issue shares x INR 1,119, as given by Chittorgarh (checked 23 Dec 2026)"
+ },
+ "Paras Healthcare": {
+  "gist": "Paras Healthcare runs hospitals under the Paras Health brand, mainly in North India, Bihar and Jharkhand. It had eight hospitals with 2,211 beds in Gurugram, Panchkula, Patna, Darbhanga, Kanpur, Udaipur, Ranchi and Srinagar.",
+  "points": [
+   [
+    "Business",
+    "Its hospitals focus on more complex care such as cardiac, cancer, neuro, gastro, orthopaedic and kidney treatment. Revenue from operations was about INR 1,606 crore in FY26."
+   ],
+   [
+    "Use of money",
+    "The company receives the INR 500 crore fresh issue: INR 320.9 crore to repay its own borrowings, INR 54.1 crore for its Srinagar hospital subsidiary to repay that unit's loans, and the rest for general purposes."
+   ],
+   [
+    "Selling shareholders",
+    "The INR 950 crore offer for sale goes to the selling shareholders, promoter Dharminder Kumar Nagar and investor Commelina, not to the company."
+   ]
+  ],
+  "issue": "Fresh INR 500 crore + offer for sale INR 950 crore",
+  "mcap": 7498,
+  "src": "RHP as reported by Chittorgarh, Kotak Neo, Prabhudas Lilladher, Angel One and Free Press Journal (checked 23 Dec 2026)"
+ },
+ "Zetwerk Manufacturing": {
+  "gist": "Zetwerk Manufacturing Businesses runs a manufacturing platform that matches business customers with outside manufacturers and suppliers, and also uses its own factories. It makes goods for sectors such as electronics, renewable energy, aerospace and defence, and industrial equipment.",
+  "points": [
+   [
+    "Business",
+    "Revenue from operations was INR 15,913 crore in FY26, up from INR 11,332 crore in FY25. The company reported a net loss of INR 1,606 crore in FY26."
+   ],
+   [
+    "Use of money",
+    "The company receives the INR 2,830 crore fresh issue: INR 1,300 crore to repay its own borrowings, INR 860 crore for debt at nine subsidiaries, and the rest for acquisitions and general purposes."
+   ],
+   [
+    "Selling shareholders",
+    "The INR 2,182 crore offer for sale goes to the founders Amrit Pratik Acharya and Srinath Ramakkrushnan, promoter-group entity Creovate Innovation, and funds tied to Lightspeed, Peak XV, Accel and Kae Capital, not to the company."
+   ],
+   [
+    "Watch",
+    "Before the IPO, the company raised INR 500 crore from Bharat Value Fund in a pre-IPO placement."
+   ]
+  ],
+  "issue": "Fresh INR 2,830 crore + offer for sale INR 2,182 crore",
+  "mcap": 25583,
+  "src": "RHP as reported by Inc42, Entrackr and Investorgain (checked 23 Dec 2026)"
+ },
+ "Sahajanand Medical Tech": {
+  "gist": "Sahajanand Medical Technologies is a Gujarat-based maker of heart and blood-vessel devices, such as coronary stents, balloons, occluders and TAVI heart-valve systems. It has two plants in India and one in Thailand.",
+  "points": [
+   [
+    "Business",
+    "It reports two segments, vascular intervention and structural heart, and also trades other medical products. It made a profit of INR 69.1 crore in FY26, up from INR 25.2 crore in FY25."
+   ],
+   [
+    "Use of money",
+    "The company gets no money from the IPO. The whole INR 475 crore is an offer for sale, and it goes to the selling shareholders."
+   ],
+   [
+    "Selling shareholders",
+    "The sellers include Samara Capital Markets Holding, NHPEA Sparkle Holding, a Kotak fund, and promoter-side holders Shree Hari Trust and Dhirajkumar Vasoya."
+   ]
+  ],
+  "issue": "Offer for sale only, INR 475 crore",
+  "mcap": 3497,
+  "src": "RHP as reported by Business Today, Bajaj Broking and Free Press Journal (checked 23 Dec 2026)"
  }
 }
