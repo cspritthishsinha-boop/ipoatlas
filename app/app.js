@@ -69,7 +69,7 @@
     f = prepIncome(f);
     var per = f.p.split(",").map(function (s) { var m = /(\d{2})-([A-Z][a-z]{2})-(\d{2})/.exec(s) || []; return { m: MO[m[2]], y: 2000 + (+m[3]), raw: s }; });
     var cnt = {}; per.forEach(function (p) { cnt[p.m] = (cnt[p.m] || 0) + 1; });
-    var fyM = per.some(function (p) { return p.m === 2; }) ? 2 : +Object.keys(cnt).sort(function (a, b) { return cnt[b] - cnt[a]; })[0];
+    var fyM = per.some(function (p) { return p.m === 2; }) ? 2 : +Object.keys(cnt).sort(function (a, b) { return cnt[b] - cnt[a] || (+b === per[per.length - 1].m) - (+a === per[per.length - 1].m); })[0];
     var full = []; per.forEach(function (p, i) { if (p.m === fyM) full.push(i); });
     if (!full.length) return null;
     var v = function (k, i) { return f[k] && f[k][i] != null ? +f[k][i] : null; };

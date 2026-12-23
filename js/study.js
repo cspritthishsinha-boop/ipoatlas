@@ -88,7 +88,7 @@
     var P = F.p.split(","), N = P.length;
     var per = P.map(function (s) { var m = /(\d{2})-([A-Z][a-z]{2})-(\d{2})/.exec(s) || []; return { d: +m[1], m: MO[m[2]], y: 2000 + (+m[3]), raw: s, st: /ST/.test(s) }; });
     var cnt = {}; per.forEach(function (p) { cnt[p.m] = (cnt[p.m] || 0) + 1; });
-    var fyM = cnt[2] >= 2 || per.filter(function (p) { return p.m === 2; }).length ? 2 : +Object.keys(cnt).sort(function (a, b) { return cnt[b] - cnt[a]; })[0];
+    var fyM = cnt[2] >= 2 || per.filter(function (p) { return p.m === 2; }).length ? 2 : +Object.keys(cnt).sort(function (a, b) { return cnt[b] - cnt[a] || (+b === per[per.length - 1].m) - (+a === per[per.length - 1].m); })[0];
     per.forEach(function (p) { p.full = p.m === fyM; p.months = ((p.m - fyM + 12) % 12) || 12;
       p.lab = p.full ? (fyM === 2 ? "FY" + String(p.y).slice(2) : "CY" + String(p.y).slice(2)) : MN[p.m] + "-" + String(p.y).slice(2) + " (" + p.months + "m)"; });
     var v = function (k, i) { return F[k] && F[k][i] != null ? F[k][i] : null; };
