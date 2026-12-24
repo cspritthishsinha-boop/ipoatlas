@@ -1,6 +1,38 @@
 {
- "updated_at": "2026-12-24T09:30+05:30",
+ "updated_at": "2026-12-24T10:20+05:30",
  "items": [
+  {
+   "time": "2026-12-24T10:20+05:30",
+   "name": "Carlsberg India",
+   "kind": "Listing",
+   "text": "Shares opened at ₹509 on NSE, 19.76% above the ₹425 issue price, and at ₹510 on BSE on 24 Dec 2026.",
+   "src": "Business Standard",
+   "url": "https://www.business-standard.com/markets/news/carlsberg-india-shares-makes-strong-d-street-debut-lists-at-20-premium-126122400182_1.html"
+  },
+  {
+   "time": "2026-12-24T10:20+05:30",
+   "name": "Ujin Pharma",
+   "kind": "Listing",
+   "text": "Shares opened at ₹166 on NSE, 8.50% above the ₹153 issue price, and at ₹165.05 on BSE on 24 Dec 2026.",
+   "src": "Upstox News",
+   "url": "https://upstox.com/news/market-news/ipo/ujin-pharma-shares-list-at-8-5-premium-on-nse-here-s-how-much-investors-made-per-lot/article-205580/"
+  },
+  {
+   "time": "2026-12-24T10:20+05:30",
+   "name": "APPL Containers",
+   "kind": "Listing",
+   "text": "Shares opened at ₹850 on NSE, 3.79% above the ₹819 issue price, and at ₹865 on BSE on 24 Dec 2026.",
+   "src": "Upstox News",
+   "url": "https://upstox.com/news/market-news/ipo/appl-containers-shares-debut-at-4-premium-on-nse-here-s-how-much-investors-made-per-lot/article-205575/"
+  },
+  {
+   "time": "2026-12-24T10:20+05:30",
+   "name": "Hotel Polo Towers",
+   "kind": "Listing",
+   "text": "Shares opened at ₹240 on NSE on 24 Dec 2026, 10.45% below the ₹268 issue price.",
+   "src": "IPO Guru",
+   "url": "https://www.ipoguru.in/news/hotel-polo-towers-ipo-listing-price"
+  },
   {
    "time": "2026-12-24T09:30+05:30",
    "name": "Carlsberg India",
