@@ -23,7 +23,7 @@ function shell(title: string, inner: string) {
   return `<div style="font-family:Arial,sans-serif;max-width:520px;margin:auto;padding:24px;border:1px solid #e3ece8;border-radius:14px">
 <h2 style="color:#0d2b27;margin:0 0 4px">IPO <span style="color:#d9a441">Atlas</span></h2>
 <h3 style="color:#0d2b27;margin:14px 0 8px">${title}</h3>${inner}
-<p style="color:#8aa39b;font-size:12px;margin-top:22px">You asked for this alert on ipoatlas.in. IPO Atlas · Sinha &amp; Sinha Associates, Kolkata. Information and education only, not investment advice.</p></div>`;
+<p style="color:#8aa39b;font-size:12px;margin-top:22px">You asked for this alert on ipoatlas.in. IPO Atlas · Sinha &amp; Sinha Associates, Kolkata. Information and education only, not investment advice. Questions? Reply to this email or write to contact@ipoatlas.in.</p></div>`;
 }
 const btn = (href: string, t: string) => `<a href="${href}" style="display:inline-block;background:#3FA586;color:#fff;text-decoration:none;border-radius:20px;padding:10px 18px;font-weight:bold;margin:4px 6px 4px 0">${t}</a>`;
 
@@ -32,7 +32,7 @@ Deno.serve(async (req) => {
   const sb = createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!);
   const send = async (to: string, subject: string, html: string) => {
     if (!KEY) return { dry: true };
-    const r = await fetch("https://api.resend.com/emails", { method: "POST", headers: { Authorization: `Bearer ${KEY}`, "Content-Type": "application/json" }, body: JSON.stringify({ from: FROM, to: [to], subject, html }) });
+    const r = await fetch("https://api.resend.com/emails", { method: "POST", headers: { Authorization: `Bearer ${KEY}`, "Content-Type": "application/json" }, body: JSON.stringify({ from: FROM, to: [to], reply_to: "contact@ipoatlas.in", subject, html }) });
     if (!r.ok) throw new Error(`resend ${r.status} ${await r.text()}`);
     return { sent: true };
   };
