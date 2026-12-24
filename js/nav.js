@@ -106,7 +106,7 @@
     };
     var AT = { guest: 0, member: 1, chai: 2, reserved: 3, founding: 3, lapsed: 1 };
     function show(stage, row) {
-      var old = document.querySelector(".plan"); if (old) old.remove();
+      var old = document.querySelector(".nplan"); if (old) old.remove();
       if (!stage || stage === "none" || AT[stage] == null) return;
       var key = stage === "reserved" ? "founding" : stage === "lapsed" ? "member" : stage;
       var nextKey = key === "guest" ? "member" : key === "founding" ? "plus" : "founding";
@@ -120,7 +120,7 @@
       var steps = (key === "guest" ? '<p class="pyou">You are browsing as a <b>guest</b>: IPO pages, calendars and market reports.</p>' : "") + "<ol>" + main.map(rowh).join("") + "</ol>";
       var others = ["chai", "plus"].filter(function (k) { return main.indexOf(k) < 0 && k !== key; });
       var more = '<p class="pgo">More options: ' + others.map(function (k) { return PLANS[k][0] + " <b>" + PLANS[k][1] + "</b>"; }).join(" · ") + (others.length ? " · " : "") + '⚡ <b>₹9 once</b> for 2 IPO picks. <a href="/join/#more">See all</a></p>';
-      var el = document.createElement("div"); el.className = "plan";
+      var el = document.createElement("div"); el.className = "nplan";
       el.innerHTML = '<button class="pchip" type="button" aria-expanded="false" aria-haspopup="dialog"><i></i>' + (stage === "guest" ? "" : '<span class="pl">' + label + "</span>") + '<span class="up">' + (stage === "guest" ? "Plans" : "Upgrade") + "</span></button>" +
         '<div class="ppop" role="dialog" aria-label="Your plan" hidden><div class="phd">Your plan</div>' + steps + (note ? '<p class="pnote">' + note + "</p>" : "") + more +
         '<a class="pcta" href="' + cta[1] + '">' + cta[0] + ' →</a><div class="plinks"><a href="/join/#plans">Compare all plans</a>' + (stage !== "guest" ? '<a href="/my/">My dashboard</a>' : "") + "</div></div>";
@@ -191,7 +191,7 @@
     ".mbar.hasmb .join.mem{display:none}" +
     "@media(max-width:760px){.mbar .join.mem{display:none}.membar .w{padding:6px 12px}.membar a{padding:8px 12px;min-height:36px}}" +
     ".mbar a.mlink.on,.mbar .dd>summary.on{color:#f3c56b;box-shadow:inset 0 -2px 0 #d9a441}.mbar .dd .menu a.on{background:#e4f3ee;font-weight:700}.mbar .mlink.star{color:#f3c56b}.mbar .join.mem{background:#d9a441;color:#0d2b27}.mbar .join.mem:hover{background:#f3c56b}" +
-    ".mbar .w:has(.plan) .gs{width:170px}@media(max-width:1380px) and (min-width:961px){.mbar .w:has(.plan) .gs{width:140px}}.plan{position:relative;flex:none}.plan.t1 .pl{display:none}.plan.t2 .pchip{padding:5px}.plan.t2 .up{font-size:0;padding:3px 7px}.plan.t2 .up:after{content:'★';font-size:12px}.pchip{display:inline-flex;align-items:center;gap:7px;background:rgba(255,255,255,.06);border:1px solid rgba(217,164,65,.45);color:#e8f2ee;border-radius:20px;padding:6px 6px 6px 11px;font:600 13px Inter,sans-serif;cursor:pointer;white-space:nowrap}.pchip:hover{border-color:#d9a441;background:rgba(255,255,255,.1)}" +
+    ".mbar .w:has(.nplan) .gs{width:170px}@media(max-width:1380px) and (min-width:961px){.mbar .w:has(.nplan) .gs{width:140px}}.nplan{position:relative;flex:none}.nplan.t1 .pl{display:none}.nplan.t2 .pchip{padding:5px}.nplan.t2 .up{font-size:0;padding:3px 7px}.nplan.t2 .up:after{content:'★';font-size:12px}.pchip{display:inline-flex;align-items:center;gap:7px;background:rgba(255,255,255,.06);border:1px solid rgba(217,164,65,.45);color:#e8f2ee;border-radius:20px;padding:6px 6px 6px 11px;font:600 13px Inter,sans-serif;cursor:pointer;white-space:nowrap}.pchip:hover{border-color:#d9a441;background:rgba(255,255,255,.1)}" +
     ".pchip i{width:7px;height:7px;border-radius:50%;background:#d9a441;box-shadow:0 0 0 3px rgba(217,164,65,.22)}.pchip .up{background:#d9a441;color:#0d2b27;border-radius:14px;padding:3px 9px;font-size:12px;font-weight:700}" +
     ".ppop{position:absolute;right:0;top:calc(100% + 10px);width:330px;background:#fff;border:1px solid #d9e4e0;border-radius:14px;box-shadow:0 18px 40px rgba(7,32,28,.22);padding:14px 16px 16px;z-index:80;color:#12302b;max-height:calc(100vh - 150px);overflow:auto}" +
     ".ppop .phd{font:700 11px Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#5b6f69;margin-bottom:8px}.ppop ol{list-style:none;margin:0;padding:0}" +
