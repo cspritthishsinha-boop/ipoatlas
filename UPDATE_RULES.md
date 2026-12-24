@@ -72,7 +72,7 @@ Never invent figures. Label intraday numbers as intraday. If a source fails, kee
 - Then run `python3 tools/make_others.py` to rebuild /buyback/, /rights-issue/, /ncd/, /ofs/, /subscription/ and the company pages, and commit.
 - Hourly runs don't need to touch others.json. The /subscription/ page reads data.json live, so it updates whenever `sub` changes.
 - Neutral wording only; no buy/sell words; never GMP.
-- Contact email shown on company pages: snsassociates845@gmail.com. Operator: Sinha & Sinha Associates (set in tools/make_others.py and tools/chrome.py).
+- Contact email shown on company pages: contact@ipoatlas.in (Zoho Mail group → Pritthish, Anirban, Subir). Operator: Sinha & Sinha Associates (set in tools/make_others.py and tools/chrome.py).
 - After any data change, also run `python3 tools/make_more.py` (calculators, reports, reviews, brokers, registrars, anchor-investors, podcast). Reports, reviews and anchor unlocks read data.json live, so they stay current without edits.
 
 ## Lead managers and registrars (lead-managers.json)
@@ -248,3 +248,9 @@ Do this on every run (hourly, 5:30 pm, on-demand) and whenever the owner reports
 - **Press feed** (content/press_feed.json): homepage "In the press" runner and "From the press" cards on /ipo-news/, /subscription/, /ipo-listing-performance/, /ipo-allotment-status/, /reviews/, /anchor-investors/, /brokers/, /upcoming-ipo/, /reports/ (js/nav.js reads the file live; tags pick the items). Refreshed twice a day (11:23 and 19:23 IST) by the scheduled task "IPO Atlas: press reading list refresh". Publisher URLs only, headline as published, one line in our own words, no GMP figures, no views of our own. NDTV Profit and BusinessLine pages are blocked for direct fetching here; use search results only, never work around a block.
 - **Telegram channel**: https://t.me/ipoatlasin (created 23 Dec 2026). Linked in every footer, on the Join page, in the owner dashboard (ready-to-post messages) and as sameAs in page structured data.
 - **Autopay (24 Dec 2026)**: Chai, Founding and Founding Plus are monthly Razorpay Subscriptions (UPI Autopay, card or netbanking e-mandate; pre-debit notice from the bank/UPI app). Pay as you go (₹9) stays one-time. subscribers.autopay_status = active / halted / cancelled / paused, kept by rzp-webhook (subscription.* events) and the pay function. Members turn it off from My account → Membership ("Turn off Autopay" → pay {action:"cancel"}, stops at the end of the paid month; works even while payments are not live). Razorpay dashboard must have Subscriptions enabled and the webhook must send subscription.activated, charged, halted, pending, paused, resumed, cancelled and completed as well as payment.authorized and payment.captured.
+
+## Firm email (24 Dec 2026)
+- Zoho Mail Free on ipoatlas.in: users pritthish@, anirban@, subir@; group contact@ (anyone can send; delivers to all three).
+- DNS at Hostinger: MX mx/mx2/mx3.zoho.in (10/20/50), SPF TXT @ "v=spf1 include:zohomail.in ~all", DKIM TXT zmail._domainkey, DMARC TXT _dmarc p=none (reports to pritthish@). Never add a second SPF or DMARC record; edit the existing one.
+- Keep Resend records (resend._domainkey, send, rsend) and GitHub records (4 A records, www CNAME) untouched.
+- Public contact everywhere = contact@ipoatlas.in. The owner/admin login stays snsassociates845@gmail.com (private.is_owner) — do not change that.

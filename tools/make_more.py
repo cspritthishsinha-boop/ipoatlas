@@ -247,8 +247,8 @@ for ic, t, who, pts in FIRM:
     fh += f'<div class="sv fs"><span>{ic}</span><b>{t}</b><small class="who">{who}</small><ul>' + "".join(f"<li>{x}</li>" for x in pts) + f'</ul><a class="eqb" href="#enquire" data-svc="{t}">Enquire →</a></div>'
 fh += """</div>
 <p class="small" style="margin-top:10px">Sinha &amp; Sinha Associates does not give personalised investment advice or recommend specific shares, IPOs or funds. Using IPO Atlas never requires these services, and our IPO analysis is independent of any client work. If the firm has worked for a company whose IPO appears on IPO Atlas, we will say so on that IPO's page.</p>
-<div class="card eqwrap" id="enquire"><div><h3>Enquire about a service</h3><p class="small">Tell us briefly what you need. We usually reply within one working day. Prefer email? <a href="mailto:snsassociates845@gmail.com?subject=Service%20enquiry%20via%20IPO%20Atlas">snsassociates845@gmail.com</a></p>
-<a class="mailb" href="mailto:snsassociates845@gmail.com?subject=Service%20enquiry%20via%20IPO%20Atlas">✉️ Email us instead</a></div>
+<div class="card eqwrap" id="enquire"><div><h3>Enquire about a service</h3><p class="small">Tell us briefly what you need. We usually reply within one working day. Prefer email? <a href="mailto:contact@ipoatlas.in?subject=Service%20enquiry%20via%20IPO%20Atlas">contact@ipoatlas.in</a></p>
+<a class="mailb" href="mailto:contact@ipoatlas.in?subject=Service%20enquiry%20via%20IPO%20Atlas">✉️ Email us instead</a></div>
 <form id="eqform" novalidate>
  <div class="eg"><label>Your name*<input id="eqn" maxlength="80" autocomplete="name"></label><label>Company (optional)<input id="eqc" maxlength="120" autocomplete="organization"></label>
  <label>Email<input id="eqe" type="email" maxlength="120" autocomplete="email"></label><label>Phone<input id="eqp" type="tel" maxlength="20" autocomplete="tel" placeholder="+91"></label></div>
@@ -270,7 +270,7 @@ fh += """</div>
 .eqi{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid var(--line);padding:10px 0}.eqi p{margin:6px 0 0;font-size:14px}.eqi.new{background:#fffaf0}.eqi select{height:34px}</style>
 <script src="/js/supabase.js"></script><script src="/js/enquiry.js" defer></script>"""
 body += fh
-body += """<h2>For companies and partners</h2><div class="card"><p style="margin:0">Advertising, data partnerships or a correction to report? Write to <a href="mailto:snsassociates845@gmail.com">snsassociates845@gmail.com</a>. We never sell placement inside our analysis or scores.</p></div>
+body += """<h2>For companies and partners</h2><div class="card"><p style="margin:0">Advertising, data partnerships or a correction to report? Write to <a href="mailto:contact@ipoatlas.in">contact@ipoatlas.in</a>. We never sell placement inside our analysis or scores.</p></div>
 <style>.svg{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin-top:12px}.sv{display:block;background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px 18px;text-decoration:none;color:var(--ink);transition:transform .12s,box-shadow .12s,border-color .12s}
 .sv:hover{transform:translateY(-2px);border-color:var(--mint);box-shadow:0 8px 20px rgba(15,92,78,.12)}.sv span{font-size:24px}.sv b{display:block;margin:6px 0 4px;font-size:16px}.sv small{display:block;color:var(--mute);font-size:13.5px;line-height:1.5}.sv em{display:block;margin-top:10px;font-style:normal;color:#1f7a63;font-weight:600;font-size:13px}</style>"""
 write("services/index.html", page("services/", "Services: free IPO tools, member analysis and Expert Panel | IPO Atlas",
@@ -437,7 +437,7 @@ MYCSS = """<meta name="robots" content="noindex,nofollow"><style>
 @media(max-width:480px){.af{grid-template-columns:1fr}}
 @media(max-width:640px){#appbox thead,#bill thead{display:none}#appbox tr,#bill tbody tr{display:grid;grid-template-columns:1fr 1fr;gap:4px 12px;border-bottom:1px solid var(--line);padding:10px 0}#appbox td,#bill td{border:0;padding:2px 0}#appbox td:first-child{grid-column:1/-1}#appbox td:last-child{grid-column:1/-1}.mytabs{top:56px}}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
-</style><script src="/js/supabase.js"></script><script src="/js/my.js?v=1224a" defer></script>"""
+</style><script src="/js/supabase.js"></script><script src="/js/my.js?v=1224b" defer></script>"""
 write("my/index.html", page("my/", "My dashboard | IPO Atlas",
  "Your IPO Atlas member dashboard: news and dates for your IPOs, portfolio and exports, watchlist and alerts, applications, membership and Study Packs.",
  "My dashboard", "Everything for your IPOs and your membership, in one place.", '<div id="my"></div><div id="mytoast" role="status" aria-live="polite"></div>', "My dashboard", MYCSS))

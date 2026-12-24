@@ -60,7 +60,7 @@
       var r = await sb.functions.invoke("pay", { body: { action: "cancel" } });
       var d = r.data || {}; if (r.error || d.error) throw new Error(d.error || (r.error && r.error.message) || "failed");
       b.outerHTML = '<b style="color:#1f7a63">Autopay is off.</b>'; if (typeof toast === "function") toast("Autopay turned off. Access continues until your paid-up date.");
-    } catch (err) { b.disabled = false; b.textContent = "Turn off Autopay"; alert("Couldn't turn off Autopay just now: " + err.message + ". Please try again, or email snsassociates845@gmail.com."); }
+    } catch (err) { b.disabled = false; b.textContent = "Turn off Autopay"; alert("Couldn't turn off Autopay just now: " + err.message + ". Please try again, or email contact@ipoatlas.in."); }
   });
   async function load() {
     root.innerHTML = '<div class="card">Loading your dashboard…</div>';
@@ -240,7 +240,7 @@
       "<h3>Payments &amp; receipts</h3>" + (P.length ? '<div class="tw"><table><thead><tr><th>Date</th><th>For</th><th>Amount</th><th>Payment ID</th><th></th></tr></thead><tbody>' + P.map(function (p, k) {
         return "<tr><td>" + fd(new Date(p.created_at)) + "</td><td>" + esc(label[p.item] || p.item) + (p.ipo_name ? " · " + esc(p.ipo_name) : "") + "</td><td>" + inr((p.amount || 0) / 100, 2) + '</td><td class="small">' + esc(p.payment_id) + '</td><td><button class="lnk" type="button" data-rcpt="' + k + '">receipt</button></td></tr>';
       }).join("") + "</tbody></table></div>" : '<p class="small">No payments yet.</p>') +
-      '<p class="small">To change or cancel your plan, see the <a href="/join/">Join page</a>, or write to <a href="mailto:snsassociates845@gmail.com">snsassociates845@gmail.com</a>. Refunds follow our <a href="/refund/">refund policy</a>.</p>';
+      '<p class="small">To change or cancel your plan, see the <a href="/join/">Join page</a>, or write to <a href="mailto:contact@ipoatlas.in">contact@ipoatlas.in</a>. Refunds follow our <a href="/refund/">refund policy</a>.</p>';
     membership.P = P; membership.label = label;
   }
   function receipt(k) {
@@ -251,7 +251,7 @@
       "<tr><td>Received from</td><td>" + esc(me.email || user.email) + "</td></tr><tr><td>For</td><td>" + esc(L[p.item] || p.item) + (p.ipo_name ? " · " + esc(p.ipo_name) : "") + "</td></tr>" +
       "<tr><td>Amount</td><td><b>" + inr((p.amount || 0) / 100, 2) + "</b></td></tr><tr><td>Date</td><td>" + fd(new Date(p.created_at)) + "</td></tr><tr><td>Payment ID</td><td>" + esc(p.payment_id) + "</td></tr>" +
       (me.founding_no ? "<tr><td>Founding Member</td><td>#" + me.founding_no + "</td></tr>" : "") + "</table>" +
-      '<p class="s">IPO Atlas, run by Sinha &amp; Sinha Associates, Kolkata · ipoatlas.in · snsassociates845@gmail.com. Payment processed by Razorpay. This is a payment acknowledgement, not a tax invoice.</p>' +
+      '<p class="s">IPO Atlas, run by Sinha &amp; Sinha Associates, Kolkata · ipoatlas.in · contact@ipoatlas.in. Payment processed by Razorpay. This is a payment acknowledgement, not a tax invoice.</p>' +
       '<p><button onclick="print()">Print / Save as PDF</button></p></body></html>');
     w.document.close();
   }
@@ -391,7 +391,7 @@
     w.document.write('<!DOCTYPE html><html><head><meta charset="utf-8"><title>IPO Atlas statement</title><style>body{font:13px/1.5 Arial,sans-serif;color:#0d2b27;max-width:900px;margin:30px auto;padding:0 18px}h1{font:700 24px Georgia,serif;margin:0}h2{font:700 17px Georgia,serif;margin:22px 0 8px;border-bottom:2px solid #d9a441;padding-bottom:4px}h3{font-size:14px;margin:14px 0 6px}table{width:100%;border-collapse:collapse;margin:6px 0}th{background:#0d2b27;color:#fff;text-align:left;padding:6px;font-size:12px}td{border-bottom:1px solid #d9e4e0;padding:6px;vertical-align:top}.small{font-size:11px;color:#5b7a72}.g{color:#1f7a63}.r{color:#b23a30}.sumrow{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.sumrow div{background:#f3f8f6;border-radius:8px;padding:8px}.sumrow span{display:block;font-size:11px;color:#5b7a72}.sumrow b{font-size:15px}.pbar{display:none}.top{display:flex;justify-content:space-between;align-items:flex-end}@media print{button{display:none}}</style></head><body>' +
       '<div class="top"><div><h1>IPO <span style="color:#b8862b">Atlas</span> · Member statement</h1><div class="small">' + esc(me.email || user.email) + (me.card_no ? " · Member No. " + esc(me.card_no) : "") + "</div></div><div class=\"small\">Prepared " + fd(new Date()) + "<br>Prices as of " + esc(asOf()) + "</div></div>" +
       "<h2>Portfolio</h2>" + clean(port) + "<h2>All applications</h2>" + clean(apps) +
-      '<p class="small" style="margin-top:20px">Prepared from the details you entered on ipoatlas.in and public price data (not live). Before brokerage, charges and tax; not tax or investment advice. IPO Atlas, run by Sinha &amp; Sinha Associates, Kolkata · snsassociates845@gmail.com.</p><p><button onclick="print()">Print / Save as PDF</button></p></body></html>');
+      '<p class="small" style="margin-top:20px">Prepared from the details you entered on ipoatlas.in and public price data (not live). Before brokerage, charges and tax; not tax or investment advice. IPO Atlas, run by Sinha &amp; Sinha Associates, Kolkata · contact@ipoatlas.in.</p><p><button onclick="print()">Print / Save as PDF</button></p></body></html>');
     w.document.close();
   }
 

@@ -6,7 +6,7 @@ from chrome import page, esc
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 O = json.load(open(os.path.join(ROOT, "others.json")))
-EMAIL = "snsassociates845@gmail.com"
+EMAIL = "contact@ipoatlas.in"
 OPERATOR = "Sinha & Sinha Associates"
 
 
