@@ -70,7 +70,7 @@
       var paidPlan = active && ["founding", "founding_y", "plus"].indexOf(me.sub_plan) >= 0;
       st.innerHTML = paidPlan ? '<div class="fdone"><span class="badge">★ Founding Member #' + n + (me.sub_plan === "plus" ? " · Plus" : "") + ' · Active</span><p>Early-bird price. Paid up to ' + new Date(me.paid_until).toLocaleDateString("en-IN") + '.</p></div>'
         : '<button class="jbtn big" data-sub="founding" type="button">' + (n ? "Confirm Founding #" + n + " · ₹49/month" : "Become a Founding Member · ₹49/month") + '</button><p class="small">Billed monthly by UPI Autopay, card or netbanking. Cancel any time.</p>';
-      var pb = $("plusbtn"); if (pb) pb.innerHTML = (active && me.sub_plan === "plus") ? '<span class="jbtn ghost">⭐ Active</span>' : '<button class="jbtn" data-sub="plus" type="button">Get Founding Plus</button>';
+      var pb = $("plusbtn"); if (pb) pb.innerHTML = (active && me.sub_plan === "plus") ? '<span class="jbtn ghost">⭐ Active</span>' : '<button class="jbtn" data-sub="plus" type="button">Get Founding Plus</button><p class="small" style="margin:6px 0 0">Monthly Autopay (UPI, card or netbanking). Cancel any time.</p>';
     } else
     st.innerHTML = n ? '<div class="fdone"><span class="badge">★ Founding Member #' + n + '</span><p>Your spot is reserved at the <b>early-bird price of ₹49 a month</b>. We\'ll email you the day payments open; until then everything stays free.</p></div>'
       : '<button class="jbtn big" id="freserve" type="button">Reserve my Founding spot, free</button><p class="small">Signed in as ' + esc(user.email) + ". You pay ₹49 only when payments open.</p>";
@@ -93,7 +93,7 @@
     if (d && d.card_no) showCard();
     if (!d) { cb.innerHTML = '<button class="jbtn big" id="getcard" type="button">Get my Member Card, free at launch</button><p class="small">Sign in with your email. No password, no card details.</p>'; return; }
     if (payOn && !d.card_no) {
-      cb.innerHTML = '<p style="margin:0 0 10px">Your numbered card comes with the <b>Founding Pass</b>.</p><button class="jbtn big" data-sub="founding" type="button">Founding Pass · ₹49/month</button>' + (me.sub_plan === "chai" && me.paid_until && new Date(me.paid_until) > new Date() ? "" : '<p style="margin-top:10px"><button class="jbtn ghost" data-sub="chai" type="button">Just reading? ☕ Chai Pass · ₹5 a month</button></p>');
+      cb.innerHTML = '<p style="margin:0 0 10px">Your numbered card comes with the <b>Founding Pass</b>.</p><button class="jbtn big" data-sub="founding" type="button">Founding Pass · ₹49/month</button>' + (me.sub_plan === "chai" && me.paid_until && new Date(me.paid_until) > new Date() ? "" : '<p style="margin-top:10px"><button class="jbtn ghost" data-sub="chai" type="button">Just reading? ☕ Chai Pass · ₹5 a month</button><p class="small" style="margin:6px 0 0">Monthly Autopay (UPI, card or netbanking). Cancel any time.</p></p>');
       return;
     }
     if (!d.card_no) { cb.innerHTML = '<button class="jbtn big" id="getcard" type="button">Get my Member Card, free at launch</button><p class="small">Signed in as ' + esc(user.email) + '.</p>'; return; }

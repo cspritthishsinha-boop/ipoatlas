@@ -1,4 +1,4 @@
-// IPO Atlas payments via Razorpay: one-time orders (alert, pack), monthly subscriptions (chai, founding, plus),
+// IPO Atlas payments via Razorpay: one-time orders (pay as you go), monthly Autopay subscriptions (chai, founding, plus; UPI Autopay, card or e-mandate),
 // and signature verification that activates the purchase. Keys come from Edge Function secrets only.
 import { createClient } from "jsr:@supabase/supabase-js@2";
 
@@ -37,7 +37,9 @@ Deno.serve(async (req) => {
   const { data: cfgRow } = await admin.from("site_config").select("value").eq("key", "payments").maybeSingle();
   const cfg = cfgRow?.value || {};
   const tester = (cfg.testers || []).includes(user.email);
-  if (mode === "test" ? !tester : !(cfg.live || tester)) return json({ error: "Payments open in a few days. Everything stays free until then." }, 403);
+  let p: Record<string, string> = {};
+  try { p = await req.json(); } catch { /* empty */ }
+  if (p.action !== "cancel" && (mode === "test" ? !tester : !(cfg.live || tester))) return json({ error: "Payments open in a few days. Everything stays free until then." }, 403);
 
   const rzp = async (path: string, body?: unknown) => {
     const r = await fetch(`https://api.razorpay.com/v1/${path}`, { method: body ? "POST" : "GET", headers: { Authorization: "Basic " + btoa(`${KID}:${KS}`), "Content-Type": "application/json" }, body: body ? JSON.stringify(body) : undefined });
@@ -46,8 +48,6 @@ Deno.serve(async (req) => {
     return d;
   };
 
-  let p: Record<string, string> = {};
-  try { p = await req.json(); } catch { /* empty */ }
   try {
     if (p.action === "order") {
       const it = ONE[p.item]; if (!it) return json({ error: "Unknown item" }, 400);
@@ -72,6 +72,17 @@ Deno.serve(async (req) => {
       const s = await rzp("subscriptions", { plan_id: plans[key], total_count: pl.count, quantity: 1, customer_notify: 1, notes: { user_id: user.id, plan: p.plan } });
       return json({ key: KID, subscription_id: s.id, description: pname, email: user.email, mode });
     }
+    if (p.action === "cancel") {
+      // Member turns off Autopay: Razorpay stops future charges at the end of the paid month; access runs to paid_until.
+      const { data: me } = await admin.from("subscribers").select("rzp_subscription_id").eq("user_id", user.id).maybeSingle();
+      const sid = me?.rzp_subscription_id;
+      if (!sid) return json({ error: "No Autopay is active on your account." }, 400);
+      const s = await rzp(`subscriptions/${sid}`);
+      if ((s.notes || {}).user_id !== user.id) return json({ error: "This Autopay belongs to another account" }, 403);
+      if (!["cancelled", "completed", "expired"].includes(s.status)) await rzp(`subscriptions/${sid}/cancel`, { cancel_at_cycle_end: s.status === "active" ? 1 : 0 });
+      await admin.from("subscribers").update({ autopay_status: "cancelled" }).eq("user_id", user.id);
+      return json({ ok: true });
+    }
     if (p.action === "verify") {
       const pid = p.razorpay_payment_id, sig = p.razorpay_signature;
       if (!pid || !sig) return json({ error: "Missing payment details" }, 400);
@@ -89,6 +100,7 @@ Deno.serve(async (req) => {
       if (!["captured", "authorized"].includes(pay.status)) return json({ error: "Payment not completed" }, 400);
       const { error } = await admin.rpc("admin_grant", { p_uid: user.id, p_item: item, p_ipo: ipo || null, p_payment: pid, p_amount: pay.amount, p_order: ord, p_sub: sub, p_mode: mode });
       if (error) throw new Error(error.message);
+      if (sub) await admin.from("subscribers").update({ autopay_status: "active" }).eq("user_id", user.id);
       const { data: s } = await admin.from("subscribers").select("card_no,founding_no,credit,unlimited").eq("user_id", user.id).maybeSingle();
       return json({ ok: true, item, ipo, ...s });
     }

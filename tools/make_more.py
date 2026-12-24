@@ -396,7 +396,7 @@ body = """<div id="joinpage">
 @media(max-width:560px){.wal{grid-template-columns:1fr}}
 .faq2 details{border-bottom:1px solid var(--line);padding:10px 0}.faq2 details:last-child{border-bottom:0}.faq2 summary{cursor:pointer;font-weight:600}.faq2 p{margin:8px 0 0;color:#3d5a53}
 #jtoast{display:none;position:fixed;left:50%;bottom:84px;transform:translateX(-50%);background:#0d2b27;color:#fff;border:1px solid #d9a441;border-radius:12px;padding:12px 16px;z-index:90;max-width:min(520px,92vw);box-shadow:0 12px 30px rgba(0,0,0,.25)}#jtoast.bad{border-color:#e08a7a}#jtoast a{color:#f3c56b}</style>
-<script src="/js/supabase.js"></script><script src="/js/join.js?v=1223v" defer></script>"""
+<script src="/js/supabase.js"></script><script src="/js/join.js?v=1224a" defer></script>"""
 write("join/index.html", page("join/", "Join IPO Atlas: Founding Pass early-bird price ₹49 a month | IPO Atlas",
  "Join IPO Atlas free, or get the Founding Pass at the early-bird price of ₹49 a month (join by 31 March 2027): allotment alerts, Study Packs, watchlist and more.",
  "Join IPO Atlas", "Free to explore, free to join, and the full toolkit for less than a coffee a month.", body, "Join", EXTRA + JOIN_NO_CSS))
@@ -437,7 +437,7 @@ MYCSS = """<meta name="robots" content="noindex,nofollow"><style>
 @media(max-width:480px){.af{grid-template-columns:1fr}}
 @media(max-width:640px){#appbox thead,#bill thead{display:none}#appbox tr,#bill tbody tr{display:grid;grid-template-columns:1fr 1fr;gap:4px 12px;border-bottom:1px solid var(--line);padding:10px 0}#appbox td,#bill td{border:0;padding:2px 0}#appbox td:first-child{grid-column:1/-1}#appbox td:last-child{grid-column:1/-1}.mytabs{top:56px}}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
-</style><script src="/js/supabase.js"></script><script src="/js/my.js?v=1223v" defer></script>"""
+</style><script src="/js/supabase.js"></script><script src="/js/my.js?v=1224a" defer></script>"""
 write("my/index.html", page("my/", "My dashboard | IPO Atlas",
  "Your IPO Atlas member dashboard: news and dates for your IPOs, portfolio and exports, watchlist and alerts, applications, membership and Study Packs.",
  "My dashboard", "Everything for your IPOs and your membership, in one place.", '<div id="my"></div><div id="mytoast" role="status" aria-live="polite"></div>', "My dashboard", MYCSS))

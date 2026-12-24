@@ -1,5 +1,5 @@
 // IPO Atlas: Razorpay webhook. Backstop for one-time payments (if the browser closes before confirming)
-// and the only path for monthly renewals. Authenticated by Razorpay's HMAC signature, not a JWT.
+// and the only path for monthly Autopay renewals and Autopay status changes. Authenticated by Razorpay's HMAC signature, not a JWT.
 import { createClient } from "jsr:@supabase/supabase-js@2";
 
 async function hmac(secret: string, msg: string) {
@@ -24,10 +24,20 @@ Deno.serve(async (req) => {
   const grant = async (uid: string, item: string, ipo: string | null, pid: string, amount: number, ord: string | null, sub: string | null) => {
     const { data, error } = await admin.rpc("admin_grant", { p_uid: uid, p_item: item, p_ipo: ipo, p_payment: pid, p_amount: amount, p_order: ord, p_sub: sub, p_mode: mode });
     if (error) throw new Error(error.message);
+    if (sub) await admin.from("subscribers").update({ autopay_status: "active" }).eq("user_id", uid);
     return data;
+  };
+  // Autopay state: only touches the member whose subscription it is; access already paid for runs to paid_until.
+  const setAutopay = async (s: Record<string, unknown> | undefined, state: string) => {
+    const n = (s?.notes || {}) as Record<string, string>;
+    if (!s?.id || !n.user_id) return false;
+    const upd: Record<string, unknown> = { autopay_status: state };
+    await admin.from("subscribers").update(upd).eq("user_id", n.user_id).eq("rzp_subscription_id", s.id as string);
+    return true;
   };
   try {
     const pay = ev.payload?.payment?.entity;
+    const subE = ev.payload?.subscription?.entity;
     if ((ev.event === "payment.captured" || ev.event === "payment.authorized") && pay?.order_id && !pay.invoice_id) {
       const o = await rzp(`orders/${pay.order_id}`);
       const n = o.notes || {};
@@ -41,9 +51,13 @@ Deno.serve(async (req) => {
       }
     }
     if (ev.event === "subscription.charged" && pay) {
-      const s = ev.payload?.subscription?.entity; const n = s?.notes || {};
-      if (n.user_id && n.plan) { const g = await grant(n.user_id, n.plan, null, pay.id, pay.amount, null, s.id); return Response.json({ ok: true, granted: g }); }
+      const n = subE?.notes || {};
+      if (n.user_id && n.plan) { const g = await grant(n.user_id, n.plan, null, pay.id, pay.amount, null, subE.id); return Response.json({ ok: true, granted: g }); }
     }
+    if (ev.event === "subscription.activated" || ev.event === "subscription.resumed") return Response.json({ ok: await setAutopay(subE, "active") });
+    if (ev.event === "subscription.halted" || ev.event === "subscription.pending") return Response.json({ ok: await setAutopay(subE, "halted") });
+    if (ev.event === "subscription.cancelled" || ev.event === "subscription.completed" || ev.event === "subscription.paused") return Response.json({ ok: await setAutopay(subE, ev.event === "subscription.paused" ? "paused" : "cancelled") });
     return Response.json({ ok: true, ignored: ev.event });
   } catch (e) { return new Response(String((e as Error).message), { status: 500 }); }
 });
+

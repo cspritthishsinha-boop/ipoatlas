@@ -52,11 +52,21 @@
   }
 
   /* ---------- page ---------- */
+  document.addEventListener("click", async function (e) {
+    var b = e.target.closest && e.target.closest("#apoff"); if (!b) return;
+    if (!confirm("Turn off Autopay? You keep everything you've paid for until your paid-up date; nothing more will be charged.")) return;
+    b.disabled = true; b.textContent = "Turning off…";
+    try {
+      var r = await sb.functions.invoke("pay", { body: { action: "cancel" } });
+      var d = r.data || {}; if (r.error || d.error) throw new Error(d.error || (r.error && r.error.message) || "failed");
+      b.outerHTML = '<b style="color:#1f7a63">Autopay is off.</b>'; if (typeof toast === "function") toast("Autopay turned off. Access continues until your paid-up date.");
+    } catch (err) { b.disabled = false; b.textContent = "Turn off Autopay"; alert("Couldn't turn off Autopay just now: " + err.message + ". Please try again, or email snsassociates845@gmail.com."); }
+  });
   async function load() {
     root.innerHTML = '<div class="card">Loading your dashboard…</div>';
     var s = await sb.auth.getSession(); user = s.data.session && s.data.session.user;
     if (!user) { root.innerHTML = signedOut(); return; }
-    var r = await sb.from("subscribers").select("email,plan,sub_plan,paid_until,is_owner,card_no,founding_no,credit,rzp_subscription_id,created_at,digest_opt_out,is_tester").eq("user_id", user.id).maybeSingle();
+    var r = await sb.from("subscribers").select("email,plan,sub_plan,paid_until,is_owner,card_no,founding_no,credit,rzp_subscription_id,autopay_status,created_at,digest_opt_out,is_tester").eq("user_id", user.id).maybeSingle();
     me = r.data || { email: user.email };
     PASS = !!me.is_owner || (["founding", "founding_y", "plus"].indexOf(me.sub_plan) >= 0 && me.paid_until && new Date(me.paid_until) > new Date());
     var q = await sb.rpc("my_quota"); QT = q.error ? { tier: PASS ? "founding" : "member" } : q.data;
@@ -219,7 +229,7 @@
     var price = { founding: "₹49/month", founding_y: "₹490/year", plus: "₹99/month", chai: "₹5/month" }[me.sub_plan] || "";
     var link = location.origin + "/join/?ref=" + (ref.code || "");
     $("billbox").innerHTML = '<div class="bgrid"><div><span>Plan</span><b>' + esc(QT.tier === "member" ? "Free member" : label[me.sub_plan] || (me.is_owner ? "Owner access" : "–")) + "</b><small>" + price + (me.founding_no ? " · early-bird price" : "") + "</small></div>" +
-      "<div><span>Paid up to</span><b>" + (me.paid_until ? fd(new Date(me.paid_until)) : "–") + "</b><small>" + (me.rzp_subscription_id ? "Renews automatically (UPI Autopay / card)" : "Renew from the Join page") + "</small></div>" +
+      "<div><span>Paid up to</span><b>" + (me.paid_until ? fd(new Date(me.paid_until)) : "–") + "</b><small>" + (me.rzp_subscription_id ? ({ active: "🔁 Autopay on: renews automatically (UPI Autopay / card / netbanking)", halted: "⚠️ Autopay paused: the last renewal failed. Update your UPI or card from the payment app, or renew on the Join page", cancelled: "Autopay off: access runs until this date", paused: "Autopay paused" }[me.autopay_status || "active"] || "Renews automatically") : "Renew from the Join page") + (me.rzp_subscription_id && (me.autopay_status || "active") !== "cancelled" ? '<br><button type="button" class="apoff" id="apoff" style="margin-top:6px;border:1px solid #d9e4e0;background:#fff;border-radius:16px;padding:5px 12px;font:600 12.5px Inter,sans-serif;cursor:pointer;color:#0d2b27">Turn off Autopay</button>' : "") + "</small></div>" +
       "<div><span>Member since</span><b>" + (me.created_at ? fd(new Date(me.created_at)) : "–") + "</b><small>" + esc(me.email || user.email) + "</small></div>" +
       "<div><span>Wallet</span><b>" + inr(ref.credit || 0) + "</b><small>" + (ref.joined || 0) + " friends joined with your link</small></div></div>" +
       '<div class="cardrow"><div class="mcard mini"><div class="mc1"><span>IPO <i>Atlas</i></span><small>MEMBER</small></div>' + (me.founding_no ? '<div class="mc4">★ FOUNDING #' + me.founding_no + "</div>" : "") +
