@@ -1,6 +1,6 @@
 {
-"as_of": "2026-12-23",
-"updated_at": "2026-12-23T20:10+05:30",
+"as_of": "2026-12-24",
+"updated_at": "2026-12-24T09:30+05:30",
 "market": {
 "nifty": 25465,
 "nifty_date": "2026-12-22",
@@ -37,13 +37,49 @@
 },
 "listed": [
 {
+"name": "Carlsberg India",
+"sector": "Consumer & retail",
+"date": "2026-12-24",
+"issue": 425,
+"lg": null,
+"cmp": null,
+"ret": null
+},
+{
+"name": "Ujin Pharma",
+"sector": "Chemicals & materials",
+"date": "2026-12-24",
+"issue": 153,
+"lg": null,
+"cmp": null,
+"ret": null
+},
+{
+"name": "APPL Containers",
+"sector": "Capital goods & electricals",
+"date": "2026-12-24",
+"issue": 819,
+"lg": null,
+"cmp": null,
+"ret": null
+},
+{
+"name": "Hotel Polo Towers",
+"sector": "Consumer & retail",
+"date": "2026-12-24",
+"issue": 268,
+"lg": null,
+"cmp": null,
+"ret": null
+},
+{
 "name": "Sillverton Industries",
 "sector": "Other",
 "date": "2026-12-23",
 "issue": 72,
 "lg": -1.4,
-"cmp": 71.0,
-"ret": -1.4
+"cmp": 73.39,
+"ret": 1.9
 },
 {
 "name": "Svatantra Microfin",
@@ -1015,21 +1051,6 @@
 ],
 "upcoming": [
 {
-"name": "Carlsberg India",
-"sector": "Consumer & retail",
-"ind": "Beer",
-"status": "Closed, awaiting listing",
-"open": "2026-12-17",
-"close": "2026-12-21",
-"listing": "2026-12-24",
-"band": "Rs 404–425",
-"upper": 425,
-"lot": 35,
-"size": 3673,
-"sub": 64.75,
-"limited": false
-},
-{
 "name": "Supreet Chemicals",
 "sector": "Chemicals & materials",
 "ind": "Specialty chemical intermediates",
@@ -1042,21 +1063,6 @@
 "lot": 105,
 "size": 400,
 "sub": 2.59,
-"limited": false
-},
-{
-"name": "Ujin Pharma",
-"sector": "Chemicals & materials",
-"ind": "Chemical & pharma distribution",
-"status": "Closed, awaiting listing",
-"open": "2026-12-17",
-"close": "2026-12-21",
-"listing": "2026-12-24",
-"band": "Rs 145–153",
-"upper": 153,
-"lot": 90,
-"size": 293,
-"sub": 9.69,
 "limited": false
 },
 {
@@ -1118,36 +1124,6 @@
 "size": 135,
 "sub": 1.01,
 "limited": false
-},
-{
-"name": "APPL Containers",
-"sector": "Capital goods & electricals",
-"ind": "Shipping containers",
-"status": "Closed, awaiting listing",
-"open": "2026-12-17",
-"close": "2026-12-21",
-"listing": "2026-12-24",
-"band": "Rs 774–819",
-"upper": 819,
-"lot": 18,
-"size": 307,
-"sub": 8.55,
-"limited": false
-},
-{
-"name": "Hotel Polo Towers",
-"sector": "Consumer & retail",
-"ind": "Hotels (Northeast India)",
-"status": "Closed, awaiting listing",
-"open": "2026-12-17",
-"close": "2026-12-21",
-"listing": "2026-12-24",
-"band": "Rs 255–268",
-"upper": 268,
-"lot": 55,
-"size": 299,
-"sub": 1.12,
-"limited": true
 }
 ],
 "pipeline": [
