@@ -1,6 +1,6 @@
 {
 "as_of": "2026-12-24",
-"updated_at": "2026-12-24T18:15+05:30",
+"updated_at": "2026-12-24T20:30+05:30",
 "market": {
 "nifty": 25465,
 "nifty_date": "2026-12-22",
@@ -1158,6 +1158,28 @@
 ],
 "pipeline": [
 {
+"name": "Scripbox Wealth Managers",
+"sector": "Financial services",
+"stage": "DRHP filed",
+"date": "2026-12-22",
+"size": null,
+"fresh_pct": null,
+"expected": "",
+"note": "Confidential pre-filed DRHP; mainboard; MF distribution, advisory, PMS; FY25 PAT ₹12.7 cr.",
+"source": "https://www.businesstoday.in/markets/ipo-corner/story/scripbox-wealth-files-confidential-drhp-with-sebi-to-launch-its-ipo-check-details-575472-2026-12-24"
+},
+{
+"name": "Prasaditya ARC",
+"sector": "Financial services",
+"stage": "DRHP filed",
+"date": "",
+"size": 500,
+"fresh_pct": 100,
+"expected": "",
+"note": "Hyderabad retail-led asset reconstruction company; all-fresh ₹500 cr issue, up to ₹100 cr pre-IPO option.",
+"source": "https://www.businesstoday.in/markets/ipo-corner/story/prasaditya-arc-filed-drhp-with-sebi-to-launch-rs500-crore-ipo-573676-2026-12-16"
+},
+{
 "name": "Acko",
 "sector": "Financial services",
 "stage": "DRHP filed",
@@ -1338,11 +1360,11 @@
 "prev_rank": {},
 "log": [
 {
-"date": "2026-12-21",
+"date": "2026-12-23",
 "text": "Data updated."
 },
 {
-"date": "2026-12-23",
+"date": "2026-12-24",
 "text": "Data updated."
 },
 {
