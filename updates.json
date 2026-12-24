@@ -1,6 +1,30 @@
 {
- "updated_at": "2026-12-24T10:20+05:30",
+ "updated_at": "2026-12-24T11:25+05:30",
  "items": [
+  {
+   "time": "2026-12-24T11:25+05:30",
+   "name": "Supreet Chemicals",
+   "kind": "Subscription",
+   "text": "Day 3, intraday 11:11 am: subscribed 4.66 times overall (QIB 1.92x, NII 10.46x, retail 3.74x). Business Standard reported 3.09x at 10:20 am (QIB 1.92x).",
+   "src": "IPOGyani",
+   "url": "https://ipogyani.com/ipo/supreet-chemicals-ipo/subscription"
+  },
+  {
+   "time": "2026-12-24T11:25+05:30",
+   "name": "Krishna Buildspace",
+   "kind": "Subscription",
+   "text": "Day 3, intraday 11:11 am: subscribed 1.57 times overall (QIB 1.01x, NII 1.14x, retail 2.07x). FlickOnClick showed 1.23x at 10:22 am.",
+   "src": "IPOGyani",
+   "url": "https://ipogyani.com/ipo/krishna-buildspace-ipo/subscription"
+  },
+  {
+   "time": "2026-12-24T11:25+05:30",
+   "name": "Sagar Defence Engineering",
+   "kind": "Subscription",
+   "text": "Day 3, intraday 11:11 am: subscribed 0.35 times overall (QIB 0.01x, NII 0.43x, retail 1.29x). FlickOnClick showed 0.30x at 10:22 am.",
+   "src": "IPOGyani",
+   "url": "https://ipogyani.com/ipo/sagar-defence-engineering-ipo/subscription"
+  },
   {
    "time": "2026-12-24T10:20+05:30",
    "name": "Carlsberg India",
