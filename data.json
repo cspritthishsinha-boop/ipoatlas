@@ -1,6 +1,6 @@
 {
 "as_of": "2026-12-24",
-"updated_at": "2026-12-24T12:15+05:30",
+"updated_at": "2026-12-24T13:15+05:30",
 "market": {
 "nifty": 25465,
 "nifty_date": "2026-12-22",
@@ -1062,7 +1062,7 @@
 "upper": 142,
 "lot": 105,
 "size": 400,
-"sub": 6.54,
+"sub": 9.21,
 "limited": false
 },
 {
@@ -1092,7 +1092,7 @@
 "upper": 98,
 "lot": 153,
 "size": 3409,
-"sub": 0.45,
+"sub": 1.02,
 "limited": false
 },
 {
@@ -1122,7 +1122,37 @@
 "upper": 136,
 "lot": 110,
 "size": 135,
-"sub": 1.94,
+"sub": 2.39,
+"limited": false
+},
+{
+"name": "Oswal Cables",
+"sector": "Capital goods & electricals",
+"ind": "Power conductors & cables",
+"status": "Upcoming",
+"open": "2026-12-28",
+"close": "2026-12-30",
+"listing": "2027-01-04",
+"band": "Rs 100–106",
+"upper": 106,
+"lot": 141,
+"size": 435,
+"sub": null,
+"limited": false
+},
+{
+"name": "Shriram Food Industry",
+"sector": "Consumer & retail",
+"ind": "Rice exports (B2B)",
+"status": "Upcoming",
+"open": "2026-12-28",
+"close": "2026-12-30",
+"listing": "2027-01-04",
+"band": "Rs 52–57",
+"upper": 57,
+"lot": 260,
+"size": 150,
+"sub": null,
 "limited": false
 }
 ],
@@ -1328,11 +1358,11 @@
 "text": "Data updated."
 },
 {
-"date": "2026-12-21",
+"date": "2026-12-23",
 "text": "Data updated."
 },
 {
-"date": "2026-12-23",
+"date": "2026-12-24",
 "text": "Data updated."
 },
 {

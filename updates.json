@@ -1,6 +1,46 @@
 {
- "updated_at": "2026-12-24T12:15+05:30",
+ "updated_at": "2026-12-24T13:15+05:30",
  "items": [
+  {
+   "time": "2026-12-24T13:15+05:30",
+   "name": "Sagar Defence Engineering",
+   "kind": "Subscription",
+   "text": "Day 3, intraday 1:05 pm: subscribed 1.02 times overall (QIB 1.04x, NII 0.60x, retail 1.60x). IPO360 showed 1.08x at 1:00 pm (QIB 1.09x).",
+   "src": "ipoguru",
+   "url": "https://www.ipoguru.in/ipo-subscription/sagar-defence-engineering-ipo"
+  },
+  {
+   "time": "2026-12-24T13:15+05:30",
+   "name": "Supreet Chemicals",
+   "kind": "Subscription",
+   "text": "Day 3, intraday 1:04 pm: subscribed 9.21 times overall (QIB 2.08x, NII 25.13x, retail 6.45x). Platform Capital showed 7.10x at 12:56 pm and IPO360 10.61x at 1:06 pm.",
+   "src": "ipoguru",
+   "url": "https://www.ipoguru.in/ipo-subscription/supreet-chemicals-ipo"
+  },
+  {
+   "time": "2026-12-24T13:15+05:30",
+   "name": "Krishna Buildspace",
+   "kind": "Subscription",
+   "text": "Day 3, intraday 1:04 pm: subscribed 2.39 times overall (QIB 1.00x, NII 2.38x, retail 3.18x). IPO360 showed the same at 1:00 pm.",
+   "src": "ipoguru",
+   "url": "https://www.ipoguru.in/ipo-subscription/krishna-buildspace-ipo"
+  },
+  {
+   "time": "2026-12-24T13:15+05:30",
+   "name": "Oswal Cables",
+   "kind": "Price band",
+   "text": "Mainboard IPO of about Rs 435 crore (fresh Rs 300 crore, offer for sale about Rs 135 crore) at Rs 100–106 a share, lot 141 shares. Bidding 28–30 Dec 2026, allotment 31 Dec, listing on NSE and BSE on 4 Jan 2027. Registrar MUFG Intime India; lead manager Pantomath Capital Advisors.",
+   "src": "IPO Watch",
+   "url": "https://ipowatch.in/oswal-cables-ipo-details/"
+  },
+  {
+   "time": "2026-12-24T13:15+05:30",
+   "name": "Shriram Food Industry",
+   "kind": "Price band",
+   "text": "Mainboard IPO of about Rs 150 crore (fresh about Rs 120.8 crore, offer for sale about Rs 29.6 crore) at Rs 52–57 a share, lot 260 shares. Bidding 28–30 Dec 2026, allotment 31 Dec, listing on NSE and BSE on 4 Jan 2027. Registrar MUFG Intime India; lead manager Choice Capital Advisors.",
+   "src": "IPO Watch",
+   "url": "https://ipowatch.in/shriram-food-industry-ipo-details/"
+  },
   {
    "time": "2026-12-24T12:15+05:30",
    "name": "Supreet Chemicals",
