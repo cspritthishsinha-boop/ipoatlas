@@ -75,6 +75,7 @@
     var qb = document.createElement("div"); qb.className = "membar"; qb.setAttribute("role", "navigation"); qb.setAttribute("aria-label", "My account");
     qb.innerHTML = '<div class="w"><span class="mtag">My account</span>' + links.map(function (l) { var on = P === "/my/" && location.hash === "#" + l[2].split("#")[1]; return '<a href="' + l[2] + '"' + (on ? ' class="on" aria-current="page"' : "") + "><span>" + l[0] + "</span>" + l[1] + "</a>"; }).join("") + "</div>";
     bar.parentNode.insertBefore(qb, bar.nextSibling);
+    bar.classList.add("hasmb");
   }
   /* ---------- "your stage" bar: everyone except Founding Plus (Rs 59) members and the owner ---------- */
   (function () {
@@ -187,6 +188,7 @@
   st.textContent = ".membar{background:linear-gradient(90deg,#123b35,#0d2b27 60%,#1a3f2f);border-bottom:1px solid rgba(217,164,65,.35)}.membar .w{max-width:1180px;margin:0 auto;display:flex;gap:6px;align-items:center;padding:6px 20px;overflow-x:auto;scrollbar-width:none}.membar .w::-webkit-scrollbar{display:none}" +
     ".membar .mtag{flex:none;font:700 10.5px Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#0d2b27;background:linear-gradient(135deg,#f3c56b,#d9a441);border-radius:20px;padding:4px 10px;margin-right:4px}" +
     ".membar a{flex:none;display:inline-flex;gap:6px;align-items:center;color:#e6f2ee;text-decoration:none;font:600 13px Inter,sans-serif;padding:6px 12px;border-radius:20px;border:1px solid rgba(255,255,255,.12);transition:background .15s,border-color .15s}.membar a span{font-size:13px}.membar a:hover{background:rgba(255,255,255,.08);border-color:rgba(217,164,65,.5)}.membar a.on{background:#d9a441;color:#0d2b27;border-color:#d9a441}" +
+    ".mbar.hasmb .join.mem{display:none}" +
     "@media(max-width:760px){.mbar .join.mem{display:none}.membar .w{padding:6px 12px}.membar a{padding:8px 12px;min-height:36px}}" +
     ".mbar a.mlink.on,.mbar .dd>summary.on{color:#f3c56b;box-shadow:inset 0 -2px 0 #d9a441}.mbar .dd .menu a.on{background:#e4f3ee;font-weight:700}.mbar .mlink.star{color:#f3c56b}.mbar .join.mem{background:#d9a441;color:#0d2b27}.mbar .join.mem:hover{background:#f3c56b}" +
     ".mbar .w:has(.plan) .gs{width:170px}@media(max-width:1380px) and (min-width:961px){.mbar .w:has(.plan) .gs{width:140px}}.plan{position:relative;flex:none}.plan.t1 .pl{display:none}.plan.t2 .pchip{padding:5px}.plan.t2 .up{font-size:0;padding:3px 7px}.plan.t2 .up:after{content:'★';font-size:12px}.pchip{display:inline-flex;align-items:center;gap:7px;background:rgba(255,255,255,.06);border:1px solid rgba(217,164,65,.45);color:#e8f2ee;border-radius:20px;padding:6px 6px 6px 11px;font:600 13px Inter,sans-serif;cursor:pointer;white-space:nowrap}.pchip:hover{border-color:#d9a441;background:rgba(255,255,255,.1)}" +
@@ -262,7 +264,7 @@
     st.textContent = ".pgnav{position:fixed;left:18px;bottom:22px;z-index:55;display:flex;border-radius:24px;background:#0d2b27;border:1px solid rgba(217,164,65,.6);box-shadow:0 8px 22px rgba(7,32,28,.28);overflow:hidden}" +
       ".pgnav button{border:0;background:none;color:#f3c56b;cursor:pointer;display:flex;align-items:center;gap:6px;font:600 13px Inter,sans-serif;padding:0 12px;height:42px}.pgnav button span{font:700 22px/1 Inter,sans-serif;margin-top:-2px}" +
       ".pgnav button em{font-style:normal;color:#e8f4f0;max-width:230px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.pgnav .pgf{border-left:1px solid rgba(255,255,255,.14)}.pgnav button:hover:not([disabled]){background:#174a42}.pgnav button[disabled]{opacity:.35;cursor:default}.pgnav.mini em{display:none}.pgnav.mini:hover em{display:inline}.pgnav.mini{opacity:.92}" +
-      "@media(max-width:760px){.pgnav{left:10px;bottom:78px;opacity:.9}.pgnav button{height:38px;padding:0 9px}.pgnav button em{display:none!important}}nav .join,#signin,.nav .join{display:inline-flex!important;align-items:center;justify-content:center;line-height:1.1}@media print{.pgnav{display:none}}";
+      "@media(max-width:760px){.pgnav{left:10px;bottom:78px;opacity:.9}.pgnav button{height:38px;padding:0 9px}.pgnav button em{display:none!important}}nav .join,#signin,.nav .join{display:inline-flex;align-items:center;justify-content:center;line-height:1.1}@media print{.pgnav{display:none}}";
     document.head.appendChild(st);
     function draw(T) {
       var old = document.querySelector(".pgnav"); if (old) old.remove();

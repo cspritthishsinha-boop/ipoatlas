@@ -255,3 +255,4 @@ Do this on every run (hourly, 5:30 pm, on-demand) and whenever the owner reports
 - Keep Resend records (resend._domainkey, send, rsend) and GitHub records (4 A records, www CNAME) untouched.
 - Public contact everywhere = contact@ipoatlas.in. The owner/admin login stays snsassociates845@gmail.com (private.is_owner) — do not change that.
 - Footer (24 Dec 2026): every public page, including all /ipo/ pages (make_pages.py FTBLOCK = homepage ftcss + chrome.FOOT) and premium.html, uses the same full footer. Don't reintroduce the short one-line footer.
+- Member menu (24 Dec 2026): when the member bar shows, the top "My dashboard" button is hidden (.mbar.hasmb .join.mem); the gold tag in the member bar is the one dashboard link. Never put display:...!important on .join, or the hide stops working and the menu overlaps.
