@@ -1,6 +1,30 @@
 {
- "updated_at": "2026-12-24T11:25+05:30",
+ "updated_at": "2026-12-24T12:15+05:30",
  "items": [
+  {
+   "time": "2026-12-24T12:15+05:30",
+   "name": "Supreet Chemicals",
+   "kind": "Subscription",
+   "text": "Day 3, intraday 12:06 pm: subscribed 6.54 times overall (QIB 1.93x, NII 16.29x, retail 4.99x). ipoguru showed 6.10x at 11:55 am (QIB 1.92x).",
+   "src": "IPOGyani",
+   "url": "https://ipogyani.com/ipo/supreet-chemicals-ipo/subscription"
+  },
+  {
+   "time": "2026-12-24T12:15+05:30",
+   "name": "Krishna Buildspace",
+   "kind": "Subscription",
+   "text": "Day 3, intraday 12:06 pm: subscribed 1.94 times overall (QIB 1.01x, NII 1.63x, retail 2.60x). IPO360 showed the same 1.94x at 12:03 pm.",
+   "src": "IPOGyani",
+   "url": "https://ipogyani.com/ipo/krishna-buildspace-ipo/subscription"
+  },
+  {
+   "time": "2026-12-24T12:15+05:30",
+   "name": "Sagar Defence Engineering",
+   "kind": "Subscription",
+   "text": "Day 3, intraday 12:10 pm: subscribed 0.45 times overall (QIB 0.04x, NII 0.55x, retail 1.56x). ipoguru showed 0.42x at 12:00 pm.",
+   "src": "IPO Platform",
+   "url": "https://www.ipoplatform.com/ipo/subscription/sagar-defence-engineering-ipo/4946"
+  },
   {
    "time": "2026-12-24T11:25+05:30",
    "name": "Supreet Chemicals",
