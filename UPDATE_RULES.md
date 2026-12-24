@@ -254,3 +254,4 @@ Do this on every run (hourly, 5:30 pm, on-demand) and whenever the owner reports
 - DNS at Hostinger: MX mx/mx2/mx3.zoho.in (10/20/50), SPF TXT @ "v=spf1 include:zohomail.in ~all", DKIM TXT zmail._domainkey, DMARC TXT _dmarc p=none (reports to pritthish@). Never add a second SPF or DMARC record; edit the existing one.
 - Keep Resend records (resend._domainkey, send, rsend) and GitHub records (4 A records, www CNAME) untouched.
 - Public contact everywhere = contact@ipoatlas.in. The owner/admin login stays snsassociates845@gmail.com (private.is_owner) — do not change that.
+- Footer (24 Dec 2026): every public page, including all /ipo/ pages (make_pages.py FTBLOCK = homepage ftcss + chrome.FOOT) and premium.html, uses the same full footer. Don't reintroduce the short one-line footer.
