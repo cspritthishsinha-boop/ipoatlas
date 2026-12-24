@@ -1,6 +1,30 @@
 {
- "updated_at": "2026-12-24T16:15+05:30",
+ "updated_at": "2026-12-24T18:15+05:30",
  "items": [
+  {
+   "time": "2026-12-24T18:15+05:30",
+   "name": "Supreet Chemicals",
+   "kind": "Subscription",
+   "text": "Bidding closed on 24 Dec. Close-of-bidding figures: subscribed 45.23 times overall at 5:04 pm (QIB 29.01x, NII 125.58x, retail 20.06x per HDFC Sky citing NSE). Platform Capital showed 45.24x (QIB 27.38x). Final exchange figures awaited.",
+   "src": "HDFC Sky",
+   "url": "https://hdfcsky.com/news/supreet-chemicals-ipo-subscription-status-day-3"
+  },
+  {
+   "time": "2026-12-24T18:15+05:30",
+   "name": "Krishna Buildspace",
+   "kind": "Subscription",
+   "text": "Bidding closed on 24 Dec. Close-of-bidding figures: subscribed 6.50 times overall at 4:59 pm (QIB 1.90x, NII 10.02x, retail 7.61x). IPOGyani showed 6.52x at 5:21 pm. Final exchange figures awaited.",
+   "src": "HDFC Sky",
+   "url": "https://hdfcsky.com/news/krishna-buildspace-ipo-subscription-status-day-3"
+  },
+  {
+   "time": "2026-12-24T18:15+05:30",
+   "name": "Sagar Defence Engineering",
+   "kind": "Subscription",
+   "text": "Bidding closed on 24 Dec. Close-of-bidding figures: subscribed 1.74 times overall at 5:05 pm (QIB 1.4x, NII 1.73x, retail 2.81x, employees 3.67x). IPOGyani showed 1.74x at 5:21 pm; HDFC Sky showed 1.84x at 5:00 pm. Final exchange figures awaited.",
+   "src": "IPO Guru",
+   "url": "https://www.ipoguru.in/news/sagar-defence-engineering-ipo-subscription-status"
+  },
   {
    "time": "2026-12-24T16:15+05:30",
    "name": "Supreet Chemicals",
