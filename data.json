@@ -1,6 +1,6 @@
 {
 "as_of": "2026-12-25",
-"updated_at": "2026-12-25T11:15+05:30",
+"updated_at": "2026-12-25T14:15+05:30",
 "market": {
 "nifty": 25465,
 "nifty_date": "2026-12-22",
@@ -1157,6 +1157,17 @@
 }
 ],
 "pipeline": [
+{
+"name": "Quest Global",
+"sector": "Tech & internet",
+"stage": "DRHP filed",
+"date": "2026-12-24",
+"size": 10766,
+"fresh_pct": 44.6,
+"expected": "2027",
+"note": "Bengaluru ER&D services firm (Carlyle, True North backed); ₹4,800 cr fresh + ₹5,966 cr OFS; FY26 PAT ₹897.8 cr.",
+"source": "https://www.businessworld.in/article/quest-global-eyes-rs-10-766-cr-ipo-files-draft-papers-with-sebi-639919"
+},
 {
 "name": "Scripbox Wealth Managers",
 "sector": "Financial services",
