@@ -1,6 +1,22 @@
 {
- "updated_at": "2026-12-25T14:15+05:30",
+ "updated_at": "2026-12-25T20:15+05:30",
  "items": [
+  {
+   "time": "2026-12-25T20:15+05:30",
+   "name": "Straive",
+   "kind": "Filing",
+   "text": "Straive filed its draft red herring prospectus with SEBI for an IPO of up to ₹3,000 crore, entirely an offer for sale by SPI Global Content Holding and Starnmeer B.V. FY26 revenue from operations was ₹3,482.79 crore (up 20.3%) and profit ₹373.57 crore (FY25: ₹408.33 crore).",
+   "src": "Business Today",
+   "url": "https://businesstoday.in/markets/ipo-corner/story/upcoming-ipos-straive-quest-global-vertis-invit-file-drhps-jakson-power-files-confidential-papers-575695-2026-12-25"
+  },
+  {
+   "time": "2026-12-25T20:15+05:30",
+   "name": "Jakson Powergen",
+   "kind": "Filing",
+   "text": "Jakson Powergen confidentially pre-filed draft papers with SEBI for an IPO, as announced in a statutory advertisement on 25 Dec 2026. Issue size has not been disclosed.",
+   "src": "Business Today",
+   "url": "https://businesstoday.in/markets/ipo-corner/story/upcoming-ipos-straive-quest-global-vertis-invit-file-drhps-jakson-power-files-confidential-papers-575695-2026-12-25"
+  },
   {
    "time": "2026-12-25T14:15+05:30",
    "name": "Quest Global",
