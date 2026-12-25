@@ -1,6 +1,22 @@
 {
- "updated_at": "2026-12-24T20:30+05:30",
+ "updated_at": "2026-12-25T11:15+05:30",
  "items": [
+  {
+   "time": "2026-12-25T11:15+05:30",
+   "name": "Supreet Chemicals",
+   "kind": "Subscription",
+   "text": "The IPO closed on 24 Dec with bids for 45.24 times the shares on offer: QIB 29.01x, NII 125.59x and retail 20.07x (figures at the 5:54 pm close).",
+   "src": "Chittorgarh",
+   "url": "https://www.chittorgarh.com/ipo_faqs/supreet-chemicals-ipo/2598/"
+  },
+  {
+   "time": "2026-12-25T11:15+05:30",
+   "name": "Krishna Buildspace",
+   "kind": "Subscription",
+   "text": "The IPO closed on 24 Dec subscribed 6.52 times overall: QIB 1.90x, NII 10.03x and retail 7.65x (figures at the 5:54 pm close).",
+   "src": "Chittorgarh",
+   "url": "https://www.chittorgarh.com/ipo/krishna-buildspace-ipo/2839/"
+  },
   {
    "time": "2026-12-24T20:30+05:30",
    "name": "Scripbox Wealth Managers",
