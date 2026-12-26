@@ -266,3 +266,6 @@ Do this on every run (hourly, 5:30 pm, on-demand) and whenever the owner reports
 - All "Payments are being set up / open soon" notices removed (Join page, homepage strip, IPO-page join box, menu note, toasts). Don't reintroduce them.
 - rzp-webhook v8: trims the secret and logs only the secret length on a mismatch. A proposed API-verified fallback (/home/claude/rzp-webhook-proposed.ts) was blocked by auto mode and needs the user's explicit approval before deploying.
 - Test payments on the firm account: ₹49 Founding (Autopay then turned off; access to 27 Jan 2027) and ₹9 pay-as-you-go.
+
+## Log book (27 Dec 2026)
+- Every change to IPO Atlas gets a row in the log book Sheet: https://claude.ai/artifact/RGyDe8AxUi8ijXGm1rcBgm (columns: #, Date, Area, What was done, Status, Notes). Status is one of Done, In progress, Pending (you), On hold. When a pending item is finished, change its status rather than adding a duplicate.
