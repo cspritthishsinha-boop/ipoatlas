@@ -269,3 +269,4 @@ Do this on every run (hourly, 5:30 pm, on-demand) and whenever the owner reports
 
 ## Log book (27 Dec 2026)
 - Every change to IPO Atlas gets a row in the log book Sheet: https://claude.ai/artifact/RGyDe8AxUi8ijXGm1rcBgm (columns: #, Date, Area, What was done, Status, Notes). Status is one of Done, In progress, Pending (you), On hold. When a pending item is finished, change its status rather than adding a duplicate.
+- The log book has two sheets: "Log" for work done in chat sessions, and "Scheduled tasks" for automatic runs (columns #, Date, Task, What was done, Status Done/Failed/Pending (you), Notes). Scheduled tasks write only to "Scheduled tasks".
