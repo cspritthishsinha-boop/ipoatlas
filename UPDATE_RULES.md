@@ -260,3 +260,9 @@ Do this on every run (hourly, 5:30 pm, on-demand) and whenever the owner reports
 - firm@ipoatlas.in is the contact for professional services only (Services #firm card and the enquiry box). Everything else uses contact@ipoatlas.in.
 - Homepage (24 Dec 2026): the boxed "Educational scores only" notice sits right under the hero intro paragraph, above the buttons (same text and style as premium.html). The member plan pill in nav.js uses class "nplan"; never use class "plan" in nav.js, because the homepage scoreboard (#teaser) is a .plan element and was being removed.
 - Typography (24 Dec 2026): all body text (body, .sdisc boxes, .small notes) is justified with automatic hyphenation (chrome.NAVCSS for generated pages; <style id="justify"> in index.html and premium.html). Menus, the member bar and the footer stay left-aligned. Any element with its own text-align (e.g. centred headings or buttons) keeps it.
+
+## Payments live (27 Dec 2026)
+- Razorpay live keys in Supabase secrets; site_config payments.live = true (testers list kept). Live webhook → rzp-webhook (10 events), secret re-synced 27 Dec 00:38 IST and verified with a live ₹9 payment (webhook 200, recorded by the webhook itself).
+- All "Payments are being set up / open soon" notices removed (Join page, homepage strip, IPO-page join box, menu note, toasts). Don't reintroduce them.
+- rzp-webhook v8: trims the secret and logs only the secret length on a mismatch. A proposed API-verified fallback (/home/claude/rzp-webhook-proposed.ts) was blocked by auto mode and needs the user's explicit approval before deploying.
+- Test payments on the firm account: ₹49 Founding (Autopay then turned off; access to 27 Jan 2027) and ₹9 pay-as-you-go.

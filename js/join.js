@@ -60,7 +60,7 @@
     counter();
     var st = $("fstate"), ref = $("refbox");
     if (!user) {
-      st.innerHTML = '<button class="jbtn big" id="freserve" type="button">Reserve my Founding spot, free</button><p class="small">Sign in with your email (no password). You pay ₹49 only when payments open. The early-bird price is open to everyone who joins by 31 March 2027.</p>';
+      st.innerHTML = '<button class="jbtn big" id="freserve" type="button">Become a Founding Member · ₹49/month</button><p class="small">Sign in with your email (no password), then pay by UPI Autopay, card or netbanking. Cancel any time. The early-bird price is open to everyone who joins by 31 March 2027.</p>';
       ref.innerHTML = '<p class="small">Sign in to get your invite link and wallet.</p>'; cardBox(null); return;
     }
     var s = await sb.from("subscribers").select("founding_no,plan,sub_plan,paid_until,unlimited,card_paid").eq("user_id", user.id).maybeSingle();
@@ -72,8 +72,8 @@
         : '<button class="jbtn big" data-sub="founding" type="button">' + (n ? "Confirm Founding #" + n + " · ₹49/month" : "Become a Founding Member · ₹49/month") + '</button><p class="small">Billed monthly by UPI Autopay, card or netbanking. Cancel any time.</p>';
       var pb = $("plusbtn"); if (pb) pb.innerHTML = (active && me.sub_plan === "plus") ? '<span class="jbtn ghost">⭐ Active</span>' : '<button class="jbtn" data-sub="plus" type="button">Get Founding Plus</button><p class="small" style="margin:6px 0 0">Monthly Autopay (UPI, card or netbanking). Cancel any time.</p>';
     } else
-    st.innerHTML = n ? '<div class="fdone"><span class="badge">★ Founding Member #' + n + '</span><p>Your spot is reserved at the <b>early-bird price of ₹49 a month</b>. We\'ll email you the day payments open; until then everything stays free.</p></div>'
-      : '<button class="jbtn big" id="freserve" type="button">Reserve my Founding spot, free</button><p class="small">Signed in as ' + esc(user.email) + ". You pay ₹49 only when payments open.</p>";
+    st.innerHTML = n ? '<div class="fdone"><span class="badge">★ Founding Member #' + n + '</span><p>Your spot is reserved at the <b>early-bird price of ₹49 a month</b>. Refresh this page to confirm it with a payment.</p></div>'
+      : '<button class="jbtn big" id="freserve" type="button">Reserve my Founding spot, free</button><p class="small">Signed in as ' + esc(user.email) + ". Refresh this page if the payment button doesn't appear.</p>";
     var r = await sb.rpc("my_referral");
     if (r.data) {
       var d = r.data, link = "https://ipoatlas.in/?ref=" + d.code, k = d.joined || 0, cr = d.credit || 0; DUOWALLET = cr; duoBox();
@@ -143,7 +143,7 @@
   var DUOWALLET = 0;
   async function duoBox() {
     var a = $("pga"), b = $("pgb"); if (!a || !b) return;
-    var note0 = function () { var note = $("pgnote"); if (note) note.innerHTML = payOn ? (DUOWALLET >= 9 ? 'You have ₹' + DUOWALLET + ' in your wallet. <button class="lnk" type="button" data-duo-wallet style="color:#f3c56b">Pay from my wallet</button>' : "") : "Payments open soon. Until then, Study Packs and analysis are free during launch."; };
+    var note0 = function () { var note = $("pgnote"); if (note) note.innerHTML = payOn ? (DUOWALLET >= 9 ? 'You have ₹' + DUOWALLET + ' in your wallet. <button class="lnk" type="button" data-duo-wallet style="color:#f3c56b">Pay from my wallet</button>' : "") : "Sign in to pay. The full analysis is free for everyone during launch."; };
     if (a.dataset.done) return note0(); a.dataset.done = "1";
     var D = window.__D || await fetch("/data.json").then(function (r) { return r.json(); }).catch(function () { return {}; });
     var sl = function (x) { return String(x).toLowerCase().replace(/&/g, " and ").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, ""); };
@@ -211,7 +211,7 @@
       var plw = wb.getAttribute("data-wallet"); wb.disabled = true;
       var w = await sb.rpc("wallet_plan", { p_plan: plw }); wb.disabled = false;
       if (w.error) return toast("Something went wrong. Please try again.", false);
-      if (!w.data.ok) return toast(w.data.reason === "short" ? "Your wallet doesn't have enough yet." : w.data.reason === "higher_plan" ? "You're already on a higher plan." : "Wallet payments open with payments.", false);
+      if (!w.data.ok) return toast(w.data.reason === "short" ? "Your wallet doesn't have enough yet." : w.data.reason === "higher_plan" ? "You're already on a higher plan." : "Couldn't use your wallet just now. Please try again.", false);
       toast((plw === "chai" ? "☕ Chai Pass" : "🎟️ Founding Pass") + " active till " + new Date(w.data.paid_until).toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" }) + ". ₹" + w.data.credit + " left in your wallet.");
       return joinPage();
     }
@@ -222,7 +222,7 @@
       var chosen = [A, B].filter(Boolean);
       if (chosen.length && !confirm("Your pick" + (chosen.length > 1 ? "s" : "") + ": " + chosen.join(" and ") + ".\n\nPicks are final and can't be changed later. Continue?")) return;
       if (!user) return signin();
-      if (!payOn) return toast("Payments open soon. Until then the full analysis and Study Packs are free during launch.", false);
+      if (!payOn) return toast("Please sign in first to pay. The full analysis is free for everyone during launch.", false);
       if (dz.hasAttribute("data-duo-wallet")) {
         var w2 = await sb.rpc("buy_duo", { p_a: A, p_b: B });
         if (w2.error || !w2.data.ok) return toast(w2.data && w2.data.reason === "short" ? "Your wallet doesn't have ₹9 yet." : "Couldn't complete it. Please try again.", false);
