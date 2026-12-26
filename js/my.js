@@ -59,7 +59,7 @@
     try {
       var r = await sb.functions.invoke("pay", { body: { action: "cancel" } });
       var d = r.data || {}; if (r.error || d.error) throw new Error(d.error || (r.error && r.error.message) || "failed");
-      b.outerHTML = '<b style="color:#1f7a63">Autopay is off.</b>'; if (typeof toast === "function") toast("Autopay turned off. Access continues until your paid-up date.");
+      var sm = b.closest("small"); if (sm) sm.innerHTML = 'Autopay off: access runs until this date'; else b.outerHTML = '<b style="color:#1f7a63">Autopay is off.</b>'; if (typeof toast === "function") toast("Autopay turned off. Access continues until your paid-up date.");
     } catch (err) { b.disabled = false; b.textContent = "Turn off Autopay"; alert("Couldn't turn off Autopay just now: " + err.message + ". Please try again, or email contact@ipoatlas.in."); }
   });
   async function load() {
@@ -233,7 +233,7 @@
       "<div><span>Member since</span><b>" + (me.created_at ? fd(new Date(me.created_at)) : "–") + "</b><small>" + esc(me.email || user.email) + "</small></div>" +
       "<div><span>Wallet</span><b>" + inr(ref.credit || 0) + "</b><small>" + (ref.joined || 0) + " friends joined with your link</small></div></div>" +
       '<div class="cardrow"><div class="mcard mini"><div class="mc1"><span>IPO <i>Atlas</i></span><small>MEMBER</small></div>' + (me.founding_no ? '<div class="mc4">★ FOUNDING #' + me.founding_no + "</div>" : "") +
-      '<div class="mc2">' + (ref.card_no || me.card_no ? "No. " + (ref.card_no || me.card_no) : "No. —") + '</div><div class="mc3"><span>' + esc((me.email || user.email).split("@")[0]) + "</span><span>ipoatlas.in</span></div></div>" +
+      '<div class="mc2">' + '<small style="font-size:.42em;letter-spacing:.14em;opacity:.75;vertical-align:.35em">MEMBER </small>No. ' + (ref.card_no || me.card_no || "—") + '</div><div class="mc3"><span>' + esc((me.email || user.email).split("@")[0]) + "</span><span>ipoatlas.in</span></div></div>" +
       '<div><p class="small">Your numbered Member Card.' + (ref.card_no || me.card_no ? "" : " Claim your number on the Join page.") + '</p><a class="jbtn ghost" href="/join/#card">Download card</a>' +
       '<p class="small" style="margin-top:14px">Your invite link (₹5 to your wallet for each friend who joins, up to 20):</p><div class="refl"><input id="reflink" readonly value="' + esc(link) + '"><button class="jbtn" type="button" data-act="copyref">Copy</button></div></div></div>' +
       "<h3>📬 Weekly email digest</h3><p class=\"small\">Every Sunday evening: your week ahead, your holdings, news on your IPOs and the market week.</p><label class=\"tgl\"><input type=\"checkbox\" id=\"dig\"" + (me.digest_opt_out ? "" : " checked") + "> <span>" + (me.digest_opt_out ? "Off" : "On") + "</span></label>" +

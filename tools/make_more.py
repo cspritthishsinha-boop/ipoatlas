@@ -437,7 +437,7 @@ MYCSS = """<meta name="robots" content="noindex,nofollow"><style>
 @media(max-width:480px){.af{grid-template-columns:1fr}}
 @media(max-width:640px){#appbox thead,#bill thead{display:none}#appbox tr,#bill tbody tr{display:grid;grid-template-columns:1fr 1fr;gap:4px 12px;border-bottom:1px solid var(--line);padding:10px 0}#appbox td,#bill td{border:0;padding:2px 0}#appbox td:first-child{grid-column:1/-1}#appbox td:last-child{grid-column:1/-1}.mytabs{top:56px}}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
-</style><script src="/js/supabase.js"></script><script src="/js/my.js?v=1224b" defer></script>"""
+</style><script src="/js/supabase.js"></script><script src="/js/my.js?v=1226a" defer></script>"""
 write("my/index.html", page("my/", "My dashboard | IPO Atlas",
  "Your IPO Atlas member dashboard: news and dates for your IPOs, portfolio and exports, watchlist and alerts, applications, membership and Study Packs.",
  "My dashboard", "Everything for your IPOs and your membership, in one place.", '<div id="my"></div><div id="mytoast" role="status" aria-live="polite"></div>', "My dashboard", MYCSS))

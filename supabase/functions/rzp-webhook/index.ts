@@ -9,10 +9,11 @@ async function hmac(secret: string, msg: string) {
 }
 
 Deno.serve(async (req) => {
-  const WS = Deno.env.get("RAZORPAY_WEBHOOK_SECRET"), KID = Deno.env.get("RAZORPAY_KEY_ID"), KS = Deno.env.get("RAZORPAY_KEY_SECRET");
+  const WS = (Deno.env.get("RAZORPAY_WEBHOOK_SECRET") || "").trim(), KID = Deno.env.get("RAZORPAY_KEY_ID"), KS = Deno.env.get("RAZORPAY_KEY_SECRET");
   if (!WS || !KID || !KS) return new Response("not configured", { status: 503 });
   const raw = await req.text();
-  if ((await hmac(WS, raw)) !== req.headers.get("x-razorpay-signature")) return new Response("bad signature", { status: 401 });
+  const got = (req.headers.get("x-razorpay-signature") || "").trim();
+  if ((await hmac(WS, raw)) !== got) { console.log(`bad signature: secret length ${WS.length}, raw length ${(Deno.env.get("RAZORPAY_WEBHOOK_SECRET") || "").length}, header ${got ? "present" : "missing"}, event ${req.headers.get("x-razorpay-event-id") || "?"}`); return new Response("bad signature", { status: 401 }); }
   const ev = JSON.parse(raw);
   const mode = KID.startsWith("rzp_live") ? "live" : "test";
   const admin = createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!);
