@@ -1,5 +1,5 @@
 /* IPO Atlas app: offline support. Shell = cache first; data = network first, saved copy when offline. */
-const V = "atlas-app-v5";
+const V = "atlas-app-v6";
 const DC = "atlas-data"; // kept across app updates, so offline data survives a new version
 const SHELL = ["/app/", "/app/index.html", "/app/app.css", "/app/app.js", "/app/manifest.webmanifest", "/app/icons/icon-192.png"];
 const DATA = ["/data.json", "/financials.json", "/lead-managers.json", "/updates.json", "/symbols.json"];

@@ -42,8 +42,8 @@
 "date": "2026-12-24",
 "issue": 425,
 "lg": 19.8,
-"cmp": 509,
-"ret": 19.8
+"cmp": 503.8,
+"ret": 18.5
 },
 {
 "name": "Ujin Pharma",
@@ -51,8 +51,8 @@
 "date": "2026-12-24",
 "issue": 153,
 "lg": 8.5,
-"cmp": 166,
-"ret": 8.5
+"cmp": 166.86,
+"ret": 9.1
 },
 {
 "name": "APPL Containers",
@@ -60,8 +60,8 @@
 "date": "2026-12-24",
 "issue": 819,
 "lg": 3.8,
-"cmp": 850,
-"ret": 3.8
+"cmp": 974,
+"ret": 18.9
 },
 {
 "name": "Hotel Polo Towers",
@@ -69,8 +69,8 @@
 "date": "2026-12-24",
 "issue": 268,
 "lg": -10.4,
-"cmp": 240,
-"ret": -10.4
+"cmp": 242,
+"ret": -9.7
 },
 {
 "name": "Sillverton Industries",
@@ -1092,7 +1092,7 @@
 "upper": 98,
 "lot": 153,
 "size": 3409,
-"sub": 1.74,
+"sub": 1.84,
 "limited": false
 },
 {

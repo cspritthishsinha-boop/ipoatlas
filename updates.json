@@ -1,6 +1,38 @@
 {
- "updated_at": "2026-12-25T20:15+05:30",
+ "updated_at": "2026-12-27T12:30+05:30",
  "items": [
+  {
+   "time": "2026-12-27T12:30+05:30",
+   "name": "Sagar Defence Engineering",
+   "kind": "Correction",
+   "text": "Final subscription at the close of bidding on 24 Dec was 1.84 times (QIB 1.47x, NII 1.82x, Retail 2.98x). An earlier figure of 1.74 times was the 5 pm reading, before the final exchange update.",
+   "src": "Chittorgarh",
+   "url": "https://www.chittorgarh.com/ipo/sagar-defence-engineering-ipo/3233/"
+  },
+  {
+   "time": "2026-12-27T12:30+05:30",
+   "name": "APPL Containers",
+   "kind": "Listing",
+   "text": "APPL Containers listed at ₹850 on NSE (₹865 on BSE) against an issue price of ₹819, and closed its first day on 24 Dec at ₹974 on NSE, 18.9% above the issue price.",
+   "src": "The Hans India (PTI)",
+   "url": "https://www.thehansindia.com/business/appl-containers-shares-end-19-pc-higher-after-marginal-listing-gains-1155336"
+  },
+  {
+   "time": "2026-12-27T12:30+05:30",
+   "name": "Carlsberg India",
+   "kind": "Listing",
+   "text": "Carlsberg India closed its first trading day on 24 Dec at ₹503.80 on BSE and ₹500.55 on NSE, after listing at ₹509 on NSE against an issue price of ₹425.",
+   "src": "The Week (PTI)",
+   "url": "https://www.theweek.in/wire-updates/business/2026/12/24/carlsberg-india-shares-end-over-18-pc-higher-after-strong-market-debut.html"
+  },
+  {
+   "time": "2026-12-27T12:30+05:30",
+   "name": "Ujin Pharma",
+   "kind": "Listing",
+   "text": "Ujin Pharma closed its first trading day on 24 Dec at ₹166.86 on NSE, 9.1% above the ₹153 issue price, after listing at ₹166.",
+   "src": "The Week (PTI)",
+   "url": "https://www.theweek.in/wire-updates/business/2026/12/24/ujin-pharma-shares-end-over-9-pc-higher-in-debut-trade.html"
+  },
   {
    "time": "2026-12-25T20:15+05:30",
    "name": "Straive",
