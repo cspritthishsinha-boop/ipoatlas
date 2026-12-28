@@ -964,8 +964,11 @@
   "reg": "KFin Technologies"
  },
  "Anjali LabTech": {
-  "lm": [],
-  "src": "registrar per RHP as reported by brokers (verified 23 Dec 2026)",
+  "lm": [
+   "Axis Capital",
+   "IIFL Capital Services"
+  ],
+  "src": "Chittorgarh and IPO Guru IPO pages (lead managers verified 28 Dec 2026); registrar per RHP as reported by brokers (verified 23 Dec 2026)",
   "reg": "MUFG Intime India"
  },
  "Sagar Defence Engineering": {

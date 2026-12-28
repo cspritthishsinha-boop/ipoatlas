@@ -1,11 +1,11 @@
 {
-"as_of": "2026-12-25",
-"updated_at": "2026-12-25T20:15+05:30",
+"as_of": "2026-12-28",
+"updated_at": "2026-12-28T10:15+05:30",
 "market": {
-"nifty": 25465,
-"nifty_date": "2026-12-22",
-"gsec": 7.2,
-"gsec_date": "2026-12-16",
+"nifty": 25280.4,
+"nifty_date": "2026-12-24",
+"gsec": 7.27,
+"gsec_date": "2026-12-24",
 "manual": [
 {
 "k": "Index trend",
@@ -36,6 +36,15 @@
 "news": []
 },
 "listed": [
+{
+"name": "Anjali LabTech",
+"sector": "Jewellery",
+"date": "2026-12-28",
+"issue": 539,
+"lg": 49.8,
+"cmp": 807.4,
+"ret": 49.8
+},
 {
 "name": "Carlsberg India",
 "sector": "Consumer & retail",
@@ -1066,21 +1075,6 @@
 "limited": false
 },
 {
-"name": "Anjali LabTech",
-"sector": "Jewellery",
-"ind": "Lab-grown diamonds",
-"status": "Closed, awaiting listing",
-"open": "2026-12-18",
-"close": "2026-12-22",
-"listing": "2026-12-28",
-"band": "Rs 512–539",
-"upper": 539,
-"lot": 27,
-"size": 1100,
-"sub": 103.27,
-"limited": false
-},
-{
 "name": "Sagar Defence Engineering",
 "sector": "Defence & precision",
 "ind": "Autonomous defence systems",
@@ -1099,7 +1093,7 @@
 "name": "Transline Technologies",
 "sector": "Tech & internet",
 "ind": "Surveillance & IT systems integration",
-"status": "Upcoming",
+"status": "Open",
 "open": "2026-12-28",
 "close": "2026-12-30",
 "listing": "2027-01-04",
@@ -1129,7 +1123,7 @@
 "name": "Oswal Cables",
 "sector": "Capital goods & electricals",
 "ind": "Power conductors & cables",
-"status": "Upcoming",
+"status": "Open",
 "open": "2026-12-28",
 "close": "2026-12-30",
 "listing": "2027-01-04",
@@ -1144,7 +1138,7 @@
 "name": "Shriram Food Industry",
 "sector": "Consumer & retail",
 "ind": "Rice exports (B2B)",
-"status": "Upcoming",
+"status": "Open",
 "open": "2026-12-28",
 "close": "2026-12-30",
 "listing": "2027-01-04",
@@ -1157,6 +1151,17 @@
 }
 ],
 "pipeline": [
+{
+"name": "Pernod Ricard India",
+"sector": "Consumer & retail",
+"stage": "Pre-filing",
+"date": "2026-12-21",
+"size": null,
+"fresh_pct": null,
+"expected": "",
+"note": "Confidential pre-filing reported 21 Dec; media put the size at about $1 billion (not confirmed). Financials not public.",
+"source": "https://www.theweek.in/news/biz-tech/2026/12/21/pernod-ricard-india-indias-second-largest-liquor-maker-files-for-ipo.amp.html"
+},
 {
 "name": "Straive",
 "sector": "Tech & internet",
