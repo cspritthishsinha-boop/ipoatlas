@@ -1,6 +1,30 @@
 {
- "updated_at": "2026-12-28T12:20+05:30",
+ "updated_at": "2026-12-28T13:20+05:30",
  "items": [
+  {
+   "time": "2026-12-28T13:20+05:30",
+   "name": "Transline Technologies",
+   "kind": "Subscription",
+   "text": "Day 1, intraday as of 12:50 pm on 28 Dec (NSE data): the issue was subscribed 0.76 times, with QIB at 0.38 times, NII 2.25 times and retail 0.34 times. IPO Guru showed 0.98 times at 1:04 pm.",
+   "src": "NewsDrum (NSE data)",
+   "url": "https://www.newsdrum.in/business/shriram-food-transline-oswal-cables-ipo-day-1-subscription-gmp-12956276"
+  },
+  {
+   "time": "2026-12-28T13:20+05:30",
+   "name": "Oswal Cables",
+   "kind": "Subscription",
+   "text": "Day 1, intraday as of 12:50 pm on 28 Dec (NSE data): the issue was subscribed 0.21 times, with NII at 0.20 times and retail 0.33 times; no QIB bids yet. IPO Guru showed 0.31 times at 1:04 pm.",
+   "src": "NewsDrum (NSE data)",
+   "url": "https://www.newsdrum.in/business/shriram-food-transline-oswal-cables-ipo-day-1-subscription-gmp-12956276"
+  },
+  {
+   "time": "2026-12-28T13:20+05:30",
+   "name": "Shriram Food Industry",
+   "kind": "Subscription",
+   "text": "Day 1, intraday as of 12:50 pm on 28 Dec (NSE data): the issue was subscribed 1.06 times, with QIB at 7.82 times, NII 2.94 times and retail 0.19 times. IPO Guru showed 1.29 times at 1:04 pm.",
+   "src": "NewsDrum (NSE data)",
+   "url": "https://www.newsdrum.in/business/shriram-food-transline-oswal-cables-ipo-day-1-subscription-gmp-12956276"
+  },
   {
    "time": "2026-12-28T12:20+05:30",
    "name": "Transline Technologies",
