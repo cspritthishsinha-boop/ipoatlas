@@ -1,6 +1,30 @@
 {
- "updated_at": "2026-12-28T11:20+05:30",
+ "updated_at": "2026-12-28T12:20+05:30",
  "items": [
+  {
+   "time": "2026-12-28T12:20+05:30",
+   "name": "Transline Technologies",
+   "kind": "Subscription",
+   "text": "Day 1, intraday as of 12:04 pm on 28 Dec: the issue was subscribed 0.56 times, with QIB at 0.33 times, NII 1.56 times and retail 0.27 times. IPOGyani showed 0.62 times at 12:15 pm.",
+   "src": "Alphave",
+   "url": "https://www.alphave.in/ipo"
+  },
+  {
+   "time": "2026-12-28T12:20+05:30",
+   "name": "Oswal Cables",
+   "kind": "Subscription",
+   "text": "Day 1, intraday as of 12:00 pm on 28 Dec: the issue was subscribed 0.16 times, with NII at 0.13 times and retail 0.27 times; QIB bids not yet reported. IPOGyani showed 0.17 times at 12:05 pm.",
+   "src": "Alphave",
+   "url": "https://www.alphave.in/ipo"
+  },
+  {
+   "time": "2026-12-28T12:20+05:30",
+   "name": "Shriram Food Industry",
+   "kind": "Subscription",
+   "text": "Day 1, intraday as of 12:04 pm on 28 Dec: the issue was subscribed 0.75 times, with QIB at 7.82 times, NII 1.99 times and retail 0.14 times. IPOGyani showed 0.80 times at 12:10 pm.",
+   "src": "Alphave",
+   "url": "https://www.alphave.in/ipo"
+  },
   {
    "time": "2026-12-28T11:20+05:30",
    "name": "Shriram Food Industry",
