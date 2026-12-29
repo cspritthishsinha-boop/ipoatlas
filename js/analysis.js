@@ -116,6 +116,7 @@
   }
 
   window.__ipoScore = function (D, u) { var R = compute(D, u); return { score: R.score, lvl: R.l, lab: LV[R.l][0], val: R.x.verdict, cons: R.k.lab }; };
+  addEventListener("pageshow", function (e) { if (e.persisted && document.querySelector("#ana .wall")) location.reload(); });
   if (!box || !window.supabase) return;
   var NAME = box.dataset.name;
   var sb = window.supabase.createClient("https://ykxbypjgkrcfuddtkwks.supabase.co", "sb_publishable_Hl1g73gVKz87w1tx9UCwag_LHuMW8UK");

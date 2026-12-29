@@ -312,7 +312,7 @@ table.ct{width:100%;border-collapse:collapse;font-size:14.5px}.ct th{background:
 .cbtn{display:inline-block;background:#fbefd9;color:#7a5410;border:1px solid #f1d9a6;border-radius:16px;padding:6px 12px;text-decoration:none;font-weight:600;font-size:13.5px}
 .clg{display:flex;gap:14px;font-size:13px;color:var(--mute);margin:6px 0}.clg i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:5px;vertical-align:-1px}.lnk{background:none;border:0;color:#1f7a63;text-decoration:underline;cursor:pointer;font:inherit;padding:0}
 @media(max-width:640px){.ct{font-size:13px}.ct td,.ct th{padding:8px}}</style>
-<script src="/js/supabase.js"></script><script src="/js/analysis.js?v=1223u"></script><script src="/js/compare.js?v=1223u" defer></script>"""
+<script src="/js/supabase.js"></script><script src="/js/analysis.js?v=1229a"></script><script src="/js/compare.js?v=1223u" defer></script>"""
 write("compare/index.html", page("compare/", "Compare two IPOs side by side: financials, demand, returns | IPO Atlas",
  "Compare any two Indian IPOs side by side: price, demand by investor category, listing gain, revenue and profit growth, margins, ROE, debt and financial health checks.",
  "Compare two IPOs", "Pick any two IPOs, current, listed or in the pipeline, and see them side by side.", body, "Tools · Compare", EXTRA))
@@ -395,7 +395,7 @@ body = """<div id="joinpage">
 @media(max-width:560px){.wal{grid-template-columns:1fr}}
 .faq2 details{border-bottom:1px solid var(--line);padding:10px 0}.faq2 details:last-child{border-bottom:0}.faq2 summary{cursor:pointer;font-weight:600}.faq2 p{margin:8px 0 0;color:#3d5a53}
 #jtoast{display:none;position:fixed;left:50%;bottom:84px;transform:translateX(-50%);background:#0d2b27;color:#fff;border:1px solid #d9a441;border-radius:12px;padding:12px 16px;z-index:90;max-width:min(520px,92vw);box-shadow:0 12px 30px rgba(0,0,0,.25)}#jtoast.bad{border-color:#e08a7a}#jtoast a{color:#f3c56b}</style>
-<script src="/js/supabase.js"></script><script src="/js/join.js?v=1227c" defer></script>"""
+<script src="/js/supabase.js"></script><script src="/js/join.js?v=1229a" defer></script>"""
 write("join/index.html", page("join/", "Join IPO Atlas: Founding Pass early-bird price ₹49 a month | IPO Atlas",
  "Join IPO Atlas free, or get the Founding Pass at the early-bird price of ₹49 a month (join by 31 March 2027): allotment alerts, Study Packs, watchlist and more.",
  "Join IPO Atlas", "Free to explore, free to join, and the full toolkit for less than a coffee a month.", body, "Join", EXTRA + JOIN_NO_CSS))
@@ -441,3 +441,28 @@ write("my/index.html", page("my/", "My dashboard | IPO Atlas",
  "Your IPO Atlas member dashboard: news and dates for your IPOs, portfolio and exports, watchlist and alerts, applications, membership and Study Packs.",
  "My dashboard", "Everything for your IPOs and your membership, in one place.", '<div id="my"></div><div id="mytoast" role="status" aria-live="polite"></div>', "My dashboard", MYCSS))
 print("my ok")
+PROFCSS = """<style>.pgrid{display:grid;grid-template-columns:280px 1fr;gap:18px;align-items:start}.pside{text-align:center}.pav{width:84px;height:84px;border-radius:50%;margin:4px auto 10px;display:flex;align-items:center;justify-content:center;font:700 30px "Source Serif 4",serif;color:#0d2b27;background:linear-gradient(135deg,#f3c56b,#d9a441)}
+.pside h2{margin:0 0 2px;font:700 21px "Source Serif 4",serif}.ptag{display:inline-block;background:#0d2b27;color:#f3c56b;border-radius:20px;padding:4px 12px;font:700 12px Inter,sans-serif;margin:6px 0}
+.pform h2{margin:0 0 4px;font:700 21px "Source Serif 4",serif}.pform label{display:block;font-size:13px;color:var(--mute);margin:12px 0 0}.pform input,.pform select{display:block;width:100%;margin-top:4px;padding:10px;border:1px solid #d9e4e0;border-radius:10px;font:inherit;font-size:15px;color:var(--ink);background:#fff}
+.pform input.ro{background:#f3f6f5;color:#5b6f69}.pf2{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}.pbtn{display:inline-block;margin-top:16px;background:#3FA586;color:#fff;border:0;border-radius:22px;padding:10px 22px;font:600 15px Inter,sans-serif;cursor:pointer;text-decoration:none}.pbtn.ghost{background:#fff;color:#b4412f;border:1px solid #e6c3bb;margin-top:8px}
+.pdel{margin-top:18px}.pdel summary{cursor:pointer}.err{color:#b4412f}.ok{color:#1f7a63;font-weight:600}
+@media(max-width:760px){.pgrid,.pf2{grid-template-columns:1fr}}</style><script src="/js/supabase.js"></script><script src="/js/profile.js?v=1229a" defer></script>"""
+write("my/profile/index.html", page("my/profile/", "My profile | IPO Atlas",
+ "Your IPO Atlas member profile: your name, date of birth and education, visible only to you.",
+ "My profile", "Your details, visible only to you.", '<div id="prof"><p class="small">Loading your profile…</p></div>', "My profile", PROFCSS))
+# ---------------- Learn (available soon) ----------------
+LEARNCSS = """<style>.lgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}.lc{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px;position:relative}
+.lc h3{margin:0 0 6px;font:700 19px "Source Serif 4",serif}.lc .ic{font-size:26px}.soonb{position:absolute;top:14px;right:14px;font:700 10px Inter,sans-serif;letter-spacing:.06em;text-transform:uppercase;background:#f3c56b;color:#0d2b27;border-radius:10px;padding:3px 8px}
+.lc ul{margin:8px 0 0;padding-left:18px;font-size:14px;color:var(--mute)}.lban{background:linear-gradient(90deg,#123b35,#0d2b27);color:#e6f2ee;border-radius:14px;padding:16px 18px;margin-bottom:16px}.lban b{color:#f3c56b}</style>"""
+LC = [("🎬","Videos","Short explainers on how IPOs work and what each week's issues look like.",["Weekly IPO preview","Listing-day recap","60-second explainers"]),
+ ("🎧","Podcasts","Audio briefings you can listen to on the go.",["IPO Atlas Briefings","Conversations with practitioners"]),
+ ("⭐","Peer reviews","What investors and professionals think, published only with their written consent.",["Member reviews of IPO Atlas","Practitioner views on IPO due diligence"]),
+ ("✍️","Peer write-ups","Longer notes from chartered accountants, company secretaries and analysts.",["Reading a DRHP","Understanding anchor investors","Valuation basics"]),
+ ("⚖️","SEBI guidelines","Plain-language notes on the rules that govern Indian IPOs, with links to the official SEBI text.",["ICDR Regulations: what they require","Retail and HNI categories","UPI mandate and ASBA rules"]),
+ ("🏛️","Stock exchange guidelines","How NSE and BSE run IPO bidding, allotment and listing, with links to official circulars.",["Bidding hours and cut-off","Pre-open session on listing day","SME platform rules"])]
+body = '<div class="lban"><b>Available soon.</b> We are building a learning library on IPOs and the Indian markets. Everything here will be for information and education only, not investment advice.</div><div class="lgrid">' + "".join(
+  f'<div class="lc"><span class="soonb">Available soon</span><div class="ic" aria-hidden="true">{i}</div><h3>{t}</h3><p class="small">{d}</p><ul>' + "".join(f"<li>{x}</li>" for x in L) + "</ul></div>" for i, t, d, L in LC) + \
+  '</div><div class="card" style="margin-top:16px"><p style="margin:0">Want to read something now? Start with our <a href="/guides/">IPO guides</a>, the <a href="/ipo-news/">IPO news</a> page and <a href="/podcast/">Briefings</a>. Members will get an email when the library opens.</p></div>'
+write("learn/index.html", page("learn/", "Learn about IPOs: videos, podcasts, SEBI and exchange guidelines (available soon) | IPO Atlas",
+ "A learning library on Indian IPOs: videos, podcasts, peer reviews and write-ups, SEBI and stock exchange guidelines. Available soon.",
+ "Learn", "Videos, podcasts, peer write-ups and the rules behind Indian IPOs. Available soon.", body, "Learn", LEARNCSS))

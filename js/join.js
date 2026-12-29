@@ -36,7 +36,10 @@
           toast("Confirming your payment…");
           var v = await sb.functions.invoke("pay", { body: Object.assign({ action: "verify" }, resp) });
           if (v.error || !v.data || !v.data.ok) return toast("We received the payment but couldn't confirm it yet. It will be activated shortly; if not, write to us with the payment ID " + esc(resp.razorpay_payment_id) + ".", false);
+          try { localStorage.removeItem("ipoatlas_stage"); } catch (x) {}
           done && done(v.data);
+          /* unlock straight away: anything that was locked on this page re-checks access */
+          if (!document.getElementById("joinpage") && (document.querySelector("#ana .wall, .wall, .lockpill, .vlock") || /^\/(ipo|premium|compare)/.test(location.pathname))) setTimeout(function () { location.reload(); }, 1800);
         } };
       if (d.order_id) { o.order_id = d.order_id; o.amount = d.amount; o.currency = "INR"; } else o.subscription_id = d.subscription_id;
       var rz = new window.Razorpay(o);
@@ -212,6 +215,7 @@
       var w = await sb.rpc("wallet_plan", { p_plan: plw }); wb.disabled = false;
       if (w.error) return toast("Something went wrong. Please try again.", false);
       if (!w.data.ok) return toast(w.data.reason === "short" ? "Your wallet doesn't have enough yet." : w.data.reason === "higher_plan" ? "You're already on a higher plan." : "Couldn't use your wallet just now. Please try again.", false);
+      try { localStorage.removeItem("ipoatlas_stage"); } catch (x) {}
       toast((plw === "chai" ? "☕ Chai Pass" : "🎟️ Founding Pass") + " active till " + new Date(w.data.paid_until).toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" }) + ". ₹" + w.data.credit + " left in your wallet.");
       return joinPage();
     }

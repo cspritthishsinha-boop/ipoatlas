@@ -174,6 +174,10 @@ nav a:hover{background:var(--mintS)}
 <nav class="mbar" aria-label="Main"><div class="w">
  <a class="brand" href="/">IPO <span>Atlas</span></a>
  <div class="mitems">
+ <a class="mlink home" href="/">⌂ Home</a>
+ <details class="dd"><summary>About us</summary><div class="menu">
+  <a href="/about/">About IPO Atlas<small>Who we are and how we work</small></a><a href="/services/">Services by Sinha &amp; Sinha<small>Legal, secretarial and advisory work</small></a><a href="/user-reviews/">User reviews</a><a href="/contact/">Contact us</a><a href="/disclaimer/">Disclaimer</a><a href="/privacy/">Privacy policy</a><a href="/terms/">Terms of use</a><a href="/refund/">Refund policy</a><a href="/delivery/">Delivery policy</a><a href="/#faq">FAQ</a>
+ </div></details>
  <details class="dd"><summary>IPO</summary><div class="menu">
 <a href="/ipos-this-week/">IPOs this week<small>What opens, closes, allots and lists</small></a>
   <a href="/subscription/">Live subscription<small>Times subscribed, through the day</small></a>
@@ -193,13 +197,15 @@ nav a:hover{background:var(--mintS)}
   <a href="/ncd/">NCD<small>Bond issues, yields and ratings</small></a>
   <a href="/ofs/">OFS<small>Promoter and government stake sales</small></a>
  </div></details>
- <a class="mlink" href="/upcoming-ipo/">All IPOs</a>
- <a class="mlink star" href="/premium.html">★ Full analysis</a>
+ <details class="dd star"><summary>★ IPO Analysis</summary><div class="menu">
+  <a href="/premium.html">★ Full analysis and scores<small>Nine tests, price check, listing outlook</small></a>
+  <a href="/upcoming-ipo/">All IPOs<small>Every open, upcoming and recent issue</small></a>
+  <a href="/compare/">Compare two IPOs<small>Side by side</small></a>
+  <a href="/reviews/">IPO reviews<small>Every issue on the same nine tests</small></a>
+ </div></details>
  <a class="mlink" href="/calculators/">Calculators</a>
  <a class="mlink" href="/reports/">Reports</a>
- <details class="dd"><summary>Company</summary><div class="menu">
-  <a href="/about/">About IPO Atlas</a><a href="/services/">Services by Sinha &amp; Sinha</a><a href="/user-reviews/">User reviews</a><a href="/podcast/">Briefings &amp; podcast</a><a href="/ipo-news/">IPO news &amp; updates</a><a href="/contact/">Contact us</a><a href="/disclaimer/">Disclaimer</a><a href="/privacy/">Privacy policy</a><a href="/terms/">Terms of use</a><a href="/refund/">Refund policy</a><a href="/delivery/">Delivery policy</a><a href="/#faq">FAQ</a>
- </div></details>
+ <a class="mlink" href="/learn/">Learn <em class="soon">Soon</em></a>
  </div>
  <div class="gs" role="search"><input type="search" placeholder="Search IPOs or pages   /" aria-label="Search IPOs and pages" autocomplete="off"><div class="gsr" hidden></div></div>
  <button class="join" id="signin" type="button">Join free</button>
@@ -626,9 +632,10 @@ document.addEventListener('click',async e=>{
  if(t.closest('#wl')){e.preventDefault();if(!user){pending='wl';return signInBox('Join the Expert Panel waitlist')}return joinWaitlist()}
  if(t.closest('[data-open="signin"]')&&user){e.preventDefault();location.href='/premium.html';return}
  if(t.closest('#signin')||t.closest('[data-open="signin"]')){e.preventDefault();if(!user)return signInBox();return accountBox()}
- if(t.id==='so'){await sb.auth.signOut();close()}
+ if(t.id==='so'){await sb.auth.signOut();try{localStorage.removeItem('ipoatlas_name');localStorage.removeItem('ipoatlas_stage')}catch(_){}close();location.reload()}
 });
 const setUI=()=>{const b=$('signin');b.textContent=user?'My account':'Join free';
+ {let wh=document.querySelector('.mbar .who');if(wh&&user&&wh.classList.contains('in')){const n=wh.cloneNode(false);n.className='who';n.href='/my/profile/';n.title='Signed in as '+user.email;n.innerHTML='<small>Signed in as</small><b>'+esc(user.email.split('@')[0])+'</b>';wh.replaceWith(n);sb.from('profiles').select('first_name').eq('user_id',user.id).maybeSingle().then(({data})=>{if(data&&data.first_name){n.querySelector('b').textContent=data.first_name;try{localStorage.setItem('ipoatlas_name',JSON.stringify({uid:user.id,name:data.first_name}))}catch(_){}}})}}
  document.querySelectorAll('[data-open="signin"]').forEach(x=>{if(!x.dataset.label)x.dataset.label=x.textContent;x.textContent=user?'Open full analysis':x.dataset.label});
  let bn=$('pbanner');if(!bn){document.querySelector('header .wrap').insertAdjacentHTML('beforeend','<div id="pbanner" class="plain" style="margin-top:14px;background:#11332e;color:#e8f4f0;border:1px solid var(--mint)" hidden></div>');bn=$('pbanner')}
  if(user){bn.innerHTML=`${sub?.is_owner?'<b>Owner account</b>':'<b>Welcome, member</b>'}: the full analysis is unlocked. <a href="/premium.html" style="color:#f3c56b"><b>Open full analysis →</b></a>`;bn.hidden=false}else bn.hidden=true};
@@ -777,16 +784,33 @@ var close=function(){w.hidden=true;try{sessionStorage.setItem(K,"1")}catch(e){}d
 var esc=function(e){if(e.key==="Escape")close()};
 w.addEventListener("click",function(e){if(e.target===w||e.target.closest(".gp-x,.gp-ok"))close()});
 setTimeout(function(){var m=document.getElementById("mod");if(m&&!m.hidden)return;w.hidden=false;document.addEventListener("keydown",esc);w.querySelector(".gp-ok").focus()},1500)})();</script>
-<script src="/js/nav.js?v=1227a" defer></script>
+<script src="/js/nav.js?v=1229a" defer></script>
 <script>
 (function(){var P=new URLSearchParams(location.search),nx=P.get('next'),K='ipoatlas_next';
- if(nx&&/^\/ipo\/[a-z0-9-]+\/$|^\/[a-z0-9-]+\/$|^\/premium\.html$/.test(nx)){try{localStorage.setItem(K,JSON.stringify({u:nx,t:Date.now()}))}catch(e){}}
+ if(nx&&/^\/[a-z0-9-]+\/(?:[a-z0-9-]+\/)?$|^\/premium\.html$/.test(nx)){try{localStorage.setItem(K,JSON.stringify({u:nx,t:Date.now()}))}catch(e){}}
  var go=function(){try{var v=JSON.parse(localStorage.getItem(K)||'null');if(v&&Date.now()-v.t<30*60e3){localStorage.removeItem(K);location.href=v.u;return true}if(v)localStorage.removeItem(K)}catch(e){}return false};
  var isMem=function(){var b=document.getElementById('signin');return b&&b.textContent.trim()==='My account'};
  var b=document.getElementById('signin');
  if(b)new MutationObserver(function(){if(isMem())go()}).observe(b,{childList:true,characterData:true,subtree:true});
  if(P.get('signin')){history.replaceState(null,'',location.pathname+location.hash);setTimeout(function(){if(isMem()){go()}else if(b){b.click()}},1200)}
 })();
+</script>
+<script src="/js/analysis.js?v=1229a" defer></script>
+<script>
+/* members: show the real scores on the homepage (no more locked pills after joining or paying) */
+(function(){var tries=0;const go=async()=>{
+ if(!window.supabase||!window.__ipoScore||!window.__D){if(++tries<60)setTimeout(go,400);return}
+ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ const sl=n=>String(n).toLowerCase().replace(/&/g,' and ').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+ const sb=window.supabase.createClient('https://ykxbypjgkrcfuddtkwks.supabase.co','sb_publishable_Hl1g73gVKz87w1tx9UCwag_LHuMW8UK');
+ const {data:{session}}=await sb.auth.getSession();if(!session)return;
+ const r=await sb.from('premium_data').select('data').eq('id','full').maybeSingle();const PD=r.data&&r.data.data;if(!PD)return;
+ const S={};(PD.upcoming||[]).forEach(u=>{try{S[u.name]=Object.assign({u:u},window.__ipoScore(PD,u))}catch(e){}});
+ document.querySelectorAll('#tlist .tsr').forEach(row=>{const a=row.querySelector('b a,b');const nm=(a&&a.textContent||'').trim();const sc=S[nm];const p=row.querySelector('.lockpill');
+  if(p){p.outerHTML='<a class="lockpill" style="text-decoration:none" href="/ipo/'+sl(nm)+'/#ana">'+(sc?'Score '+sc.score:'Full view')+' →</a>'}});
+ const pw=document.getElementById('pwrap');if(pw){const L=Object.values(S).filter(x=>/open|upcoming|awaiting/i.test(x.u.status||'')).sort((a,b)=>b.score-a.score).slice(0,8);
+  if(L.length){pw.style.minHeight='0';pw.innerHTML='<div class="card" style="overflow-x:auto"><p class="small" style="margin:0 0 8px"><b>Unlocked for you.</b> Educational scores only, not advice. Open any company for the full nine-test analysis.</p><table class="plive" style="width:100%;border-collapse:collapse"><thead><tr><th style="text-align:left">#</th><th style="text-align:left">Company</th><th>Score</th><th style="text-align:left">Assessment</th><th style="text-align:left">Price check</th><th style="text-align:left">Analysts</th><th></th></tr></thead><tbody>'+L.map((x,i)=>'<tr style="border-top:1px solid var(--line)"><td>'+(i+1)+'</td><td><b><a href="/ipo/'+sl(x.u.name)+'/">'+esc(x.u.name)+'</a></b><br><span class="small">'+esc(x.u.status||'')+'</span></td><td style="text-align:center"><b>'+x.score+'</b></td><td>'+esc(x.lab)+'</td><td>'+esc(x.val||'')+'</td><td>'+esc(x.cons||'')+'</td><td><a class="btn sm" href="/ipo/'+sl(x.u.name)+'/#ana">Full view</a></td></tr>').join('')+'</tbody></table><p class="small" style="margin:10px 0 0"><a href="/premium.html">See every IPO with all scores →</a></p></div>'}}
+};document.addEventListener('DOMContentLoaded',go)})();
 </script>
 </body>
 </html>

@@ -270,3 +270,9 @@ Do this on every run (hourly, 5:30 pm, on-demand) and whenever the owner reports
 ## Log book (27 Dec 2026)
 - Every change to IPO Atlas gets a row in the log book Sheet: https://claude.ai/artifact/RGyDe8AxUi8ijXGm1rcBgm (columns: #, Date, Area, What was done, Status, Notes). Status is one of Done, In progress, Pending (you), On hold. When a pending item is finished, change its status rather than adding a duplicate.
 - The log book has two sheets: "Log" for work done in chat sessions, and "Scheduled tasks" for automatic runs (columns #, Date, Task, What was done, Status Done/Failed/Pending (you), Notes). Scheduled tasks write only to "Scheduled tasks".
+
+## 29 Dec 2026 menu and member pages
+- Top menu order: ⌂ Home, About us, IPO, Others, ★ IPO Analysis (Full analysis + All IPOs + Compare + Reviews), Calculators, Reports, Learn (Soon). Then search, then the nav.js "who" chip: "Sign in" for visitors, "Signed in as <first name>" for members (links to /my/profile/). The old .join button is hidden by .mbar.haswho.
+- Member bar (second header) shows only on /my/ pages. Profile at /my/profile/ (js/profile.js, table public.profiles with own-row RLS).
+- Homepage loads analysis.js and shows real scores to signed-in members. After a payment, join.js clears the cached plan and reloads pages that showed locks.
+- /learn/ is "Available soon".
