@@ -48,6 +48,7 @@
     if (!user) {
       $("rvform").innerHTML = '<p>Sign in with your email to write a review. No password: we send you a 6-digit code.</p>' +
         '<div style="display:flex;gap:8px;flex-wrap:wrap"><input id="re" type="email" placeholder="you@example.com" style="flex:1;min-width:220px"><button class="btn" id="rsend" type="button">Send code</button></div>' +
+        '<label class="small" style="display:flex;gap:8px;align-items:center;margin:8px 0 0;cursor:pointer"><input type="checkbox" id="rkeep"> Keep me signed in on this device</label>' +
         '<div id="rcode" hidden style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap"><input id="rk" inputmode="numeric" maxlength="6" placeholder="6-digit code" style="width:160px"><button class="btn" id="rver" type="button">Sign in</button></div><p class="small" id="rmsg"></p>';
       return;
     }
@@ -78,6 +79,7 @@
     if (t.id === "rsend") {
       email = $("re").value.trim(); if (!/^\S+@\S+\.\S+$/.test(email)) return msg("Please enter a valid email.");
       t.disabled = true; msg("Sending…");
+      try { var kp = $("rkeep") && $("rkeep").checked; localStorage.setItem("ia_keep", kp ? "1" : "0"); if (!kp) document.cookie = "ia_live=1; path=/; SameSite=Lax; Secure"; } catch (x) {}
       var r = await sb.auth.signInWithOtp({ email: email, options: { emailRedirectTo: location.origin + "/user-reviews/" } });
       t.disabled = false;
       if (r.error) return msg("Couldn't send the code: " + r.error.message);

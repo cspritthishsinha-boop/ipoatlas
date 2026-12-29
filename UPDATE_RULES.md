@@ -276,3 +276,6 @@ Do this on every run (hourly, 5:30 pm, on-demand) and whenever the owner reports
 - Member bar (second header) shows only on /my/ pages. Profile at /my/profile/ (js/profile.js, table public.profiles with own-row RLS).
 - Homepage loads analysis.js and shows real scores to signed-in members. After a payment, join.js clears the cached plan and reloads pages that showed locks.
 - /learn/ is "Available soon".
+- Signed-in members: "Signed in as <name> ▾" opens a dropdown (My profile, My dashboard, Your plan + upgrade, Sign out); the current page has a ● bullet. The plan/upgrade chip shows only for visitors; members see their plan inside the dropdown.
+- "Keep me signed in on this device" (sign-in box and reviews page): unticked stores ia_keep=0 plus a session cookie ia_live; nav.js signs the member out on the next visit after the browser is closed.
+- /my/ member bar: "My dashboard" is a normal tab (no separate Dashboard tab); the active tab lights up, including #news/#watch etc.

@@ -10,6 +10,8 @@
     ["Briefings and podcast", "/podcast/"], ["Services", "/services/"], ["User reviews", "/user-reviews/"], ["About", "/about/"], ["Contact", "/contact/"], ["Disclaimer", "/disclaimer/"]
   ];
   var esc = function (s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); };
+  /* "Keep me signed in" unticked = sign out once the browser is closed (session cookie ia_live is gone) */
+  (function () { try { if (localStorage.getItem("ia_keep") === "0" && !/(?:^|; )ia_live=1/.test(document.cookie)) { var ks = []; for (var i = 0; i < localStorage.length; i++) { var kk = localStorage.key(i); if (/^sb-.*-auth-token$/.test(kk)) ks.push(kk); } ks.concat(["ipoatlas_stage", "ipoatlas_name", "ia_keep"]).forEach(function (x) { localStorage.removeItem(x); }); } } catch (e) {} })();
   (function () { var e = document.createElement("style"); e.id = "navfit"; e.textContent = "@media(min-width:961px){.mbar .w{max-width:1320px;flex-wrap:nowrap}.mbar .nplan,.mbar .who,.mbar .brand,.mbar .join,.mbar .mtog{flex:none}.mbar .mitems{flex:0 0 auto}.mbar .gs{flex:1 1 200px;width:auto!important;min-width:96px;max-width:240px}}@media(max-width:1600px) and (min-width:961px){.mbar .mlink,.mbar .dd>summary{padding:8px 7px;font-size:13.5px}.mbar .w{gap:6px}}"; document.head.appendChild(e); })();
   var slug = function (s) { return String(s).toLowerCase().replace(/&/g, " and ").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, ""); };
   var items = null;
@@ -73,18 +75,33 @@
   var bar = document.querySelector(".mbar");
   /* "Sign in" / "Signed in as <name>" beside search, on every page */
   if (bar) {
-    var who = document.createElement("a"); who.className = "who";
-    var gs = bar.querySelector(".gs"), w0 = bar.querySelector(".w");
+    var who, gs = bar.querySelector(".gs"), w0 = bar.querySelector(".w");
     if (member) {
       var sesU = null; try { for (var k3 in localStorage) if (/^sb-.*-auth-token$/.test(k3)) sesU = (JSON.parse(localStorage.getItem(k3) || "null") || {}).user; } catch (e) {}
       var nm = (memEmail.split("@")[0] || "member"), nc = null;
       try { nc = JSON.parse(localStorage.getItem("ipoatlas_name") || "null"); } catch (e) {}
       if (nc && sesU && nc.uid === sesU.id && nc.name) nm = nc.name;
-      who.href = "/my/profile/"; who.title = "Signed in as " + memEmail + " · open your profile";
-      who.innerHTML = "<small>Signed in as</small><b>" + esc(nm) + "</b>";
-      window.__setWhoName = function (n) { var b0 = who.querySelector("b"); if (b0 && n) b0.textContent = n; };
+      var onP = /^\/my\/profile\//.test(P), onD = /^\/my\/(index\.html)?$/.test(P);
+      who = document.createElement("div"); who.className = "whodd";
+      who.innerHTML = '<button class="who" type="button" aria-haspopup="menu" aria-expanded="false" title="Signed in as ' + esc(memEmail) + '"><small>Signed in as</small><b>' + esc(nm) + '</b></button>' +
+        '<div class="whom" role="menu" hidden><div class="whohd">' + esc(memEmail) + '</div>' +
+        '<a role="menuitem" href="/my/profile/"' + (onP ? ' class="on" aria-current="page"' : "") + '><span>👤</span>My profile</a>' +
+        '<a role="menuitem" href="/my/"' + (onD ? ' class="on" aria-current="page"' : "") + '><span>🏠</span>My dashboard</a>' +
+        '<div class="whoplan"></div><button class="whoout" type="button" role="menuitem">Sign out</button></div>';
+      var wb = who.querySelector(".who"), wm = who.querySelector(".whom");
+      wb.addEventListener("click", function (e) { e.stopPropagation(); var o = wm.hidden; wm.hidden = !o; wb.setAttribute("aria-expanded", String(o)); });
+      document.addEventListener("click", function (e) { if (!who.contains(e.target)) { wm.hidden = true; wb.setAttribute("aria-expanded", "false"); } });
+      document.addEventListener("keydown", function (e) { if (e.key === "Escape") { wm.hidden = true; wb.setAttribute("aria-expanded", "false"); } });
+      who.querySelector(".whoout").addEventListener("click", function () {
+        var tk = null, ks = []; try { for (var i = 0; i < localStorage.length; i++) { var kk = localStorage.key(i); if (/^sb-.*-auth-token$/.test(kk)) { ks.push(kk); tk = (JSON.parse(localStorage.getItem(kk) || "null") || {}).access_token; } } } catch (e) {}
+        var done = function () { try { ks.concat(["ipoatlas_stage", "ipoatlas_name", "ia_keep"]).forEach(function (x) { localStorage.removeItem(x); }); document.cookie = "ia_live=; path=/; max-age=0"; sessionStorage.removeItem("ia_rl"); } catch (e) {} location.href = "/"; };
+        if (!tk) return done();
+        fetch("https://ykxbypjgkrcfuddtkwks.supabase.co/auth/v1/logout", { method: "POST", headers: { apikey: "sb_publishable_Hl1g73gVKz87w1tx9UCwag_LHuMW8UK", Authorization: "Bearer " + tk } }).then(done, done);
+      });
+      window.__setWhoName = function (n) { var b0 = who.querySelector(".who b"); if (b0 && n) b0.textContent = n; };
+      try { if (localStorage.getItem("ia_keep") === "0") document.cookie = "ia_live=1; path=/; SameSite=Lax; Secure"; } catch (e) {}
     } else {
-      who.className = "who in"; who.textContent = "Sign in";
+      who = document.createElement("a"); who.className = "who in"; who.textContent = "Sign in";
       who.href = "/?signin=1&next=" + encodeURIComponent(P);
       if (P === "/" || P === "/index.html") who.addEventListener("click", function (e) { var s0 = document.getElementById("signin"); if (s0) { e.preventDefault(); s0.click(); } });
     }
@@ -102,9 +119,11 @@
   }
   /* the member's own pages (/my/...) get the second header: the member bar */
   if (member && bar && /^\/my\//.test(P)) {
-    var links = [["🏠", "Dashboard", "/my/"], ["👤", "Profile", "/my/profile/"], ["📰", "My news & dates", "/my/#news"], ["👀", "Watchlist", "/my/#watch"], ["🧾", "Applications", "/my/#apps"], ["📈", "Portfolio", "/my/#port"], ["📄", "Study Packs", "/my/#perks"], ["🪪", "Membership", "/my/#bill"]];
+    var links = [["👤", "My profile", "/my/profile/"], ["📰", "My news & dates", "/my/#news"], ["👀", "Watchlist", "/my/#watch"], ["🧾", "Applications", "/my/#apps"], ["📈", "Portfolio", "/my/#port"], ["📄", "Study Packs", "/my/#perks"], ["🪪", "Membership", "/my/#bill"]];
     var qb = document.createElement("div"); qb.className = "membar"; qb.setAttribute("role", "navigation"); qb.setAttribute("aria-label", "My account");
-    qb.innerHTML = '<div class="w"><span class="mtag">My account</span>' + links.map(function (l) { var on = (l[2] === P && !location.hash) || (l[2].indexOf("#") > -1 && P === "/my/" && location.hash === "#" + l[2].split("#")[1]); return '<a href="' + l[2] + '"' + (on ? ' class="on" aria-current="page"' : "") + "><span>" + l[0] + "</span>" + l[1] + "</a>"; }).join("") + "</div>";
+    qb.innerHTML = '<div class="w">' + [["🏠", "My dashboard", "/my/"]].concat(links).map(function (l) { return '<a href="' + l[2] + '"><span>' + l[0] + "</span>" + l[1] + "</a>"; }).join("") + "</div>";
+    var mark = function () { var h = location.hash, onDash = /^\/my\/(index\.html)?$/.test(P); qb.querySelectorAll("a").forEach(function (x) { var hr = x.getAttribute("href"), on = hr.indexOf("#") > -1 ? (onDash && h === "#" + hr.split("#")[1]) : hr === "/my/" ? (onDash && !h) : P.indexOf(hr) === 0; x.classList.toggle("on", on); if (on) x.setAttribute("aria-current", "page"); else x.removeAttribute("aria-current"); }); };
+    mark(); addEventListener("hashchange", mark); qb.addEventListener("click", function () { setTimeout(mark, 0); });
     bar.parentNode.insertBefore(qb, bar.nextSibling);
     bar.classList.add("hasmb");
   }
@@ -151,6 +170,8 @@
       var steps = (key === "guest" ? '<p class="pyou">You are browsing as a <b>guest</b>: IPO pages, calendars and market reports.</p>' : "") + "<ol>" + main.map(rowh).join("") + "</ol>";
       var others = ["chai", "plus"].filter(function (k) { return main.indexOf(k) < 0 && k !== key; });
       var more = '<p class="pgo">More options: ' + others.map(function (k) { return PLANS[k][0] + " <b>" + PLANS[k][1] + "</b>"; }).join(" · ") + (others.length ? " · " : "") + '⚡ <b>₹9 once</b> for 2 IPO picks. <a href="/join/#more">See all</a></p>';
+      var wp = document.querySelector(".whoplan");
+      if (stage !== "guest" && wp) { wp.innerHTML = '<div class="wpl"><small>Your plan</small><b>' + esc(label) + "</b></div>" + (note ? '<p class="wpn">' + note + "</p>" : "") + '<a class="wcta" href="' + cta[1] + '">★ ' + esc(cta[0]) + ' →</a><a class="wall" href="/join/#plans">Compare all plans</a>'; return; }
       var el = document.createElement("div"); el.className = "nplan";
       el.innerHTML = '<button class="pchip" type="button" aria-expanded="false" aria-haspopup="dialog"><i></i>' + (stage === "guest" ? "" : '<span class="pl">' + label + "</span>") + '<span class="up">' + (stage === "guest" ? "Plans" : "Upgrade") + "</span></button>" +
         '<div class="ppop" role="dialog" aria-label="Your plan" hidden><div class="phd">Your plan</div>' + steps + (note ? '<p class="pnote">' + note + "</p>" : "") + more +
@@ -223,6 +244,10 @@
     ".mbar .dd.star>summary{color:#f3c56b}.mlink .soon{font:700 9px Inter,sans-serif;font-style:normal;letter-spacing:.05em;text-transform:uppercase;background:#f3c56b;color:#0d2b27;border-radius:8px;padding:1px 5px;margin-left:3px;vertical-align:2px}.mlink.on,.mbar .dd>summary.on{background:rgba(255,255,255,.1);box-shadow:inset 0 -2px 0 #d9a441}" +
     ".mbar .who{display:inline-flex;flex-direction:column;justify-content:center;line-height:1.15;color:#fff;text-decoration:none;font:600 13.5px Inter,sans-serif;padding:6px 14px;border-radius:20px;border:1px solid rgba(217,164,65,.6);white-space:nowrap;max-width:190px;text-align:left}.mbar .who:hover{background:rgba(255,255,255,.08)}.mbar .who small{font:500 10px Inter,sans-serif;color:#9fc5b9}.mbar .who b{overflow:hidden;text-overflow:ellipsis}.mbar .who.in{background:#3FA586;border-color:#3FA586}.mbar.haswho .join{display:none!important}" +
     "@media(max-width:960px){.mbar .who small{display:none}.mbar .who{padding:7px 12px;margin-left:auto}}" +
+    ".whodd{position:relative;flex:none}.whodd .who{cursor:pointer;background:transparent;font-family:Inter,sans-serif}.whodd .who b:after{content:' ▾';color:#d9a441}.whom{position:absolute;right:0;top:calc(100% + 8px);min-width:240px;background:#fff;border:1px solid #d9e4e0;border-radius:14px;box-shadow:0 14px 34px rgba(7,32,28,.22);padding:6px;z-index:70;text-align:left}" +
+    ".whohd{font:500 12px Inter,sans-serif;color:#5b6f69;padding:8px 12px 6px;border-bottom:1px solid #eef2f0;margin-bottom:4px;overflow:hidden;text-overflow:ellipsis}.whom a{display:flex;gap:8px;align-items:center;padding:9px 12px;border-radius:8px;color:#12302b;text-decoration:none;font:600 14px Inter,sans-serif}.whom a:hover{background:#e4f3ee}.whom a.on{background:#e4f3ee}.whom a.on:after{content:'●';margin-left:auto;color:#3FA586;font-size:11px}" +
+    ".whoplan:not(:empty){margin:6px 0;padding:10px 12px;border-top:1px solid #eef2f0;border-bottom:1px solid #eef2f0}.wpl small{display:block;font:600 10.5px Inter,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#5b6f69}.wpl b{font:700 15px Inter,sans-serif;color:#0d2b27}.wpn{margin:6px 0 0;font:400 12.5px Inter,sans-serif;color:#5b6f69;text-align:left}.whom a.wcta{margin-top:8px;justify-content:center;background:linear-gradient(135deg,#f3c56b,#d9a441);color:#0d2b27}.whom a.wall{padding:6px 0 0;font-weight:500;font-size:12.5px;color:#1f7a63;justify-content:center}.whom a.wall:hover{background:none;text-decoration:underline}" +
+    ".whoout{display:block;width:100%;text-align:left;background:none;border:0;padding:9px 12px;border-radius:8px;font:600 14px Inter,sans-serif;color:#b4412f;cursor:pointer}.whoout:hover{background:#fbeeea}" +
     ".mbar .mitems>*{flex:none}@media(max-width:1260px) and (min-width:961px){.mbar .w{gap:4px;padding:8px 12px}.mbar .mlink,.mbar .dd>summary{padding:8px 6px;font-size:13px}.mbar .gs{width:130px}.mbar .who small{display:none}.mbar .who{padding:7px 12px}}" +
     "@media(max-width:1120px) and (min-width:961px){.mbar .brand{font-size:16px;margin-right:2px}.mbar .gs{width:96px}.mbar .mlink .soon{display:none}.mbar .mlink,.mbar .dd>summary{padding:8px 5px;font-size:12.5px}}" +
     "@media(max-width:760px){.mbar .join.mem{display:none}.membar .w{padding:6px 12px}.membar a{padding:8px 12px;min-height:36px}}" +
