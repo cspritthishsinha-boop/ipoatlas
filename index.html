@@ -142,7 +142,26 @@ table.ilist tr:hover td{background:#f7fbf9}
  .ilist-wrap .card{padding:0}
 }
 </style>
-<script>window.__cl=function(n){var s=String(n).toLowerCase().replace(/&/g," and ").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");var e=String(n).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c]});return '<a class="cl" href="/ipo/'+s+'/">'+e+'</a>'};</script><style>a.cl{color:inherit;text-decoration:none;border-bottom:1px dotted currentColor}a.cl:hover{color:#1f7a63;border-bottom-style:solid}</style><style id="ftcss">footer.ft{background:#0d2b27;color:#a9cdc1;font-size:13px;margin-top:40px}footer.ft .w{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:18px;padding:28px 20px;max-width:1180px;margin:0 auto}footer.ft a{color:#d8ebe4;text-decoration:none;display:block;margin:4px 0;font-size:13px}footer.ft a:hover{color:#f3c56b;text-decoration:underline}footer.ft b{color:#fff;display:block;margin-bottom:4px}footer.ft p{margin:0 0 8px;line-height:1.55}footer.ft p a{display:inline}</style><style id="justify">body,.sdisc,.small{text-align:justify;text-justify:inter-word;-webkit-hyphens:auto;hyphens:auto;overflow-wrap:break-word}h1,h2,h3,h4,h5,h6,td,th,label,input,button,select,textarea,nav,.mbar,.membar,.prun,footer.ft,.ft th,.ft td{text-align:left;-webkit-hyphens:manual;hyphens:manual}</style></head>
+<script>window.__cl=function(n){var s=String(n).toLowerCase().replace(/&/g," and ").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");var e=String(n).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c]});return '<a class="cl" href="/ipo/'+s+'/">'+e+'</a>'};</script><style>a.cl{color:inherit;text-decoration:none;border-bottom:1px dotted currentColor}a.cl:hover{color:#1f7a63;border-bottom-style:solid}</style><style id="ftcss">footer.ft{background:#0d2b27;color:#a9cdc1;font-size:13px;margin-top:40px}footer.ft .w{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:18px;padding:28px 20px;max-width:1180px;margin:0 auto}footer.ft a{color:#d8ebe4;text-decoration:none;display:block;margin:4px 0;font-size:13px}footer.ft a:hover{color:#f3c56b;text-decoration:underline}footer.ft b{color:#fff;display:block;margin-bottom:4px}footer.ft p{margin:0 0 8px;line-height:1.55}footer.ft p a{display:inline}</style><style id="justify">body,.sdisc,.small{text-align:justify;text-justify:inter-word;-webkit-hyphens:auto;hyphens:auto;overflow-wrap:break-word}h1,h2,h3,h4,h5,h6,td,th,label,input,button,select,textarea,nav,.mbar,.membar,.prun,footer.ft,.ft th,.ft td{text-align:left;-webkit-hyphens:manual;hyphens:manual}</style><style id="herov2">
+.nowtag{display:inline-block;background:var(--t-hi-soft,#FEEDEA);color:var(--t-hi-text,#9A3324);font:600 13px "IBM Plex Sans",sans-serif;padding:5px 12px;border-radius:14px;margin:0 0 12px}
+.wk{margin:0;background:#fff;border:1px solid #CFE9EB;border-radius:12px;padding:20px 22px 16px;box-shadow:0 1px 2px rgba(18,43,48,.06)}
+.wk figcaption{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.wk figcaption>span:first-child{font:500 21px "Newsreader",Georgia,serif;color:#122B30}
+.wkw{overflow-x:auto}.wkin{min-width:520px;position:relative}
+.wkr{display:grid;grid-template-columns:128px repeat(6,minmax(0,1fr));align-items:center;position:relative;z-index:1;white-space:nowrap}
+.wkr>span{overflow:hidden;text-overflow:ellipsis}
+.wkh{font:500 12px "IBM Plex Sans",sans-serif;color:#5E777D;padding-bottom:8px;border-bottom:1px solid #DDEDEF}
+.wkh .td{color:#B8402F;font-weight:600}
+.wkb{height:42px;border-bottom:1px solid #EAF4F5}.wkb:last-child{border-bottom:0}
+.wkn{font:500 14px "IBM Plex Sans",sans-serif;color:#122B30}.wkn a{color:inherit;text-decoration:none}.wkn a:hover{text-decoration:underline}
+.wkbar{height:22px;background:#0E7C86;border-radius:4px;color:#fff;font:500 12px "IBM Plex Sans",sans-serif;display:flex;align-items:center;padding-left:8px}
+.wkal{font:400 12px "IBM Plex Sans",sans-serif;color:#5E777D;padding-left:6px}
+.wkls{height:22px;background:#E8F6F7;border:1px solid #0E7C86;border-radius:4px;font:600 12px "IBM Plex Sans",sans-serif;color:#122B30;display:flex;align-items:center;padding-left:8px}
+.wkcl{font:400 12px "IBM Plex Sans",sans-serif;color:#5E777D}
+.wktoday{position:absolute;top:-30px;bottom:0;background:#FEEDEA;border-radius:6px;z-index:0}
+@media(max-width:760px){#wk{display:block!important}.wk{padding:16px}}
+</style>
+<link rel="stylesheet" href="/css/theme.css?v=1229u" id="themecss"></head>
 <body>
 
 <style>
@@ -174,7 +193,7 @@ nav a:hover{background:var(--mintS)}
 <nav class="mbar" aria-label="Main"><div class="w">
  <a class="brand" href="/">IPO <span>Atlas</span></a>
  <div class="mitems">
- <a class="mlink home" href="/">⌂ Home</a>
+ <a class="mlink home" href="/">Home</a>
  <details class="dd"><summary>About us</summary><div class="menu">
   <a href="/about/">About IPO Atlas<small>Who we are and how we work</small></a><a href="/services/">Services by Sinha &amp; Sinha<small>Legal, secretarial and advisory work</small></a><a href="/user-reviews/">User reviews</a><a href="/contact/">Contact us</a><a href="/disclaimer/">Disclaimer</a><a href="/privacy/">Privacy policy</a><a href="/terms/">Terms of use</a><a href="/refund/">Refund policy</a><a href="/delivery/">Delivery policy</a><a href="/#faq">FAQ</a>
  </div></details>
@@ -197,8 +216,8 @@ nav a:hover{background:var(--mintS)}
   <a href="/ncd/">NCD<small>Bond issues, yields and ratings</small></a>
   <a href="/ofs/">OFS<small>Promoter and government stake sales</small></a>
  </div></details>
- <details class="dd star"><summary>★ IPO Analysis</summary><div class="menu">
-  <a href="/premium.html">★ Full analysis and scores<small>Nine tests, price check, listing outlook</small></a>
+ <details class="dd star"><summary>IPO analysis</summary><div class="menu">
+  <a href="/premium.html">Full analysis and scores<small>Nine tests, price check, listing outlook</small></a>
   <a href="/upcoming-ipo/">All IPOs<small>Every open, upcoming and recent issue</small></a>
   <a href="/compare/">Compare two IPOs<small>Side by side</small></a>
   <a href="/reviews/">IPO reviews<small>Every issue on the same nine tests</small></a>
@@ -215,17 +234,18 @@ nav a:hover{background:var(--mintS)}
  <div class="hbar"><span class="live"><i></i><span id="stamp">Loading data…</span></span><span class="small" style="color:#a9cdc1">Indian mainboard IPOs · free to use</span></div>
  <div class="hero">
   <div>
+   <p class="nowtag" id="nowtag" hidden></p>
    <h1 id="headline">See what is really behind every IPO, before you bid.</h1>
    <p class="sub" id="sub">Nine-test scores, valuation against listed peers, listing outlook, and what 20+ brokerages and analysts are saying, weighed by credibility. Free with an IPO Atlas account.</p>
-   <p class="sdisc" style="margin:12px 0 16px;padding:8px 12px;border-radius:10px;background:rgba(243,197,107,.12);border:1px solid rgba(243,197,107,.4);color:#f3dfb0;font:400 12.5px/1.5 Inter,sans-serif;max-width:640px">⚖️ <b>Educational scores only.</b> The scores, levels and listing outlooks on IPO Atlas are learning tools. They apply a fixed, published method to public information so readers can see how an IPO may be studied. They are not investment research, a rating, a recommendation or advice of any kind, and must not be read, relied on or used as a reason to apply for, buy, hold or sell any security. IPO Atlas is not registered with SEBI as a research analyst or investment adviser. Read the offer document, make your own decision and, if you need advice, consult a SEBI-registered adviser.</p>
+   <p class="sdisc" style="margin:12px 0 16px;padding:8px 12px;border-radius:10px;background:rgba(243,197,107,.12);border:1px solid rgba(243,197,107,.4);color:#f3dfb0;font:400 12.5px/1.5 Inter,sans-serif;max-width:640px"><b>Educational scores only.</b> The scores, levels and listing outlooks on IPO Atlas are learning tools. They apply a fixed, published method to public information so readers can see how an IPO may be studied. They are not investment research, a rating, a recommendation or advice of any kind, and must not be read, relied on or used as a reason to apply for, buy, hold or sell any security. IPO Atlas is not registered with SEBI as a research analyst or investment adviser. Read the offer document, make your own decision and, if you need advice, consult a SEBI-registered adviser.</p>
    <div class="herocta"><button class="btn big" type="button" data-open="signin">Unlock the full analysis, free</button><a class="btn ghostw big" href="#ipos">See this week's IPOs</a></div>
    <p class="small" style="color:#a9cdc1;margin-top:10px">No card, no password: sign in with your email in 30 seconds.</p>
   </div>
-  <div class="plan" id="teaser">
-   <div class="small" style="color:#a9cdc1;letter-spacing:.06em;text-transform:uppercase">This week's scoreboard</div>
-   <div id="tlist"></div>
-   <button class="btn" type="button" data-open="signin">Reveal the scores</button>
-  </div>
+  <figure class="wk" id="wk" aria-labelledby="wkt">
+   <figcaption><span id="wkt">This week on the IPO calendar</span><span class="small">Bidding, allotment and listing day</span></figcaption>
+   <div class="wkw"><div class="wkin" id="wkgrid"><p class="small">Loading the week…</p></div></div>
+   <p class="small" style="margin:12px 0 0">Bids close at 5 pm on the last day. Allotment and listing days come from the offer document and can move.</p>
+  </figure>
  </div>
  </div>
  <div class="kpis" id="kpis"></div>
@@ -239,12 +259,12 @@ nav a:hover{background:var(--mintS)}
 <section class="qa"><div class="wrap">
  <h2 style="margin-bottom:12px">What would you like to do?</h2>
  <div class="qgrid">
-  <a href="/registrars/"><span>✅</span><b>Check my allotment</b><small>Registrar links and what happens next</small></a>
-  <a href="/subscription/"><span>📈</span><b>Live subscription</b><small>How many times each IPO is booked</small></a>
-  <a href="/calculators/#app"><span>🧮</span><b>How much to apply</b><small>Lot cost, limits, allotment odds</small></a>
-  <a href="/compare/"><span>⚖️</span><b>Compare two IPOs</b><small>Side by side: financials, demand, returns</small></a>
-  <a href="/anchor-investors/"><span>🔓</span><b>Anchor unlocks</b><small>When big holders can sell</small></a>
-  <a href="/lead-managers/"><span>🏦</span><b>Lead manager record</b><small>How each bank's IPOs did</small></a>
+  <a href="/registrars/"><span></span><b>Check my allotment</b><small>Registrar links and what happens next</small></a>
+  <a href="/subscription/"><span></span><b>Live subscription</b><small>How many times each IPO is booked</small></a>
+  <a href="/calculators/#app"><span></span><b>How much to apply</b><small>Lot cost, limits, allotment odds</small></a>
+  <a href="/compare/"><span></span><b>Compare two IPOs</b><small>Side by side: financials, demand, returns</small></a>
+  <a href="/anchor-investors/"><span></span><b>Anchor unlocks</b><small>When big holders can sell</small></a>
+  <a href="/lead-managers/"><span></span><b>Lead manager record</b><small>How each bank's IPOs did</small></a>
  </div>
 </div></section>
 
@@ -466,15 +486,15 @@ details.box summary{cursor:pointer;font-weight:600;min-height:32px;display:flex;
   <div class="card"><b><span class="ico">◎</span> 9-test score</b><span>Fundamentals, valuation, demand, governance and sector momentum, combined into one score out of 100.</span></div>
   <div class="card"><b><span class="ico">₹</span> Price check</b><span>P/E and P/B against listed peers, a fair price at the peer multiple, and how much headroom the band leaves.</span></div>
   <div class="card"><b><span class="ico">↗</span> Listing outlook</b><span>Institutional demand, subscription and the market mood, rolled into a Positive, Neutral or Weak outlook.</span></div>
-  <div class="card"><b><span class="ico">✦</span> Analyst consensus</b><span>Every brokerage and independent view we can find, weighed by credibility, so the loudest voice is not the only one.</span></div>
-  <div class="card"><b><span class="ico">⚡</span> News impact</b><span>What changed since yesterday and why it matters, in one line per update.</span></div>
+  <div class="card"><b><span class="ico"></span> Analyst consensus</b><span>Every brokerage and independent view we can find, weighed by credibility, so the loudest voice is not the only one.</span></div>
+  <div class="card"><b><span class="ico"></span> News impact</b><span>What changed since yesterday and why it matters, in one line per update.</span></div>
   <div class="card"><b><span class="ico">◐</span> Market regime</b><span>Is the IPO market risk-on or defensive? Nine market tests decide how the scores are weighted.</span></div>
  </div>
  <div class="pwrap" id="pwrap"><div class="card preview" aria-hidden="true"><div class="picks" id="fakepicks"></div></div>
   <div class="lock"><h3>The full analysis is waiting</h3><p>Scores, price checks, listing outlook and analyst consensus for every open and upcoming IPO.</p><div class="price">Free<span class="small"> with an account</span></div><button class="btn" type="button" data-open="signin">Create free account</button></div></div>
  <div id="plive" hidden></div>
 </div></section>
-<section id="pricing"><div class="wrap"><a class="fstrip" href="/join/"><span class="fs1">★ FOUNDING MEMBERS</span><span class="fs2"><b>Early bird: ₹49 a month.</b> Join by 31 March 2027: unlimited analysis, IPO comparison, Study Packs and allotment alerts every month. Cancel any time.</span><span class="fs3">Join now →</span></a><style>.fstrip{display:flex;gap:14px;align-items:center;flex-wrap:wrap;background:linear-gradient(135deg,#0d2b27,#16443d);color:#e8f4f0;border:1px solid #d9a441;border-radius:16px;padding:16px 20px;margin-bottom:18px;text-decoration:none}.fs1{color:#d9a441;font-weight:800;letter-spacing:.12em;font-size:12px}.fs2{flex:1;min-width:220px}.fs2 b{color:#fff}.fs3{background:#d9a441;color:#0d2b27;font-weight:700;border-radius:20px;padding:8px 14px}</style>
+<section id="pricing"><div class="wrap"><a class="fstrip" href="/join/"><span class="fs1">Founding members</span><span class="fs2"><b>Early bird: ₹49 a month.</b> Join by 31 March 2027: unlimited analysis, IPO comparison, Study Packs and allotment alerts every month. Cancel any time.</span><span class="fs3">Join now →</span></a><style>.fstrip{display:flex;gap:14px;align-items:center;flex-wrap:wrap;background:linear-gradient(135deg,#0d2b27,#16443d);color:#e8f4f0;border:1px solid #d9a441;border-radius:16px;padding:16px 20px;margin-bottom:18px;text-decoration:none}.fs1{color:#d9a441;font-weight:800;letter-spacing:.12em;font-size:12px}.fs2{flex:1;min-width:220px}.fs2 b{color:#fff}.fs3{background:#d9a441;color:#0d2b27;font-weight:700;border-radius:20px;padding:8px 14px}</style>
  <h2>Choose how deep you go</h2>
  <div class="plans three">
   <div class="card pcard"><div class="small">Visitor</div><div class="price">₹0</div><ul><li>IPO calendar, lot sizes and minimum investment</li><li>Pipeline from SEBI draft filing to listing</li><li>Listed-IPO tracker and sector returns</li><li>Allotment links</li></ul><a class="btn ghost" href="#calendar">Browse now</a></div>
@@ -659,7 +679,7 @@ sb.auth.getSession().then(({data})=>refresh(data.session));
  const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
  const left=c=>{if(!c)return '';const t=new Date(c+'T17:00:00+05:30')-new Date();if(t<=0)return '';const d=Math.floor(t/864e5),hh=Math.floor(t%864e5/36e5),m=Math.floor(t%36e5/6e4);return d?`${d}d ${hh}h`:`${hh}h ${m}m`};
  const act=U.filter(u=>u.status==='Open'||u.status==='Upcoming').concat(U.filter(u=>/awaiting/i.test(u.status))).slice(0,5);
- const tl=document.getElementById('tlist');if(tl)tl.innerHTML=act.map(u=>`<div class="tsr"><div><b>${__cl(u.name)}</b><br><span>${esc(u.status)}${u.status==='Open'&&left(u.close)?' · closes in '+left(u.close):u.status==='Upcoming'?' · opens '+esc(u.open):''}</span></div><span class="lockpill">Score 🔒</span></div>`).join('');
+ const tl=document.getElementById('tlist');if(tl)tl.innerHTML=act.map(u=>`<div class="tsr"><div><b>${__cl(u.name)}</b><br><span>${esc(u.status)}${u.status==='Open'&&left(u.close)?' · closes in '+left(u.close):u.status==='Upcoming'?' · opens '+esc(u.open):''}</span></div><span class="lockpill">Score </span></div>`).join('');
  const fk=document.getElementById('fakepicks');if(fk)fk.innerHTML=act.slice(0,3).map((u,i)=>`<div class="fp"><div class="small">#${i+1}</div><div class="rg2">••</div><b>${esc(u.name)}</b><p class="small">Assessment ••••• · P/E vs peer ••% · Fair price Rs ••• · Analysts ••••</p><p class="small">••••• •••• ••• •••••• ••• ••••• •••• ••• •••••</p></div>`).join('');
  document.querySelectorAll('#calbody tr').forEach((tr,k)=>{});
  const tick=()=>{U.filter(u=>u.status==='Open').forEach(u=>{const row=[...document.querySelectorAll('#calbody tr')].find(r=>r.textContent.includes(u.name));if(!row)return;let el=row.querySelector('.cd');const l=left(u.close);if(!l)return;if(!el){row.cells[1].insertAdjacentHTML('beforeend','<br><span class="cd"></span>');el=row.querySelector('.cd')}el.textContent='Closes in '+l})};tick();setInterval(tick,30000)};run()})();
@@ -688,7 +708,7 @@ sb.auth.getSession().then(({data})=>refresh(data.session));
  // add-to-calendar links on calendar rows
  const g=(t,d1,d2,det)=>`https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent(t)}&dates=${d1.replace(/-/g,'')}/${d2.replace(/-/g,'')}&details=${encodeURIComponent(det)}`;
  (D.upcoming||[]).forEach(u=>{if(!u.open||!u.close||!/^\d{4}-\d{2}-\d{2}$/.test(u.open)||u.status==='Closed, awaiting listing')return;const row=[...document.querySelectorAll('#calbody tr')].find(r=>r.cells[0]&&r.cells[0].textContent.includes(u.name));if(!row||row.querySelector('.calx'))return;
-  const end=add(u.close,1).toISOString().slice(0,10);row.cells[2].insertAdjacentHTML('beforeend',` <a class="calx" target="_blank" rel="noopener" href="${g(u.name+' IPO bidding',u.open,end,'Price band '+u.band+'. Details: https://ipoatlas.in/')}" title="Add bidding dates to Google Calendar">📅 Remind me</a>`)});
+  const end=add(u.close,1).toISOString().slice(0,10);row.cells[2].insertAdjacentHTML('beforeend',` <a class="calx" target="_blank" rel="noopener" href="${g(u.name+' IPO bidding',u.open,end,'Price band '+u.band+'. Details: https://ipoatlas.in/')}" title="Add bidding dates to Google Calendar">Remind me</a>`)});
 };go()})();
 </script>
 
@@ -739,7 +759,7 @@ sb.auth.getSession().then(({data})=>refresh(data.session));
   const G={open:U.filter(u=>u._s==='open').sort((a,b)=>a.close.localeCompare(b.close)),up:U.filter(u=>u._s==='up').sort((a,b)=>a.open.localeCompare(b.open)),closed:U.filter(u=>u._s==='closed'),
    listed:[...D.listed].sort((a,b)=>b.date.localeCompare(a.date)).slice(0,15)};
   if(!tab)tab=G.open.length?'open':G.up.length?'up':'listed';
-  const T=[['open','🟢 Open'],['up','📅 Upcoming'],['closed','⏳ Closed'],['listed','🔔 Recently listed']];
+  const T=[['open','Open'],['up','Upcoming'],['closed','Closed'],['listed','Recently listed']];
   document.getElementById('itabs').innerHTML=T.map(([k,l])=>`<button type="button" role="tab" data-t="${k}" class="${k===tab?'on':''}" aria-selected="${k===tab}">${l}<b>${G[k].length}</b></button>`).join('');
   const ini=n=>esc(n.replace(/[^A-Za-z ]/g,'').split(' ').filter(Boolean).slice(0,2).map(w=>w[0]).join('').toUpperCase());
   const co=(n,sub)=>`<div class="coi"><i>${ini(n)}</i><div><a href="/ipo/${sl(n)}/">${esc(n)}</a><small>${esc(sub||'')}</small></div></div>`;
@@ -754,8 +774,8 @@ sb.auth.getSession().then(({data})=>refresh(data.session));
   B.innerHTML=L.length?L.map(u=>{const lot=u.lot&&u.upper?`${u.lot} sh · ${inr(u.lot*u.upper)}`:'TBA';
    const when=tab==='open'?`<span class="cdn">${left(u)}</span>`:tab==='up'?`<span class="cdn" style="color:#1f7a63">${opens(u)}</span>`:`<span class="cdn" style="color:#5b6f69">${u.listing?'Lists '+fd(u.listing):'Awaiting listing'}</span>`;
    const sub=u.sub!=null?`<span class="subx ${u.sub>=10?'hot':''}">${(+u.sub).toFixed(2)}×</span>`:'<span class="small">—</span>';
-   const rem=tab==='closed'?'':`<a class="rmd" target="_blank" rel="noopener" href="${gcal(u,tab==='up'?'open':'close')}">📅 Remind me</a>`;
-   return `<tr><td>${co(u.name,u.sector)}</td><td data-l="Bidding" class="num">${fd(u.open)} – ${fd(u.close)}${when}</td><td data-l="Price band" class="num">${esc(String(u.band||'TBA').replace(/^Rs /,'₹'))}</td><td data-l="Lot · minimum" class="num">${lot}</td><td data-l="Subscribed" class="num">${sub}</td><td data-l="Score"><a class="scb" href="/premium.html" onclick="__scoreClick(event)">${member()?'View score →':'🔒 Score'}</a></td><td data-l="${rem?'Reminder':''}">${rem}</td></tr>`}).join('')
+   const rem=tab==='closed'?'':`<a class="rmd" target="_blank" rel="noopener" href="${gcal(u,tab==='up'?'open':'close')}">Remind me</a>`;
+   return `<tr><td>${co(u.name,u.sector)}</td><td data-l="Bidding" class="num">${fd(u.open)} – ${fd(u.close)}${when}</td><td data-l="Price band" class="num">${esc(String(u.band||'TBA').replace(/^Rs /,'₹'))}</td><td data-l="Lot · minimum" class="num">${lot}</td><td data-l="Subscribed" class="num">${sub}</td><td data-l="Score"><a class="scb" href="/premium.html" onclick="__scoreClick(event)">${member()?'View score →':'Score'}</a></td><td data-l="${rem?'Reminder':''}">${rem}</td></tr>`}).join('')
    :`<tr><td colspan="7" style="padding:22px;text-align:center;color:#5b6f69">No IPOs in this list right now. ${G.up.length?'See the <b>Upcoming</b> tab.':''}</td></tr>`;
   const ua=String(D.updated_at||D.as_of||'');F.innerHTML=`Data as of ${esc(ua.length>10?new Date(ua).toLocaleString('en-IN',{day:'numeric',month:'short',hour:'numeric',minute:'2-digit',timeZone:'Asia/Kolkata'})+' IST':ua)}. Minimum = one lot at the upper price band. <a href="/subscription/">Live subscription →</a> · <a href="#calendar">Pipeline →</a>`;
  }
@@ -766,7 +786,7 @@ sb.auth.getSession().then(({data})=>refresh(data.session));
 </script>
 <div id="gmppop" class="gp-wrap" hidden><div class="gp" role="dialog" aria-modal="true" aria-labelledby="gp-t">
 <button class="gp-x" type="button" aria-label="Close">×</button>
-<div class="gp-i">⚖️</div><h3 id="gp-t">Why you won't find GMP on IPO Atlas</h3>
+<div class="gp-i"></div><h3 id="gp-t">Why you won't find GMP on IPO Atlas</h3>
 <p>The Securities and Exchange Board of India (SEBI) has cautioned investors that grey market premium (GMP) figures are <b>unofficial, unverified and unregulated</b>, and are not a reliable guide to an IPO's listing price or returns. SEBI has asked market participants to stop publishing them.</p>
 <p class="gp-s">Read SEBI: <a href="https://www.sebi.gov.in/sebi_data/attachdocs/nov-2026/1795441481174.pdf" target="_blank" rel="noopener">Press Release 75/2026 (23 Nov 2026)</a> · <a href="https://www.sebi.gov.in/sebi_data/attachdocs/dec-2026/1797420314167.pdf" target="_blank" rel="noopener">Advisory (16 Dec 2026)</a></p>
 <p>IPO Atlas builds its analysis on official sources: offer documents, exchange subscription data and valuation against listed peers. Quick news updates may cite a named news or market site until the exchange figure is out, and each one shows its source. Please avoid grey market deals; no exchange or regulator protects them.</p>
@@ -784,7 +804,7 @@ var close=function(){w.hidden=true;try{sessionStorage.setItem(K,"1")}catch(e){}d
 var esc=function(e){if(e.key==="Escape")close()};
 w.addEventListener("click",function(e){if(e.target===w||e.target.closest(".gp-x,.gp-ok"))close()});
 setTimeout(function(){var m=document.getElementById("mod");if(m&&!m.hidden)return;w.hidden=false;document.addEventListener("keydown",esc);w.querySelector(".gp-ok").focus()},1500)})();</script>
-<script src="/js/nav.js?v=1229f" defer></script>
+<script src="/js/nav.js?v=1229t" defer></script>
 <script>
 (function(){var P=new URLSearchParams(location.search),nx=P.get('next'),K='ipoatlas_next';
  if(nx&&/^\/[a-z0-9-]+\/(?:[a-z0-9-]+\/)?$|^\/premium\.html$/.test(nx)){try{localStorage.setItem(K,JSON.stringify({u:nx,t:Date.now()}))}catch(e){}}
@@ -795,7 +815,60 @@ setTimeout(function(){var m=document.getElementById("mod");if(m&&!m.hidden)retur
  if(P.get('signin')){history.replaceState(null,'',location.pathname+location.hash);setTimeout(function(){if(isMem()){go()}else if(b){b.click()}},1200)}
 })();
 </script>
-<script src="/js/analysis.js?v=1229a" defer></script>
+<script>
+/* homepage: news headline and "this week on the IPO calendar" strip, built from data.json */
+(function(){var tries=0;var go=function(){
+ if(!window.__D){if(++tries<80)setTimeout(go,250);return}
+ var D=window.__D,U=D.upcoming||[];
+ var esc=function(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})};
+ var sl=function(n){return String(n).toLowerCase().replace(/&/g,' and ').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')};
+ var iso=function(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+ var pd=function(s){return /^\d{4}-\d\d-\d\d$/.test(s||'')?new Date(s+'T00:00:00'):null};
+ var now=new Date(Date.now()+(new Date().getTimezoneOffset()+330)*60000),t0=new Date(now.getFullYear(),now.getMonth(),now.getDate()),T=iso(t0);
+ var wd=function(d,n){var x=new Date(d);while(n!==0){x.setDate(x.getDate()+(n>0?1:-1));if(x.getDay()%6)n+=n>0?-1:1}return x};
+ var nextWd=function(d){return wd(d,1)};
+ var W=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'],M=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+ var words=['No','One','Two','Three','Four','Five','Six','Seven','Eight','Nine','Ten'];
+ var num=function(n){return n<words.length?words[n]:String(n)};
+ var inr=function(v){return '₹'+Math.round(v).toLocaleString('en-IN')};
+ var list=function(a){return a.length<2?a.join(''):a.slice(0,-1).join(', ')+' and '+a[a.length-1]};
+ var open=U.filter(function(u){return u.open&&u.close&&u.open<=T&&T<=u.close});
+ var tomorrow=iso(nextWd(t0));
+ var closingToday=open.filter(function(u){return u.close===T}),closingTmr=open.filter(function(u){return u.close===tomorrow});
+ var upcoming=U.filter(function(u){return u.open&&u.open>T}).sort(function(a,b){return a.open.localeCompare(b.open)});
+ var listing=U.filter(function(u){return u.listing&&u.listing>=T&&(!u.close||u.close<T)}).sort(function(a,b){return a.listing.localeCompare(b.listing)});
+ var h=null,sub=null,tag=null,grp=null;
+ var lots=function(g){var v=g.map(function(u){return (u.upper||0)*(u.lot||0)}).filter(function(x){return x>0});if(!v.length)return '';var lo=Math.min.apply(0,v),hi=Math.max.apply(0,v);return Math.abs(hi-lo)<1500?' About '+inr(Math.round((lo+hi)/2/100)*100)+' buys the smallest lot in '+(g.length>1?'each':'it')+'.':' The smallest lot costs '+inr(lo)+' to '+inr(hi)+'.'};
+ if(closingToday.length){grp=closingToday;h=num(grp.length)+' IPO'+(grp.length>1?'s close':' closes')+' for bids today. Here is what '+(grp.length>1?'each one is':'it is')+' asking for.';tag='Bidding closes today, 5 pm'}
+ else if(closingTmr.length){grp=closingTmr;h=num(grp.length)+' IPO'+(grp.length>1?'s close':' closes')+' for bids tomorrow. Here is what '+(grp.length>1?'each one is':'it is')+' asking for.';tag='Bidding closes tomorrow, 5 pm'}
+ else if(open.length){grp=open;h=num(grp.length)+' IPO'+(grp.length>1?'s are':' is')+' open for bids this week. Here is what '+(grp.length>1?'each one is':'it is')+' asking for.'}
+ else if(upcoming.length){var d=pd(upcoming[0].open);grp=upcoming.filter(function(u){return u.open===upcoming[0].open});h='Next up: '+list(grp.map(function(u){return u.name}))+' open'+(grp.length>1?'':'s')+' for bids on '+W[d.getDay()]+' '+d.getDate()+' '+M[d.getMonth()]+'.'}
+ else if(listing.length){var d2=pd(listing[0].listing);grp=listing.filter(function(u){return u.listing===listing[0].listing});h=list(grp.map(function(u){return u.name}))+(grp.length>1?' list':' lists')+' on '+W[d2.getDay()]+' '+d2.getDate()+' '+M[d2.getMonth()]+'.'}
+ if(h){var el=document.getElementById('headline');if(el)el.textContent=h;
+  var names=list((grp||[]).map(function(u){return u.name}));
+  var sb=document.getElementById('sub');if(sb&&grp&&grp.length&&open.length)sb.textContent=names+' take'+(grp.length>1?'':'s')+' applications until 5 pm on '+['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'][pd(grp[0].close).getDay()]+'.'+lots(grp)+' We read the offer documents so you can see, in plain words, what you would be paying for.';
+  var nt=document.getElementById('nowtag');if(nt&&tag){nt.textContent=tag;nt.hidden=false}}
+ /* week grid: 6 working days starting the working day before today */
+ var start=wd(t0,-1);if(!(t0.getDay()%6))start=wd(t0,1),start=wd(start,-1);
+ var days=[start];for(var i=1;i<6;i++)days.push(nextWd(days[i-1]));
+ var di=days.map(iso),col=function(s){var k=di.indexOf(s);return k<0?null:k+2};
+ var rows=U.filter(function(u){var a=u.open&&u.close&&!(u.close<di[0]||u.open>di[5]);var b=u.listing&&u.listing>=di[0]&&u.listing<=di[5];return a||b}).sort(function(a,b){var oa=a.close&&a.close>=di[0]?0:1,ob=b.close&&b.close>=di[0]?0:1;return oa-ob||String(a.close||a.listing).localeCompare(String(b.close||b.listing))}).slice(0,8);
+ var g=document.getElementById('wkgrid');if(!g)return;
+ if(!rows.length){g.innerHTML='<p class="small">No IPOs are bidding, allotting or listing this week. <a href="/upcoming-ipo/">See the full calendar</a>.</p>';return}
+ var ti=di.indexOf(T),hd='<div class="wkr wkh"><span></span>'+days.map(function(d,k){var lab=W[d.getDay()]+' '+d.getDate()+(d.getDate()===1?' '+M[d.getMonth()]:'');return k===ti?'<span class="td">Today</span>':'<span>'+lab+'</span>'}).join('')+'</div>';
+ var body=rows.map(function(u){var cells='';var used={};
+  var nm='<span class="wkn"><a href="/ipo/'+sl(u.name)+'/" title="'+esc(u.name)+'">'+esc(u.name.replace(/ (Limited|Ltd\.?|Industries|Technologies|Engineering)$/,function(m){return m===' Technologies'?' Tech':m===' Industries'?'':m===' Engineering'?'':''}))+'</a></span>';
+  var a=u.open&&u.close?Math.max(2,col(u.open)||(u.open<di[0]?2:9)):null,z=u.close?(col(u.close)||(u.close>di[5]?7:null)):null;
+  if(a&&z&&a<=7&&z>=2){cells+='<span class="wkbar" style="grid-column:'+a+' / '+(z+1)+'">Bidding</span>';for(var k=a;k<=z;k++)used[k]=1;
+   var al=nextWd(pd(u.close)),ac=col(iso(al));if(ac&&!used[ac]){cells+='<span class="wkal" style="grid-column:'+ac+'">Allot.</span>';used[ac]=1}}
+  else if(u.close&&u.close<di[0]){cells+='<span class="wkcl" style="grid-column:2 / '+((col(u.listing)||8))+'">Closed '+pd(u.close).getDate()+' '+M[pd(u.close).getMonth()]+'</span>'}
+  var lc=u.listing?col(u.listing):null;if(lc&&!used[lc])cells+='<span class="wkls" style="grid-column:'+lc+'">Lists</span>';
+  return '<div class="wkr wkb">'+nm+cells+'</div>'}).join('');
+ var shade=ti>=0?'<div class="wktoday" aria-hidden="true" style="left:calc(128px + (100% - 128px) * '+ti+' / 6);width:calc((100% - 128px) / 6)"></div>':'';
+ g.innerHTML=hd+'<div style="position:relative">'+shade+body+'</div>';
+};if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go();})();
+</script>
+<script src="/js/analysis.js?v=1229t" defer></script>
 <script>
 /* members: show the real scores on the homepage (no more locked pills after joining or paying) */
 (function(){var tries=0;const go=async()=>{
@@ -812,5 +885,5 @@ setTimeout(function(){var m=document.getElementById("mod");if(m&&!m.hidden)retur
   if(L.length){pw.style.minHeight='0';pw.innerHTML='<div class="card" style="overflow-x:auto"><p class="small" style="margin:0 0 8px"><b>Unlocked for you.</b> Educational scores only, not advice. Open any company for the full nine-test analysis.</p><table class="plive" style="width:100%;border-collapse:collapse"><thead><tr><th style="text-align:left">#</th><th style="text-align:left">Company</th><th>Score</th><th style="text-align:left">Assessment</th><th style="text-align:left">Price check</th><th style="text-align:left">Analysts</th><th></th></tr></thead><tbody>'+L.map((x,i)=>'<tr style="border-top:1px solid var(--line)"><td>'+(i+1)+'</td><td><b><a href="/ipo/'+sl(x.u.name)+'/">'+esc(x.u.name)+'</a></b><br><span class="small">'+esc(x.u.status||'')+'</span></td><td style="text-align:center"><b>'+x.score+'</b></td><td>'+esc(x.lab)+'</td><td>'+esc(x.val||'')+'</td><td>'+esc(x.cons||'')+'</td><td><a class="btn sm" href="/ipo/'+sl(x.u.name)+'/#ana">Full view</a></td></tr>').join('')+'</tbody></table><p class="small" style="margin:10px 0 0"><a href="/premium.html">See every IPO with all scores →</a></p></div>'}}
 };document.addEventListener('DOMContentLoaded',go)})();
 </script>
-</body>
+<link rel="stylesheet" href="/css/theme.css?v=1229u" id="themecss2"></body>
 </html>

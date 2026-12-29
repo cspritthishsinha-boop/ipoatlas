@@ -5,7 +5,7 @@
   var esc = function (s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); };
   var root = $("my"); if (!root) return;
   var TAB = root.dataset.tab || "";
-  var PAGES = { news: ["news", "📰", "My news & dates", "/my/news/"], watch: ["watch", "👀", "Watchlist & alerts", "/my/watchlist/"], apps: ["apps", "🧾", "Applications & holdings", "/my/applications/"], port: ["port", "📈", "Portfolio", "/my/portfolio/"], bill: ["bill", "🪪", "Membership & billing", "/my/membership/"], perks: ["perks", "📄", "Study Packs & perks", "/my/study-packs/"] };
+  var PAGES = { news: ["news", "", "My news & dates", "/my/news/"], watch: ["watch", "", "Watchlist & alerts", "/my/watchlist/"], apps: ["apps", "", "Applications & holdings", "/my/applications/"], port: ["port", "", "Portfolio", "/my/portfolio/"], bill: ["bill", "", "Membership & billing", "/my/membership/"], perks: ["perks", "", "Study Packs & perks", "/my/study-packs/"] };
   if (!TAB && PAGES[(location.hash || "").slice(1)]) { location.replace(PAGES[location.hash.slice(1)][3]); return; }
   var NEWS = { ev: [], it: [] }, PK = 0, PN = "";
   if (!window.supabase) { root.innerHTML = '<div class="card">Could not load sign-in. Please refresh.</div>'; return; }
@@ -95,28 +95,28 @@
     return '<div class="card mylock"><h2>Your personal dashboard comes with the Founding Pass</h2>' +
       '<p>Founding / Atlas Pass and Founding Plus members get one place for everything:</p>' +
       '<div class="lockgrid">' +
-      '<div><b>🪪 Membership &amp; billing</b><span>Plan, renewal date, numbered Member Card, payment receipts, referral wallet</span></div>' +
-      '<div><b>👀 Watchlist &amp; alerts</b><span>Follow IPOs, see every key date, allotment and listing alerts by email</span></div>' +
-      '<div><b>🧾 Applications &amp; holdings</b><span>Track applications for you and family, money blocked, refunds, allotment and gain since issue</span></div>' +
-      '<div><b>📄 Study Packs &amp; perks</b><span>Your Study Packs in one list; Founding Plus ₹500 service credit</span></div></div>' +
+      '<div><b>Membership &amp; billing</b><span>Plan, renewal date, numbered Member Card, payment receipts, referral wallet</span></div>' +
+      '<div><b>Watchlist &amp; alerts</b><span>Follow IPOs, see every key date, allotment and listing alerts by email</span></div>' +
+      '<div><b>Applications &amp; holdings</b><span>Track applications for you and family, money blocked, refunds, allotment and gain since issue</span></div>' +
+      '<div><b>Study Packs &amp; perks</b><span>Your Study Packs in one list; Founding Plus ₹500 service credit</span></div></div>' +
       '<p><a class="jbtn big" href="/join/">See the Founding Pass · ₹49/month</a></p>' +
       '<p class="small">Signed in as ' + esc(user.email) + '. Already paid? It can take a minute to show; refresh this page.</p></div>';
   }
   function shell() {
-    var plan = { owner: "Owner access", plus: "⭐ Founding Plus", founding: "🎟️ Founding Pass", chai: "☕ Chai Pass", member: "Free member" }[QT.tier] || "Free member";
+    var plan = { owner: "Owner access", plus: "Founding Plus", founding: "Founding Pass", chai: "Chai Pass", member: "Free member" }[QT.tier] || "Free member";
     return '<section class="myhero"><div><div class="small" style="color:#cfe3dc">Welcome back</div><h2>' + esc(PN || me.email || user.email) + '</h2>' +
       '<div class="chips"><span class="chip gold">' + plan + '</span>' + (me.is_tester ? '<span class="chip">Tester access</span>' : "") + (me.founding_no ? '<span class="chip">Founding #' + me.founding_no + '</span>' : "") + (me.card_no ? '<span class="chip">Member No. ' + me.card_no + '</span>' : "") +
       (me.paid_until && new Date(me.paid_until) > new Date() ? '<span class="chip">Active till ' + fd(new Date(me.paid_until)) + '</span>' : "") +
-      (QT.tier === "founding" ? '<span class="chip">📄 ' + QT.packs_left + ' of 5 Study Packs left</span><span class="chip">⚡ ' + QT.alerts_left + ' of 5 alerts left</span>' : "") + '</div></div>' +
+      (QT.tier === "founding" ? '<span class="chip">' + QT.packs_left + ' of 5 Study Packs left</span><span class="chip">' + QT.alerts_left + ' of 5 alerts left</span>' : "") + '</div></div>' +
       '<div class="mytiles" id="tiles"></div></section>' +
       (TAB ? '<p class="mback"><a href="/my/">← My dashboard</a></p>' : '<div class="briefs" id="briefs">' + Object.keys(PAGES).map(function (k) { var g = PAGES[k]; return '<a class="brief" href="' + g[3] + '" id="b-' + k + '"><div class="bh"><span>' + g[1] + '</span><b>' + esc(g[2]) + '</b><em>Open →</em></div><div class="bb">Loading…</div></a>'; }).join("") + "</div>") +
       '<div id="mydetail"' + (TAB ? "" : " hidden") + ">" +
-'<section class="card" id="news"><div class="sechd"><h2>📰 My news &amp; dates</h2></div><div id="newsbox">Loading…</div></section>' +
-      '<section class="card" id="port"><div class="sechd"><h2>📈 Portfolio</h2><div class="nowrap"><button class="jbtn ghost sm" type="button" data-act="csv">⬇ Excel (CSV)</button> <button class="jbtn ghost sm" type="button" data-act="pdf">🖨 PDF statement</button></div></div><div id="portbox">Loading…</div></section>' +
-      '<section class="card" id="watch"><div class="sechd"><h2>👀 Watchlist &amp; alerts</h2></div><div id="watchbox">Loading…</div></section>' +
-      '<section class="card" id="apps"><div class="sechd"><h2>🧾 My applications &amp; holdings</h2><button class="jbtn" type="button" data-act="newapp">+ Add application</button></div><div id="appform" hidden></div><div id="appbox">Loading…</div></section>' +
-      '<section class="card" id="bill"><div class="sechd"><h2>🪪 Membership &amp; billing</h2></div><div id="billbox">Loading…</div></section>' +
-      '<section class="card" id="perks"><div class="sechd"><h2>📄 Study Packs &amp; perks</h2></div><div id="perkbox">Loading…</div></section>' +
+'<section class="card" id="news"><div class="sechd"><h2>My news &amp; dates</h2></div><div id="newsbox">Loading…</div></section>' +
+      '<section class="card" id="port"><div class="sechd"><h2>Portfolio</h2><div class="nowrap"><button class="jbtn ghost sm" type="button" data-act="csv">⬇ Excel (CSV)</button> <button class="jbtn ghost sm" type="button" data-act="pdf">PDF statement</button></div></div><div id="portbox">Loading…</div></section>' +
+      '<section class="card" id="watch"><div class="sechd"><h2>Watchlist &amp; alerts</h2></div><div id="watchbox">Loading…</div></section>' +
+      '<section class="card" id="apps"><div class="sechd"><h2>My applications &amp; holdings</h2><button class="jbtn" type="button" data-act="newapp">+ Add application</button></div><div id="appform" hidden></div><div id="appbox">Loading…</div></section>' +
+      '<section class="card" id="bill"><div class="sechd"><h2>Membership &amp; billing</h2></div><div id="billbox">Loading…</div></section>' +
+      '<section class="card" id="perks"><div class="sechd"><h2>Study Packs &amp; perks</h2></div><div id="perkbox">Loading…</div></section>' +
       "</div>" +
       '<p class="hint">Prices are as of ' + esc(asOf()) + ' and not live. Your applications and watchlist are private to your account. Information and education only; not investment advice. IPO Atlas is not SEBI-registered.</p>';
   }
@@ -160,7 +160,7 @@
     var rows = W.map(function (w) {
       var i = BY[w.ipo_name], al = alertOn[w.ipo_name], canAlert = i && i.kind === "calendar" && i.listing && today() <= i.listing;
       return '<div class="wrow"><div><a href="/ipo/' + slug(w.ipo_name) + '/"><b>' + esc(w.ipo_name) + '</b></a><div class="small">' + (i ? nextStep(i) : "No longer tracked") + (i && i.kind === "listed" ? " · " + liveLink(i.name) : "") + "</div></div>" +
-        '<div class="wact">' + (al ? '<span class="tag ok">🔔 ' + (al.sent_at ? "Allotment sent" : "Alert on") + "</span>" + (!al.sent_at ? '<button class="lnk" type="button" data-unalert="' + esc(w.ipo_name) + '">turn off</button>' : "") : canAlert ? '<button class="jbtn sm" type="button" data-alert="' + esc(w.ipo_name) + '">🔔 Alert me</button>' : "") +
+        '<div class="wact">' + (al ? '<span class="tag ok">' + (al.sent_at ? "Allotment sent" : "Alert on") + "</span>" + (!al.sent_at ? '<button class="lnk" type="button" data-unalert="' + esc(w.ipo_name) + '">turn off</button>' : "") : canAlert ? '<button class="jbtn sm" type="button" data-alert="' + esc(w.ipo_name) + '">Alert me</button>' : "") +
         '<button class="lnk" type="button" data-unwatch="' + esc(w.ipo_name) + '" aria-label="Remove ' + esc(w.ipo_name) + ' from watchlist">remove</button></div></div>';
     }).join("");
     var hist = A.filter(function (x) { return x.sent_at || x.listing_sent_at; }).map(function (x) {
@@ -168,7 +168,7 @@
     }).join("");
     $("watchbox").innerHTML = '<div class="addw"><label class="sr" for="wsel">Add an IPO to your watchlist</label><select id="wsel"><option value="">Add an IPO to watch…</option>' + opts + '</select><button class="jbtn" type="button" data-act="watch">Watch</button></div>' +
       (rows || '<p class="small">Nothing on your watchlist yet. Add an IPO above to see its dates here and switch on alerts.</p>') +
-      '<p class="small">🔔 Alerts email you when allotment status is out (with the registrar link) and on listing morning. They are included in your pass.</p>' +
+      '<p class="small">Alerts email you when allotment status is out (with the registrar link) and on listing morning. They are included in your pass.</p>' +
       (hist ? '<details><summary class="small">Alert history</summary><ul class="small">' + hist + "</ul></details>" : "");
   }
   function order(i) { return i.kind === "calendar" ? 0 : i.kind === "pipeline" ? 1 : 2; }
@@ -256,14 +256,14 @@
     var price = { founding: "₹49/month", founding_y: "₹490/year", plus: "₹99/month", chai: "₹5/month" }[me.sub_plan] || "";
     var link = location.origin + "/join/?ref=" + (ref.code || "");
     $("billbox").innerHTML = '<div class="bgrid"><div><span>Plan</span><b>' + esc(QT.tier === "member" ? "Free member" : label[me.sub_plan] || (me.is_owner ? "Owner access" : "–")) + "</b><small>" + price + (me.founding_no ? " · early-bird price" : "") + "</small></div>" +
-      "<div><span>Paid up to</span><b>" + (me.paid_until ? fd(new Date(me.paid_until)) : "–") + "</b><small>" + (me.rzp_subscription_id ? ({ active: "🔁 Autopay on: renews automatically (UPI Autopay / card / netbanking)", halted: "⚠️ Autopay paused: the last renewal failed. Update your UPI or card from the payment app, or renew on the Join page", cancelled: "Autopay off: access runs until this date", paused: "Autopay paused" }[me.autopay_status || "active"] || "Renews automatically") : "Renew from the Join page") + (me.rzp_subscription_id && (me.autopay_status || "active") !== "cancelled" ? '<br><button type="button" class="apoff" id="apoff" style="margin-top:6px;border:1px solid #d9e4e0;background:#fff;border-radius:16px;padding:5px 12px;font:600 12.5px Inter,sans-serif;cursor:pointer;color:#0d2b27">Turn off Autopay</button>' : "") + "</small></div>" +
+      "<div><span>Paid up to</span><b>" + (me.paid_until ? fd(new Date(me.paid_until)) : "–") + "</b><small>" + (me.rzp_subscription_id ? ({ active: "Autopay on: renews automatically (UPI Autopay / card / netbanking)", halted: "Autopay paused: the last renewal failed. Update your UPI or card from the payment app, or renew on the Join page", cancelled: "Autopay off: access runs until this date", paused: "Autopay paused" }[me.autopay_status || "active"] || "Renews automatically") : "Renew from the Join page") + (me.rzp_subscription_id && (me.autopay_status || "active") !== "cancelled" ? '<br><button type="button" class="apoff" id="apoff" style="margin-top:6px;border:1px solid #d9e4e0;background:#fff;border-radius:16px;padding:5px 12px;font:600 12.5px Inter,sans-serif;cursor:pointer;color:#0d2b27">Turn off Autopay</button>' : "") + "</small></div>" +
       "<div><span>Member since</span><b>" + (me.created_at ? fd(new Date(me.created_at)) : "–") + "</b><small>" + esc(me.email || user.email) + "</small></div>" +
       "<div><span>Wallet</span><b>" + inr(ref.credit || 0) + "</b><small>" + (ref.joined || 0) + " friends joined with your link</small></div></div>" +
       '<div class="cardrow"><div class="mcard mini"><div class="mc1"><span>IPO <i>Atlas</i></span><small>MEMBER</small></div>' + (me.founding_no ? '<div class="mc4">★ FOUNDING #' + me.founding_no + "</div>" : "") +
       '<div class="mc2">' + '<small style="font-size:.42em;letter-spacing:.14em;opacity:.75;vertical-align:.35em">MEMBER </small>No. ' + (ref.card_no || me.card_no || "—") + '</div><div class="mc3"><span>' + esc((me.email || user.email).split("@")[0]) + "</span><span>ipoatlas.in</span></div></div>" +
       '<div><p class="small">Your numbered Member Card.' + (ref.card_no || me.card_no ? "" : " Claim your number on the Join page.") + '</p><a class="jbtn ghost" href="/join/#card">Download card</a>' +
       '<p class="small" style="margin-top:14px">Your invite link (₹5 to your wallet for each friend who joins, up to 20):</p><div class="refl"><input id="reflink" readonly value="' + esc(link) + '"><button class="jbtn" type="button" data-act="copyref">Copy</button></div></div></div>' +
-      "<h3>📬 Weekly email digest</h3><p class=\"small\">Every Sunday evening: your week ahead, your holdings, news on your IPOs and the market week.</p><label class=\"tgl\"><input type=\"checkbox\" id=\"dig\"" + (me.digest_opt_out ? "" : " checked") + "> <span>" + (me.digest_opt_out ? "Off" : "On") + "</span></label>" +
+      "<h3>Weekly email digest</h3><p class=\"small\">Every Sunday evening: your week ahead, your holdings, news on your IPOs and the market week.</p><label class=\"tgl\"><input type=\"checkbox\" id=\"dig\"" + (me.digest_opt_out ? "" : " checked") + "> <span>" + (me.digest_opt_out ? "Off" : "On") + "</span></label>" +
       "<h3>Payments &amp; receipts</h3>" + (P.length ? '<div class="tw"><table><thead><tr><th>Date</th><th>For</th><th>Amount</th><th>Payment ID</th><th></th></tr></thead><tbody>' + P.map(function (p, k) {
         return "<tr><td>" + fd(new Date(p.created_at)) + "</td><td>" + esc(label[p.item] || p.item) + (p.ipo_name ? " · " + esc(p.ipo_name) : "") + "</td><td>" + inr((p.amount || 0) / 100, 2) + '</td><td class="small">' + esc(p.payment_id) + '</td><td><button class="lnk" type="button" data-rcpt="' + k + '">receipt</button></td></tr>';
       }).join("") + "</tbody></table></div>" : '<p class="small">No payments yet.</p>') +
@@ -318,13 +318,13 @@
     var pending = E.filter(function (e) { return e.use_credit && !e.credit_applied; })[0];
     var dq = await sb.rpc("my_duo"), DU = !dq.error && dq.data && dq.data.picks ? dq.data : { picks: [], passes: [] };
     var dleft = (DU.passes || []).reduce(function (a, p) { return a + p.left; }, 0), dpicks = (DU.picks || []).filter(function (k) { return k.live; });
-    var duoH = dleft || dpicks.length ? '<div class="pkpick" style="background:#fff8e8;border-color:#ecd9a8"><h3>⚡ Pay as you go</h3>' +
+    var duoH = dleft || dpicks.length ? '<div class="pkpick" style="background:#fff8e8;border-color:#ecd9a8"><h3>Pay as you go</h3>' +
       (dpicks.length ? dpicks.map(function (k) { return '<p class="small" style="margin:4px 0"><a href="/ipo/' + slug(k.ipo) + '/"><b>' + esc(k.ipo) + "</b></a> · Study Pack, full analysis and allotment alert " + (k.listed_at_pick ? "for 30 days from " + fd(new Date(k.picked_at)) : "until it lists") + "</p>"; }).join("") : "") +
       (dleft ? '<p class="small" style="margin:6px 0 0"><b>' + dleft + " pick" + (dleft > 1 ? "s" : "") + " left</b>, to use by " + fd(new Date(DU.passes[0].pick_until)) + ". Open any IPO page and tap <b>Use a pick here</b>. Picks are final.</p>" : "") + "</div>" : "";
     $("perkbox").innerHTML = duoH + packPicker() + "<h3>Your Study Packs</h3>" + (K.length ? "<ul class=\"plist\">" + K.map(function (k) {
       return '<li><a href="/ipo/' + slug(k.ipo_name) + '/#study">' + esc(k.ipo_name) + '</a> <span class="small">' + fd(new Date(k.created_at)) + '</span> <button class="lnk" type="button" data-pack="' + esc(k.ipo_name) + '">⬇ download again</button></li>';
-    }).join("") + "</ul>" : '<p class="small">No Study Packs yet. Pick any IPO above, or tap <b>📄 Study Pack</b> on an IPO page.</p>') +
-      "<h3>⭐ Founding Plus: ₹500 off a Sinha &amp; Sinha service</h3>" +
+    }).join("") + "</ul>" : '<p class="small">No Study Packs yet. Pick any IPO above, or tap <b>Study Pack</b> on an IPO page.</p>') +
+      "<h3>Founding Plus: ₹500 off a Sinha &amp; Sinha service</h3>" +
       (plus ? "<p>" + (used ? "Used this year on <b>" + esc(used.service) + "</b> (" + fd(new Date(used.created_at)) + "). Your next credit comes with your next paid year." : pending ? "Credit requested for <b>" + esc(pending.service) + "</b>. Our team will apply it on your bill." : "Available: ₹500 off one service this paid year (GST, ROC, audit, IPO readiness and more).") + "</p>" +
         (!used && !pending ? '<a class="jbtn" href="/services/?credit=1#enquire">Request a service with my credit</a>' : "") +
         (E.length ? '<details><summary class="small">Your service enquiries</summary><ul class="small">' + E.map(function (e) { return "<li>" + esc(e.service) + " · " + fd(new Date(e.created_at)) + " · " + esc(e.status) + (e.use_credit ? " · ₹500 credit " + (e.credit_applied ? "applied" : "requested") : "") + "</li>"; }).join("") + "</ul></details>" : "")

@@ -98,8 +98,8 @@
       who = document.createElement("div"); who.className = "whodd";
       who.innerHTML = '<button class="who" type="button" aria-haspopup="menu" aria-expanded="false" title="Signed in as ' + esc(memEmail) + '"><small>Signed in as</small><b>' + esc(nm) + '</b></button>' +
         '<div class="whom" role="menu" hidden><div class="whohd">' + esc(memEmail) + '</div>' +
-        '<a role="menuitem" href="/my/profile/"' + (onP ? ' class="on" aria-current="page"' : "") + '><span>👤</span>My profile</a>' +
-        '<a role="menuitem" href="/my/"' + (onD ? ' class="on" aria-current="page"' : "") + '><span>🏠</span>My dashboard</a>' +
+        '<a role="menuitem" href="/my/profile/"' + (onP ? ' class="on" aria-current="page"' : "") + '><span></span>My profile</a>' +
+        '<a role="menuitem" href="/my/"' + (onD ? ' class="on" aria-current="page"' : "") + '><span></span>My dashboard</a>' +
         '<div class="whoplan"></div><button class="whoout" type="button" role="menuitem">Sign out</button></div>';
       var wb = who.querySelector(".who"), wm = who.querySelector(".whom");
       wb.addEventListener("click", function (e) { e.stopPropagation(); var o = wm.hidden; wm.hidden = !o; wb.setAttribute("aria-expanded", String(o)); });
@@ -132,9 +132,9 @@
   }
   /* the member's own pages (/my/...) get the second header: the member bar */
   if (member && bar && /^\/my\//.test(P)) {
-    var links = [["👤", "My profile", "/my/profile/"], ["📰", "My news & dates", "/my/news/"], ["👀", "Watchlist", "/my/watchlist/"], ["🧾", "Applications", "/my/applications/"], ["📈", "Portfolio", "/my/portfolio/"], ["📄", "Study Packs", "/my/study-packs/"], ["🪪", "Membership", "/my/membership/"]];
+    var links = [["", "My profile", "/my/profile/"], ["", "My news & dates", "/my/news/"], ["", "Watchlist", "/my/watchlist/"], ["", "Applications", "/my/applications/"], ["", "Portfolio", "/my/portfolio/"], ["", "Study Packs", "/my/study-packs/"], ["", "Membership", "/my/membership/"]];
     var qb = document.createElement("div"); qb.className = "membar"; qb.setAttribute("role", "navigation"); qb.setAttribute("aria-label", "My account");
-    qb.innerHTML = '<div class="w">' + [["🏠", "My dashboard", "/my/"]].concat(links).map(function (l) { return '<a href="' + l[2] + '"><span>' + l[0] + "</span>" + l[1] + "</a>"; }).join("") + "</div>";
+    qb.innerHTML = '<div class="w">' + [["", "My dashboard", "/my/"]].concat(links).map(function (l) { return '<a href="' + l[2] + '"><span>' + l[0] + "</span>" + l[1] + "</a>"; }).join("") + "</div>";
     var mark = function () { var h = location.hash, onDash = /^\/my\/(index\.html)?$/.test(P); qb.querySelectorAll("a").forEach(function (x) { var hr = x.getAttribute("href"), on = hr.indexOf("#") > -1 ? (onDash && h === "#" + hr.split("#")[1]) : hr === "/my/" ? (onDash && !h) : P.indexOf(hr) === 0; x.classList.toggle("on", on); if (on) x.setAttribute("aria-current", "page"); else x.removeAttribute("aria-current"); }); };
     mark(); addEventListener("hashchange", mark); qb.addEventListener("click", function () { setTimeout(mark, 0); });
     bar.parentNode.insertBefore(qb, bar.nextSibling);
@@ -182,7 +182,7 @@
         return '<li class="' + cls + '"><i></i><div><b>' + PLANS[k][0] + (k === key ? ' <u>You</u>' : "") + '</b><span class="pr">' + PLANS[k][1] + '</span><small>' + PLANS[k][2] + "</small></div></li>"; };
       var steps = (key === "guest" ? '<p class="pyou">You are browsing as a <b>guest</b>: IPO pages, calendars and market reports.</p>' : "") + "<ol>" + main.map(rowh).join("") + "</ol>";
       var others = ["chai", "plus"].filter(function (k) { return main.indexOf(k) < 0 && k !== key; });
-      var more = '<p class="pgo">More options: ' + others.map(function (k) { return PLANS[k][0] + " <b>" + PLANS[k][1] + "</b>"; }).join(" · ") + (others.length ? " · " : "") + '⚡ <b>₹9 once</b> for 2 IPO picks. <a href="/join/#more">See all</a></p>';
+      var more = '<p class="pgo">More options: ' + others.map(function (k) { return PLANS[k][0] + " <b>" + PLANS[k][1] + "</b>"; }).join(" · ") + (others.length ? " · " : "") + '<b>₹9 once</b> for 2 IPO picks. <a href="/join/#more">See all</a></p>';
       var wp = document.querySelector(".whoplan");
       if (stage !== "guest" && wp) { wp.innerHTML = '<div class="wpl"><small>Your plan</small><b>' + esc(label) + "</b></div>" + (note ? '<p class="wpn">' + note + "</p>" : "") + '<a class="wcta" href="' + cta[1] + '">★ ' + esc(cta[0]) + ' →</a><a class="wall" href="/join/#plans">Compare all plans</a>'; return; }
       var el = document.createElement("div"); el.className = "nplan";
@@ -220,7 +220,7 @@
     var what = "IPO calculators";
     main.classList.add("vlock"); main.setAttribute("aria-hidden", "true"); main.setAttribute("inert", "");
     var c = document.createElement("div"); c.className = "vcard";
-    c.innerHTML = '<div class="vic">🔓</div><h3>' + what + ' are free for members</h3><p>Join free with your email in a few seconds to use every calculator, save a watchlist and get your first Study Pack free.</p><p><a class="vbtn" href="/?signin=1&next=' + encodeURIComponent(P) + '">Join free</a> <a class="vlnk" href="/join/#plans">See all plans</a></p>';
+    c.innerHTML = '<div class="vic"></div><h3>' + what + ' are free for members</h3><p>Join free with your email in a few seconds to use every calculator, save a watchlist and get your first Study Pack free.</p><p><a class="vbtn" href="/?signin=1&next=' + encodeURIComponent(P) + '">Join free</a> <a class="vlnk" href="/join/#plans">See all plans</a></p>';
     main.parentNode.insertBefore(c, main);
     var st2 = document.createElement("style");
     st2.textContent = "main.vlock{filter:blur(5px);opacity:.45;max-height:420px;overflow:hidden;user-select:none;-webkit-mask-image:linear-gradient(#000 45%,transparent);mask-image:linear-gradient(#000 45%,transparent)}.vcard{max-width:560px;margin:28px auto 16px;text-align:center;background:linear-gradient(180deg,#fffaf0,#fff);border:1px solid #ecd9a8;border-radius:16px;padding:26px 22px;box-shadow:0 18px 40px rgba(7,32,28,.10)}.vcard .vic{font-size:28px}.vcard h3{margin:6px 0 8px;font:700 21px 'Source Serif 4',Georgia,serif;color:#0d2b27}.vcard p{color:#3d5550;font:400 15px/1.5 Inter,sans-serif}.vbtn{display:inline-block;background:#0d2b27;color:#f3c56b;text-decoration:none;font:700 14px Inter,sans-serif;padding:11px 22px;border-radius:22px}.vbtn:hover{background:#174a42}.vlnk{margin-left:12px;color:#1f7a63;font:600 14px Inter,sans-serif}";
@@ -237,7 +237,7 @@
   /* bottom tab bar (phones) */
   if (!document.querySelector(".btab")) {
     var hs = location.hash;
-    var tabs = [["⌂", "Home", "/"], ["📋", "IPOs", "/upcoming-ipo/"], ["📈", "Live", "/subscription/"], ["✅", "Allotment", "/ipo-allotment-status/"], member ? ["★", "Analysis", "/premium.html"] : ["🧮", "Tools", "/calculators/"]];
+    var tabs = [["⌂", "Home", "/"], ["", "IPOs", "/upcoming-ipo/"], ["", "Live", "/subscription/"], ["", "Allotment", "/ipo-allotment-status/"], member ? ["★", "Analysis", "/premium.html"] : ["", "Tools", "/calculators/"]];
     var nav = document.createElement("nav"); nav.className = "btab"; nav.setAttribute("aria-label", "Quick links");
     nav.innerHTML = tabs.map(function (t) { var on = (t[2] === "/" && P === "/") || (t[2] !== "/" && P.indexOf(t[2]) === 0); return '<a href="' + t[2] + '"' + (on ? ' class="on" aria-current="page"' : "") + "><span>" + t[0] + "</span>" + t[1] + "</a>"; }).join("");
     document.body.appendChild(nav);
@@ -424,7 +424,7 @@
         var top = it.filter(function (x) { return x.date; }).slice(0, 10); if (!top.length) return;
         var one = top.map(function (x) { return '<a href="' + e(x.url) + '" target="_blank" rel="noopener" title="' + e(x.why) + '"><b>' + e(x.outlet) + '</b>' + e(x.title) + "<small>" + dm(x.date) + "</small></a>"; }).join("");
         var bar = document.createElement("div"); bar.className = "prun"; bar.setAttribute("aria-label", "In the press");
-        bar.innerHTML = '<div class="pl">📰<span> IN THE PRESS</span></div><div class="pv"><div class="pt">' + one + one + '</div></div><div class="pm"><button type="button" aria-label="Pause">❚❚</button><a href="/guides/">More reading →</a></div>';
+        bar.innerHTML = '<div class="pl"><span>In the press</span></div><div class="pv"><div class="pt">' + one + one + '</div></div><div class="pm"><button type="button" aria-label="Pause">❚❚</button><a href="/guides/">More reading →</a></div>';
         bar.querySelector("button").onclick = function () { var p = bar.classList.toggle("paused"); this.textContent = p ? "▶" : "❚❚"; this.setAttribute("aria-label", p ? "Play" : "Pause"); };
         var h = document.querySelector("header"); if (h && h.parentNode) h.parentNode.insertBefore(bar, h.nextSibling);
         return;
@@ -432,7 +432,7 @@
       var tags = MAP[P], pick = it.filter(function (x) { return (x.tags || []).some(function (t) { return tags.indexOf(t) >= 0; }); }).slice(0, 4);
       if (!pick.length) return;
       var c = document.createElement("section"); c.className = "pcard";
-      c.innerHTML = '<div><h3>📰 From the press</h3><p class="small" style="margin:0;color:#5b6f69">Hand-picked reporting and official notices on this topic. Links open the original source.</p><ul>' +
+      c.innerHTML = '<div><h3>From the press</h3><p class="small" style="margin:0;color:#5b6f69">Hand-picked reporting and official notices on this topic. Links open the original source.</p><ul>' +
         pick.map(function (x) { return '<li><a href="' + e(x.url) + '" target="_blank" rel="noopener">' + e(x.title) + '</a><span class="pm2">' + e(x.outlet) + (x.date ? " · " + dm(x.date) : "") + '</span><span class="pw">' + e(x.why) + "</span></li>"; }).join("") +
         '</ul><p class="pf">Views in these articles are the publishers\' and the people they quote, not IPO Atlas\'s. <a href="/guides/">More reading in IPO guides →</a></p></div>';
       var f = document.querySelector("footer"); if (f && f.parentNode) f.parentNode.insertBefore(c, f);

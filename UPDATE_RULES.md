@@ -282,3 +282,10 @@ Do this on every run (hourly, 5:30 pm, on-demand) and whenever the owner reports
 - Name chip: full name (first + last) once the profile is saved; the email otherwise.
 - Dashboard: /my/ shows a brief card per section; each section has its own page (/my/news/, /my/watchlist/, /my/applications/, /my/portfolio/, /my/membership/, /my/study-packs/) via <div id="my" data-tab="...">. Old /my/#watch style links redirect.
 - Website errors are reported by nav.js to public.site_errors (insert-only, no personal data) for the "Bugs" sheet. Log book now also has "Members" (private member records) and "Bugs" sheets.
+
+## 29 Dec 2026 new look (deep teal and coral) is LIVE
+- All colours and type live in ONE file: css/theme.css (change :root values to restyle the site). tools/apply_menu.py adds it to every page twice (end of <head> and end of <body>, so it wins over page styles). Bump THEME_V in apply_menu.py when theme.css changes. Always run apply_menu.py after building pages.
+- Fonts: Newsreader (headings) + IBM Plex Sans (text). No decorative emojis in UI text (keep ✓ ✗ ★ ☰ ❚ ↗).
+- Homepage hero: live news headline + "This week on the IPO calendar" strip built from data.json (script in index.html before analysis.js). Old scoreboard (#teaser) removed; members still see real scores in the unlocked analysis table.
+- Design reference canvas: https://claude.ai/artifact/BjAYHAD6jMwEXeMyXDKy7C ; project doc claude/redesign-wine-and-pearl.md.
+- Body paragraphs stay justified (owner's request).

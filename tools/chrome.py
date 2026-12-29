@@ -73,7 +73,7 @@ def menu(join):
 MENU_T = """<nav class="mbar" aria-label="Main"><div class="w">
  <a class="brand" href="/">IPO <span>Atlas</span></a>
  <div class="mitems">
- <a class="mlink home" href="/">⌂ Home</a>
+ <a class="mlink home" href="/">Home</a>
  <details class="dd"><summary>About us</summary><div class="menu">
   <a href="/about/">About IPO Atlas<small>Who we are and how we work</small></a><a href="/services/">Services by Sinha &amp; Sinha<small>Legal, secretarial and advisory work</small></a><a href="/user-reviews/">User reviews</a><a href="/contact/">Contact us</a><a href="/disclaimer/">Disclaimer</a><a href="/privacy/">Privacy policy</a><a href="/terms/">Terms of use</a><a href="/refund/">Refund policy</a><a href="/delivery/">Delivery policy</a><a href="/#faq">FAQ</a>
  </div></details>
@@ -96,8 +96,8 @@ MENU_T = """<nav class="mbar" aria-label="Main"><div class="w">
   <a href="/ncd/">NCD<small>Bond issues, yields and ratings</small></a>
   <a href="/ofs/">OFS<small>Promoter and government stake sales</small></a>
  </div></details>
- <details class="dd star"><summary>★ IPO Analysis</summary><div class="menu">
-  <a href="/premium.html">★ Full analysis and scores<small>Nine tests, price check, listing outlook</small></a>
+ <details class="dd star"><summary>IPO analysis</summary><div class="menu">
+  <a href="/premium.html">Full analysis and scores<small>Nine tests, price check, listing outlook</small></a>
   <a href="/upcoming-ipo/">All IPOs<small>Every open, upcoming and recent issue</small></a>
   <a href="/compare/">Compare two IPOs<small>Side by side</small></a>
   <a href="/reviews/">IPO reviews<small>Every issue on the same nine tests</small></a>
@@ -121,7 +121,7 @@ fetch('/data.json',{cache:'no-store'}).then(r=>r.json()).then(D=>{const e=s=>Str
  const h=L.map(r=>`<a class="ti" href="/ipo/${sl(r.name)}/"><b>${e(r.name)}</b><span>₹${(+r.cmp).toLocaleString('en-IN',{maximumFractionDigits:2})}</span><span class="ch ${r.ret>=0?'u':'d'}">${r.ret>=0?'▲':'▼'} ${sg(r.ret)}</span><span class="lg">issue ₹${(+r.issue).toLocaleString('en-IN')}</span></a>`).join('');
  const t=document.getElementById('ttrack');if(t)t.innerHTML=h+h;window.__D=D;document.dispatchEvent(new Event('ipodata'))}).catch(()=>{});
 </script>
-<script src="/js/nav.js?v=1229f" defer></script>"""
+<script src="/js/nav.js?v=1229t" defer></script>"""
 
 STATUS_JS = r"""<script>(function(){var t=new Date(Date.now()+5.5*3600e3).toISOString().slice(0,10),r=/^\d{4}-\d{2}-\d{2}$/;
 document.querySelectorAll('[data-open]').forEach(function(e){var o=e.dataset.open,c=e.dataset.close,s;

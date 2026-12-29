@@ -73,7 +73,7 @@
       var paidPlan = active && ["founding", "founding_y", "plus"].indexOf(me.sub_plan) >= 0;
       st.innerHTML = paidPlan ? '<div class="fdone"><span class="badge">★ Founding Member #' + n + (me.sub_plan === "plus" ? " · Plus" : "") + ' · Active</span><p>Early-bird price. Paid up to ' + new Date(me.paid_until).toLocaleDateString("en-IN") + '.</p></div>'
         : '<button class="jbtn big" data-sub="founding" type="button">' + (n ? "Confirm Founding #" + n + " · ₹49/month" : "Become a Founding Member · ₹49/month") + '</button><p class="small">Billed monthly by UPI Autopay, card or netbanking. Cancel any time.</p>';
-      var pb = $("plusbtn"); if (pb) pb.innerHTML = (active && me.sub_plan === "plus") ? '<span class="jbtn ghost">⭐ Active</span>' : '<button class="jbtn" data-sub="plus" type="button">Get Founding Plus</button><p class="small" style="margin:6px 0 0">Monthly Autopay (UPI, card or netbanking). Cancel any time.</p>';
+      var pb = $("plusbtn"); if (pb) pb.innerHTML = (active && me.sub_plan === "plus") ? '<span class="jbtn ghost">Active</span>' : '<button class="jbtn" data-sub="plus" type="button">Get Founding Plus</button><p class="small" style="margin:6px 0 0">Monthly Autopay (UPI, card or netbanking). Cancel any time.</p>';
     } else
     st.innerHTML = n ? '<div class="fdone"><span class="badge">★ Founding Member #' + n + '</span><p>Your spot is reserved at the <b>early-bird price of ₹49 a month</b>. Refresh this page to confirm it with a payment.</p></div>'
       : '<button class="jbtn big" id="freserve" type="button">Reserve my Founding spot, free</button><p class="small">Signed in as ' + esc(user.email) + ". Refresh this page if the payment button doesn't appear.</p>";
@@ -81,9 +81,9 @@
     if (r.data) {
       var d = r.data, link = "https://ipoatlas.in/?ref=" + d.code, k = d.joined || 0, cr = d.credit || 0; DUOWALLET = cr; duoBox();
       var msg = encodeURIComponent("I use IPO Atlas to study every IPO before I bid: scores, financials, timelines. Join with my link: " + link);
-      ref.innerHTML = '<div class="wal"><div><span class="small">Your wallet</span><b>₹' + cr + '</b></div><div><span class="small">Friends joined</span><b>' + k + '</b></div><div><span class="small">Next goal</span><b>' + (cr >= 19 ? "🎉 A Founding month covered" : "₹" + (19 - cr) + " to a free month") + '</b></div></div>' +
+      ref.innerHTML = '<div class="wal"><div><span class="small">Your wallet</span><b>₹' + cr + '</b></div><div><span class="small">Friends joined</span><b>' + k + '</b></div><div><span class="small">Next goal</span><b>' + (cr >= 19 ? "A Founding month covered" : "₹" + (19 - cr) + " to a free month") + '</b></div></div>' +
         '<div class="refl"><input readonly value="' + link + '" id="reflink"><button class="jbtn" id="refcopy" type="button">Copy</button><a class="jbtn wa" target="_blank" rel="noopener" href="https://wa.me/?text=' + msg + '">WhatsApp</a></div>' +
-        '<p class="small" style="margin:10px 0 0">Spend your wallet on ⚡ alerts (₹5) and 📄 Study Packs (₹9) right now, and on a month of the ☕ Chai Pass (₹5) or 🎟️ Founding Pass (₹49). Credited when a new friend signs in with your link (up to 20 friends).</p>' +
+        '<p class="small" style="margin:10px 0 0">Spend your wallet on alerts (₹5) and Study Packs (₹9) right now, and on a month of the Chai Pass (₹5) or Founding Pass (₹49). Credited when a new friend signs in with your link (up to 20 friends).</p>' +
         (payOn ? '<p style="margin:10px 0 0">' + (cr >= 5 ? '<button class="jbtn ghost" type="button" data-wallet="chai">Use ₹5 for a month of Chai Pass</button> ' : "") + (cr >= 19 ? '<button class="jbtn" type="button" data-wallet="founding">Use ₹49 for a month of Founding Pass</button>' : "") + "</p>" : "");
       cardBox(d);
     }
@@ -96,7 +96,7 @@
     if (d && d.card_no) showCard();
     if (!d) { cb.innerHTML = '<button class="jbtn big" id="getcard" type="button">Get my Member Card, free at launch</button><p class="small">Sign in with your email. No password, no card details.</p>'; return; }
     if (payOn && !d.card_no) {
-      cb.innerHTML = '<p style="margin:0 0 10px">Your numbered card comes with the <b>Founding Pass</b>.</p><button class="jbtn big" data-sub="founding" type="button">Founding Pass · ₹49/month</button>' + (me.sub_plan === "chai" && me.paid_until && new Date(me.paid_until) > new Date() ? "" : '<p style="margin-top:10px"><button class="jbtn ghost" data-sub="chai" type="button">Just reading? ☕ Chai Pass · ₹5 a month</button><p class="small" style="margin:6px 0 0">Monthly Autopay (UPI, card or netbanking). Cancel any time.</p></p>');
+      cb.innerHTML = '<p style="margin:0 0 10px">Your numbered card comes with the <b>Founding Pass</b>.</p><button class="jbtn big" data-sub="founding" type="button">Founding Pass · ₹49/month</button>' + (me.sub_plan === "chai" && me.paid_until && new Date(me.paid_until) > new Date() ? "" : '<p style="margin-top:10px"><button class="jbtn ghost" data-sub="chai" type="button">Just reading? Chai Pass · ₹5 a month</button><p class="small" style="margin:6px 0 0">Monthly Autopay (UPI, card or netbanking). Cancel any time.</p></p>');
       return;
     }
     if (!d.card_no) { cb.innerHTML = '<button class="jbtn big" id="getcard" type="button">Get my Member Card, free at launch</button><p class="small">Signed in as ' + esc(user.email) + '.</p>'; return; }
@@ -125,17 +125,17 @@
     var t = Q && Q.tier, unl = t === "plus" || t === "owner", fnd = t === "founding";
     var pick = (DUO.picks || []).filter(function (k) { return k.ipo === me2.name && k.live; })[0], left = (DUO.passes || []).reduce(function (a, p) { return a + p.left; }, 0);
     var payg = '<a class="jbtn" style="text-decoration:none" href="/join/?duo=' + sl + '#payg">₹9 · this + 1 more IPO</a>';
-    if (pick) { box.innerHTML = '<div class="ji"><div><b>⚡ You picked this IPO with pay as you go</b><span class="small">Study Pack, full analysis and allotment alert ' + (pick.listed_at_pick ? "for 30 days from your pick" : "until it lists") + '.</span></div><button class="jbtn" data-jpack type="button">Download Study Pack</button></div>'; return; }
+    if (pick) { box.innerHTML = '<div class="ji"><div><b>You picked this IPO with pay as you go</b><span class="small">Study Pack, full analysis and allotment alert ' + (pick.listed_at_pick ? "for 30 days from your pick" : "until it lists") + '.</span></div><button class="jbtn" data-jpack type="button">Download Study Pack</button></div>'; return; }
     if (left > 0 && !unl) { var pu = new Date(DUO.passes[0].pick_until).toLocaleDateString("en-IN", { day: "numeric", month: "short" });
-      box.innerHTML = '<div class="ji payg-ji"><div><b>⚡ You have ' + left + ' pay-as-you-go pick' + (left > 1 ? "s" : "") + ' left</b><span class="small">Use one on this IPO: Study Pack, full analysis and allotment alert until it lists. Picks are final. Use by ' + pu + '.</span></div><button class="jbtn" data-duopick type="button">Use a pick here</button></div>'; return; }
+      box.innerHTML = '<div class="ji payg-ji"><div><b>You have ' + left + ' pay-as-you-go pick' + (left > 1 ? "s" : "") + ' left</b><span class="small">Use one on this IPO: Study Pack, full analysis and allotment alert until it lists. Picks are final. Use by ' + pu + '.</span></div><button class="jbtn" data-duopick type="button">Use a pick here</button></div>'; return; }
     if (unl || (fnd && (Q.alerts_left > 0 || Q.packs_left > 0))) {
-      box.innerHTML = '<div class="ji"><div><b>⚡ Allotment alert</b><span class="small">Email the moment allotment status is out, with the direct link. Listing-morning reminder too.</span></div>' + (unl || Q.alerts_left > 0 ? '<button class="jbtn" data-jalert type="button">Set alert' + (unl ? "" : " · " + Q.alerts_left + " left") + "</button>" : payg) + "</div>" +
-        '<div class="ji"><div><b>📄 Study Pack</b><span class="small">This company study as a designed PDF: financials, charts, ratios, timeline, peers.</span></div>' + (unl || Q.packs_left > 0 ? '<button class="jbtn" data-jpack type="button">Download' + (unl ? "" : " · " + Q.packs_left + " left") + "</button>" : payg) + "</div>" +
+      box.innerHTML = '<div class="ji"><div><b>Allotment alert</b><span class="small">Email the moment allotment status is out, with the direct link. Listing-morning reminder too.</span></div>' + (unl || Q.alerts_left > 0 ? '<button class="jbtn" data-jalert type="button">Set alert' + (unl ? "" : " · " + Q.alerts_left + " left") + "</button>" : payg) + "</div>" +
+        '<div class="ji"><div><b>Study Pack</b><span class="small">This company study as a designed PDF: financials, charts, ratios, timeline, peers.</span></div>' + (unl || Q.packs_left > 0 ? '<button class="jbtn" data-jpack type="button">Download' + (unl ? "" : " · " + Q.packs_left + " left") + "</button>" : payg) + "</div>" +
         (fnd ? '<p class="small" style="margin:6px 0 0">Your Founding Pass includes 5 of each a month. <a href="/join/#plans">Founding Plus</a> makes them unlimited.</p>' : "");
       return;
     }
-    box.innerHTML = '<div class="ji payg-ji"><div><b>⚡ Pay as you go · ₹9 one time</b><span class="small">2 IPO picks: this one and one more of your choice. Each gets the Study Pack, full analysis and allotment alert until it lists.</span></div>' + payg + "</div>" +
-      (Q && Q.free_pack ? '<div class="ji"><div><b>📄 Your free Study Pack</b><span class="small">Every free member gets one Study Pack free.</span></div><button class="jbtn ghost" data-jpack type="button">Use it here</button></div>' : "") +
+    box.innerHTML = '<div class="ji payg-ji"><div><b>Pay as you go · ₹9 one time</b><span class="small">2 IPO picks: this one and one more of your choice. Each gets the Study Pack, full analysis and allotment alert until it lists.</span></div>' + payg + "</div>" +
+      (Q && Q.free_pack ? '<div class="ji"><div><b>Your free Study Pack</b><span class="small">Every free member gets one Study Pack free.</span></div><button class="jbtn ghost" data-jpack type="button">Use it here</button></div>' : "") +
       '<p class="small" style="margin:6px 0 0">' + (fnd ? 'You have used this month\'s 5 on your Founding Pass. <a href="/join/#plans">Founding Plus</a> makes them unlimited.' : '5 Study Packs and 5 alerts a month come with the <a href="/join/#plans">₹49 Founding Pass</a>.') + "</p>";
   }
   var DUO = {};
@@ -190,22 +190,22 @@
       if (!user) return signin();
       t.disabled = true; var r = await sb.rpc("reserve_founding"); t.disabled = false;
       if (r.error) return toast(esc(r.error.message), false);
-      toast("🎉 You're Founding Member #" + r.data + ". Early-bird price: ₹49 a month."); joinPage();
+      toast("You're Founding Member #" + r.data + ". Early-bird price: ₹49 a month."); joinPage();
     }
     if (t.id === "getcard") {
       if (!user) return signin();
       t.disabled = true; var c = await sb.rpc("issue_card"); t.disabled = false;
       if (c.error) return toast(esc(c.error.message), false);
-      toast("🪪 Welcome! You're IPO Atlas Member No. " + String(c.data).padStart(5, "0") + "."); joinPage();
+      toast("Welcome! You're IPO Atlas Member No. " + String(c.data).padStart(5, "0") + "."); joinPage();
     }
     var ps = t.closest("[data-pay]"), ss = t.closest("[data-sub]");
     if (ps) { var it = ps.getAttribute("data-pay"); pay({ action: "order", item: it, ipo: (window.__IPO || {}).name || "" }, function (d) {
-      if (it === "alert") toast("⚡ Paid. We'll email you when " + esc(d.ipo) + "'s allotment is out.");
-      else if (it === "pack") { toast("📄 Paid. Building your Study Pack…"); makePack(d.ipo); }
+      if (it === "alert") toast("Paid. We'll email you when " + esc(d.ipo) + "'s allotment is out.");
+      else if (it === "pack") { toast("Paid. Building your Study Pack…"); makePack(d.ipo); }
       joinPage(); }); }
     if (ss) { var pl = ss.getAttribute("data-sub"); pay({ action: "subscribe", plan: pl }, function (d) {
-      if (pl === "chai") { toast("☕ Chai Pass is active: unlimited analysis, renewed monthly."); joinPage(); return; }
-      toast((pl === "plus" ? "⭐ Founding Plus is active. " : "★ You're Founding Member #" + d.founding_no + ". ") + "Your Member Card is No. " + String(d.card_no || "").padStart(5, "0") + "." + (pl === "plus" ? " Quote it for ₹500 off a Sinha & Sinha service." : ""));
+      if (pl === "chai") { toast("Chai Pass is active: unlimited analysis, renewed monthly."); joinPage(); return; }
+      toast((pl === "plus" ? "Founding Plus is active. " : "★ You're Founding Member #" + d.founding_no + ". ") + "Your Member Card is No. " + String(d.card_no || "").padStart(5, "0") + "." + (pl === "plus" ? " Quote it for ₹500 off a Sinha & Sinha service." : ""));
       joinPage(); }); }
     if (t.id === "dlcard") { var cb = $("cardbox"); if (cb && cb._d) drawCard(cb._d); }
     if (t.id === "refcopy") { var i = $("reflink"); i.select(); try { navigator.clipboard.writeText(i.value); } catch (x) { document.execCommand("copy"); } t.textContent = "Copied ✓"; }
@@ -216,7 +216,7 @@
       if (w.error) return toast("Something went wrong. Please try again.", false);
       if (!w.data.ok) return toast(w.data.reason === "short" ? "Your wallet doesn't have enough yet." : w.data.reason === "higher_plan" ? "You're already on a higher plan." : "Couldn't use your wallet just now. Please try again.", false);
       try { localStorage.removeItem("ipoatlas_stage"); } catch (x) {}
-      toast((plw === "chai" ? "☕ Chai Pass" : "🎟️ Founding Pass") + " active till " + new Date(w.data.paid_until).toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" }) + ". ₹" + w.data.credit + " left in your wallet.");
+      toast((plw === "chai" ? "Chai Pass" : "Founding Pass") + " active till " + new Date(w.data.paid_until).toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" }) + ". ₹" + w.data.credit + " left in your wallet.");
       return joinPage();
     }
     var dz = t.closest("[data-duo],[data-duo-wallet]");
@@ -230,17 +230,17 @@
       if (dz.hasAttribute("data-duo-wallet")) {
         var w2 = await sb.rpc("buy_duo", { p_a: A, p_b: B });
         if (w2.error || !w2.data.ok) return toast(w2.data && w2.data.reason === "short" ? "Your wallet doesn't have ₹9 yet." : "Couldn't complete it. Please try again.", false);
-        toast("⚡ Done. " + (chosen.length ? esc(chosen.join(" and ")) + " unlocked until listing. " : "") + (2 - chosen.length ? (2 - chosen.length) + " pick" + (2 - chosen.length > 1 ? "s" : "") + " left to use within 30 days. " : "") + "₹" + w2.data.credit + " left in your wallet.");
+        toast("Done. " + (chosen.length ? esc(chosen.join(" and ")) + " unlocked until listing. " : "") + (2 - chosen.length ? (2 - chosen.length) + " pick" + (2 - chosen.length > 1 ? "s" : "") + " left to use within 30 days. " : "") + "₹" + w2.data.credit + " left in your wallet.");
         await loadQuota(); return joinPage();
       }
-      return pay({ action: "order", item: "duo", ipo: (A || "") + "||" + (B || "") }, function () { toast("⚡ Done. " + (chosen.length ? esc(chosen.join(" and ")) + " unlocked until listing. " : "") + (2 - chosen.length ? "Use your " + (2 - chosen.length) + " remaining pick" + (2 - chosen.length > 1 ? "s" : "") + " on any IPO page within 30 days." : "")); loadQuota().then(ipoButtons); joinPage(); });
+      return pay({ action: "order", item: "duo", ipo: (A || "") + "||" + (B || "") }, function () { toast("Done. " + (chosen.length ? esc(chosen.join(" and ")) + " unlocked until listing. " : "") + (2 - chosen.length ? "Use your " + (2 - chosen.length) + " remaining pick" + (2 - chosen.length > 1 ? "s" : "") + " on any IPO page within 30 days." : "")); loadQuota().then(ipoButtons); joinPage(); });
     }
     if (t.closest("[data-duopick]")) {
       var nm = (window.__IPO || {}).name; if (!nm) return;
       if (!confirm("Use one pay-as-you-go pick on " + nm + "?\n\nPicks are final and can't be changed later.")) return;
       var pk = await sb.rpc("pick_duo", { p_ipo: nm });
       if (pk.error || !pk.data || !pk.data.ok) return toast(pk.data && pk.data.reason === "no_picks" ? "You have no picks left. A new ₹9 payment gives 2 more." : "Couldn't use the pick. Please try again.", false);
-      toast("⚡ " + esc(nm) + " is unlocked until it lists: Study Pack, full analysis and allotment alert." + (pk.data.left ? " " + pk.data.left + " pick left." : ""));
+      toast("" + esc(nm) + " is unlocked until it lists: Study Pack, full analysis and allotment alert." + (pk.data.left ? " " + pk.data.left + " pick left." : ""));
       await loadQuota(); ipoButtons(); return;
     }
     if (t.closest("[data-jalert]")) claim("alert");

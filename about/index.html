@@ -79,12 +79,12 @@ html.touch summary{padding-top:8px;padding-bottom:8px}
 html.touch .btab a{min-height:48px;justify-content:center}
 html.touch .sv a,html.touch .cta a{min-height:44px;display:inline-flex;align-items:center}
 html.phone .gs input{padding-left:30px;padding-right:6px;background-position:10px center}
-</style></head><body>
+</style><link rel="stylesheet" href="/css/theme.css?v=1229u" id="themecss"></head><body>
 <div class="tick" aria-label="Recent IPO prices"><div class="tlab"><i></i>IPO BOARD</div><div class="tvp"><div class="ttrack" id="ttrack"></div></div><button class="tpb" type="button" aria-label="Pause or play the price board" aria-pressed="false" onclick="var k=this.closest('.tick'),p=k.classList.toggle('tp');this.setAttribute('aria-pressed',p);this.textContent=p?'▶':'❚❚'">❚❚</button></div>
 <nav class="mbar" aria-label="Main"><div class="w">
  <a class="brand" href="/">IPO <span>Atlas</span></a>
  <div class="mitems">
- <a class="mlink home" href="/">⌂ Home</a>
+ <a class="mlink home" href="/">Home</a>
  <details class="dd"><summary>About us</summary><div class="menu">
   <a href="/about/">About IPO Atlas<small>Who we are and how we work</small></a><a href="/services/">Services by Sinha &amp; Sinha<small>Legal, secretarial and advisory work</small></a><a href="/user-reviews/">User reviews</a><a href="/contact/">Contact us</a><a href="/disclaimer/">Disclaimer</a><a href="/privacy/">Privacy policy</a><a href="/terms/">Terms of use</a><a href="/refund/">Refund policy</a><a href="/delivery/">Delivery policy</a><a href="/#faq">FAQ</a>
  </div></details>
@@ -107,8 +107,8 @@ html.phone .gs input{padding-left:30px;padding-right:6px;background-position:10p
   <a href="/ncd/">NCD<small>Bond issues, yields and ratings</small></a>
   <a href="/ofs/">OFS<small>Promoter and government stake sales</small></a>
  </div></details>
- <details class="dd star"><summary>★ IPO Analysis</summary><div class="menu">
-  <a href="/premium.html">★ Full analysis and scores<small>Nine tests, price check, listing outlook</small></a>
+ <details class="dd star"><summary>IPO analysis</summary><div class="menu">
+  <a href="/premium.html">Full analysis and scores<small>Nine tests, price check, listing outlook</small></a>
   <a href="/upcoming-ipo/">All IPOs<small>Every open, upcoming and recent issue</small></a>
   <a href="/compare/">Compare two IPOs<small>Side by side</small></a>
   <a href="/reviews/">IPO reviews<small>Every issue on the same nine tests</small></a>
@@ -124,7 +124,7 @@ html.phone .gs input{padding-left:30px;padding-right:6px;background-position:10p
 <header class="ph"><div class="w"><div class="crumb"><a href="/">Home</a> · Company</div><h1>About IPO Atlas</h1><p>Who runs IPO Atlas: Sinha & Sinha Associates, a Kolkata firm of a Company Secretary, a Chartered Accountant and a Cost & Management Accountant.</p></div></header>
 <main class="w"><div class="card ab-intro" id="firm"><img src="/assets/ss-logo.svg" alt="Sinha &amp; Sinha Associates, Financial Consultants" width="280" height="68" style="display:block;height:68px;width:auto;margin:0 0 14px"><p style="margin:0;font-size:17px;line-height:1.7">IPO Atlas is built and run by <b>Sinha &amp; Sinha Associates</b>, a Kolkata firm that brings together <b>banking, audit and corporate compliance</b>. Between us we have sat on every side of an IPO: the lender appraising the company, the auditor signing its accounts, the analyst rating its credit, and the Company Secretary taking it through SEBI and the stock exchanges. IPO Atlas is that experience turned into one clear, honest place to study every Indian IPO.</p></div>
 <div class="card" style="margin:14px 0;background:#f6fbf9;border-color:#cfe6dd"><p style="margin:0;font-size:15px;line-height:1.65"><b>An investor-education platform.</b> IPO Atlas exists to help people understand how Indian IPOs and other listed securities work, including buybacks, rights issues, offers for sale and NCDs. It does not deal in securities, manage money or take bids. Its content is prepared in good faith, to the best of our knowledge, from offer documents, stock exchange disclosures, the Companies Act and SEBI regulations, circulars and guidelines, other applicable laws, and the published views of market professionals, as they stand at the time of writing. We work to keep it accurate and current, but rules, data and market conditions change, and we cannot guarantee that every item is complete, error-free or up to date. Nothing on IPO Atlas is an offer, a solicitation, a recommendation or investment advice. <a href="/disclaimer/">Full disclaimer</a></p></div>
-<div class="pillars"><div><span>🏦</span><b>Banking &amp; credit</b><small>Appraising companies the way lenders and rating agencies do</small></div><div><span>🔎</span><b>Audit &amp; accounting</b><small>Reading financial statements line by line, across industries</small></div><div><span>⚖️</span><b>Compliance &amp; governance</b><small>SEBI, stock exchange and company law, from the inside</small></div></div>
+<div class="pillars"><div><span></span><b>Banking &amp; credit</b><small>Appraising companies the way lenders and rating agencies do</small></div><div><span></span><b>Audit &amp; accounting</b><small>Reading financial statements line by line, across industries</small></div><div><span></span><b>Compliance &amp; governance</b><small>SEBI, stock exchange and company law, from the inside</small></div></div>
 <h2 id="team">The team</h2>
 <div class="team">
  <div class="tm"><div class="mono">PS</div><div><h3>CS Pritthish Sinha</h3><div class="role">Founding Partner · Company Secretary <span class="yrs">13+ years</span></div>
@@ -167,9 +167,9 @@ fetch('/data.json',{cache:'no-store'}).then(r=>r.json()).then(D=>{const e=s=>Str
  const h=L.map(r=>`<a class="ti" href="/ipo/${sl(r.name)}/"><b>${e(r.name)}</b><span>₹${(+r.cmp).toLocaleString('en-IN',{maximumFractionDigits:2})}</span><span class="ch ${r.ret>=0?'u':'d'}">${r.ret>=0?'▲':'▼'} ${sg(r.ret)}</span><span class="lg">issue ₹${(+r.issue).toLocaleString('en-IN')}</span></a>`).join('');
  const t=document.getElementById('ttrack');if(t)t.innerHTML=h+h;window.__D=D;document.dispatchEvent(new Event('ipodata'))}).catch(()=>{});
 </script>
-<script src="/js/nav.js?v=1229f" defer></script>
+<script src="/js/nav.js?v=1229t" defer></script>
 <script>(function(){var t=new Date(Date.now()+5.5*3600e3).toISOString().slice(0,10),r=/^\d{4}-\d{2}-\d{2}$/;
 document.querySelectorAll('[data-open]').forEach(function(e){var o=e.dataset.open,c=e.dataset.close,s;
  if(!r.test(o||'')&&!r.test(c||'')){s=e.dataset.def||'Announced';e.className='spill up';e.textContent=s;return}
  if(r.test(o)&&t<o){e.className='spill up';e.textContent='Upcoming'}else if(!r.test(c)||t<=c){e.className='spill open';e.innerHTML='<i></i>Open'}else{e.className='spill closed';e.textContent='Closed'}})})();</script>
-</body></html>
+<link rel="stylesheet" href="/css/theme.css?v=1229u" id="themecss2"></body></html>

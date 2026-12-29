@@ -84,12 +84,12 @@ html.phone .gs input{padding-left:30px;padding-right:6px;background-position:10p
 .calc .out{background:var(--mintS);border-radius:10px;padding:12px 14px;font-size:15px;line-height:1.6}.calc .out b{font-size:17px}.chips{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 4px}
 .chips a{background:#fff;border:1px solid var(--line);border-radius:20px;padding:6px 12px;text-decoration:none;color:var(--ink);font-size:14px}.chips a:hover{border-color:var(--mint)}
 .bars .r{display:grid;grid-template-columns:110px 1fr 70px;gap:10px;align-items:center;margin:6px 0;font-size:14px}.bars .t{background:#eef1f0;border-radius:6px;height:14px;position:relative}.bars .t i{position:absolute;top:0;height:14px;border-radius:6px}
-.rv{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px}.rv .card{margin:0}.btn{display:inline-block;background:var(--mint);color:#fff;text-decoration:none;padding:8px 14px;border-radius:20px;font-weight:600;font-size:14px}.btn.o{background:#fff;color:#1f7a63;border:1px solid var(--mint)}</style></head><body>
+.rv{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px}.rv .card{margin:0}.btn{display:inline-block;background:var(--mint);color:#fff;text-decoration:none;padding:8px 14px;border-radius:20px;font-weight:600;font-size:14px}.btn.o{background:#fff;color:#1f7a63;border:1px solid var(--mint)}</style><link rel="stylesheet" href="/css/theme.css?v=1229u" id="themecss"></head><body>
 <div class="tick" aria-label="Recent IPO prices"><div class="tlab"><i></i>IPO BOARD</div><div class="tvp"><div class="ttrack" id="ttrack"></div></div><button class="tpb" type="button" aria-label="Pause or play the price board" aria-pressed="false" onclick="var k=this.closest('.tick'),p=k.classList.toggle('tp');this.setAttribute('aria-pressed',p);this.textContent=p?'▶':'❚❚'">❚❚</button></div>
 <nav class="mbar" aria-label="Main"><div class="w">
  <a class="brand" href="/">IPO <span>Atlas</span></a>
  <div class="mitems">
- <a class="mlink home" href="/">⌂ Home</a>
+ <a class="mlink home" href="/">Home</a>
  <details class="dd"><summary>About us</summary><div class="menu">
   <a href="/about/">About IPO Atlas<small>Who we are and how we work</small></a><a href="/services/">Services by Sinha &amp; Sinha<small>Legal, secretarial and advisory work</small></a><a href="/user-reviews/">User reviews</a><a href="/contact/">Contact us</a><a href="/disclaimer/">Disclaimer</a><a href="/privacy/">Privacy policy</a><a href="/terms/">Terms of use</a><a href="/refund/">Refund policy</a><a href="/delivery/">Delivery policy</a><a href="/#faq">FAQ</a>
  </div></details>
@@ -112,8 +112,8 @@ html.phone .gs input{padding-left:30px;padding-right:6px;background-position:10p
   <a href="/ncd/">NCD<small>Bond issues, yields and ratings</small></a>
   <a href="/ofs/">OFS<small>Promoter and government stake sales</small></a>
  </div></details>
- <details class="dd star"><summary>★ IPO Analysis</summary><div class="menu">
-  <a href="/premium.html">★ Full analysis and scores<small>Nine tests, price check, listing outlook</small></a>
+ <details class="dd star"><summary>IPO analysis</summary><div class="menu">
+  <a href="/premium.html">Full analysis and scores<small>Nine tests, price check, listing outlook</small></a>
   <a href="/upcoming-ipo/">All IPOs<small>Every open, upcoming and recent issue</small></a>
   <a href="/compare/">Compare two IPOs<small>Side by side</small></a>
   <a href="/reviews/">IPO reviews<small>Every issue on the same nine tests</small></a>
@@ -149,9 +149,9 @@ fetch('/data.json',{cache:'no-store'}).then(r=>r.json()).then(D=>{const e=s=>Str
  const h=L.map(r=>`<a class="ti" href="/ipo/${sl(r.name)}/"><b>${e(r.name)}</b><span>₹${(+r.cmp).toLocaleString('en-IN',{maximumFractionDigits:2})}</span><span class="ch ${r.ret>=0?'u':'d'}">${r.ret>=0?'▲':'▼'} ${sg(r.ret)}</span><span class="lg">issue ₹${(+r.issue).toLocaleString('en-IN')}</span></a>`).join('');
  const t=document.getElementById('ttrack');if(t)t.innerHTML=h+h;window.__D=D;document.dispatchEvent(new Event('ipodata'))}).catch(()=>{});
 </script>
-<script src="/js/nav.js?v=1229f" defer></script>
+<script src="/js/nav.js?v=1229t" defer></script>
 <script>(function(){var t=new Date(Date.now()+5.5*3600e3).toISOString().slice(0,10),r=/^\d{4}-\d{2}-\d{2}$/;
 document.querySelectorAll('[data-open]').forEach(function(e){var o=e.dataset.open,c=e.dataset.close,s;
  if(!r.test(o||'')&&!r.test(c||'')){s=e.dataset.def||'Announced';e.className='spill up';e.textContent=s;return}
  if(r.test(o)&&t<o){e.className='spill up';e.textContent='Upcoming'}else if(!r.test(c)||t<=c){e.className='spill open';e.innerHTML='<i></i>Open'}else{e.className='spill closed';e.textContent='Closed'}})})();</script>
-</body></html>
+<link rel="stylesheet" href="/css/theme.css?v=1229u" id="themecss2"></body></html>
