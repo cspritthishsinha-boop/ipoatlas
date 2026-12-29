@@ -10,6 +10,7 @@
     ["Briefings and podcast", "/podcast/"], ["Services", "/services/"], ["User reviews", "/user-reviews/"], ["About", "/about/"], ["Contact", "/contact/"], ["Disclaimer", "/disclaimer/"]
   ];
   var esc = function (s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); };
+  (function () { var e = document.createElement("style"); e.id = "navfit"; e.textContent = "@media(min-width:961px){.mbar .w{max-width:1320px;flex-wrap:nowrap}.mbar .nplan,.mbar .who,.mbar .brand,.mbar .join,.mbar .mtog{flex:none}.mbar .mitems{flex:0 0 auto}.mbar .gs{flex:1 1 200px;width:auto!important;min-width:96px;max-width:240px}}@media(max-width:1600px) and (min-width:961px){.mbar .mlink,.mbar .dd>summary{padding:8px 7px;font-size:13.5px}.mbar .w{gap:6px}}"; document.head.appendChild(e); })();
   var slug = function (s) { return String(s).toLowerCase().replace(/&/g, " and ").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, ""); };
   var items = null;
   function load(cb) {
