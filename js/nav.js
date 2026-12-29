@@ -452,4 +452,25 @@
       var f = document.querySelector("footer"); if (f && f.parentNode) f.parentNode.insertBefore(c, f);
     }).catch(function () {});
   })();
+
+  /* back arrow beside the breadcrumb on every page except the homepage (owner request, 29 Dec 2026) */
+  (function () {
+    if (location.pathname === "/" || location.pathname === "/index.html" || document.querySelector(".bkarr")) return;
+    var st = document.createElement("style");
+    st.textContent = ".bkwrap{display:flex;align-items:center;gap:12px}.bkarr{flex:none;display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;border-radius:50%;border:1.5px solid #0E7C86;background:#fff;color:#0E7C86;cursor:pointer;padding:0;transition:background .15s}" +
+      ".bkarr:hover,.bkarr:focus-visible{background:#0E7C86;color:#fff;outline:none}.bkarr svg{width:20px;height:20px}" +
+      "@media(min-width:1200px){.bkwrap{position:relative}.bkwrap .bkarr{position:absolute;left:-60px;top:50%;transform:translateY(-50%)}}";
+    document.head.appendChild(st);
+    var up = function () { var p = location.pathname.replace(/index\.html$/, "").replace(/\/$/, ""); var i = p.lastIndexOf("/"); return i > 0 ? p.slice(0, i + 1) : "/"; };
+    var b = document.createElement("button"); b.type = "button"; b.className = "bkarr"; b.setAttribute("aria-label", "Go back"); b.title = "Back";
+    b.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="M11 6l-6 6 6 6"/></svg>';
+    b.onclick = function () {
+      var same = false; try { same = document.referrer && new URL(document.referrer).origin === location.origin; } catch (e) {}
+      if (same && history.length > 1) history.back(); else location.href = up() === "/ipo/" ? "/" : up();
+    };
+    var anchor = document.querySelector(".crumb") || document.querySelector('header .w > a[href="/"]') || document.querySelector("header .wrap > .brand") || document.querySelector("main h1, h1");
+    if (!anchor || !anchor.parentNode) return;
+    var w = document.createElement("div"); w.className = "bkwrap";
+    anchor.parentNode.insertBefore(w, anchor); w.appendChild(b); w.appendChild(anchor);
+  })();
 })();

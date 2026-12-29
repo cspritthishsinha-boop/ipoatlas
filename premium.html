@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
-<head><script src="/js/when.js?v=1229v" id="whenjs"></script>
+<head><script src="/js/when.js?v=1229x" id="whenjs"></script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><script>(function(d){var c=d.documentElement.classList,m=function(q){return matchMedia(q).matches},n=navigator,cn=n.connection||{};
 if(m("(pointer:coarse)"))c.add("touch");if(m("(max-width:760px)"))c.add("phone");
@@ -95,7 +95,7 @@ h2{position:relative}h2:after{content:"";display:block;width:44px;height:3px;mar
 .kpis b,.score4 b{letter-spacing:-.01em}
 .nav{top:40px!important}.pos{color:var(--up)!important}.neg{color:var(--dn)!important}
 </style>
-<script>window.__sl=function(n){return String(n).toLowerCase().replace(/&/g," and ").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"")};window.__cl=function(n){var s=String(n).toLowerCase().replace(/&/g," and ").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");var e=String(n).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c]});return '<a class="cl" href="/ipo/'+s+'/">'+e+'</a>'};</script><style>a.cl{color:inherit;text-decoration:none;border-bottom:1px dotted currentColor}a.cl:hover{color:#1f7a63;border-bottom-style:solid}</style><style id="justify">body,.sdisc,.small{text-align:justify;text-justify:inter-word;-webkit-hyphens:auto;hyphens:auto;overflow-wrap:break-word}h1,h2,h3,h4,h5,h6,td,th,label,input,button,select,textarea,nav,.mbar,.membar,.prun,footer.ft,.ft th,.ft td{text-align:left;-webkit-hyphens:manual;hyphens:manual}</style><link rel="stylesheet" href="/css/theme.css?v=1229v" id="themecss"></head>
+<script>window.__sl=function(n){return String(n).toLowerCase().replace(/&/g," and ").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"")};window.__cl=function(n){var s=String(n).toLowerCase().replace(/&/g," and ").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");var e=String(n).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c]});return '<a class="cl" href="/ipo/'+s+'/">'+e+'</a>'};</script><style>a.cl{color:inherit;text-decoration:none;border-bottom:1px dotted currentColor}a.cl:hover{color:#1f7a63;border-bottom-style:solid}</style><style id="justify">body,.sdisc,.small{text-align:justify;text-justify:inter-word;-webkit-hyphens:auto;hyphens:auto;overflow-wrap:break-word}h1,h2,h3,h4,h5,h6,td,th,label,input,button,select,textarea,nav,.mbar,.membar,.prun,footer.ft,.ft th,.ft td{text-align:left;-webkit-hyphens:manual;hyphens:manual}</style><link rel="stylesheet" href="/css/theme.css?v=1229x" id="themecss"></head>
 <body>
 
 <style>
@@ -477,7 +477,7 @@ const sectorStats=()=>{const asOf=new Date(D.as_of+'T00:00:00'),cut=new Date(asO
  return Object.entries(g).map(([s,v])=>({s,n:v.length,m:r1(med(v.map(x=>x.ret))),pos:Math.round(100*v.filter(x=>x.ret>0).length/v.length)})).sort((a,b)=>b.m-a.m)};
 
 const tests=u=>{const sec=SS.find(x=>x.s===u.sector);const t=[];
- t.push(!sec?.5:sec.m>=10?1:sec.m>=0?.5:0);
+ t.push(!sec||sec.n<3?.5:sec.m>=10?1:sec.m>=0?.5:0); /* fewer than 3 recent listings: too few to judge */
  t.push(ratios(u).t2);
  t.push(u.roe==null?.5:u.roe>=20?1:u.roe>=15?.5:0);
  {let g=u.growth==null?.5:u.growth>=20?1:u.growth>=0?.5:0;if(g===1&&u.pat&&u.sales&&u.pat/u.sales<.03)g=.5;t.push(g)}
@@ -645,7 +645,7 @@ addEventListener('claude:export',e=>{e.detail.setRows('#alltab',D.listed.map(r=>
  try{
  const sb=window.supabase.createClient('https://ykxbypjgkrcfuddtkwks.supabase.co','sb_publishable_Hl1g73gVKz87w1tx9UCwag_LHuMW8UK');
  const {data:{session}}=await sb.auth.getSession();
- if(!session){done=true;clearTimeout(wd);const nx=encodeURIComponent('/premium.html');$('stamp').textContent='Sign in to see the scores.';document.querySelector('main').innerHTML='<div class="wrap" style="padding:48px 20px;max-width:620px"><div class="card" style="padding:26px"><h2 style="margin-top:0">Scores are for members</h2><p>The full analysis (nine tests, price check and listing outlook) opens once you sign in. Joining is free with your email: we send a one-time code, no password.</p><p style="display:flex;gap:10px;flex-wrap:wrap;margin:18px 0 6px"><a class="btn" href="/?signin=1&next='+nx+'" style="background:#0E7C86;color:#fff;padding:11px 18px;border-radius:10px;text-decoration:none;font-weight:600">Sign in or join free</a><a href="/join/" style="padding:11px 4px;font-weight:600">See what members get</a></p><p class="small" style="margin:12px 0 0">After signing in you come straight back here. Educational scores only, not investment advice.</p></div></div>';return}
+ if(!session){done=true;clearTimeout(wd);const nx=encodeURIComponent('/premium.html');$('stamp').textContent='Sign in to see the scores.';document.querySelector('main').innerHTML='<div class="wrap" style="padding:48px 20px;max-width:620px"><div class="card" style="padding:26px"><h2 style="margin-top:0">Scores are for members</h2><p>The full analysis (nine tests, price check and listing outlook) opens once you sign in. Joining is free with your email: we send a one-time code, no password.</p><p style="display:flex;gap:10px;flex-wrap:wrap;margin:18px 0 6px"><a class="btn" href="/?signin=1&next='+nx+'" style="background:#0E7C86;color:#fff;padding:11px 18px;border-radius:10px;text-decoration:none;font-weight:600">Sign in or join free</a><a href="/join/" style="padding:11px 4px;font-weight:600">See what members get</a></p><p class="small" style="margin:12px 0 0">After signing in you come straight back here. Educational scores only, not investment advice.</p><p id="fsprem" style="margin:14px 0 0"></p></div></div>';fetch('/data.json').then(r=>r.json()).then(P=>{const f=P.free_sample,e=document.getElementById('fsprem');if(f&&e){const sl=String(f.name).toLowerCase().replace(/&/g,' and ').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');e.innerHTML='Want to see one first? <a href="/ipo/'+sl+'/#ana"><b>Today\'s free score: '+f.name.replace(/[<>&]/g,'')+'</b></a>'}}).catch(()=>{});return}
  let r=null;
  for(let k=0;k<3;k++){ /* retry twice on a network error before giving up */
   r=await sb.from('premium_data').select('data').eq('id','full').maybeSingle();
@@ -685,5 +685,5 @@ const st=document.getElementById('stamp'),cs=document.getElementById('cstamp');c
  const a=document.getElementById('tasof');if(a)a.textContent='Last 15 listings · prices as of '+D.as_of;
 };go()})();
 </script>
-<script src="/js/nav.js?v=1229v" defer></script><link rel="stylesheet" href="/css/theme.css?v=1229v" id="themecss2"></body>
+<script src="/js/nav.js?v=1229x" defer></script><link rel="stylesheet" href="/css/theme.css?v=1229x" id="themecss2"></body>
 </html>

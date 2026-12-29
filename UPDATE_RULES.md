@@ -45,7 +45,7 @@ The site is public and its owner is not SEBI-registered. All text written (take,
 - `market.news`: the 8 most recent IPO-relevant items, each with an `effect` line.
 - `changes`: one entry per material change {time YYYY-MM-DDTHH:MM+05:30, name (company or "Market"), text (one sentence), effect (how it shifts listing outlook or assessment)}; keep the 30 most recent.
 - `log`: one entry per run that changed data; keep at most 60.
-- Before changing upcoming issues, set `prev_rank` from the OLD data: score each non-limited upcoming issue on 9 equal-weight tests (1 / 0.5 / 0; null = 0.5): sector median return of listings in the last 183 days (>=10 / >=0); valuation = mean of [pe/peer_pe <= 0.9 / <= 1.2] and [pb / justified P/B <= 1 / <= 2], justified P/B = (roe-10)/(gsec+6-10), minimum 0.5, rounded to the nearest 0.5; roe >= 20 / >= 15; growth >= 20 / >= 0 (at most 0.5 if pat/sales < 3%); de <= 0.5 / <= 1; fresh_pct >= 50 / >= 20; demand: qib >= 1 and sub >= 3 pass, sub >= 1 partial; eq; conc. Rank by score, keyed by name.
+- Before changing upcoming issues, set `prev_rank` from the OLD data: score each non-limited upcoming issue on 9 equal-weight tests (1 / 0.5 / 0; null = 0.5): sector median return of listings in the last 183 days (>=10 / >=0; fewer than 3 listings = 0.5, too few to judge); valuation = mean of [pe/peer_pe <= 0.9 / <= 1.2] and [pb / justified P/B <= 1 / <= 2], justified P/B = (roe-10)/(gsec+6-10), minimum 0.5, rounded to the nearest 0.5; roe >= 20 / >= 15; growth >= 20 / >= 0 (at most 0.5 if pat/sales < 3%); de <= 0.5 / <= 1; fresh_pct >= 50 / >= 20; demand: qib >= 1 and sub >= 3 pass, sub >= 1 partial; eq; conc. Rank by score, keyed by name.
 
 ## Coverage
 

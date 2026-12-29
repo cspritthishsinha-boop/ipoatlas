@@ -1554,12 +1554,138 @@
 "text": "Data updated."
 },
 {
-"date": "2026-12-28",
+"date": "2026-12-29",
 "text": "Data updated."
 },
 {
 "date": "2026-12-28",
 "text": "Data updated."
 }
+],
+"free_sample": {
+"name": "Transline Technologies",
+"date": "2026-12-29",
+"row": {
+"name": "Transline Technologies",
+"sector": "Tech & internet",
+"ind": "Surveillance & IT systems integration",
+"status": "Open",
+"open": "2026-12-28",
+"close": "2026-12-30",
+"listing": "2027-01-04",
+"band": "Rs 252–265",
+"size": 429,
+"fresh_pct": 0,
+"pe": 33.8,
+"peer_pe": null,
+"peer": "Peers range 16x–495x",
+"roe": 36.9,
+"growth": 45.4,
+"de": null,
+"sub": 3.3,
+"qib": 0.79,
+"gmp": null,
+"eq": 0,
+"conc": 0.5,
+"limited": false,
+"note": "FY26 PAT +45%. Negative operating cash flow; loss in June 2026 quarter; all OFS (Rs 429 cr). P/E ~33.8x FY26 at upper band.",
+"upper": 265,
+"mcap": 2376,
+"pb": null,
+"peer_pb": null,
+"sales": 488,
+"pat": 70,
+"views": [
+{
+"src": "DSIJ",
+"tier": "B",
+"stance": 0,
+"label": "Growth vs cash flow",
+"date": "2026-12-18",
+"gist": "Profit CAGR ~41%, but a net loss of Rs 2.27 cr in the June 2026 quarter.",
+"url": "https://insights.dsij.in/dsijarticledetail/transline-technologies-ipo-opens-on-december-28-can-it-become-a-multibagger-61089"
+},
+{
+"src": "Swastika Investmart blog",
+"tier": "C",
+"stance": -0.5,
+"label": "Cash-flow concern",
+"date": "2026-12-19",
+"gist": "Negative operating cash flow and high working capital are key concerns.",
+"url": "https://www.swastika.co.in/blog/transline-technologies-ipo-2026-dates-issue-details-financials-and-review"
+},
+{
+"src": "Sushil Finance",
+"tier": "A",
+"stance": 1,
+"label": "Subscribe",
+"date": "2026-12-22",
+"gist": "Cites ~47% revenue CAGR, 33x FY26 P/E and CCTV testing rules; flags negative cash flow and a June-quarter loss.",
+"url": "https://www.sushilfinance.com/blogs/IPO-Note/Transline-Technologies-IPO"
+},
+{
+"src": "Chanakya Nipothi",
+"tier": "B",
+"stance": 0.5,
+"label": "Selective (3/5)",
+"date": "2026-12-24",
+"gist": "FY26 growth weighed against a June-quarter loss, customer concentration and negative operating cash flow.",
+"url": "https://chanakyanipothi.com/transline-technologies-ipo-review/"
+},
+{
+"src": "Anand Rathi",
+"tier": "A",
+"stance": 1,
+"label": "Subscribe",
+"date": "2026-12-27",
+"gist": "Listed as subscribe in Chittorgarh's broker roundup (27 Dec); the note itself was not opened.",
+"url": "https://www.chittorgarh.com/ipo-recommendation/transline-technologies-ipo/2575/"
+},
+{
+"src": "SBICAP Securities",
+"tier": "A",
+"stance": 1,
+"label": "Subscribe",
+"date": "2026-12-27",
+"gist": "Listed as subscribe in Chittorgarh's broker roundup (27 Dec); the note itself was not opened.",
+"url": "https://www.chittorgarh.com/ipo-recommendation/transline-technologies-ipo/2575/"
+}
+],
+"take": "Three brokerages (Sushil Finance, Anand Rathi, SBICAP Securities) rate the issue subscribe on growth and the CCTV security-testing rules, while Chanakya Nipothi is selective and DSIJ and Swastika focus on negative operating cash flow and the June 2026 quarter loss. At the upper band of Rs 265 the issue is priced at about 34x FY26 earnings, inside a wide peer range. The offer is entirely an offer for sale, so the company receives no proceeds; anchors took Rs 128.7 cr and bidding opens on 28 Dec.",
+"news_adj": 0,
+"news_note": null,
+"lot": 56
+},
+"market": {
+"gsec": 7.27,
+"manual": [
+{
+"k": "Index trend",
+"read": "Nifty closed at 25,280 on 24 Dec (−0.96% on the day, −1.7% for the week); markets shut 25 Dec",
+"v": 0.5
+},
+{
+"k": "Foreign flows",
+"read": "Dec net buying Rs 31,958 cr to 24 Dec (depository data); 2026 net outflow about Rs 1.06 lakh cr",
+"v": 0.5
+},
+{
+"k": "Macro risk",
+"read": "Brent settled at $90.80 on 24 Dec after touching ~$93.9 mid-week; still above $90",
+"v": 0
+},
+{
+"k": "New-issue pricing",
+"read": "Mixed: Carlsberg, Supreet, Ujin, Svatantra below peer P/E; Sagar (~233x), APPL (~78x), Krishna above",
+"v": 0.5
+},
+{
+"k": "Institutional appetite",
+"read": "Mixed: Carlsberg and Anjali QIB books very strong; Sagar Defence (Rs 3,409 cr) QIB only 1.47x",
+"v": 0.5
+}
 ]
+},
+"others": 5
+}
 }

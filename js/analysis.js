@@ -40,7 +40,7 @@
     x.t2 = a.length ? Math.round(2 * a.reduce(function (p, q) { return p + q; }, 0) / a.length) / 2 : .5;
     /* tests */
     var sec = SS.filter(function (s) { return s.s === u.sector; })[0], t = [];
-    t.push(!sec ? .5 : sec.m >= 10 ? 1 : sec.m >= 0 ? .5 : 0); t.push(x.t2);
+    t.push(!sec || sec.n < 3 ? .5 : sec.m >= 10 ? 1 : sec.m >= 0 ? .5 : 0); /* fewer than 3 recent listings: too few to judge */ t.push(x.t2);
     t.push(u.roe == null ? .5 : u.roe >= 20 ? 1 : u.roe >= 15 ? .5 : 0);
     var gr = u.growth == null ? .5 : u.growth >= 20 ? 1 : u.growth >= 0 ? .5 : 0; if (gr === 1 && u.pat && u.sales && u.pat / u.sales < .03) gr = .5; t.push(gr);
     t.push(u.de == null ? .5 : u.de <= .5 ? 1 : u.de <= 1 ? .5 : 0);
@@ -65,7 +65,7 @@
     if (u.news_adj) { p += u.news_adj; d.push("News: " + (u.news_note || "") + " (" + sg1(u.news_adj) + ")"); }
     var ol = { p: p, lab: p >= 3 ? "Positive" : p >= 1 ? "Neutral" : "Weak", d: d };
     var reads = [
-      sec ? sec.s + ": median " + sg1(sec.m) + "% from issue across " + sec.n + " recent IPOs" : "Too few recent IPOs in this sector",
+      sec ? sec.s + ": median " + sg1(sec.m) + "% from issue across " + sec.n + " recent IPO" + (sec.n === 1 ? "" : "s") + (sec.n < 3 ? ". Too few to judge, so this test is scored neutral" : sec.n < 5 ? " (small sample, read with care)" : "") : "Too few recent IPOs in this sector",
       "P/E " + num(u.pe) + " vs peers " + num(u.peer_pe) + " (" + pct(x.prem) + "); P/B " + num(u.pb, 2) + " vs justified " + num(x.jpb, 2),
       u.roe == null ? "Not disclosed" : "ROE " + u.roe + "%",
       u.growth == null ? "Not disclosed" : "Profit growth " + u.growth + "%" + (x.pm != null ? " · PAT margin " + x.pm.toFixed(1) + "%" : ""),
@@ -117,11 +117,30 @@
 
   window.__ipoScore = function (D, u) { var R = compute(D, u); return { score: R.score, lvl: R.l, lab: LV[R.l][0], val: R.x.verdict, cons: R.k.lab }; };
   addEventListener("pageshow", function (e) { if (e.persisted && document.querySelector("#ana .wall")) location.reload(); });
+  /* one free score a day for visitors (data.json -> free_sample) */
+  function freeSample() {
+    fetch("/data.json", { cache: "no-cache" }).then(function (r) { return r.json(); }).then(function (D) {
+      var fs = D.free_sample; if (!fs || !box) return;
+      var NAME2 = box.dataset.name, slugOf = function (n) { return String(n).toLowerCase().replace(/&/g, " and ").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, ""); };
+      if (fs.name !== NAME2) {
+        box.insertAdjacentHTML("afterbegin", '<p class="fsnote">Today\'s free score is <a href="/ipo/' + slugOf(fs.name) + '/#ana"><b>' + esc(fs.name) + '</b></a>. See it in full, then decide whether the Founding Pass is worth it for you.</p>');
+        return;
+      }
+      var D2 = JSON.parse(JSON.stringify(D)); D2.market.gsec = fs.market.gsec || D2.market.gsec; D2.market.manual = fs.market.manual || D2.market.manual;
+      D2.upcoming = (D2.upcoming || []).map(function (z) { return z.name === fs.name ? fs.row : z; });
+      try { render(D2, fs.row); } catch (e) { return; }
+      box.insertAdjacentHTML("afterbegin", '<div class="fsban"><div><b>Today\'s free score</b><span>This is the full members\' analysis for ' + esc(fs.name) + ', open to everyone today. ' + (fs.others > 0 ? "The other " + fs.others + " IPOs on the calendar are scored for members." : "") + '</span></div><a class="fsbtn" href="/join/">Founding Pass · ₹49/month</a></div>');
+      box.insertAdjacentHTML("beforeend", '<div class="fsban"><div><b>Liked this?</b><span>Get every IPO scored like this, plus IPO comparison, Study Packs and allotment alerts. Early-bird price until 31 March 2027.</span></div><a class="fsbtn" href="/join/">See the Founding Pass</a></div>');
+    }).catch(function () {});
+  }
+  var fsCss = document.createElement("style");
+  fsCss.textContent = ".fsban{display:flex;gap:14px;align-items:center;justify-content:space-between;flex-wrap:wrap;background:#FEF3F0;border:1px solid #F7C9BF;border-radius:14px;padding:14px 16px;margin:0 0 16px}.fsban b{display:block;font:600 16px 'IBM Plex Sans',sans-serif;color:#122B30}.fsban span{font-size:14px;color:#47636A}.fsban + .ahero{margin-top:0}.fsbtn{background:#0E7C86;color:#fff!important;padding:10px 16px;border-radius:10px;font-weight:600;text-decoration:none;white-space:nowrap}.fsnote{background:#E8F6F7;border:1px solid #CFE9EB;border-radius:10px;padding:10px 14px;margin:0 0 12px;font-size:14px}";
+  document.head.appendChild(fsCss);
   if (!box || !window.supabase) return;
   var NAME = box.dataset.name;
   var sb = window.supabase.createClient("https://ykxbypjgkrcfuddtkwks.supabase.co", "sb_publishable_Hl1g73gVKz87w1tx9UCwag_LHuMW8UK");
   sb.auth.getSession().then(async function (s) {
-    if (!s.data.session) return; /* visitors keep the preview */
+    if (!s.data.session) { freeSample(); return; } /* visitors keep the preview, except today's free score */
     box.innerHTML = '<p class="small">Loading the analysis…</p>';
     var r = await sb.from("premium_data").select("data").eq("id", "full").maybeSingle();
     var D = r.data && r.data.data;
