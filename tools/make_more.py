@@ -82,6 +82,7 @@ write("calculators/index.html", page("calculators/", "IPO calculators: allotment
 # ---------------- Reports ----------------
 body = FMT + """<div class="card rhead" id="report-card"><div><span class="rk-k">THE HEADLINE</span><h2 id="rhh" style="margin:6px 0 8px">How recent IPOs really did</h2><p id="rhp" style="margin:0 0 12px">Loading…</p><div class="rsh"><a class="shb wa" id="rwa" target="_blank" rel="noopener" href="#">Share on WhatsApp</a><a class="shb" href="/og/report-card.png" download="IPO-Atlas-Report-Card.png">Download the chart</a></div></div><img src="/og/report-card.png" alt="IPO Report Card chart" loading="lazy"></div>
 <div class="stats" id="rk"></div>
+<div class="card rbites" id="rbites" style="margin-top:14px"><h2 style="margin:0 0 4px;font-size:20px">In the news this week</h2><p class="small" id="rbsub" style="margin:0 0 8px">Headlines from the last 7 days, newest first. Refreshed every day.</p><ul id="rblist" style="list-style:none;padding:0;margin:0"><li class="small">Loading…</li></ul></div>
 <h2>Month by month</h2><p class="small">Mainboard listings in each month, with the average listing-day gain and the share still trading above issue price today.</p>
 <div class="card scroll"><table><thead><tr><th>Month</th><th>Listings</th><th>Avg listing gain</th><th>Avg return to date</th><th>Above issue today</th><th>Best</th><th>Weakest</th></tr></thead><tbody id="rm"></tbody></table></div>
 <h2>By sector</h2><p class="small">Average return from issue price, by sector. Bar to the right of the centre line is a gain.</p><div class="card bars" id="rs"></div>
@@ -89,6 +90,10 @@ body = FMT + """<div class="card rhead" id="report-card"><div><span class="rk-k"
 <h2>Top and bottom five</h2><div class="cgrid"><div class="card"><b>Best return to date</b><div id="rt5"></div></div><div class="card"><b>Weakest return to date</b><div id="rb5"></div></div></div>
 <div class="lock"><b>Want the reasons behind the numbers?</b> Members see each IPO's scores, valuation against peers and what analysts said before listing. <a href="/join/">Join free →</a></div>
 <script>
+(function(){function draw(){const b=document.getElementById('rbites'),l=document.getElementById('rblist');if(!b||!l)return;let a=[];try{a=JSON.parse(b.getAttribute('data-press')||'[]')}catch(e){}
+ const E2=x=>String(x==null?'':x).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));const dm=d=>{const x=new Date(d+'T00:00:00');return isNaN(x)?'':x.toLocaleDateString('en-IN',{day:'numeric',month:'short'})};
+ l.innerHTML=a.length?a.map(x=>`<li style="padding:9px 0;border-bottom:1px solid #DDEDEF"><a href="${E2(x.u)}" target="_blank" rel="noopener" style="font-weight:600">${E2(x.t)}</a><span class="small" style="display:block;color:#5E777D">${E2(x.o)}${x.d?' · '+dm(x.d):''}</span></li>`).join(''):'<li class="small">No new IPO headlines in the last 7 days. Older reporting is on the <a href="/learn/">Learn</a> page under Learnings.</li>'}
+ document.addEventListener('pressready',draw);setTimeout(draw,4000)})();
 document.addEventListener('ipodata',()=>{const D=window.__D,L=D.listed.filter(r=>r.issue&&r.cmp!=null);const av=a=>a.length?a.reduce((s,x)=>s+x,0)/a.length:0;const sg=v=>v==null?'–':(v>0?'+':'')+v.toFixed(1)+'%';const cl=v=>v>=0?'pos':'neg';
  const up=L.filter(r=>r.ret>0).length,med=[...L.map(r=>r.ret)].sort((a,b)=>a-b)[Math.floor(L.length/2)];
  $('rk').innerHTML=`<div><b>${L.length}</b><span>mainboard listings tracked</span></div><div><b class="${cl(av(L.map(r=>r.lg)))}">${sg(av(L.map(r=>r.lg)))}</b><span>average listing-day gain</span></div><div><b class="${cl(med)}">${sg(med)}</b><span>median return to date</span></div><div><b>${Math.round(up/L.length*100)}%</b><span>trading above issue price</span></div>`;
@@ -468,7 +473,7 @@ LC = [("","Videos","Short explainers on how IPOs work and what each week's issue
  ("","Stock exchange guidelines","How NSE and BSE run IPO bidding, allotment and listing, with links to official circulars.",["Bidding hours and cut-off","Pre-open session on listing day","SME platform rules"])]
 body = '<div class="lban"><b>Available soon.</b> We are building a learning library on IPOs and the Indian markets. Everything here will be for information and education only, not investment advice.</div><div class="lgrid">' + "".join(
   f'<div class="lc"><span class="soonb">Available soon</span><div class="ic" aria-hidden="true">{i}</div><h3>{t}</h3><p class="small">{d}</p><ul>' + "".join(f"<li>{x}</li>" for x in L) + "</ul></div>" for i, t, d, L in LC) + \
-  '</div><div class="card" style="margin-top:16px"><p style="margin:0">Want to read something now? Start with our <a href="/guides/">IPO guides</a>, the <a href="/ipo-news/">IPO news</a> page and <a href="/podcast/">Briefings</a>. Members will get an email when the library opens.</p></div>'
+  '</div><div class="card" style="margin-top:16px"><p style="margin:0">Want to read something now? Start with our <a href="/guides/">IPO guides</a>, the <a href="/ipo-news/">IPO news</a> page and <a href="/podcast/">Briefings</a>. Members will get an email when the library opens.</p></div><div id="presslearn"></div>'
 write("learn/index.html", page("learn/", "Learn about IPOs: videos, podcasts, SEBI and exchange guidelines (available soon) | IPO Atlas",
  "A learning library on Indian IPOs: videos, podcasts, peer reviews and write-ups, SEBI and stock exchange guidelines. Available soon.",
  "Learn", "Videos, podcasts, peer write-ups and the rules behind Indian IPOs. Available soon.", body, "Learn", LEARNCSS))

@@ -51,11 +51,21 @@ def upd_li(x, show_name=False):
     srcl = (f'<a href="{esc(x["url"])}" rel="noopener nofollow" target="_blank">{esc(x.get("src") or "source")}</a>' if x.get("url") else esc(x.get("src") or ""))
     return (f'<li style="margin:0 0 10px"><span class="small" style="color:#5b7a72">{fmt_t(x.get("time"))}' + (f' · {esc(x["kind"])}' if x.get("kind") else "") + f'</span><br>{nm}{esc(x.get("text"))}'
             + (f'<br><span class="small">Source: {srcl}</span>' if srcl else "") + "</li>")
+# news freshness: the news lists show only the last 7 days, newest first; older items move to "Learnings"
+_NOW_IST = datetime.datetime.now(datetime.timezone.utc).replace(tzinfo=None) + datetime.timedelta(hours=5, minutes=30)
+_CUT = (_NOW_IST - datetime.timedelta(days=7)).strftime("%Y-%m-%d")
+def is_fresh(x):
+    return (x.get("time") or "")[:10] >= _CUT
 def upd_card(name):
-    its = [x for x in UPDS if x.get("name") == name][:12]
-    if not its: return ""
-    return ('<section class="card" id="updates"><h2 style="font-family:Source Serif 4,Georgia,serif;font-size:21px;margin:0 0 8px">Latest updates</h2><ul style="list-style:none;padding:0;margin:0">'
-            + "".join(upd_li(x) for x in its) + '</ul><p class="small" style="margin:4px 0 0">Each update names its source. Intraday prices are indicative and may be delayed. Information only, not investment advice. <a href="/ipo-news/">All IPO updates →</a></p></section>')
+    mine = [x for x in UPDS if x.get("name") == name]
+    fresh, old = [x for x in mine if is_fresh(x)][:12], [x for x in mine if not is_fresh(x)][:12]
+    if not mine: return ""
+    h = '<section class="card" id="updates"><h2 style="font-size:21px;margin:0 0 8px">Latest updates</h2>'
+    h += ('<ul style="list-style:none;padding:0;margin:0">' + "".join(upd_li(x) for x in fresh) + '</ul>') if fresh else '<p class="small" style="margin:0 0 8px">No new updates in the last 7 days.</p>'
+    if old:
+        h += ('<details style="margin:6px 0 8px"><summary style="cursor:pointer;font-weight:600">Learnings: earlier updates (' + str(len(old)) + ')</summary>'
+              '<p class="small" style="margin:6px 0">Older than a week. Kept for learning how this IPO developed.</p><ul style="list-style:none;padding:0;margin:0">' + "".join(upd_li(x) for x in old) + '</ul></details>')
+    return h + '<p class="small" style="margin:4px 0 0">Each update names its source. Intraday prices are indicative and may be delayed. Information only, not investment advice. <a href="/ipo-news/">All IPO updates</a></p></section>'
 
 try:
     FIN = json.load(open("financials.json"))
@@ -353,11 +363,17 @@ hubs["ipos-this-week/"] = cpage("ipos-this-week/", f"IPOs this week ({_mon.strft
     lead[:155], f"IPOs this week: {_mon.strftime('%d %b')} – {_sun.strftime('%d %b %Y')}", "Every mainboard IPO opening, closing, allotting and listing this week, updated through the week.",
     wk_body, "IPOs this week", itemlist(list(dict.fromkeys(_wk))))
 
-_nl = "".join(upd_li(x, True) for x in UPDS[:150]) or "<li>No updates yet.</li>"
+_fr = [x for x in UPDS if is_fresh(x)]
+_ol = [x for x in UPDS if not is_fresh(x)]
+_nl = "".join(upd_li(x, True) for x in _fr[:150]) or "<li>No IPO updates in the last 7 days.</li>"
+_ll = "".join(upd_li(x, True) for x in _ol[:200])
 hubs["ipo-news/"] = cpage("ipo-news/", "IPO news and updates today: listings, subscription, price bands, with sources | IPO Atlas",
     "Latest Indian mainboard IPO updates: listing prices, subscription, price bands, filings and dates. Every update names its source.",
     "IPO updates", "Listing prices, subscription, price bands and filings, newest first. Every update names and links its source.",
-    HUBCSS + '<div class="card"><ul style="list-style:none;padding:0;margin:0">' + _nl + '</ul></div><p class="hint">Updates come from exchange notices and pages, offer documents and named news outlets. Intraday prices are indicative and may be delayed. IPO Atlas does not publish GMP. Information and education, not investment advice.</p>',
+    HUBCSS + '<h2 style="margin-top:6px">This week: the last 7 days</h2><div class="card"><ul style="list-style:none;padding:0;margin:0">' + _nl + '</ul></div>'
+    + '<div id="pressnow"></div>'
+    + ('<h2>Learnings from earlier news</h2><p class="small">Updates older than a week move here, oldest last, so you can see how each IPO developed.</p><details class="card"><summary style="cursor:pointer;font-weight:600">Show ' + str(len(_ol)) + ' earlier updates</summary><ul style="list-style:none;padding:0;margin:12px 0 0">' + _ll + '</ul></details>' if _ol else '')
+    + '<div id="presslearn"></div><p class="hint">Updates come from exchange notices and pages, offer documents and named news outlets. Intraday prices are indicative and may be delayed. IPO Atlas does not publish GMP. Information and education, not investment advice.</p>',
     "IPO updates", itemlist(list(dict.fromkeys(x["name"] for x in UPDS if x.get("name")))))
 
 # ---------- Monthly IPO Report Card (public, shareable) ----------

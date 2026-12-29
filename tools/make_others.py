@@ -282,17 +282,26 @@ def _dfmt(d):
     except Exception: return ""
 def _press(items):
     return "".join(f'<li><a href="{esc(x["url"])}" target="_blank" rel="noopener">{esc(x["title"])}</a><span class="pmeta">{esc(x["outlet"])}{" · " + _dfmt(x["date"]) if x.get("date") else ""}</span><span class="pwhy">{esc(x["why"])}</span></li>' for x in items)
+_CUT7 = ((_dt.datetime.now(_dt.timezone.utc) + _dt.timedelta(hours=5, minutes=30)).date() - _dt.timedelta(days=7)).isoformat()
+def _press2(items):
+    """Last 7 days first (newest first); older items go under a Learnings heading."""
+    its = sorted(items, key=lambda x: x.get("date") or "", reverse=True)
+    fr = [x for x in its if (x.get("date") or "") >= _CUT7]; ol = [x for x in its if (x.get("date") or "") < _CUT7]
+    h = _press(fr) if fr else '<li class="pnone"><span class="pwhy">No new reporting on this topic in the last 7 days.</span></li>'
+    if ol: h += '<li class="plh"><b>Learnings from earlier coverage</b><span class="pwhy">Older than a week, kept because they explain how things work.</span></li>' + _press(ol)
+    return h
 GTOPIC = {"upi-mandate-not-received": "apply", "ipo-allotment-no-record-found": "apply", "how-to-judge-an-ipo-without-gmp": "gmp"}
+GCSS += "<style>.press .plh{border-top:2px solid #CFE9EB;margin-top:6px;padding-top:14px}.press .plh b{font:600 15px 'IBM Plex Sans',sans-serif;color:#0A5F67}</style>"
 GCSS += "<style>.press{list-style:none;padding:0;margin:0}.press li{padding:12px 0;border-bottom:1px solid #eef3f1}.press li:last-child{border:0}.press a{font-weight:700;color:#0d2b27;text-decoration:none}.press a:hover{text-decoration:underline}.press a:after{content:' ↗';color:#3FA586;font-weight:400}.pmeta{display:block;font:600 12px Inter,sans-serif;color:#1f7a63;margin-top:3px;letter-spacing:.02em}.pwhy{display:block;color:#5b6f69;font-size:14px;margin-top:2px}.gtop{display:grid;grid-template-columns:1fr 1.6fr;gap:22px;align-items:start}.gtop h2{margin-top:0}.ours a{display:block;padding:9px 12px;margin:0 0 8px;border:1px solid #d9e4e0;border-radius:10px;text-decoration:none;color:#0d2b27;font-weight:600;background:#f6fbf9}.ours a:hover{border-color:#3FA586}.ours b{display:block;font:700 11px Inter,sans-serif;letter-spacing:.08em;color:#5b6f69;margin-bottom:8px}.gjump{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 16px}.gjump a{border:1px solid #d9e4e0;border-radius:18px;padding:6px 12px;font:600 13px Inter,sans-serif;text-decoration:none;color:#0d2b27;background:#fff}.peer{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.peer>div{border:1px dashed #c9d8d3;border-radius:14px;padding:16px;background:#fbfdfc}.peer .pq{font:italic 400 15px/1.5 'Source Serif 4',Georgia,serif;color:#2f4a44}.peer .pn{font:700 13px Inter,sans-serif;margin-top:10px}.peer .pr{font-size:12.5px;color:#5b6f69}.soon{display:inline-block;font:700 10.5px Inter,sans-serif;letter-spacing:.06em;background:#fff3d6;color:#8a5f12;border-radius:10px;padding:2px 8px;margin-bottom:8px}@media(max-width:860px){.gtop,.peer{grid-template-columns:1fr}}</style>"
 for gslug, title, desc, h1, sub, body in GUIDES:
     _t = next((t for t in GN["topics"] if t["id"] == GTOPIC.get(gslug)), None)
     if _t and _t.get("press"):
-        body = body.replace(GFOOT, '<h2>Read more in the press</h2><p class="small">Hand-picked reporting and official notices on this topic. Links open the original source.</p><ul class="press">' + _press(_t["press"]) + "</ul>" + GFOOT)
+        body = body.replace(GFOOT, '<h2>Read more in the press</h2><p class="small">Reporting from the last 7 days comes first; older pieces sit under Learnings. Links open the original source.</p><ul class="press">' + _press2(_t["press"]) + "</ul>" + GFOOT)
     write(f"guides/{gslug}/index.html", page(f"guides/{gslug}/", title + " | IPO Atlas", desc, h1, sub, GCSS + body, "Guides"))
     pages.append(f"guides/{gslug}/")
 _tp = GN["topics"]
 _jump = '<div class="gjump">' + "".join(f'<a href="#{t["id"]}">{esc(t["title"])}</a>' for t in _tp) + '<a href="#peers">Advice from industry peers</a></div>'
-_secs = "".join(f'''<div class="card" id="{t["id"]}" style="margin-bottom:16px"><div class="gtop"><div><h2>{esc(t["title"])}</h2><div class="ours"><b>ON IPO ATLAS</b>{"".join(f'<a href="{u}">{esc(n)} →</a>' for n, u in t.get("ours", []))}</div></div><div><b style="font:700 11px Inter,sans-serif;letter-spacing:.08em;color:#5b6f69">IN THE PRESS</b><ul class="press">{_press(t.get("press", []))}</ul></div></div></div>''' for t in _tp)
+_secs = "".join(f'''<div class="card" id="{t["id"]}" style="margin-bottom:16px"><div class="gtop"><div><h2>{esc(t["title"])}</h2><div class="ours"><b>ON IPO ATLAS</b>{"".join(f'<a href="{u}">{esc(n)} →</a>' for n, u in t.get("ours", []))}</div></div><div><b style="font:700 11px Inter,sans-serif;letter-spacing:.08em;color:#5b6f69">IN THE PRESS</b><ul class="press">{_press2(t.get("press", []))}</ul></div></div></div>''' for t in _tp)
 _peers = GN.get("peers") or []
 if _peers:
     _pc = "".join(f'<div><div class="pq">&ldquo;{esc(x["quote"])}&rdquo;</div><div class="pn">{esc(x["name"])}</div><div class="pr">{esc(x.get("role", ""))}</div></div>' for x in _peers)

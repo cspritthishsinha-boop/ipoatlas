@@ -404,13 +404,19 @@
   (function () {
     var P = location.pathname;
     var MAP = { "/ipo-news/": ["news", "gmp"], "/subscription/": ["subscription"], "/ipo-listing-performance/": ["listing", "performance"], "/ipo-allotment-status/": ["allotment"],
-      "/reviews/": ["reviews"], "/anchor-investors/": ["anchor"], "/brokers/": ["apply", "allotment"], "/upcoming-ipo/": ["news", "subscription"], "/reports/": ["performance", "listing"] };
+      "/reviews/": ["reviews"], "/anchor-investors/": ["anchor"], "/brokers/": ["apply", "allotment"], "/upcoming-ipo/": ["news", "subscription"], "/reports/": ["performance", "listing"], "/learn/": [] };
     var home = P === "/" || P === "/index.html";
-    if (!home && !MAP[P]) return;
+    if (!home && !MAP[P] && !document.getElementById("pressnow") && !document.getElementById("presslearn") && !document.getElementById("rbites")) return;
     var e = function (x) { return String(x == null ? "" : x).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); };
     var dm = function (d) { if (!/^\d{4}-\d\d-\d\d$/.test(d || "")) return ""; var x = new Date(d + "T00:00:00"); return x.getDate() + " " + ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"][x.getMonth()] + (x.getFullYear() !== new Date().getFullYear() ? " " + x.getFullYear() : ""); };
     fetch("/content/press_feed.json", { cache: "no-cache" }).then(function (r) { return r.json(); }).then(function (F) {
       var it = (F.items || []).filter(function (x) { return x.url && x.title; }).sort(function (a, b) { return String(b.date || "0").localeCompare(String(a.date || "0")); });
+      /* freshness: the news shows only the last 7 days, newest first; older items become "Learnings" */
+      var ist = new Date(Date.now() + (new Date().getTimezoneOffset() + 330) * 60000); ist.setDate(ist.getDate() - 7);
+      var CUT = ist.getFullYear() + "-" + String(ist.getMonth() + 1).padStart(2, "0") + "-" + String(ist.getDate()).padStart(2, "0");
+      var fresh = it.filter(function (x) { return x.date && x.date >= CUT; }), older = it.filter(function (x) { return !x.date || x.date < CUT; });
+      var li = function (x) { return '<li><a href="' + e(x.url) + '" target="_blank" rel="noopener">' + e(x.title) + '</a><span class="pm2">' + e(x.outlet) + (x.date ? " · " + dm(x.date) : "") + '</span><span class="pw">' + e(x.why) + "</span></li>"; };
+      var learnBox = function (arr, n) { return arr.length ? '<details class="plearn"><summary>Learnings from earlier coverage (' + Math.min(arr.length, n) + ')</summary><p class="small" style="margin:6px 0 0">Older than a week, kept because they explain how things work.</p><ul>' + arr.slice(0, n).map(li).join("") + "</ul></details>" : ""; };
       var st = document.createElement("style");
       st.textContent = ".prun{background:#0b2420;border-top:1px solid rgba(217,164,65,.35);border-bottom:1px solid rgba(217,164,65,.35);display:flex;align-items:stretch;overflow:hidden;font:500 13.5px Inter,sans-serif}" +
         ".prun .pl{flex:none;display:flex;align-items:center;gap:6px;padding:0 14px;background:#d9a441;color:#0d2b27;font:800 11px Inter,sans-serif;letter-spacing:.08em}.prun .pv{flex:1;overflow:hidden;position:relative;-webkit-mask-image:linear-gradient(90deg,transparent,#000 3%,#000 97%,transparent);mask-image:linear-gradient(90deg,transparent,#000 3%,#000 97%,transparent)}" +
@@ -418,10 +424,11 @@
         ".prun .pm{flex:none;display:flex;align-items:center;gap:4px;padding:0 10px;border-left:1px solid rgba(255,255,255,.1)}.prun .pm a,.prun .pm button{color:#f3c56b;background:none;border:0;font:600 12.5px Inter,sans-serif;cursor:pointer;padding:6px}" +
         "@keyframes prun{from{transform:translateX(0)}to{transform:translateX(-50%)}}@media(prefers-reduced-motion:reduce){.prun .pt{animation:none}.prun .pv{overflow-x:auto}}@media(max-width:760px){.prun .pl span{display:none}.prun .pm a{display:none}}" +
         ".pcard{max-width:1100px;margin:22px auto;padding:0 20px}.pcard>div{background:#fff;border:1px solid #d9e4e0;border-radius:14px;padding:16px 18px}.pcard h3{font:700 19px 'Source Serif 4',Georgia,serif;margin:0 0 2px;color:#0d2b27}.pcard ul{list-style:none;padding:0;margin:8px 0 0}.pcard li{padding:10px 0;border-bottom:1px solid #eef3f1}.pcard li:last-child{border:0}" +
+        ".plearn{margin:10px 0 0;border-top:1px solid #DDEDEF;padding-top:10px}.plearn summary{cursor:pointer;font:600 14px 'IBM Plex Sans',sans-serif;color:#0A5F67}" +
         ".pcard li a{font-weight:700;color:#0d2b27;text-decoration:none}.pcard li a:hover{text-decoration:underline}.pcard li a:after{content:' \\2197';color:#3FA586;font-weight:400}.pcard .pm2{display:block;font:600 12px Inter,sans-serif;color:#1f7a63;margin-top:2px}.pcard .pw{display:block;color:#5b6f69;font-size:13.5px;margin-top:2px}.pcard .pf{font-size:12.5px;color:#5b6f69;margin:10px 0 0}";
       document.head.appendChild(st);
       if (home) {
-        var top = it.filter(function (x) { return x.date; }).slice(0, 10); if (!top.length) return;
+        var top = fresh.slice(0, 10); if (!top.length) return;
         var one = top.map(function (x) { return '<a href="' + e(x.url) + '" target="_blank" rel="noopener" title="' + e(x.why) + '"><b>' + e(x.outlet) + '</b>' + e(x.title) + "<small>" + dm(x.date) + "</small></a>"; }).join("");
         var bar = document.createElement("div"); bar.className = "prun"; bar.setAttribute("aria-label", "In the press");
         bar.innerHTML = '<div class="pl"><span>In the press</span></div><div class="pv"><div class="pt">' + one + one + '</div></div><div class="pm"><button type="button" aria-label="Pause">❚❚</button><a href="/guides/">More reading →</a></div>';
@@ -429,12 +436,18 @@
         var h = document.querySelector("header"); if (h && h.parentNode) h.parentNode.insertBefore(bar, h.nextSibling);
         return;
       }
-      var tags = MAP[P], pick = it.filter(function (x) { return (x.tags || []).some(function (t) { return tags.indexOf(t) >= 0; }); }).slice(0, 4);
-      if (!pick.length) return;
+      var pn = document.getElementById("pressnow"), pl = document.getElementById("presslearn"), rb = document.getElementById("rbites");
+      if (pn) pn.innerHTML = fresh.length ? '<section class="pcard" style="padding:0;margin:18px 0"><div><h3>In the press this week</h3><p class="small" style="margin:0">Reporting from the last 7 days, newest first. Links open the original source.</p><ul>' + fresh.slice(0, 12).map(li).join("") + "</ul></div></section>" : "";
+      if (pl) pl.innerHTML = older.length ? '<section class="pcard" style="padding:0;margin:18px 0"><div><h3>Learnings from the press</h3><p class="small" style="margin:0">Articles older than a week, kept because they explain how IPOs work. Newest first.</p><ul>' + older.slice(0, 30).map(li).join("") + "</ul></div></section>" : "";
+      if (rb) rb.setAttribute("data-press", JSON.stringify(fresh.slice(0, 8).map(function (x) { return { t: x.title, o: x.outlet, d: x.date, u: x.url }; })));
+      if (rb) document.dispatchEvent(new Event("pressready"));
+      if (!MAP[P] || pn || pl || rb) return;
+      var tags = MAP[P], match = function (x) { return (x.tags || []).some(function (t) { return tags.indexOf(t) >= 0; }); };
+      var pick = fresh.filter(match).slice(0, 4), pold = older.filter(match);
+      if (!pick.length && !pold.length) return;
       var c = document.createElement("section"); c.className = "pcard";
-      c.innerHTML = '<div><h3>From the press</h3><p class="small" style="margin:0;color:#5b6f69">Hand-picked reporting and official notices on this topic. Links open the original source.</p><ul>' +
-        pick.map(function (x) { return '<li><a href="' + e(x.url) + '" target="_blank" rel="noopener">' + e(x.title) + '</a><span class="pm2">' + e(x.outlet) + (x.date ? " · " + dm(x.date) : "") + '</span><span class="pw">' + e(x.why) + "</span></li>"; }).join("") +
-        '</ul><p class="pf">Views in these articles are the publishers\' and the people they quote, not IPO Atlas\'s. <a href="/guides/">More reading in IPO guides →</a></p></div>';
+      c.innerHTML = '<div><h3>From the press</h3><p class="small" style="margin:0;color:#5b6f69">' + (pick.length ? "Reporting from the last 7 days, newest first. Links open the original source." : "Nothing new on this topic in the last 7 days.") + '</p>' + (pick.length ? "<ul>" + pick.map(li).join("") + "</ul>" : "") + learnBox(pold, 6) +
+        '<p class="pf">Views in these articles are the publishers\' and the people they quote, not IPO Atlas\'s. <a href="/guides/">More reading in IPO guides →</a></p></div>';
       var f = document.querySelector("footer"); if (f && f.parentNode) f.parentNode.insertBefore(c, f);
     }).catch(function () {});
   })();
