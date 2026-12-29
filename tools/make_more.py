@@ -2,13 +2,13 @@ import re
 """Builds /calculators/, /reports/, /reviews/, /brokers/, /registrars/, /anchor-investors/, /podcast/."""
 import os, sys
 sys.path.insert(0, os.path.dirname(__file__))
-from chrome import page
+from chrome import page, themed
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 
 def write(rel, html):
-    p = os.path.join(ROOT, rel); os.makedirs(os.path.dirname(p), exist_ok=True); open(p, "w").write(re.sub(r"(?<![A-Za-z])Rs\.? ?(?=\d)", "₹", html))
+    p = os.path.join(ROOT, rel); os.makedirs(os.path.dirname(p), exist_ok=True); open(p, "w").write(themed(re.sub(r"(?<![A-Za-z])Rs\.? ?(?=\d)", "₹", html)))
 
 
 INP = 'style="width:100%;padding:9px;border:1px solid #d9e4e0;border-radius:8px;font:inherit"'

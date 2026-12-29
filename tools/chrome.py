@@ -1,5 +1,5 @@
 """Shared look for IPO Atlas's static sub-pages: head, ticker, dropdown menu, footer."""
-import html
+import html, re
 
 SITE = "https://ipoatlas.in"
 esc = lambda s: html.escape(str(s if s is not None else ""))
@@ -161,3 +161,12 @@ def page(path, title, desc, h1, sub, body, crumb="", extra_head=""):
 {TICKER_JS}
 {STATUS_JS}
 </body></html>"""
+
+
+THEME_V = "1229u"  # bump when css/theme.css changes
+def themed(h):
+    """Add the shared theme (css/theme.css) at the end of <head> and again at the end of <body>."""
+    h = re.sub(r'<link rel="stylesheet" href="/css/theme\.css\?v=[^"]*" id="themecss2?">', '', h)
+    if '</head>' in h: h = h.replace('</head>', '<link rel="stylesheet" href="/css/theme.css?v=' + THEME_V + '" id="themecss"></head>', 1)
+    if h.count('</body>') == 1: h = h.replace('</body>', '<link rel="stylesheet" href="/css/theme.css?v=' + THEME_V + '" id="themecss2"></body>')
+    return h

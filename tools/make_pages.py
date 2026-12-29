@@ -3,7 +3,7 @@ Usage (from the repository root): python3 tools/make_pages.py data.json
 Reads only the public (free-tier) data.json. Pages hold basic facts; analysis stays premium."""
 import json, urllib.parse, re, sys, html, os, shutil, datetime
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from chrome import FOOT, MENU, NAVCSS, TICKER, TICKER_JS, DEVJS, DEVCSS, CSS as CCSS, page as cpage
+from chrome import FOOT, MENU, NAVCSS, TICKER, TICKER_JS, DEVJS, DEVCSS, CSS as CCSS, page as cpage, themed
 
 SITE = "https://ipoatlas.in"
 STATUS_JS = r"""<script>(function(){var t=new Date(Date.now()+5.5*3600e3).toISOString().slice(0,10),r=/^\d{4}-\d{2}-\d{2}$/;document.querySelectorAll('.tag[data-open]').forEach(function(e){var o=e.dataset.open,c=e.dataset.close,l=e.dataset.listing;if(!r.test(o)||!r.test(c))return;e.textContent=t<o?'Upcoming':t<=c?'Open for bidding':(!r.test(l)||t<l)?'Closed, awaiting listing':'Listed'})})();</script>
@@ -277,7 +277,7 @@ except Exception as _e:
 shutil.rmtree("ipo", ignore_errors=True)
 for s, h in out.items():
     os.makedirs(f"ipo/{s}", exist_ok=True)
-    open(f"ipo/{s}/index.html", "w").write(re.sub(r"(?<![A-Za-z])Rs\.? ?(?=\d)", "₹", h))
+    open(f"ipo/{s}/index.html", "w").write(themed(re.sub(r"(?<![A-Za-z])Rs\.? ?(?=\d)", "₹", h)))
 
 # ---------------- hub pages (refreshed with every data update) ----------------
 HUBCSS = """<style>.hub{overflow-x:auto}.hub table{min-width:640px}.hub th{background:#0f5c4e;color:#fff;text-align:left;padding:9px 10px;font-weight:600;white-space:nowrap}.hub td{padding:9px 10px;border-bottom:1px solid #eef1f0;white-space:nowrap}.hub td:first-child{white-space:normal;font-weight:600}.hub .pos{color:#1f9d6b}.hub .neg{color:#d4553f}.hint{color:#5b6f69;font-size:13.5px}.kpis3{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin:10px 0 16px}.kpis3 div{background:#fff;border:1px solid #d9e4e0;border-radius:12px;padding:10px 14px}.kpis3 b{display:block;font:700 24px "Source Serif 4",Georgia,serif;color:#0d2b27}</style>"""
@@ -387,7 +387,7 @@ hubs["ipo-report-card/"] = f"""<!DOCTYPE html><html lang="en"><head><meta charse
 
 for hp, hh in hubs.items():
     os.makedirs(hp, exist_ok=True)
-    open(hp + "index.html", "w").write(re.sub(r"(?<![A-Za-z])Rs\.? ?(?=\d)", "₹", hh))
+    open(hp + "index.html", "w").write(themed(re.sub(r"(?<![A-Za-z])Rs\.? ?(?=\d)", "₹", hh)))
 
 today = datetime.date.today().isoformat()
 urls = [f"{SITE}/", f"{SITE}/upcoming-ipo/", f"{SITE}/ipo-allotment-status/", f"{SITE}/ipo-listing-performance/", f"{SITE}/ipos-this-week/", f"{SITE}/ipo-news/"] + [f"{SITE}/ipo/{s}/" for s in sorted(out)]
