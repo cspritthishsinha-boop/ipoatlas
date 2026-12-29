@@ -38,7 +38,7 @@
   function facts(name, C) {
     var D = C.D, u = (D.upcoming || []).filter(function (x) { return x.name === name; })[0], l = (D.listed || []).filter(function (x) { return x.name === name; })[0],
       p = (D.pipeline || []).filter(function (x) { return x.name === name; })[0], F = C.F[name] || null, lm = C.LM[name] || {};
-    var t = (F && F.t) || {}, I = { name: name, F: F, lm: lm, asof: D.updated_at || D.as_of || "" };
+    var t = (F && F.t) || {}, I = { name: name, F: F, lm: lm, asof: window.IA ? IA.fmtTime(D.updated_at || D.as_of || "") : (D.updated_at || D.as_of || "") };
     if (u) { I.kind = "calendar"; I.status = u.status; I.sector = u.sector; I.ind = u.ind; I.band = u.band; I.price = u.upper; I.lot = u.lot; I.size = u.size; I.sub = u.sub;
       I.open = pd(u.open) || pd(t.O); I.close = pd(u.close) || pd(t.C); I.listing = pd(u.listing) || pd(t.L); }
     else if (l) { I.kind = "listed"; I.status = "Listed"; I.sector = l.sector; I.price = l.issue; I.issue = l.issue; I.lg = l.lg; I.cmp = l.cmp; I.ret = l.ret; I.listing = pd(l.date) || pd(t.L); I.open = pd(t.O); I.close = pd(t.C); }

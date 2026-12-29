@@ -20,9 +20,9 @@
   var fd = function (d) { return d ? d.toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" }) : "–"; };
   var fds = function (d) { return d ? d.toLocaleDateString("en-IN", { day: "numeric", month: "short" }) : "–"; };
   var today = function () { var t = new Date(); t.setHours(0, 0, 0, 0); return t; };
-  var HOL = ["01-26", "05-01", "08-15", "10-02", "12-25"]; /* fixed-date exchange holidays */
-  var nextwd = function (d, n) { var x = new Date(d); n = n || 1; while (n > 0) { x.setDate(x.getDate() + 1); var md = String(x.getMonth() + 1).padStart(2, "0") + "-" + String(x.getDate()).padStart(2, "0"); if (x.getDay() % 6 && HOL.indexOf(md) < 0) n--; } return x; };
-  var prevwd = function (d) { var x = new Date(d); do { x.setDate(x.getDate() - 1); var md = String(x.getMonth() + 1).padStart(2, "0") + "-" + String(x.getDate()).padStart(2, "0"); if (x.getDay() % 6 && HOL.indexOf(md) < 0) break; } while (true); return x; };
+  var HOL = window.IA_HOL || []; /* NSE trading holidays, full dates (js/when.js) */
+  var nextwd = function (d, n) { var x = new Date(d); n = n || 1; while (n > 0) { x.setDate(x.getDate() + 1); var md = x.getFullYear() + "-" + String(x.getMonth() + 1).padStart(2, "0") + "-" + String(x.getDate()).padStart(2, "0"); if (x.getDay() % 6 && HOL.indexOf(md) < 0) n--; } return x; };
+  var prevwd = function (d) { var x = new Date(d); do { x.setDate(x.getDate() - 1); var md = x.getFullYear() + "-" + String(x.getMonth() + 1).padStart(2, "0") + "-" + String(x.getDate()).padStart(2, "0"); if (x.getDay() % 6 && HOL.indexOf(md) < 0) break; } while (true); return x; };
   var slug = function (n) { return String(n).toLowerCase().replace(/&/g, " and ").replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, ""); };
   var asOf = function () { var u = D && D.updated_at; try { return new Date(u).toLocaleString("en-IN", { day: "numeric", month: "short", hour: "numeric", minute: "2-digit", timeZone: "Asia/Kolkata" }) + " IST"; } catch (e) { return ""; } };
   function toast(t, ok) { var el = $("mytoast"); el.className = ok === false ? "bad" : ""; el.innerHTML = t; el.style.display = "block"; clearTimeout(el._t); el._t = setTimeout(function () { el.style.display = "none"; }, 5000); }

@@ -134,7 +134,7 @@ document.addEventListener('ipodata',()=>{const D=window.__D,e=s=>String(s??'').r
   <td>${u.sub!=null?`<div style="background:#eef1f0;border-radius:6px;height:12px"><div style="width:${w}%;height:12px;border-radius:6px;background:linear-gradient(90deg,#3FA586,#d9a441)"></div></div>`:(u.s==='Open'?'<span class="small">First figures by this evening</span>':'<span class="small">Bidding not started</span>')}</td></tr>`}).join('');
  const op=L.filter(u=>u.s==='Open'),sb=L.filter(u=>u.sub!=null);
  document.getElementById('substats').innerHTML=`<div><b>${op.length}</b><span>open for bidding today</span></div><div><b>${sb.length?Math.max(...sb.map(u=>u.sub)).toFixed(1)+'×':'—'}</b><span>highest demand (${sb.length?e(sb.sort((a,b)=>b.sub-a.sub)[0].name):'—'})</span></div><div><b>${sb.filter(u=>u.sub>=10).length}</b><span>issues above 10×</span></div>`;
- document.getElementById('subasof').textContent='Figures as of '+(D.updated_at||D.as_of)+'. Updated through the day while issues are open. Bar length uses a log scale so small and huge numbers both stay readable.';
+ document.getElementById('subasof').textContent='Figures as of '+(window.IA?IA.fmtTime(D.updated_at||D.as_of):(D.updated_at||D.as_of))+'. Updated through the day while issues are open. Bar length uses a log scale so small and huge numbers both stay readable.';
 });
 </script>"""
 write("subscription/index.html", page("subscription/", "Live IPO subscription status today | IPO Atlas",

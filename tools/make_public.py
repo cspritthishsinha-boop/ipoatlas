@@ -14,7 +14,7 @@ pub = {
     "upcoming": [{k: u.get(k) for k in BASIC} for u in full.get("upcoming", [])],
     "pipeline": full.get("pipeline", []),
     "changes": [], "prev_rank": {},
-    "log": [{"date": l.get("date"), "text": "Data updated."} for l in full.get("log", [])[-10:]],
+    "log": [{"date": l.get("date"), "text": "Data updated."} for l in sorted(full.get("log", []), key=lambda x: x.get("date") or "", reverse=True)[:10]],
 }
 json.dump(pub, open(sys.argv[2], "w"), indent=0, ensure_ascii=False)
 print("public data written:", len(pub["upcoming"]), "issues,", len(pub["pipeline"]), "pipeline,", len(pub["listed"]), "listed")

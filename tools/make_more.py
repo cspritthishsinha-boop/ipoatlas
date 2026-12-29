@@ -167,12 +167,13 @@ write("registrars/index.html", page("registrars/", "IPO registrars and allotment
 body = FMT + """<div class="card"><p style="margin:0"><b>Anchor investors</b> are large institutions (mutual funds, insurers, foreign funds) who buy up to 60% of the QIB portion a day before an IPO opens. They can't sell straight away: <b>half their shares unlock after 30 days and the rest after 90 days</b>. Unlock dates can bring extra supply to the market, so they're worth watching if you hold the stock.</p></div>
 <div class="stats" id="ak"></div>
 <h2>Unlocks in the next 60 days</h2><div class="card scroll"><table><thead><tr><th>Company</th><th>Listed</th><th>Unlock</th><th>Date</th><th>Days away</th><th>Return to date</th></tr></thead><tbody id="ab"></tbody></table>
-<p class="small">Dates are estimates: allotment is taken as two days before listing and lock-ins run 30 and 90 days from allotment. The exact dates are in each company's anchor allotment filing.</p></div>
+<p class="small">Lock-ins run 30 and 90 days from the allotment date in each IPO's timetable. Where that date isn't stored yet, it is worked out as two NSE trading days before listing, skipping weekends and exchange holidays, and marked "estimated". The company's anchor allotment filing is the final word.</p></div>
 <script>
-document.addEventListener('ipodata',()=>{const D=window.__D,now=new Date(new Date(Date.now()+5.5*3600e3).toISOString().slice(0,10)+'T00:00:00Z');const add=(d,n)=>{const x=new Date(d);x.setUTCDate(x.getUTCDate()+n);return x};
+document.addEventListener('ipodata',async()=>{try{window.__FIN=window.__FIN||await (await fetch('/financials.json')).json()}catch(e){};const D=window.__D,now=new Date(new Date(Date.now()+5.5*3600e3).toISOString().slice(0,10)+'T00:00:00Z');const add=(d,n)=>{const x=new Date(d);x.setUTCDate(x.getUTCDate()+n);return x};
  const fd=d=>d.toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric',timeZone:'UTC'}),sg=v=>v==null?'–':(v>0?'+':'')+v.toFixed(1)+'%';const ev=[];
- D.listed.forEach(r=>{const al=add(new Date(r.date+'T00:00:00Z'),-2);[[30,'50% (30 days)'],[90,'Remaining 50% (90 days)']].forEach(([n,l])=>{const d=add(al,n),dd=Math.round((d-now)/864e5);if(dd>=0&&dd<=60)ev.push({r,l,d,dd})})});
- ev.sort((a,b)=>a.d-b.d);$('ab').innerHTML=ev.map(e=>`<tr><td><a href="/ipo/${SL(e.r.name)}/"><b>${E(e.r.name)}</b></a></td><td>${fd(new Date(e.r.date+'T00:00:00Z'))}</td><td>${e.l}</td><td><b>${fd(e.d)}</b></td><td>${e.dd===0?'Today':e.dd+' days'}</td><td class="${e.r.ret>=0?'pos':'neg'}">${sg(e.r.ret)}</td></tr>`).join('')||'<tr><td colspan="6">No unlocks in the next 60 days.</td></tr>';
+ const FN=window.__FIN||{},MO={Jan:0,Feb:1,Mar:2,Apr:3,May:4,Jun:5,Jul:6,Aug:7,Sep:8,Oct:9,Nov:10,Dec:11},pd=x=>{if(!x)return null;let m=String(x).match(/^(\\d{4})-(\\d\\d)-(\\d\\d)/);if(m)return new Date(Date.UTC(+m[1],m[2]-1,+m[3]));m=String(x).match(/([A-Z][a-z]{2}) (\\d{1,2}),? (\\d{4})/);return m?new Date(Date.UTC(+m[3],MO[m[1]],+m[2])):null};
+ D.listed.forEach(r=>{const fa=pd(((FN[r.name]||{}).t||{}).A),al=fa||(window.IA?IA.addTD(r.date,-2):add(new Date(r.date+'T00:00:00Z'),-2));r._al=al;r._ex=!fa;[[30,'50% (30 days)'],[90,'Remaining 50% (90 days)']].forEach(([n,l])=>{const d=add(al,n),dd=Math.round((d-now)/864e5);if(dd>=0&&dd<=60)ev.push({r,l,d,dd,ex:r._ex})})});
+ ev.sort((a,b)=>a.d-b.d);$('ab').innerHTML=ev.map(e=>`<tr><td><a href="/ipo/${SL(e.r.name)}/"><b>${E(e.r.name)}</b></a></td><td>${fd(new Date(e.r.date+'T00:00:00Z'))}</td><td>${e.l}</td><td><b>${fd(e.d)}</b>${e.ex?'<br><small class="small">estimated</small>':''}</td><td>${e.dd===0?'Today':e.dd+' days'}</td><td class="${e.r.ret>=0?'pos':'neg'}">${sg(e.r.ret)}</td></tr>`).join('')||'<tr><td colspan="6">No unlocks in the next 60 days.</td></tr>';
  const w=ev.filter(e=>e.dd<=7).length;$('ak').innerHTML=`<div><b>${w}</b><span>unlocks in the next 7 days</span></div><div><b>${ev.length}</b><span>unlocks in the next 60 days</span></div><div><b>${ev.filter(e=>e.r.ret<0).length}</b><span>of those already below issue price</span></div>`;
 });
 </script><style>.pos{color:#1f9d6b}.neg{color:#d4553f}</style>"""
@@ -298,7 +299,7 @@ body = """<div class="rvwrap"><aside><div class="card" id="rvsum"><p class="smal
 .rate{display:flex;gap:4px;margin:12px 0 2px}.rate button{border:0;background:none;font-size:28px;color:#d9e4e0;cursor:pointer;padding:0 2px}.rate button.on{color:#d9a441}
 .btn{background:var(--mint);color:#fff;border:0;border-radius:20px;padding:9px 18px;font:600 14px Inter,sans-serif;cursor:pointer}.btn:disabled{opacity:.6}.lnk{background:none;border:0;color:#1f7a63;text-decoration:underline;cursor:pointer;font:inherit;padding:0}
 #rcode[hidden]{display:none!important}.qrc{display:flex;gap:14px;align-items:center;background:linear-gradient(135deg,#0d2b27,#16443d);color:#e8f4f0;border-color:#d9a441!important}.qrc b{color:#fff;font:700 17px "Source Serif 4",serif}.qrc .small{color:#a9cdc1!important;margin:4px 0 8px}.qrf{flex:none;padding:6px;border:2px solid #d9a441;border-radius:16px;background:#fff;line-height:0}.qrf img{width:118px;height:118px;border-radius:10px}.qrd{display:flex;flex-direction:column;gap:6px}.qrd a{color:#f3c56b;font-size:13px;font-weight:600;text-decoration:none}.qrd a:hover{text-decoration:underline}.note{background:#fbefd9;border-radius:10px;padding:8px 12px;font-size:14px}.mod{margin-top:12px;display:flex;gap:6px;flex-wrap:wrap;align-items:center}.mod button{border:1px solid var(--line);background:#fff;border-radius:16px;padding:5px 12px;cursor:pointer;font-size:13px}</style>
-<script src="/js/supabase.js"></script><script src="/js/reviews.js?v=1229t" defer></script>"""
+<script src="/js/supabase.js"></script><script src="/js/reviews.js?v=1229v" defer></script>"""
 write("user-reviews/index.html", page("user-reviews/", "Reviews of IPO Atlas by its users | IPO Atlas",
  "What people who use IPO Atlas say about it. Read reviews or write your own.",
  "What our users say", "Honest reviews from people who use IPO Atlas, critical ones included. Every review is checked before it appears.", body, "Reviews", EXTRA))
@@ -317,7 +318,7 @@ table.ct{width:100%;border-collapse:collapse;font-size:14.5px}.ct th{background:
 .cbtn{display:inline-block;background:#fbefd9;color:#7a5410;border:1px solid #f1d9a6;border-radius:16px;padding:6px 12px;text-decoration:none;font-weight:600;font-size:13.5px}
 .clg{display:flex;gap:14px;font-size:13px;color:var(--mute);margin:6px 0}.clg i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:5px;vertical-align:-1px}.lnk{background:none;border:0;color:#1f7a63;text-decoration:underline;cursor:pointer;font:inherit;padding:0}
 @media(max-width:640px){.ct{font-size:13px}.ct td,.ct th{padding:8px}}</style>
-<script src="/js/supabase.js"></script><script src="/js/analysis.js?v=1229t"></script><script src="/js/compare.js?v=1229t" defer></script>"""
+<script src="/js/supabase.js"></script><script src="/js/analysis.js?v=1229v"></script><script src="/js/compare.js?v=1229v" defer></script>"""
 write("compare/index.html", page("compare/", "Compare two IPOs side by side: financials, demand, returns | IPO Atlas",
  "Compare any two Indian IPOs side by side: price, demand by investor category, listing gain, revenue and profit growth, margins, ROE, debt and financial health checks.",
  "Compare two IPOs", "Pick any two IPOs, current, listed or in the pipeline, and see them side by side.", body, "Tools · Compare", EXTRA))
@@ -400,7 +401,7 @@ body = """<div id="joinpage">
 @media(max-width:560px){.wal{grid-template-columns:1fr}}
 .faq2 details{border-bottom:1px solid var(--line);padding:10px 0}.faq2 details:last-child{border-bottom:0}.faq2 summary{cursor:pointer;font-weight:600}.faq2 p{margin:8px 0 0;color:#3d5a53}
 #jtoast{display:none;position:fixed;left:50%;bottom:84px;transform:translateX(-50%);background:#0d2b27;color:#fff;border:1px solid #d9a441;border-radius:12px;padding:12px 16px;z-index:90;max-width:min(520px,92vw);box-shadow:0 12px 30px rgba(0,0,0,.25)}#jtoast.bad{border-color:#e08a7a}#jtoast a{color:#f3c56b}</style>
-<script src="/js/supabase.js"></script><script src="/js/join.js?v=1229t" defer></script>"""
+<script src="/js/supabase.js"></script><script src="/js/join.js?v=1229v" defer></script>"""
 write("join/index.html", page("join/", "Join IPO Atlas: Founding Pass early-bird price ₹49 a month | IPO Atlas",
  "Join IPO Atlas free, or get the Founding Pass at the early-bird price of ₹49 a month (join by 31 March 2027): allotment alerts, Study Packs, watchlist and more.",
  "Join IPO Atlas", "Free to explore, free to join, and the full toolkit for less than a coffee a month.", body, "Join", EXTRA + JOIN_NO_CSS))
@@ -444,7 +445,7 @@ MYCSS = """<meta name="robots" content="noindex,nofollow"><style>
 .briefs{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px;margin:16px 0}.brief{display:block;background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px 18px;text-decoration:none;color:var(--ink);transition:border-color .15s,box-shadow .15s}.brief:hover{border-color:#3FA586;box-shadow:0 6px 18px rgba(15,46,42,.08)}
 .brief .bh{display:flex;align-items:center;gap:8px;margin-bottom:8px}.brief .bh span{font-size:20px}.brief .bh b{font:700 17px "Source Serif 4",serif;flex:1}.brief .bh em{font-style:normal;font-size:13px;font-weight:600;color:#1f7a63}.brief .bn{margin:0 0 6px;font-size:14.5px}.brief ul{margin:4px 0 0;padding-left:18px;font-size:13.5px;color:var(--mute)}.brief .g{color:#1f7a63}.brief .r{color:#b4412f}
 .mback{margin:14px 0 4px}.mback a{font-weight:600;color:#1f7a63;text-decoration:none}
-</style><script src="/js/supabase.js"></script><script src="/js/my.js?v=1229t" defer></script>"""
+</style><script src="/js/supabase.js"></script><script src="/js/my.js?v=1229v" defer></script>"""
 write("my/index.html", page("my/", "My dashboard | IPO Atlas",
  "Your IPO Atlas member dashboard: news and dates for your IPOs, portfolio and exports, watchlist and alerts, applications, membership and Study Packs.",
  "My dashboard", "Everything for your IPOs and your membership, in one place.", '<div id="my"></div><div id="mytoast" role="status" aria-live="polite"></div>', "My dashboard", MYCSS))
@@ -457,7 +458,7 @@ PROFCSS = """<style>.pgrid{display:grid;grid-template-columns:280px 1fr;gap:18px
 .pform h2{margin:0 0 4px;font:700 21px "Source Serif 4",serif}.pform label{display:block;font-size:13px;color:var(--mute);margin:12px 0 0}.pform input,.pform select{display:block;width:100%;margin-top:4px;padding:10px;border:1px solid #d9e4e0;border-radius:10px;font:inherit;font-size:15px;color:var(--ink);background:#fff}
 .pform input.ro{background:#f3f6f5;color:#5b6f69}.pf2{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}.pbtn{display:inline-block;margin-top:16px;background:#3FA586;color:#fff;border:0;border-radius:22px;padding:10px 22px;font:600 15px Inter,sans-serif;cursor:pointer;text-decoration:none}.pbtn.ghost{background:#fff;color:#b4412f;border:1px solid #e6c3bb;margin-top:8px}
 .pdel{margin-top:18px}.pdel summary{cursor:pointer}.err{color:#b4412f}.ok{color:#1f7a63;font-weight:600}
-@media(max-width:760px){.pgrid,.pf2{grid-template-columns:1fr}}</style><script src="/js/supabase.js"></script><script src="/js/profile.js?v=1229t" defer></script>"""
+@media(max-width:760px){.pgrid,.pf2{grid-template-columns:1fr}}</style><script src="/js/supabase.js"></script><script src="/js/profile.js?v=1229v" defer></script>"""
 write("my/profile/index.html", page("my/profile/", "My profile | IPO Atlas",
  "Your IPO Atlas member profile: your name, date of birth and education, visible only to you.",
  "My profile", "Your details, visible only to you.", '<div id="prof"><p class="small">Loading your profile…</p></div>', "My profile", PROFCSS))
@@ -477,3 +478,16 @@ body = '<div class="lban"><b>Available soon.</b> We are building a learning libr
 write("learn/index.html", page("learn/", "Learn about IPOs: videos, podcasts, SEBI and exchange guidelines (available soon) | IPO Atlas",
  "A learning library on Indian IPOs: videos, podcasts, peer reviews and write-ups, SEBI and stock exchange guidelines. Available soon.",
  "Learn", "Videos, podcasts, peer write-ups and the rules behind Indian IPOs. Available soon.", body, "Learn", LEARNCSS))
+
+# ---------------- 404: branded page for any missing address (GitHub Pages serves /404.html) ----------------
+body = """<div class="card" style="max-width:720px"><p style="font-size:17px;margin:0 0 10px">We couldn't find that page. The link may be old, or the address may have a typo.</p>
+<p style="margin:0 0 14px">Search for a company or page here:</p>
+<form action="/" onsubmit="event.preventDefault();var g=document.querySelector('.gs input');if(g){g.value=this.q.value;g.focus();g.dispatchEvent(new Event('input',{bubbles:true}))}" style="display:flex;gap:8px;flex-wrap:wrap"><input name="q" type="search" placeholder="Company name, e.g. Transline" aria-label="Search IPOs and pages" style="flex:1;min-width:220px;padding:11px 12px;border:1px solid #CFE9EB;border-radius:10px;font:inherit"><button type="submit" style="background:#0E7C86;color:#fff;border:0;border-radius:10px;padding:11px 18px;font-weight:600;cursor:pointer">Search</button></form>
+<p style="margin:18px 0 6px"><b>Popular pages</b></p>
+<ul style="line-height:1.9;margin:0;padding-left:18px"><li><a href="/">Home: IPO calendar and listings</a></li><li><a href="/upcoming-ipo/">Upcoming IPOs</a></li><li><a href="/subscription/">Live subscription</a></li><li><a href="/ipo-allotment-status/">Allotment status</a></li><li><a href="/ipo-news/">IPO news and updates</a></li><li><a href="/reports/">IPO market report</a></li></ul>
+<p class="small" style="margin:16px 0 0">Still stuck? Write to <a href="mailto:contact@ipoatlas.in">contact@ipoatlas.in</a>.</p></div>
+<script>(function(){var m=location.pathname.match(/\\/ipo\\/([a-z0-9-]+)/);if(m){var q=document.querySelector('form input[name=q]');if(q)q.value=m[1].replace(/-/g,' ')}})();</script>"""
+_p404 = page("404/", "Page not found | IPO Atlas", "The page you were looking for isn't here. Search IPO Atlas or open a popular page.",
+ "Page not found", "Search for the company or page you wanted, or start from one of these.", body, "Page not found", EXTRA)
+_p404 = _p404.replace('<link rel="canonical"', '<meta name="robots" content="noindex"><link rel="canonical"', 1)
+open(os.path.join(ROOT, "404.html") if "ROOT" in globals() else "404.html", "w", encoding="utf-8").write(_p404)

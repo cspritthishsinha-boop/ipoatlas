@@ -12,7 +12,7 @@ err = lambda m: E.append(m); warn = lambda m: W.append(m)
 MO = {m: i + 1 for i, m in enumerate("Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split())}
 VERIFIED_OK = {"Annu Projects", "Alpine Texworld", "Turtlemint Fintech", "Acevector", "Avaada Electro", "Navi"}  # checked 23 Dec 2026
 # NSE trading holidays the audit knows about (extend each year from the NSE circular)
-HOL = {dt.date(2026, 12, 25)}
+HOL = {dt.date.fromisoformat(x) for x in json.load(open("holidays.json"))["nse"]}
 
 def iso(s):
     if not s: return None
@@ -39,6 +39,32 @@ names = [u["name"] for u in D.get("upcoming", [])] + [u["name"] for u in D.get("
 for n in set(names):
     if names.count(n) > 1 and not (n in [u["name"] for u in D.get("upcoming", [])] and n in [u["name"] for u in D.get("listed", [])]):
         warn(f"{n}: appears more than once across lists")
+
+# ---------- one plan list: Join page and homepage must agree with content/plans.json ----------
+try:
+    _PL = json.load(open("content/plans.json"))
+    _jn = re.sub(r"<[^>]+>", " ", open("join/index.html", encoding="utf-8").read()); _ix = open("index.html", encoding="utf-8").read()
+    for _p in _PL["plans"]:
+        if _p["id"] == "founding" and ("₹49" not in _jn or "₹69" not in _jn): err("Join page Founding Pass prices differ from content/plans.json")
+    if _PL["offer_end"] not in _jn: err("Join page launch-offer end date differs from content/plans.json")
+    if "Full analysis free until " + _PL["offer_end"] not in _ix: err("Homepage plan cards are not built from content/plans.json (run tools/apply_menu.py)")
+except FileNotFoundError: pass
+# ---------- trading-day dates (NSE holiday calendar, holidays.json) ----------
+_td = lambda d: d.weekday() < 5 and d not in HOL
+for n, f in F.items():
+    if n.startswith("_") or not isinstance(f, dict): continue
+    t = f.get("t") or {}
+    for k, lab in (("anc", "anchor bidding"), ("O", "open"), ("C", "close"), ("A", "allotment"), ("L", "listing")):
+        d = iso(t.get(k))
+        if d and not _td(d): err(f"{n}: {lab} date {d} is not an NSE trading day (weekend or holiday)")
+for u in D.get("listed", []):
+    d = iso(u.get("date"))
+    if d and not _td(d): err(f"{u['name']}: listing date {d} is not an NSE trading day")
+# ---------- price freshness: every price carries its own date ----------
+_lc = today
+while not _td(_lc): _lc -= dt.timedelta(days=1)
+_stale = [u["name"] for u in D.get("listed", []) if not u.get("cmp_at") or iso(u["cmp_at"]) < _lc - dt.timedelta(days=4)]
+if _stale: warn(f"{len(_stale)} listed prices are undated or older than 4 days (shown as delayed): " + ", ".join(_stale[:8]) + ("…" if len(_stale) > 8 else ""))
 
 # ---------- current issues ----------
 for u in D.get("upcoming", []):

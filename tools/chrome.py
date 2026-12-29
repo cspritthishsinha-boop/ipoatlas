@@ -121,7 +121,7 @@ fetch('/data.json',{cache:'no-store'}).then(r=>r.json()).then(D=>{const e=s=>Str
  const h=L.map(r=>`<a class="ti" href="/ipo/${sl(r.name)}/"><b>${e(r.name)}</b><span>₹${(+r.cmp).toLocaleString('en-IN',{maximumFractionDigits:2})}</span><span class="ch ${r.ret>=0?'u':'d'}">${r.ret>=0?'▲':'▼'} ${sg(r.ret)}</span><span class="lg">issue ₹${(+r.issue).toLocaleString('en-IN')}</span></a>`).join('');
  const t=document.getElementById('ttrack');if(t)t.innerHTML=h+h;window.__D=D;document.dispatchEvent(new Event('ipodata'))}).catch(()=>{});
 </script>
-<script src="/js/nav.js?v=1229t" defer></script>"""
+<script src="/js/nav.js?v=1229v" defer></script>"""
 
 STATUS_JS = r"""<script>(function(){var t=new Date(Date.now()+5.5*3600e3).toISOString().slice(0,10),r=/^\d{4}-\d{2}-\d{2}$/;
 document.querySelectorAll('[data-open]').forEach(function(e){var o=e.dataset.open,c=e.dataset.close,s;
@@ -163,10 +163,12 @@ def page(path, title, desc, h1, sub, body, crumb="", extra_head=""):
 </body></html>"""
 
 
-THEME_V = "1229u"  # bump when css/theme.css changes
+THEME_V = "1229v"  # bump when css/theme.css changes
 def themed(h):
     """Add the shared theme (css/theme.css) at the end of <head> and again at the end of <body>."""
     h = re.sub(r'<link rel="stylesheet" href="/css/theme\.css\?v=[^"]*" id="themecss2?">', '', h)
+    h = re.sub(r'<script src="/js/when\.js\?v=[^"]*" id="whenjs"></script>', '', h)
+    if '<head>' in h: h = h.replace('<head>', '<head><script src="/js/when.js?v=' + THEME_V + '" id="whenjs"></script>', 1)
     if '</head>' in h: h = h.replace('</head>', '<link rel="stylesheet" href="/css/theme.css?v=' + THEME_V + '" id="themecss"></head>', 1)
     if h.count('</body>') == 1: h = h.replace('</body>', '<link rel="stylesheet" href="/css/theme.css?v=' + THEME_V + '" id="themecss2"></body>')
     return h

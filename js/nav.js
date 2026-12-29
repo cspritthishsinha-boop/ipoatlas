@@ -343,7 +343,8 @@
     function draw(T) {
       var old = document.querySelector(".pgnav"); if (old) old.remove();
       var prev = T.s[T.i - 1], next = T.s[T.i + 1];
-      if (!prev && !next) return;
+      /* removed 29 Dec 2026 (platform review): it covered table text, and the browser's own Back/Forward already does this */
+      return;
       var b = document.createElement("div"); b.className = "pgnav"; b.setAttribute("role", "navigation"); b.setAttribute("aria-label", "Page history");
       b.innerHTML = '<button type="button" class="pgb" ' + (prev ? 'title="Back to ' + esc2(prev.t) + '"' : "disabled") + '><span>‹</span><em>' + (prev ? esc2(prev.t) : "Back") + '</em></button>' +
         '<button type="button" class="pgf" ' + (next ? 'title="Forward to ' + esc2(next.t) + '"' : "disabled") + ' aria-label="Forward"><span>›</span>' + (next && !prev ? "<em>" + esc2(next.t) + "</em>" : "") + '</button>';

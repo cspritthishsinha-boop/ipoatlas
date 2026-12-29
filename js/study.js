@@ -11,7 +11,9 @@
     m = /([A-Z][a-z]{2}) (\d{1,2}),? (\d{4})/.exec(s); return m ? new Date(Date.UTC(+m[3], MO[m[1]], +m[2])) : null; };
   var today = new Date(new Date(Date.now() + 5.5 * 36e5).toISOString().slice(0, 10) + "T00:00:00Z");
   var fd = function (d) { return d ? d.getUTCDate() + " " + MN[d.getUTCMonth()] + " " + String(d.getUTCFullYear()).slice(2) : "TBA"; };
-  var wday = function (d, n) { var x = new Date(d); var s = n > 0 ? 1 : -1; n = Math.abs(n); while (n > 0) { x.setUTCDate(x.getUTCDate() + s); var w = x.getUTCDay(); if (w !== 0 && w !== 6) n--; } return x; };
+  var HOLS = {}; (window.IA_HOL || []).forEach(function (h) { HOLS[h] = 1; });
+  /* trading days: skips weekends and NSE holidays (js/when.js, from the NSE circular) */
+  var wday = function (d, n) { var x = new Date(d); var s = n > 0 ? 1 : -1; n = Math.abs(n); while (n > 0) { x.setUTCDate(x.getUTCDate() + s); var w = x.getUTCDay(); if (w !== 0 && w !== 6 && !HOLS[x.toISOString().slice(0, 10)]) n--; } return x; };
   var cr = function (v) { if (v == null) return "–"; var a = Math.abs(v); return (v < 0 ? "−" : "") + "₹" + (a >= 100 ? Math.round(a).toLocaleString("en-IN") : a.toLocaleString("en-IN", { maximumFractionDigits: 1 })); };
   var pc = function (v, d) { return v == null || !isFinite(v) ? "–" : (v > 0 ? "+" : v < 0 ? "−" : "") + Math.abs(v).toFixed(d == null ? 1 : d) + "%"; };
   var pl = function (v, d) { return v == null || !isFinite(v) ? "–" : v.toFixed(d == null ? 1 : d) + "%"; };
@@ -26,10 +28,10 @@
     } else {
       var O = iso(t.O) || iso(I.open), C = iso(t.C) || iso(I.close), L = iso(t.L) || iso(I.listing) || iso(I.date), A = iso(t.A) || (C ? wday(C, 1) : null);
       var est = function (x, base, n) { return x || (base ? wday(base, n) : null); };
-      var anc = O ? wday(O, -1) : null, cred = A ? wday(A, 1) : null;
+      var anc = iso(t.anc) || (O ? wday(O, -1) : null), cred = A ? wday(A, 1) : null;
       if (!L && C) L = wday(C, 3);
       var guessOC = false; if (!C && L) { C = wday(L, -3); guessOC = true; } if (!O && C) { O = wday(C, -2); guessOC = true; } if (!A && C) A = wday(C, 1); if (!anc && O) anc = wday(O, -1); if (!cred && A) cred = wday(A, 1);
-      st = [{ l: "Anchor bidding", d: anc, e: true }, { l: "Opens", d: O, e: guessOC }, { l: "Closes", d: C, e: guessOC }, { l: "Allotment", d: A, e: !t.A }, { l: "Refunds & demat credit", d: cred, e: true }, { l: "Listing", d: L, e: !(t.L || I.listing || I.date) }];
+      st = [{ l: "Anchor bidding", d: anc, e: !t.anc }, { l: "Opens", d: O, e: guessOC }, { l: "Closes", d: C, e: guessOC }, { l: "Allotment", d: A, e: !t.A }, { l: "Refunds & demat credit", d: cred, e: true }, { l: "Listing", d: L, e: !(t.L || I.listing || I.date) }];
       st.forEach(function (s) { s.done = s.d && s.d <= today; s.est = s.e; });
     }
     var n = st.length, W = 800, H = 150, x0 = 70, x1 = W - 70, step = (x1 - x0) / (n - 1), y = 64;
@@ -115,6 +117,9 @@
     var rc = cagr("R"), pcg = cagr("P"), lr = R_[last] || {}, fr = R_[first] || {};
     var allProfit = fy.every(function (i) { return v("P", i) > 0; }), lossAll = fy.every(function (i) { return v("P", i) < 0; });
     var sum = [];
+    /* a loss in the latest period is always said first, even when it is a part year left out of the growth rates */
+    var lp = 0, lpP = v("P", lp), lpPart = full.indexOf(lp) < 0;
+    if (lpP != null && lpP < 0) sum.push("<b>Loss in the latest period:</b> the company lost <b>" + cr(-lpP) + " cr</b> in " + per[lp].lab + (lpPart ? " (a part year, so not comparable in size with full years). The growth figures that follow cover full years only." : "."));
     if (rc != null) sum.push((F.useS ? "Sales" : F.hasSplit ? "Total income" : "Revenue") + " grew <b>" + pc(rc, 0).replace("+", "") + " a year</b> from " + per[first].lab + " to " + per[last].lab + ".");
     else if (yrs > 0 && v("R", first) && v("R", last)) sum.push((F.useS ? "Sales" : F.hasSplit ? "Total income" : "Revenue") + " moved from " + cr(v("R", first)) + " cr to " + cr(v("R", last)) + " cr" + (tiny ? " (the early year is too small a base for a fair growth rate)." : "."));
     if (pcg != null) sum.push("Profit grew <b>" + pc(pcg, 0).replace("+", "") + " a year</b>" + (pcg > (rc || 0) ? ", faster than revenue, so margins widened." : (rc != null ? ", slower than revenue, so margins narrowed." : ".")));
@@ -129,7 +134,7 @@
           (sh >= 10 || (ofp != null && ofp >= 25) ? ": a large part of the profit does not come from the core business." : sh >= 5 || (ofp != null && ofp >= 10) ? ", worth watching." : ", a small share.") + (peak ? " In " + per[peak.i].lab + " it was <b>" + (peak.s * 100).toFixed(1) + "%</b>, so that year's profit leaned on it." : "") + (F.oi ? " " + esc(F.oi) : "")); }
       else if (F.oi) sum.push(esc(F.oi)); }
     if (lr.de != null) sum.push("Borrowing is <b>" + lr.de.toFixed(2) + "×</b> its own funds" + (lr.de > 2 ? ", which is high unless it is a lender." : lr.de > 1 ? ", moderate." : ", comfortable."));
-    var ck = [[F.useS ? "Sales growing" : "Revenue growing", rc != null ? rc > 0 : null], ["Profitable in every year shown", allProfit], ["Profit growing faster than revenue", pcg != null && rc != null ? pcg > rc : null],
+    var ck = [[F.useS ? "Sales growing" : "Revenue growing", rc != null ? rc > 0 : null], ["Profitable in every period shown, including the latest", allProfit && !(lpP != null && lpP < 0)], ["Profit growing faster than revenue", pcg != null && rc != null ? pcg > rc : null],
       ["Return on equity 15% or more", lr.roe != null ? lr.roe >= 15 : null], ["Borrowing below 1× own funds", lr.de != null ? lr.de < 1 : null], ["Profit margin improving", !tiny && lr.pm != null && fr.pm != null && yrs > 0 ? lr.pm > fr.pm : null]];
     var score = ck.filter(function (c) { return c[1] === true; }).length, known = ck.filter(function (c) { return c[1] !== null; }).length;
     var head = '<div class="fhero"><div class="fdots">' + ck.map(function (c) { return '<i class="' + (c[1] === true ? "y" : c[1] === false ? "n" : "") + '"></i>'; }).join("") + '</div><div><b>' + score + " of " + known + "</b> financial health checks passed</div></div>" +

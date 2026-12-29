@@ -110,7 +110,7 @@
       return '<div class="av"><div><b>' + esc(v.src) + '</b> <span class="small">· tier ' + esc(v.tier) + " · " + esc(v.date || "") + '</span><p>' + esc(v.gist || "") + '</p></div><div style="text-align:right">' + tag(v.label || "", v.stance > 0 ? "g" : v.stance < 0 ? "r" : "a") + (v.url ? '<br><a class="small" href="' + esc(v.url) + '" target="_blank" rel="noopener nofollow">Source ↗</a>' : "") + "</div></div>";
     }).join("") + "</div><p class='small'>Weighted by each source's track record (tier A counts most). Shown for information; IPO Atlas does not endorse any view.</p>" : "<p class='small'>No published views collected yet.</p>");
     if (u.note) h += "<h3>Our notes</h3><div class='anote'>" + esc(u.note) + "</div>";
-    h += "<p class='small' style='margin-top:14px'>Data as of " + esc(D.updated_at || D.as_of) + ". Analysis for information and education, not a recommendation to apply. <a href='/premium.html'>Compare with all IPOs →</a></p>";
+    h += "<p class='small' style='margin-top:14px'>Data as of " + esc(window.IA ? IA.fmtTime(D.updated_at || D.as_of) : (D.updated_at || D.as_of)) + ". Analysis for information and education, not a recommendation to apply. <a href='/premium.html'>Compare with all IPOs →</a></p>";
     h += SD;
     box.innerHTML = h; box.classList.add("on");
   }

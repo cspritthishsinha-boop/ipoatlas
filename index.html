@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>
+<head><script src="/js/when.js?v=1229v" id="whenjs"></script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><script>(function(d){var c=d.documentElement.classList,m=function(q){return matchMedia(q).matches},n=navigator,cn=n.connection||{};
 if(m("(pointer:coarse)"))c.add("touch");if(m("(max-width:760px)"))c.add("phone");
@@ -161,7 +161,7 @@ table.ilist tr:hover td{background:#f7fbf9}
 .wktoday{position:absolute;top:-30px;bottom:0;background:#FEEDEA;border-radius:6px;z-index:0}
 @media(max-width:760px){#wk{display:block!important}.wk{padding:16px}}
 </style>
-<link rel="stylesheet" href="/css/theme.css?v=1229u" id="themecss"></head>
+<link rel="stylesheet" href="/css/theme.css?v=1229v" id="themecss"></head>
 <body>
 
 <style>
@@ -496,11 +496,7 @@ details.box summary{cursor:pointer;font-weight:600;min-height:32px;display:flex;
 </div></section>
 <section id="pricing"><div class="wrap"><a class="fstrip" href="/join/"><span class="fs1">Founding members</span><span class="fs2"><b>Early bird: ₹49 a month.</b> Join by 31 March 2027: unlimited analysis, IPO comparison, Study Packs and allotment alerts every month. Cancel any time.</span><span class="fs3">Join now →</span></a><style>.fstrip{display:flex;gap:14px;align-items:center;flex-wrap:wrap;background:linear-gradient(135deg,#0d2b27,#16443d);color:#e8f4f0;border:1px solid #d9a441;border-radius:16px;padding:16px 20px;margin-bottom:18px;text-decoration:none}.fs1{color:#d9a441;font-weight:800;letter-spacing:.12em;font-size:12px}.fs2{flex:1;min-width:220px}.fs2 b{color:#fff}.fs3{background:#d9a441;color:#0d2b27;font-weight:700;border-radius:20px;padding:8px 14px}</style>
  <h2>Choose how deep you go</h2>
- <div class="plans three">
-  <div class="card pcard"><div class="small">Visitor</div><div class="price">₹0</div><ul><li>IPO calendar, lot sizes and minimum investment</li><li>Pipeline from SEBI draft filing to listing</li><li>Listed-IPO tracker and sector returns</li><li>Allotment links</li></ul><a class="btn ghost" href="#calendar">Browse now</a></div>
-  <div class="card pcard pro"><div class="tagline">Most popular</div><div class="small">Member</div><div class="price">Free<span class="small"> with sign-in</span></div><ul><li>Everything for visitors</li><li><b>9-test score</b> for every open and upcoming IPO</li><li><b>Price check</b> against listed peers</li><li><b>Listing outlook</b> and what changed</li><li><b>Analyst consensus</b>, weighed by credibility</li><li>Market regime, sector and market tests</li></ul><button class="btn" type="button" data-open="signin">Join free</button></div>
-  <div class="card pcard"><div class="tagline amber">Coming soon</div><div class="small">Expert Panel</div><div class="price">Paid<span class="small"> · launching soon</span></div><ul><li>Everything for members</li><li>Expert panel <b>video breakdowns</b> of major IPOs</li><li>Live sessions and Q&amp;A</li><li>Priority alerts</li></ul><button class="btn ghost" type="button" id="wl">Join the waitlist</button><p class="small" id="wlmsg" role="status" style="margin:8px 0 0"></p></div>
- </div>
+<!--plans--><div class="plans three"><div class="card pcard"><div class="small">Visitor</div><div class="price">₹0</div><ul><li>IPO calendar, lot sizes and live subscription</li><li>Pipeline from SEBI draft filing to listing</li><li>Listed-IPO tracker and IPO market reports</li><li>Allotment links</li></ul><a class="btn ghost" href="#calendar">Browse now</a></div><div class="card pcard"><div class="tagline">Launch offer</div><div class="small">Free member</div><div class="price">₹0<span class="small"> email sign-in</span></div><ul><li>Everything for visitors</li><li><b>Full analysis free until 31 March 2027</b>; after that, 3 full IPO analyses free</li><li>All IPO calculators and a watchlist</li><li>One free IPO Study Pack</li></ul><button class="btn" type="button" data-open="signin">Join free</button></div><div class="card pcard pro"><div class="tagline amber">Early-bird price</div><div class="small">Founding Pass</div><div class="price">₹49<span class="small"> /month</span></div><p class="small" style="margin:0">For members who join by 31 March 2027. From 1 April 2027: ₹69/month.</p><ul><li>Unlimited analysis and IPO comparison</li><li>5 Study Packs a month</li><li>5 allotment alerts a month</li><li>Gold numbered Member Card</li></ul><a class="btn" href="/join/">Become a Founder</a></div></div><p class="small" style="margin-top:12px">More options on the Join page: Chai Pass ₹5, Founding Plus ₹99, Pay as you go ₹9. <a href="/join/">Compare all plans</a></p><!--/plans-->
 </div></section>
 <div class="modal" id="mod" hidden><div class="mbox" role="dialog" aria-modal="true" aria-labelledby="mt"><button class="x" type="button" aria-label="Close" data-close>×</button><div id="mbody"></div></div></div>
 
@@ -569,7 +565,7 @@ const drawSectors=()=>{SS=sectorStats();const lo=Math.min(-20,...SS.map(x=>x.m))
  $('secbars').innerHTML=SS.map(x=>{const a=Math.min(z,(x.m-lo)/sp*100),w=Math.abs(x.m)/sp*100,c=x.m>=0?'var(--mint)':'var(--red)';return `<div class="br"><span>${esc(x.s)} <span class="small">(${x.n})</span></span><div class="trk"><div class="f" style="left:${a}%;width:${w}%;background:${c}"></div><div class="z" style="left:${z}%"></div></div><b>${sg1(x.m)}%</b></div>`}).join('');
  $('sectab').innerHTML=SS.map(x=>`<tr><td>${esc(x.s)}</td><td>${x.n}</td><td class="num">${sg1(x.m)}%</td><td class="num">${x.pos}%</td></tr>`).join('')};
 const drawHero=()=>{const {six,br,md}=sixStats();const P=D.pipeline||[];
- $('kpis').innerHTML=[[D.upcoming.length,'Issues on the calendar'],[P.length,'Companies in the pipeline'],[six.length,'Mainboard listings, last 6 months'],[sg1(md)+'%','Median return from issue price'],[br+'%','Trading above issue price'],[D.market.nifty?.toLocaleString('en-IN')||'–',`Nifty 50 · ${D.market.nifty_date||''}`]].map(([b,s])=>`<div><b>${esc(b)}</b><span>${esc(s)}</span></div>`).join('');
+ $('kpis').innerHTML=[[D.upcoming.length,'Issues on the calendar'],[P.length,'Companies in the pipeline'],[six.length,'Mainboard listings, last 6 months'],[sg1(md)+'%','Median return from issue price'],[br+'%','Trading above issue price'],[D.market.nifty?.toLocaleString('en-IN')||'–',`Nifty 50 · ${D.market.nifty_date?new Date(D.market.nifty_date+'T00:00:00Z').toLocaleDateString('en-IN',{day:'numeric',month:'short',timeZone:'UTC'})+' close'+(window.IA&&D.market.nifty_date<IA.lastClose()?' · delayed':''):''}`]].map(([b,s])=>`<div><b>${esc(b)}</b><span>${esc(s)}</span></div>`).join('');
  const bins=[[-1e9,-20,'< −20%'],[-20,0,'−20–0%'],[0,20,'0–20%'],[20,50,'20–50%'],[50,100,'50–100%'],[100,1e9,'> 100%']];
  const cnt=bins.map(([a,b])=>six.filter(r=>r.ret>=a&&r.ret<b).length),mx=Math.max(...cnt,1);
  $('hist').innerHTML=cnt.map((c,i)=>`<div style="height:${100*c/mx}%;background:${i<2?'var(--red)':'var(--mint)'}"><span>${c}</span></div>`).join('');
@@ -583,7 +579,7 @@ const fmt=v=>`<span class="${v>=0?'pos':'neg'}">${sg1(v)}%</span>`;
 const drawListed=()=>{const q=$('fq').value.toLowerCase(),fs=$('fsec').value,fr=$('fret').value;
  const rows=D.listed.filter(r=>(!fs||r.sector===fs)&&r.name.toLowerCase().includes(q)&&(fr===''||(fr==='-0'?r.ret<0:(+fr<0?r.ret<=+fr:r.ret>=+fr)))).sort((a,b)=>(a[sk]>b[sk]?1:a[sk]<b[sk]?-1:0)*sd);
  $('lcount').textContent=`${rows.length} of ${D.listed.length} listings shown · tap a heading to sort`;
- $('allbody').innerHTML=rows.map(r=>`<tr><td><b><a href="ipo/${slugify(r.name)}/">${esc(r.name)}</a></b></td><td>${esc(r.sector)}</td><td>${esc(r.date)}</td><td class="num">${(+r.issue).toLocaleString('en-IN')}</td><td class="num">${fmt(r.lg)}</td><td class="num">${(+r.cmp).toLocaleString('en-IN')}${r.adj?`<br><small title="Price per share now; return is adjusted">${esc(r.adj_note)}</small>`:''}</td><td class="num"><span class="rbar"><i style="${r.ret>=0?'left:50%;width:'+Math.min(50,r.ret/4)+'%;background:var(--up)':'right:50%;width:'+Math.min(50,-r.ret/2)+'%;background:var(--dn)'}"></i></span>${fmt(r.ret)}</td></tr>`).join('')};
+ $('allbody').innerHTML=rows.map(r=>`<tr><td><b><a href="ipo/${slugify(r.name)}/">${esc(r.name)}</a></b></td><td>${esc(r.sector)}</td><td>${esc(r.date)}</td><td class="num">${(+r.issue).toLocaleString('en-IN')}</td><td class="num">${fmt(r.lg)}</td><td class="num">${(+r.cmp).toLocaleString('en-IN')}${window.IA?IA.pxHtml(r):''}${r.adj?`<br><small title="Price per share now; return is adjusted">${esc(r.adj_note)}</small>`:''}</td><td class="num"><span class="rbar"><i style="${r.ret>=0?'left:50%;width:'+Math.min(50,r.ret/4)+'%;background:var(--up)':'right:50%;width:'+Math.min(50,-r.ret/2)+'%;background:var(--dn)'}"></i></span>${fmt(r.ret)}</td></tr>`).join('')};
 const drawCalendar=()=>{const U=D.upcoming,P=D.pipeline||[];
  const cnt=k=>P.filter(p=>p.stage===k).length;
  const st=[['Draft filed',cnt('DRHP filed')],['SEBI approved',cnt('SEBI approved')],['Price band out',U.filter(u=>u.status==='Upcoming').length],['Bidding open',U.filter(u=>u.status==='Open').length],['Awaiting listing',U.filter(u=>/awaiting/i.test(u.status)).length]];
@@ -735,9 +731,9 @@ sb.auth.getSession().then(({data})=>refresh(data.session));
  const slug=s=>String(s).toLowerCase().replace(/&/g,' and ').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
  const L=[...D.listed].filter(r=>r.cmp!=null&&r.ret!=null).sort((a,b)=>b.date.localeCompare(a.date)).slice(0,15);
  const sg=v=>v==null?'–':(v>0?'+':'')+v.toFixed(1)+'%';
- const item=r=>`<a class="ti" href="ipo/${slug(r.name)}/"><b>${esc(r.name)}</b><span class="px">₹${(+r.cmp).toLocaleString('en-IN',{maximumFractionDigits:2})}</span><span class="ch ${r.ret>=0?'u':'d'}">${r.ret>=0?'▲':'▼'} ${sg(r.ret)}</span><span class="lg">issue ₹${(+r.issue).toLocaleString('en-IN')} · listing ${sg(r.lg)}</span></a>`;
+ const item=r=>`<a class="ti" href="ipo/${slug(r.name)}/"><b>${esc(r.name)}</b><span class="px">₹${(+r.cmp).toLocaleString('en-IN',{maximumFractionDigits:2})}</span><span class="ch ${r.ret>=0?'u':'d'}">${r.ret>=0?'▲':'▼'} ${sg(r.ret)}</span><span class="lg">issue ₹${(+r.issue).toLocaleString('en-IN')} · ${window.IA?IA.px(r).text.replace('as of ','')+(IA.px(r).stale?' (delayed)':''):''}</span></a>`;
  const html=L.map(item).join('');const t=document.getElementById('ttrack');if(t)t.innerHTML=html+html;
- const a=document.getElementById('tasof');if(a)a.textContent='Last 15 listings · prices as of '+D.as_of;
+ const a=document.getElementById('tasof');if(a)a.textContent='Last 15 listings · each price shows its date, not live';
 };go()})();
 </script>
 <script>
@@ -752,7 +748,7 @@ sb.auth.getSession().then(({data})=>refresh(data.session));
  const opens=u=>{const n=Math.round((new Date(u.open+'T00:00:00Z')-new Date(today()+'T00:00:00Z'))/864e5);return n<=1?'Opens tomorrow':`Opens in ${n} days`};
  const gcal=(u,k)=>{const d=(k==='open'?u.open:u.close).replace(/-/g,'');const n=new Date(Date.UTC(+d.slice(0,4),+d.slice(4,6)-1,+d.slice(6,8)+1)).toISOString().slice(0,10).replace(/-/g,'');const t=encodeURIComponent((k==='open'?'IPO opens: ':'Last day to bid: ')+u.name);return `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${t}&dates=${d}/${n}&details=${encodeURIComponent('IPO Atlas: https://ipoatlas.in/ipo/'+sl(u.name)+'/')}`};
  const member=()=>{const b=document.getElementById('signin');return b&&b.textContent.trim()==='My account'};
- window.__scoreClick=e=>{if(!member()){e.preventDefault();document.getElementById('signin').click()}};
+ window.__scoreClick=e=>{if(!member()){e.preventDefault();try{localStorage.setItem('ipoatlas_next',JSON.stringify({u:'/premium.html',t:Date.now()}))}catch(_){};document.getElementById('signin').click()}};
  let tab=null;
  function render(){const D=window.__D;if(!D)return;
   const U=D.upcoming.map(u=>({...u,_s:st(u)}));
@@ -767,8 +763,8 @@ sb.auth.getSession().then(({data})=>refresh(data.session));
   if(tab==='listed'){
    H.innerHTML='<tr><th>Company</th><th>Listed on</th><th>Issue price</th><th>Listing-day gain</th><th>Price now</th><th>Return so far</th></tr>';
    const sg=v=>`<span class="${v>=0?'pos':'neg'}">${v>0?'+':''}${(+v).toFixed(1)}%</span>`;
-   B.innerHTML=G.listed.map(r=>`<tr><td>${co(r.name,r.sector)}</td><td data-l="Listed on" class="num">${fd(r.date)}</td><td data-l="Issue price" class="num">₹${(+r.issue).toLocaleString('en-IN')}</td><td data-l="Listing-day gain" class="num">${sg(r.lg)}</td><td data-l="Price now" class="num">₹${(+r.cmp).toLocaleString('en-IN',{maximumFractionDigits:2})}${r.adj?`<br><small title="Price per share now; return is adjusted">${esc(r.adj_note)}</small>`:''}</td><td data-l="Return so far" class="num"><b>${sg(r.ret)}</b></td></tr>`).join('');
-   F.innerHTML='Prices as of '+esc(D.as_of||'')+'. <a href="#listed">Full listed-IPO tracker →</a>';return}
+   B.innerHTML=G.listed.map(r=>`<tr><td>${co(r.name,r.sector)}</td><td data-l="Listed on" class="num">${fd(r.date)}</td><td data-l="Issue price" class="num">₹${(+r.issue).toLocaleString('en-IN')}</td><td data-l="Listing-day gain" class="num">${sg(r.lg)}</td><td data-l="Price now" class="num">₹${(+r.cmp).toLocaleString('en-IN',{maximumFractionDigits:2})}${window.IA?IA.pxHtml(r):''}${r.adj?`<br><small title="Price per share now; return is adjusted">${esc(r.adj_note)}</small>`:''}</td><td data-l="Return so far" class="num"><b>${sg(r.ret)}</b></td></tr>`).join('');
+   F.innerHTML='Each price shows its own date; prices older than the last market close are marked delayed. Not live. <a href="#listed">Full listed-IPO tracker →</a>';return}
   H.innerHTML='<tr><th>Company</th><th>Bidding dates</th><th>Price band</th><th>Lot · minimum</th><th>Subscribed</th><th>Score</th><th></th></tr>';
   const L=G[tab];
   B.innerHTML=L.length?L.map(u=>{const lot=u.lot&&u.upper?`${u.lot} sh · ${inr(u.lot*u.upper)}`:'TBA';
@@ -804,7 +800,7 @@ var close=function(){w.hidden=true;try{sessionStorage.setItem(K,"1")}catch(e){}d
 var esc=function(e){if(e.key==="Escape")close()};
 w.addEventListener("click",function(e){if(e.target===w||e.target.closest(".gp-x,.gp-ok"))close()});
 setTimeout(function(){var m=document.getElementById("mod");if(m&&!m.hidden)return;w.hidden=false;document.addEventListener("keydown",esc);w.querySelector(".gp-ok").focus()},1500)})();</script>
-<script src="/js/nav.js?v=1229t" defer></script>
+<script src="/js/nav.js?v=1229v" defer></script>
 <script>
 (function(){var P=new URLSearchParams(location.search),nx=P.get('next'),K='ipoatlas_next';
  if(nx&&/^\/[a-z0-9-]+\/(?:[a-z0-9-]+\/)?$|^\/premium\.html$/.test(nx)){try{localStorage.setItem(K,JSON.stringify({u:nx,t:Date.now()}))}catch(e){}}
@@ -812,7 +808,7 @@ setTimeout(function(){var m=document.getElementById("mod");if(m&&!m.hidden)retur
  var isMem=function(){var b=document.getElementById('signin');return b&&b.textContent.trim()==='My account'};
  var b=document.getElementById('signin');
  if(b)new MutationObserver(function(){if(isMem())go()}).observe(b,{childList:true,characterData:true,subtree:true});
- if(P.get('signin')){history.replaceState(null,'',location.pathname+location.hash);setTimeout(function(){if(isMem()){go()}else if(b){b.click()}},1200)}
+ if(P.get('signin')){history.replaceState(null,'',location.pathname+location.hash);var tries=0,t=setInterval(function(){tries++;if(isMem()){clearInterval(t);go()}else if(b&&(document.readyState==='complete'||tries>8)){clearInterval(t);b.click()}},300)}
 })();
 </script>
 <script>
@@ -868,7 +864,7 @@ setTimeout(function(){var m=document.getElementById("mod");if(m&&!m.hidden)retur
  g.innerHTML=hd+'<div style="position:relative">'+shade+body+'</div>';
 };if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go();})();
 </script>
-<script src="/js/analysis.js?v=1229t" defer></script>
+<script src="/js/analysis.js?v=1229v" defer></script>
 <script>
 /* members: show the real scores on the homepage (no more locked pills after joining or paying) */
 (function(){var tries=0;const go=async()=>{
@@ -885,5 +881,5 @@ setTimeout(function(){var m=document.getElementById("mod");if(m&&!m.hidden)retur
   if(L.length){pw.style.minHeight='0';pw.innerHTML='<div class="card" style="overflow-x:auto"><p class="small" style="margin:0 0 8px"><b>Unlocked for you.</b> Educational scores only, not advice. Open any company for the full nine-test analysis.</p><table class="plive" style="width:100%;border-collapse:collapse"><thead><tr><th style="text-align:left">#</th><th style="text-align:left">Company</th><th>Score</th><th style="text-align:left">Assessment</th><th style="text-align:left">Price check</th><th style="text-align:left">Analysts</th><th></th></tr></thead><tbody>'+L.map((x,i)=>'<tr style="border-top:1px solid var(--line)"><td>'+(i+1)+'</td><td><b><a href="/ipo/'+sl(x.u.name)+'/">'+esc(x.u.name)+'</a></b><br><span class="small">'+esc(x.u.status||'')+'</span></td><td style="text-align:center"><b>'+x.score+'</b></td><td>'+esc(x.lab)+'</td><td>'+esc(x.val||'')+'</td><td>'+esc(x.cons||'')+'</td><td><a class="btn sm" href="/ipo/'+sl(x.u.name)+'/#ana">Full view</a></td></tr>').join('')+'</tbody></table><p class="small" style="margin:10px 0 0"><a href="/premium.html">See every IPO with all scores →</a></p></div>'}}
 };document.addEventListener('DOMContentLoaded',go)})();
 </script>
-<link rel="stylesheet" href="/css/theme.css?v=1229u" id="themecss2"></body>
+<link rel="stylesheet" href="/css/theme.css?v=1229v" id="themecss2"></body>
 </html>

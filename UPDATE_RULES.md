@@ -26,7 +26,7 @@ The site is public and its owner is not SEBI-registered. All text written (take,
 ```
 {as_of, updated_at,
  market:{nifty, nifty_date, fii_mtd, fii_ytd, crude, gsec, gsec_date, manual:[{k,read,v}], news:[{date,src,gist,effect,url}]},
- listed:[{name,sector,date,issue,lg,cmp,ret}],
+ listed:[{name,sector,date,issue,lg,cmp,cmp_at,ret}],
  upcoming:[{name,sector,ind,status,open,close,listing,band,upper,lot,size,mcap,fresh_pct,pe,peer_pe,peer,pb,peer_pb,roe,growth,de,sales,pat,sub,qib,gmp,eq,conc,limited,note,news_adj,news_note,views:[{src,tier,stance,label,date,gist,url}],take}],
  pipeline:[{name,sector,stage,date,size,fresh_pct,expected,note,source}],
  changes:[{time,name,text,effect}], log:[{date,text}], prev_rank:{name:rank}}
@@ -54,6 +54,9 @@ Mainboard IPOs only (no SME), from the day the DRHP is filed. Sources, most cred
 ## Full refresh (daily 5:30 pm and on-demand)
 
 1. Prices: CMP for every listed row (ipoguru.in/ipo-performance pages 1-3, chittorgarh, exchange data as reported); recompute ret.
+   - **Every price carries its own time in `cmp_at`**: `YYYY-MM-DD` for a closing price, or `YYYY-MM-DDTHH:MM+05:30` for an intraday one. Use the date the source shows, or the date of the source copy you read; never the run time. The site labels each price from `cmp_at` and marks it "delayed" when it is older than the last market close, so never stamp a time you cannot back up. Unknown → `cmp_at: null` (shown as "price date not confirmed").
+   - **Cross-check big moves**: if a new price differs from the stored one by more than 25%, confirm it with a second named source (a broker quote page or exchange data as reported) before using it. If you can't, keep the old price and its old `cmp_at`, and name the company in the log. (On 29 Dec 2026 the ipoguru list showed wrong prices for Rays of Belief and Sunshine Pictures.)
+   - Bonus or split: say so in the log; don't compare an adjusted price with an unadjusted issue price.
 2. Listings, subscription, QIB and lot size for every upcoming issue; move listed issues.
 3. New mainboard price bands for the next ~3 weeks and new DRHP filings or SEBI approvals: add to `upcoming` or `pipeline`.
 4. New views and takes; review `news_adj`.
@@ -289,3 +292,11 @@ Do this on every run (hourly, 5:30 pm, on-demand) and whenever the owner reports
 - Homepage hero: live news headline + "This week on the IPO calendar" strip built from data.json (script in index.html before analysis.js). Old scoreboard (#teaser) removed; members still see real scores in the unlocked analysis table.
 - Design reference canvas: https://claude.ai/artifact/BjAYHAD6jMwEXeMyXDKy7C ; project doc claude/redesign-wine-and-pearl.md.
 - Body paragraphs stay justified (owner's request).
+
+## Dates: NSE holidays and stored timetables
+- `holidays.json` holds NSE trading holidays from the NSE circular; `tools/make_when.py` turns it into `js/when.js`, used by every page. Add each new year's list from the NSE circular (December) and rerun `python3 tools/make_when.py`.
+- Never work out a date by counting calendar days around a holiday. Allotment, refund and listing dates are trading days (T+1, T+2, T+3 from close). Anchor bidding is the trading day before opening unless the exchange circular says otherwise.
+- Store the real dates in `financials.json` → `t`: `anc` (anchor bidding, from the anchor allocation circular or news citing it), `O`, `C`, `A` (basis of allotment), `L`. Anchor lock-ins run 30 and 90 days from `A`. The audit fails if any stored date falls on a weekend or NSE holiday.
+
+## Plans
+- `content/plans.json` is the one plan list. The homepage plan cards are built from it by `tools/apply_menu.py`; the audit fails if the Join page or the homepage disagree with it. Change plans there first, then the Join page (`tools/make_more.py`).

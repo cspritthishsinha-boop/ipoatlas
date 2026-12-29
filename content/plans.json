@@ -1,0 +1,8 @@
+{"_note": "One plan list for the whole site. The homepage plan cards are built from this file (tools/apply_menu.py) and the audit checks that the Join page shows the same prices and offer. Change plans here first.",
+ "offer_end": "31 March 2027",
+ "plans": [
+  {"id": "visitor", "name": "Visitor", "price": "₹0", "per": "", "items": ["IPO calendar, lot sizes and live subscription", "Pipeline from SEBI draft filing to listing", "Listed-IPO tracker and IPO market reports", "Allotment links"], "cta": "Browse now", "href": "#calendar"},
+  {"id": "free", "name": "Free member", "price": "₹0", "per": "email sign-in", "tag": "Launch offer", "items": ["Everything for visitors", "<b>Full analysis free until 31 March 2027</b>; after that, 3 full IPO analyses free", "All IPO calculators and a watchlist", "One free IPO Study Pack"], "cta": "Join free", "open": "signin"},
+  {"id": "founding", "name": "Founding Pass", "price": "₹49", "per": "/month", "tag": "Early-bird price", "note": "For members who join by 31 March 2027. From 1 April 2027: ₹69/month.", "items": ["Unlimited analysis and IPO comparison", "5 Study Packs a month", "5 allotment alerts a month", "Gold numbered Member Card"], "cta": "Become a Founder", "href": "/join/"}
+ ],
+ "more": "More options on the Join page: Chai Pass ₹5, Founding Plus ₹99, Pay as you go ₹9."}
