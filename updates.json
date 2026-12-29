@@ -1,6 +1,30 @@
 {
- "updated_at": "2026-12-29T09:20+05:30",
+ "updated_at": "2026-12-29T11:20+05:30",
  "items": [
+  {
+   "time": "2026-12-29T11:20+05:30",
+   "name": "Shriram Food Industry",
+   "kind": "Subscription",
+   "text": "Intraday on day 2 (11:10 IST), the issue was subscribed 3.68 times: QIB 15.67x, NII 9.71x, retail 1.02x. The figure will change until bidding closes on 30 Dec.",
+   "src": "IPOGyani (Alphave 3.60x at 11:00)",
+   "url": "https://ipogyani.com/ipo/shriram-food-industry/subscription"
+  },
+  {
+   "time": "2026-12-29T11:20+05:30",
+   "name": "Transline Technologies",
+   "kind": "Subscription",
+   "text": "Intraday on day 2 (11:05 IST), the issue was subscribed 2.05 times: QIB 0.66x, NII 6.07x, retail 1.11x. Day 1 closed at 1.63x on consolidated data. Bidding closes on 30 Dec.",
+   "src": "IPOGyani (IPO Guru 1.82x at 10:20)",
+   "url": "https://ipogyani.com/ipo/transline-technologies-ipo/subscription"
+  },
+  {
+   "time": "2026-12-29T11:20+05:30",
+   "name": "Oswal Cables",
+   "kind": "Subscription",
+   "text": "Intraday on day 2 (11:10 IST), the issue was subscribed 0.66 times: QIB 0.17x, NII 0.70x, retail 0.91x. Day 1 closed at 0.42x on consolidated data. Bidding closes on 30 Dec.",
+   "src": "IPOGyani (IPO Guru 0.54x at 10:20)",
+   "url": "https://ipogyani.com/ipo/oswal-cables/subscription"
+  },
   {
    "time": "2026-12-29T09:20+05:30",
    "name": "Supreet Chemicals",
