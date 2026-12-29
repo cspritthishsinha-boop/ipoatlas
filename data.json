@@ -1,6 +1,6 @@
 {
 "as_of": "2026-12-29",
-"updated_at": "2026-12-29T14:10+05:30",
+"updated_at": "2026-12-29T15:15+05:30",
 "market": {
 "nifty": 25280.4,
 "nifty_date": "2026-12-24",
@@ -1101,7 +1101,7 @@
 "upper": 265,
 "lot": 56,
 "size": 429,
-"sub": 2.68,
+"sub": 2.89,
 "limited": false
 },
 {
@@ -1131,7 +1131,7 @@
 "upper": 106,
 "lot": 141,
 "size": 435,
-"sub": 1.0,
+"sub": 1.12,
 "limited": false
 },
 {
@@ -1146,11 +1146,22 @@
 "upper": 57,
 "lot": 260,
 "size": 150,
-"sub": 4.78,
+"sub": 5.07,
 "limited": false
 }
 ],
 "pipeline": [
+{
+"name": "FarEye Technologies",
+"sector": "Tech & internet",
+"stage": "DRHP filed",
+"date": "2026-12-29",
+"size": null,
+"fresh_pct": 0,
+"expected": "",
+"note": "Noida delivery-management SaaS firm; offer for sale of 4.82 cr shares only (TCV, Elevation, DHL's 23i, Microsoft among sellers); FY26 loss ₹9.4 cr.",
+"source": "https://www.businesstoday.in/markets/ipo-corner/story/microsoft-dhl-elevation-capital-backed-fareye-tech-files-drhp-with-sebi-to-launch-ipo-576121-2026-12-29"
+},
 {
 "name": "Pernod Ricard India",
 "sector": "Consumer & retail",
