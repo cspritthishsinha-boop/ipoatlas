@@ -436,17 +436,23 @@ MYCSS = """<meta name="robots" content="noindex,nofollow"><style>
 @media(max-width:480px){.af{grid-template-columns:1fr}}
 @media(max-width:640px){#appbox thead,#bill thead{display:none}#appbox tr,#bill tbody tr{display:grid;grid-template-columns:1fr 1fr;gap:4px 12px;border-bottom:1px solid var(--line);padding:10px 0}#appbox td,#bill td{border:0;padding:2px 0}#appbox td:first-child{grid-column:1/-1}#appbox td:last-child{grid-column:1/-1}.mytabs{top:56px}}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
-</style><script src="/js/supabase.js"></script><script src="/js/my.js?v=1226a" defer></script>"""
+.briefs{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px;margin:16px 0}.brief{display:block;background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px 18px;text-decoration:none;color:var(--ink);transition:border-color .15s,box-shadow .15s}.brief:hover{border-color:#3FA586;box-shadow:0 6px 18px rgba(15,46,42,.08)}
+.brief .bh{display:flex;align-items:center;gap:8px;margin-bottom:8px}.brief .bh span{font-size:20px}.brief .bh b{font:700 17px "Source Serif 4",serif;flex:1}.brief .bh em{font-style:normal;font-size:13px;font-weight:600;color:#1f7a63}.brief .bn{margin:0 0 6px;font-size:14.5px}.brief ul{margin:4px 0 0;padding-left:18px;font-size:13.5px;color:var(--mute)}.brief .g{color:#1f7a63}.brief .r{color:#b4412f}
+.mback{margin:14px 0 4px}.mback a{font-weight:600;color:#1f7a63;text-decoration:none}
+</style><script src="/js/supabase.js"></script><script src="/js/my.js?v=1229a" defer></script>"""
 write("my/index.html", page("my/", "My dashboard | IPO Atlas",
  "Your IPO Atlas member dashboard: news and dates for your IPOs, portfolio and exports, watchlist and alerts, applications, membership and Study Packs.",
  "My dashboard", "Everything for your IPOs and your membership, in one place.", '<div id="my"></div><div id="mytoast" role="status" aria-live="polite"></div>', "My dashboard", MYCSS))
+for sl, tb, ttl, sub in [("news","news","My news & dates","Key dates and sourced updates for the IPOs you follow."),("watchlist","watch","Watchlist & alerts","Every IPO you follow, its dates, and your allotment and listing alerts."),("applications","apps","Applications & holdings","Applications for you and family, money blocked, refunds and allotment."),("portfolio","port","Portfolio","Holdings, value, gains, holding period and gains by financial year."),("membership","bill","Membership & billing","Your plan, renewal, Member Card, payments, receipts and wallet."),("study-packs","perks","Study Packs & perks","Your Study Packs and member perks.")]:
+    write(f"my/{sl}/index.html", page(f"my/{sl}/", f"{ttl} | My dashboard | IPO Atlas", sub, ttl, sub,
+      f'<div id="my" data-tab="{tb}"></div><div id="mytoast" role="status" aria-live="polite"></div>', ttl, MYCSS))
 print("my ok")
 PROFCSS = """<style>.pgrid{display:grid;grid-template-columns:280px 1fr;gap:18px;align-items:start}.pside{text-align:center}.pav{width:84px;height:84px;border-radius:50%;margin:4px auto 10px;display:flex;align-items:center;justify-content:center;font:700 30px "Source Serif 4",serif;color:#0d2b27;background:linear-gradient(135deg,#f3c56b,#d9a441)}
 .pside h2{margin:0 0 2px;font:700 21px "Source Serif 4",serif}.ptag{display:inline-block;background:#0d2b27;color:#f3c56b;border-radius:20px;padding:4px 12px;font:700 12px Inter,sans-serif;margin:6px 0}
 .pform h2{margin:0 0 4px;font:700 21px "Source Serif 4",serif}.pform label{display:block;font-size:13px;color:var(--mute);margin:12px 0 0}.pform input,.pform select{display:block;width:100%;margin-top:4px;padding:10px;border:1px solid #d9e4e0;border-radius:10px;font:inherit;font-size:15px;color:var(--ink);background:#fff}
 .pform input.ro{background:#f3f6f5;color:#5b6f69}.pf2{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}.pbtn{display:inline-block;margin-top:16px;background:#3FA586;color:#fff;border:0;border-radius:22px;padding:10px 22px;font:600 15px Inter,sans-serif;cursor:pointer;text-decoration:none}.pbtn.ghost{background:#fff;color:#b4412f;border:1px solid #e6c3bb;margin-top:8px}
 .pdel{margin-top:18px}.pdel summary{cursor:pointer}.err{color:#b4412f}.ok{color:#1f7a63;font-weight:600}
-@media(max-width:760px){.pgrid,.pf2{grid-template-columns:1fr}}</style><script src="/js/supabase.js"></script><script src="/js/profile.js?v=1229a" defer></script>"""
+@media(max-width:760px){.pgrid,.pf2{grid-template-columns:1fr}}</style><script src="/js/supabase.js"></script><script src="/js/profile.js?v=1229b" defer></script>"""
 write("my/profile/index.html", page("my/profile/", "My profile | IPO Atlas",
  "Your IPO Atlas member profile: your name, date of birth and education, visible only to you.",
  "My profile", "Your details, visible only to you.", '<div id="prof"><p class="small">Loading your profile…</p></div>', "My profile", PROFCSS))

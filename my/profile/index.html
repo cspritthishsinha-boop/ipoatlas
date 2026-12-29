@@ -84,7 +84,7 @@ html.phone .gs input{padding-left:30px;padding-right:6px;background-position:10p
 .pform h2{margin:0 0 4px;font:700 21px "Source Serif 4",serif}.pform label{display:block;font-size:13px;color:var(--mute);margin:12px 0 0}.pform input,.pform select{display:block;width:100%;margin-top:4px;padding:10px;border:1px solid #d9e4e0;border-radius:10px;font:inherit;font-size:15px;color:var(--ink);background:#fff}
 .pform input.ro{background:#f3f6f5;color:#5b6f69}.pf2{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}.pbtn{display:inline-block;margin-top:16px;background:#3FA586;color:#fff;border:0;border-radius:22px;padding:10px 22px;font:600 15px Inter,sans-serif;cursor:pointer;text-decoration:none}.pbtn.ghost{background:#fff;color:#b4412f;border:1px solid #e6c3bb;margin-top:8px}
 .pdel{margin-top:18px}.pdel summary{cursor:pointer}.err{color:#b4412f}.ok{color:#1f7a63;font-weight:600}
-@media(max-width:760px){.pgrid,.pf2{grid-template-columns:1fr}}</style><script src="/js/supabase.js"></script><script src="/js/profile.js?v=1229a" defer></script></head><body>
+@media(max-width:760px){.pgrid,.pf2{grid-template-columns:1fr}}</style><script src="/js/supabase.js"></script><script src="/js/profile.js?v=1229b" defer></script></head><body>
 <div class="tick" aria-label="Recent IPO prices"><div class="tlab"><i></i>IPO BOARD</div><div class="tvp"><div class="ttrack" id="ttrack"></div></div><button class="tpb" type="button" aria-label="Pause or play the price board" aria-pressed="false" onclick="var k=this.closest('.tick'),p=k.classList.toggle('tp');this.setAttribute('aria-pressed',p);this.textContent=p?'▶':'❚❚'">❚❚</button></div>
 <nav class="mbar" aria-label="Main"><div class="w">
  <a class="brand" href="/">IPO <span>Atlas</span></a>
@@ -142,7 +142,7 @@ fetch('/data.json',{cache:'no-store'}).then(r=>r.json()).then(D=>{const e=s=>Str
  const h=L.map(r=>`<a class="ti" href="/ipo/${sl(r.name)}/"><b>${e(r.name)}</b><span>₹${(+r.cmp).toLocaleString('en-IN',{maximumFractionDigits:2})}</span><span class="ch ${r.ret>=0?'u':'d'}">${r.ret>=0?'▲':'▼'} ${sg(r.ret)}</span><span class="lg">issue ₹${(+r.issue).toLocaleString('en-IN')}</span></a>`).join('');
  const t=document.getElementById('ttrack');if(t)t.innerHTML=h+h;window.__D=D;document.dispatchEvent(new Event('ipodata'))}).catch(()=>{});
 </script>
-<script src="/js/nav.js?v=1229e" defer></script>
+<script src="/js/nav.js?v=1229f" defer></script>
 <script>(function(){var t=new Date(Date.now()+5.5*3600e3).toISOString().slice(0,10),r=/^\d{4}-\d{2}-\d{2}$/;
 document.querySelectorAll('[data-open]').forEach(function(e){var o=e.dataset.open,c=e.dataset.close,s;
  if(!r.test(o||'')&&!r.test(c||'')){s=e.dataset.def||'Announced';e.className='spill up';e.textContent=s;return}

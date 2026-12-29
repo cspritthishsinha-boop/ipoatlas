@@ -279,3 +279,6 @@ Do this on every run (hourly, 5:30 pm, on-demand) and whenever the owner reports
 - Signed-in members: "Signed in as <name> ▾" opens a dropdown (My profile, My dashboard, Your plan + upgrade, Sign out); the current page has a ● bullet. The plan/upgrade chip shows only for visitors; members see their plan inside the dropdown.
 - "Keep me signed in on this device" (sign-in box and reviews page): unticked stores ia_keep=0 plus a session cookie ia_live; nav.js signs the member out on the next visit after the browser is closed.
 - /my/ member bar: "My dashboard" is a normal tab (no separate Dashboard tab); the active tab lights up, including #news/#watch etc.
+- Name chip: full name (first + last) once the profile is saved; the email otherwise.
+- Dashboard: /my/ shows a brief card per section; each section has its own page (/my/news/, /my/watchlist/, /my/applications/, /my/portfolio/, /my/membership/, /my/study-packs/) via <div id="my" data-tab="...">. Old /my/#watch style links redirect.
+- Website errors are reported by nav.js to public.site_errors (insert-only, no personal data) for the "Bugs" sheet. Log book now also has "Members" (private member records) and "Bugs" sheets.

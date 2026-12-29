@@ -123,7 +123,7 @@ html.phone .gs input{padding-left:30px;padding-right:6px;background-position:10p
 </div></nav>
 <header class="ph"><div class="w"><div class="crumb"><a href="/">Home</a> · Company</div><h1>Privacy policy</h1><p>How IPO Atlas handles your personal information.</p></div></header>
 <main class="w"><div class="card"><p class="small">Last updated 22 December 2026. Operator: Sinha & Sinha Associates, Kolkata, India.</p>
-<p><b>What we collect.</b> If you join as a member, we store your email address so you can sign in. If you fill in your profile, we also store the first name, last name, date of birth and education you enter; only you can see them, and you can change or clear them on your profile page at any time. If you join the Expert Panel waitlist, we store that request. If you write a review, we store it with the name and city you choose to show. If you send a service enquiry, we store your name, contact details and message, and use them only to reply to that enquiry. We do not collect payment details on this site.</p>
+<p><b>What we collect.</b> If you join as a member, we store your email address so you can sign in. If you fill in your profile, we also store the first name, last name, date of birth and education you enter; only you can see them, and you can change or clear them on your profile page at any time. To fix faults, the site also records technical error messages (the page, the error text and the browser type), without your name or email. If you join the Expert Panel waitlist, we store that request. If you write a review, we store it with the name and city you choose to show. If you send a service enquiry, we store your name, contact details and message, and use them only to reply to that enquiry. We do not collect payment details on this site.</p>
 <p><b>What your browser keeps.</b> The site stores small items in your browser (for example the date of your last visit, so we can show what changed). These stay on your device.</p>
 <p><b>Who processes it.</b> Sign-in and member data are stored with Supabase (our database provider). The site is hosted on GitHub Pages. Sign-in emails are sent through our email provider. We do not sell your data or share it for advertising.</p>
 <p><b>Professional services.</b> Service enquiries go to Sinha &amp; Sinha Associates, the firm that runs IPO Atlas, and are handled under the firm's professional confidentiality obligations.</p>
@@ -145,7 +145,7 @@ fetch('/data.json',{cache:'no-store'}).then(r=>r.json()).then(D=>{const e=s=>Str
  const h=L.map(r=>`<a class="ti" href="/ipo/${sl(r.name)}/"><b>${e(r.name)}</b><span>₹${(+r.cmp).toLocaleString('en-IN',{maximumFractionDigits:2})}</span><span class="ch ${r.ret>=0?'u':'d'}">${r.ret>=0?'▲':'▼'} ${sg(r.ret)}</span><span class="lg">issue ₹${(+r.issue).toLocaleString('en-IN')}</span></a>`).join('');
  const t=document.getElementById('ttrack');if(t)t.innerHTML=h+h;window.__D=D;document.dispatchEvent(new Event('ipodata'))}).catch(()=>{});
 </script>
-<script src="/js/nav.js?v=1229e" defer></script>
+<script src="/js/nav.js?v=1229f" defer></script>
 <script>(function(){var t=new Date(Date.now()+5.5*3600e3).toISOString().slice(0,10),r=/^\d{4}-\d{2}-\d{2}$/;
 document.querySelectorAll('[data-open]').forEach(function(e){var o=e.dataset.open,c=e.dataset.close,s;
  if(!r.test(o||'')&&!r.test(c||'')){s=e.dataset.def||'Announced';e.className='spill up';e.textContent=s;return}

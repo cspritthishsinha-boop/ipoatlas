@@ -4,6 +4,10 @@
   var $ = function (i) { return document.getElementById(i); };
   var esc = function (s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); };
   var root = $("my"); if (!root) return;
+  var TAB = root.dataset.tab || "";
+  var PAGES = { news: ["news", "📰", "My news & dates", "/my/news/"], watch: ["watch", "👀", "Watchlist & alerts", "/my/watchlist/"], apps: ["apps", "🧾", "Applications & holdings", "/my/applications/"], port: ["port", "📈", "Portfolio", "/my/portfolio/"], bill: ["bill", "🪪", "Membership & billing", "/my/membership/"], perks: ["perks", "📄", "Study Packs & perks", "/my/study-packs/"] };
+  if (!TAB && PAGES[(location.hash || "").slice(1)]) { location.replace(PAGES[location.hash.slice(1)][3]); return; }
+  var NEWS = { ev: [], it: [] }, PK = 0, PN = "";
   if (!window.supabase) { root.innerHTML = '<div class="card">Could not load sign-in. Please refresh.</div>'; return; }
   var sb = window.supabase.createClient("https://ykxbypjgkrcfuddtkwks.supabase.co", "sb_publishable_Hl1g73gVKz87w1tx9UCwag_LHuMW8UK");
   var user = null, me = {}, D = null, F = {}, SY = {}, UPD = [], BY = {}, PASS = false, QT = {};
@@ -68,6 +72,7 @@
     if (!user) { root.innerHTML = signedOut(); return; }
     var r = await sb.from("subscribers").select("email,plan,sub_plan,paid_until,is_owner,card_no,founding_no,credit,rzp_subscription_id,autopay_status,created_at,digest_opt_out,is_tester").eq("user_id", user.id).maybeSingle();
     me = r.data || { email: user.email };
+    var pr = await sb.from("profiles").select("first_name,last_name").eq("user_id", user.id).maybeSingle(); PN = pr.data ? [pr.data.first_name, pr.data.last_name].filter(Boolean).join(" ") : "";
     PASS = !!me.is_owner || (["founding", "founding_y", "plus"].indexOf(me.sub_plan) >= 0 && me.paid_until && new Date(me.paid_until) > new Date());
     var q = await sb.rpc("my_quota"); QT = q.error ? { tier: PASS ? "founding" : "member" } : q.data;
     if (!q.error && q.data) PASS = ["owner", "plus", "founding"].indexOf(q.data.tier) >= 0;
@@ -75,7 +80,8 @@
     var got = await Promise.all([j("/data.json"), j("/financials.json").catch(function () { return {}; }), j("/symbols.json").catch(function () { return {}; }), j("/updates.json").catch(function () { return {}; })]);
     D = got[0]; F = got[1] || {}; SY = got[2] || {}; UPD = ((got[3] && got[3].items) || []).slice().sort(function (a, b) { return String(b.time).localeCompare(String(a.time)); }); buildIndex();
     root.innerHTML = shell();
-    await Promise.all([membership(), watchlist(), PASS ? applications() : lockApps(), perks()]); news();
+    if (TAB) Object.keys(PAGES).forEach(function (k) { var sec = $(k); if (sec) sec.hidden = k !== TAB; });
+    await Promise.all([membership(), watchlist(), PASS ? applications() : lockApps(), perks()]); news(); briefs();
   }
   function lockApps() {
     var box = '<div class="mylock" style="padding:6px 0"><p><b>Applications, holdings and your portfolio come with the Founding Pass.</b> Track applications for you and family, money blocked, refunds, allotment, gains and tax year.</p><a class="jbtn" href="/join/#plans">See the Founding Pass · ₹49/month</a></div>';
@@ -98,21 +104,42 @@
   }
   function shell() {
     var plan = { owner: "Owner access", plus: "⭐ Founding Plus", founding: "🎟️ Founding Pass", chai: "☕ Chai Pass", member: "Free member" }[QT.tier] || "Free member";
-    return '<section class="myhero"><div><div class="small" style="color:#cfe3dc">Welcome back</div><h2>' + esc((me.email || user.email).split("@")[0]) + '</h2>' +
+    return '<section class="myhero"><div><div class="small" style="color:#cfe3dc">Welcome back</div><h2>' + esc(PN || me.email || user.email) + '</h2>' +
       '<div class="chips"><span class="chip gold">' + plan + '</span>' + (me.is_tester ? '<span class="chip">Tester access</span>' : "") + (me.founding_no ? '<span class="chip">Founding #' + me.founding_no + '</span>' : "") + (me.card_no ? '<span class="chip">Member No. ' + me.card_no + '</span>' : "") +
       (me.paid_until && new Date(me.paid_until) > new Date() ? '<span class="chip">Active till ' + fd(new Date(me.paid_until)) + '</span>' : "") +
       (QT.tier === "founding" ? '<span class="chip">📄 ' + QT.packs_left + ' of 5 Study Packs left</span><span class="chip">⚡ ' + QT.alerts_left + ' of 5 alerts left</span>' : "") + '</div></div>' +
       '<div class="mytiles" id="tiles"></div></section>' +
-      '<nav class="mytabs" aria-label="Dashboard sections"><a href="#news">My news</a><a href="#port">Portfolio</a><a href="#watch">Watchlist</a><a href="#apps">Applications</a><a href="#bill">Membership</a><a href="#perks">Study Packs &amp; perks</a></nav>' +
-      '<section class="card" id="news"><div class="sechd"><h2>📰 My news &amp; dates</h2></div><div id="newsbox">Loading…</div></section>' +
+      (TAB ? '<p class="mback"><a href="/my/">← My dashboard</a></p>' : '<div class="briefs" id="briefs">' + Object.keys(PAGES).map(function (k) { var g = PAGES[k]; return '<a class="brief" href="' + g[3] + '" id="b-' + k + '"><div class="bh"><span>' + g[1] + '</span><b>' + esc(g[2]) + '</b><em>Open →</em></div><div class="bb">Loading…</div></a>'; }).join("") + "</div>") +
+      '<div id="mydetail"' + (TAB ? "" : " hidden") + ">" +
+'<section class="card" id="news"><div class="sechd"><h2>📰 My news &amp; dates</h2></div><div id="newsbox">Loading…</div></section>' +
       '<section class="card" id="port"><div class="sechd"><h2>📈 Portfolio</h2><div class="nowrap"><button class="jbtn ghost sm" type="button" data-act="csv">⬇ Excel (CSV)</button> <button class="jbtn ghost sm" type="button" data-act="pdf">🖨 PDF statement</button></div></div><div id="portbox">Loading…</div></section>' +
       '<section class="card" id="watch"><div class="sechd"><h2>👀 Watchlist &amp; alerts</h2></div><div id="watchbox">Loading…</div></section>' +
       '<section class="card" id="apps"><div class="sechd"><h2>🧾 My applications &amp; holdings</h2><button class="jbtn" type="button" data-act="newapp">+ Add application</button></div><div id="appform" hidden></div><div id="appbox">Loading…</div></section>' +
       '<section class="card" id="bill"><div class="sechd"><h2>🪪 Membership &amp; billing</h2></div><div id="billbox">Loading…</div></section>' +
       '<section class="card" id="perks"><div class="sechd"><h2>📄 Study Packs &amp; perks</h2></div><div id="perkbox">Loading…</div></section>' +
+      "</div>" +
       '<p class="hint">Prices are as of ' + esc(asOf()) + ' and not live. Your applications and watchlist are private to your account. Information and education only; not investment advice. IPO Atlas is not SEBI-registered.</p>';
   }
   var T = {};
+  function briefs() {
+    if (TAB || !$("briefs")) return;
+    var set = function (k, h) { var b = $("b-" + k); if (b) b.querySelector(".bb").innerHTML = h; };
+    var li = function (a) { return a.length ? "<ul>" + a.map(function (x) { return "<li>" + x + "</li>"; }).join("") + "</ul>" : ""; };
+    var dl = function (d) { var t = today(), diff = Math.round((d - t) / 864e5); return diff === 0 ? "Today" : diff === 1 ? "Tomorrow" : fds(d); };
+    set("news", '<p class="bn"><b>' + NEWS.ev.length + "</b> key date" + (NEWS.ev.length === 1 ? "" : "s") + " in the next 7 days · <b>" + NEWS.it.length + "</b> update" + (NEWS.it.length === 1 ? "" : "s") + " in 30 days</p>" +
+      li(NEWS.ev.slice(0, 3).map(function (e) { return dl(e.d) + ": " + esc(e.n) + " " + e.t; })) + (!mine().length ? '<p class="small">Add IPOs to your watchlist to see their dates here.</p>' : ""));
+    set("watch", '<p class="bn"><b>' + W.length + "</b> IPO" + (W.length === 1 ? "" : "s") + " watched · <b>" + A.length + "</b> alert" + (A.length === 1 ? "" : "s") + " set</p>" + li(W.slice(0, 3).map(function (w) { return esc(w.ipo_name); })) + (!W.length ? '<p class="small">Nothing watched yet.</p>' : ""));
+    if (!PASS) { set("apps", '<p class="small">Comes with the Founding Pass: track applications for you and family, money blocked and refunds.</p>'); set("port", '<p class="small">Comes with the Founding Pass: holdings value, gains and tax year in one place.</p>'); }
+    else {
+      var open = APPS.filter(function (a) { return a.status === "applied"; }).length;
+      set("apps", '<p class="bn"><b>' + APPS.length + "</b> application" + (APPS.length === 1 ? "" : "s") + " · <b>" + open + "</b> awaiting allotment</p>" + (T.blocked ? '<p class="small">Money blocked: <b>' + inr(T.blocked) + "</b></p>" : "") + li(APPS.slice(0, 3).map(function (a) { return esc(a.ipo_name) + " · " + esc(a.applicant || "") + " · " + esc(a.status || ""); })));
+      var L = lots(), h = L.filter(function (x) { return !x.sold; });
+      set("port", '<p class="bn"><b>' + h.length + "</b> holding" + (h.length === 1 ? "" : "s") + " · <b>" + (L.length - h.length) + "</b> sold</p>" + (T.value ? '<p class="small">Value now <b>' + inr(T.value) + "</b>" + (T.gain != null ? ' · <span class="' + (T.gain >= 0 ? "g" : "r") + '">' + (T.gain >= 0 ? "+" : "−") + inr(Math.abs(T.gain)) + "</span> vs issue" : "") + "</p>" : '<p class="small">Mark an application as Allotted to see it here.</p>'));
+    }
+    var plan = { owner: "Owner access", plus: "Founding Plus", founding: "Founding Pass", chai: "Chai Pass", member: "Free member" }[QT.tier] || "Free member";
+    set("bill", '<p class="bn"><b>' + esc(plan) + "</b></p>" + (me.paid_until ? '<p class="small">' + (me.autopay_status === "active" ? "Renews" : "Active until") + " <b>" + fd(new Date(me.paid_until)) + "</b>" + (me.autopay_status ? " · Autopay " + esc(me.autopay_status === "active" ? "on" : "off") : "") + "</p>" : "") + (me.card_no ? '<p class="small">Member No. ' + esc(me.card_no) + (me.founding_no ? " · Founding #" + esc(me.founding_no) : "") + "</p>" : ""));
+    set("perks", '<p class="bn"><b>' + PK + "</b> Study Pack" + (PK === 1 ? "" : "s") + " downloaded</p>" + (QT.tier === "founding" && QT.packs_left != null ? '<p class="small">' + QT.packs_left + " of 5 left this month</p>" : QT.tier === "plus" || QT.tier === "owner" ? '<p class="small">Unlimited with your plan</p>' : ""));
+  }
   function tiles() {
     var h = [["Watching", T.watch == null ? "–" : T.watch, "IPOs"], ["Money blocked", T.blocked == null ? "–" : inr(T.blocked), "in open applications"],
       ["Holdings value", T.value == null ? "–" : inr(T.value), T.gain == null ? "" : (T.gain >= 0 ? "▲ " : "▼ ") + inr(Math.abs(T.gain)) + " vs issue"], ["Alerts set", T.alerts == null ? "–" : T.alerts, "allotment & listing"]];
@@ -286,6 +313,7 @@
     var a = await Promise.all([sb.from("pack_claims").select("ipo_name,created_at").eq("user_id", user.id).order("created_at", { ascending: false }),
       sb.from("service_enquiries").select("service,status,created_at,use_credit,credit_applied").eq("user_id", user.id).order("created_at", { ascending: false })]);
     var K = a[0].data || [], E = a[1].data || [], plus = me.sub_plan === "plus" || me.is_owner;
+    PK = K.length;
     var yearAgo = new Date(Date.now() - 365 * 864e5), used = E.filter(function (e) { return e.credit_applied && new Date(e.created_at) > yearAgo; })[0];
     var pending = E.filter(function (e) { return e.use_credit && !e.credit_applied; })[0];
     var dq = await sb.rpc("my_duo"), DU = !dq.error && dq.data && dq.data.picks ? dq.data : { picks: [], passes: [] };
@@ -317,8 +345,10 @@
       });
     });
     ev.sort(function (a, b) { return a.d - b.d; });
+    NEWS.ev = ev;
     var since = new Date(t); since.setDate(since.getDate() - 30);
     var it = UPD.filter(function (x) { return names.indexOf(x.name) >= 0 && pd(x.time) >= since; }).slice(0, 12);
+    NEWS.it = it;
     var dl = function (d) { var diff = Math.round((d - t) / 864e5); return diff === 0 ? "<b>Today</b>" : diff === 1 ? "Tomorrow" : d.toLocaleDateString("en-IN", { weekday: "short", day: "numeric", month: "short" }); };
     box.innerHTML = (!names.length ? '<p class="small">Add IPOs to your watchlist or log an application, and their key dates and sourced news will appear here.</p>' :
       "<h3>Next 7 days</h3>" + (ev.length ? '<ul class="evl">' + ev.map(function (e) { return '<li><span class="evd">' + dl(e.d) + '</span><span><a href="/ipo/' + slug(e.n) + '/"><b>' + esc(e.n) + "</b></a> " + e.t + "</span></li>"; }).join("") + "</ul>" : '<p class="small">No key dates for your IPOs in the next 7 days.</p>') +

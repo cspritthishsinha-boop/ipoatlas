@@ -47,14 +47,16 @@
       if (w.error) { $("pmsg").innerHTML = '<span class="err">Couldn\'t save just now. Please try again.</span>'; return; }
       $("pmsg").innerHTML = '<span class="ok">Saved ✓</span>';
       $("pname").textContent = [row.first_name, row.last_name].filter(Boolean).join(" ") || "Your name";
-      try { localStorage.setItem("ipoatlas_name", JSON.stringify({ uid: user.id, name: row.first_name || user.email.split("@")[0] })); } catch (x) {}
-      if (window.__setWhoName) window.__setWhoName(row.first_name || user.email.split("@")[0]);
+      var full = [row.first_name, row.last_name].filter(Boolean).join(" ");
+      try { if (full) localStorage.setItem("ipoatlas_name", JSON.stringify({ uid: user.id, name: full })); else localStorage.removeItem("ipoatlas_name"); } catch (x) {}
+      if (window.__setWhoName) window.__setWhoName(full || user.email);
     });
     $("pclear").addEventListener("click", async function () {
       if (!confirm("Clear your name, date of birth and education?")) return;
       var d = await sb.from("profiles").delete().eq("user_id", user.id);
       if (d.error) { $("pmsg").innerHTML = '<span class="err">Couldn\'t clear just now. Please try again.</span>'; return; }
       try { localStorage.removeItem("ipoatlas_name"); } catch (x) {}
+      if (window.__setWhoName) window.__setWhoName(user.email);
       load();
     });
   }
