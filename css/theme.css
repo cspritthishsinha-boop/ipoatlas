@@ -207,7 +207,7 @@ html body .neg,html body td.neg,html body span.neg,html body b.neg,html body .dn
 html body b[style*="1f9d6b"],html body span[style*="1f9d6b"]{color:#1A7353!important}
 html body b[style*="d4553f"],html body span[style*="d4553f"]{color:#B23A28!important}
 /* text links on light tints */
-html body main a:not([class]),html body .lock a:not([class]),html body header .w a[href="/"]{color:#0B6A73!important}
+html body main a:not([class]):not([style*="background"]),html body .lock a:not([class]):not([style*="background"]),html body header .w a[href="/"]{color:#0B6A73!important}
 /* sections that were built for a dark background and now sit on a light tint */
 html body .card.exp{background:#0E3B40!important;border-color:#0E3B40!important}
 html body .card.exp,html body .card.exp div{color:#FFFFFF!important}
