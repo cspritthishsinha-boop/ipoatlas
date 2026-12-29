@@ -1,9 +1,9 @@
 {
 "as_of": "2026-12-29",
-"updated_at": "2026-12-29T16:05+05:30",
+"updated_at": "2026-12-29T18:15+05:30",
 "market": {
-"nifty": 25280.4,
-"nifty_date": "2026-12-24",
+"nifty": 25274.85,
+"nifty_date": "2026-12-29",
 "gsec": 7.27,
 "gsec_date": "2026-12-24",
 "manual": [
@@ -42,8 +42,9 @@
 "date": "2026-12-28",
 "issue": 539,
 "lg": 49.8,
-"cmp": 807.4,
-"ret": 49.8
+"cmp": 837.35,
+"ret": 55.4,
+"cmp_at": "2026-12-28"
 },
 {
 "name": "Carlsberg India",
@@ -51,8 +52,9 @@
 "date": "2026-12-24",
 "issue": 425,
 "lg": 19.8,
-"cmp": 503.8,
-"ret": 18.5
+"cmp": 503.95,
+"ret": 18.6,
+"cmp_at": "2026-12-28"
 },
 {
 "name": "Ujin Pharma",
@@ -60,8 +62,9 @@
 "date": "2026-12-24",
 "issue": 153,
 "lg": 8.5,
-"cmp": 166.86,
-"ret": 9.1
+"cmp": 164.29,
+"ret": 7.4,
+"cmp_at": "2026-12-28"
 },
 {
 "name": "APPL Containers",
@@ -69,8 +72,9 @@
 "date": "2026-12-24",
 "issue": 819,
 "lg": 3.8,
-"cmp": 974,
-"ret": 18.9
+"cmp": 881.55,
+"ret": 7.6,
+"cmp_at": "2026-12-28"
 },
 {
 "name": "Hotel Polo Towers",
@@ -78,8 +82,9 @@
 "date": "2026-12-24",
 "issue": 268,
 "lg": -10.4,
-"cmp": 242,
-"ret": -9.7
+"cmp": 221.7,
+"ret": -17.3,
+"cmp_at": "2026-12-28"
 },
 {
 "name": "Sillverton Industries",
@@ -87,8 +92,9 @@
 "date": "2026-12-23",
 "issue": 72,
 "lg": -1.4,
-"cmp": 73.39,
-"ret": 1.9
+"cmp": 70.02,
+"ret": -2.8,
+"cmp_at": "2026-12-28"
 },
 {
 "name": "Svatantra Microfin",
@@ -96,8 +102,9 @@
 "date": "2026-12-23",
 "issue": 110,
 "lg": 1.8,
-"cmp": 112.0,
-"ret": 1.8
+"cmp": 111.36,
+"ret": 1.2,
+"cmp_at": "2026-12-28"
 },
 {
 "name": "Oravel Stays (OYO)",
@@ -105,8 +112,9 @@
 "date": "2026-12-18",
 "issue": 13.0,
 "lg": 3.8,
-"cmp": 14.68,
-"ret": 12.9
+"cmp": 16.84,
+"ret": 29.5,
+"cmp_at": "2026-12-28"
 },
 {
 "name": "Atomberg Technologies",
@@ -114,8 +122,9 @@
 "date": "2026-12-18",
 "issue": 127.0,
 "lg": 30.7,
-"cmp": 178.07,
-"ret": 40.2
+"cmp": 179.9,
+"ret": 41.7,
+"cmp_at": "2026-12-28"
 },
 {
 "name": "Social Worth Tech (Fibe)",
@@ -123,8 +132,9 @@
 "date": "2026-12-17",
 "issue": 179.0,
 "lg": -0.6,
-"cmp": 191.24,
-"ret": 6.8
+"cmp": 201.72,
+"ret": 12.7,
+"cmp_at": "2026-12-28"
 },
 {
 "name": "Lalbaba Engineering",
@@ -132,8 +142,9 @@
 "date": "2026-12-17",
 "issue": 422.0,
 "lg": 25.6,
-"cmp": 509.15,
-"ret": 20.7
+"cmp": 586.55,
+"ret": 39.0,
+"cmp_at": "2026-12-28"
 },
 {
 "name": "Veritas Finance",
@@ -141,8 +152,9 @@
 "date": "2026-12-16",
 "issue": 351.0,
 "lg": -7.4,
-"cmp": 305.15,
-"ret": -13.1
+"cmp": 290.3,
+"ret": -17.3,
+"cmp_at": "2026-12-28"
 },
 {
 "name": "InCred Holdings",
@@ -150,8 +162,9 @@
 "date": "2026-12-16",
 "issue": 130.0,
 "lg": -0.2,
-"cmp": 147.19,
-"ret": 13.2
+"cmp": 146.69,
+"ret": 12.8,
+"cmp_at": "2026-12-28"
 },
 {
 "name": "Mehta Hitech Industries",
@@ -159,8 +172,9 @@
 "date": "2026-12-15",
 "issue": 240.0,
 "lg": 12.5,
-"cmp": 242.89,
-"ret": 1.2
+"cmp": 237.78,
+"ret": -0.9,
+"cmp_at": "2026-12-28"
 },
 {
 "name": "Milestone Gears",
@@ -168,8 +182,9 @@
 "date": "2026-12-15",
 "issue": 222.0,
 "lg": 2.3,
-"cmp": 229.41,
-"ret": 3.3
+"cmp": 257.48,
+"ret": 16.0,
+"cmp_at": "2026-12-28"
 },
 {
 "name": "Gujarat Victory Forgings",
@@ -177,8 +192,9 @@
 "date": "2026-12-14",
 "issue": 152.0,
 "lg": 0.0,
-"cmp": 163.84,
-"ret": 7.8
+"cmp": 166.97,
+"ret": 9.8,
+"cmp_at": "2026-12-28"
 },
 {
 "name": "TMC Transformers India",
@@ -186,8 +202,9 @@
 "date": "2026-12-11",
 "issue": 642.0,
 "lg": 9.0,
-"cmp": 775.9,
-"ret": 20.9
+"cmp": 755.5,
+"ret": 17.7,
+"cmp_at": "2026-12-28"
 },
 {
 "name": "Travelstack Tech",
@@ -195,8 +212,9 @@
 "date": "2026-12-11",
 "issue": 175.0,
 "lg": -0.6,
-"cmp": 165.96,
-"ret": -5.2
+"cmp": 146.59,
+"ret": -16.2,
+"cmp_at": "2026-12-28"
 },
 {
 "name": "Integris Medtech",
@@ -204,8 +222,9 @@
 "date": "2026-12-11",
 "issue": 473.0,
 "lg": 1.5,
-"cmp": 485.85,
-"ret": 2.7
+"cmp": 579.5,
+"ret": 22.5,
+"cmp_at": "2026-12-28"
 },
 {
 "name": "Encube Ethicals",
@@ -213,8 +232,9 @@
 "date": "2026-12-10",
 "issue": 657.0,
 "lg": 43.8,
-"cmp": 994.35,
-"ret": 51.3
+"cmp": 1096.0,
+"ret": 66.8,
+"cmp_at": "2026-12-28"
 },
 {
 "name": "Swara Baby Products",
@@ -222,8 +242,9 @@
 "date": "2026-12-09",
 "issue": 111.0,
 "lg": 1.0,
-"cmp": 87.9,
-"ret": -20.8
+"cmp": 108.24,
+"ret": -2.5,
+"cmp_at": "2026-12-28"
 },
 {
 "name": "Monomark Engineering",
@@ -231,8 +252,9 @@
 "date": "2026-12-09",
 "issue": 65.0,
 "lg": 18.5,
-"cmp": 82.88,
-"ret": 27.5
+"cmp": 97.57,
+"ret": 50.1,
+"cmp_at": "2026-12-28"
 },
 {
 "name": "Matangi Rubber",
@@ -240,8 +262,9 @@
 "date": "2026-12-08",
 "issue": 172.0,
 "lg": 0.0,
-"cmp": 146.26,
-"ret": -15.0
+"cmp": 145.9,
+"ret": -15.2,
+"cmp_at": "2026-12-28"
 },
 {
 "name": "Foodlink F&B Holdings",
@@ -249,8 +272,9 @@
 "date": "2026-12-03",
 "issue": 191.0,
 "lg": 0.5,
-"cmp": 190.14,
-"ret": -0.5
+"cmp": 161.67,
+"ret": -15.4,
+"cmp_at": "2026-12-28"
 },
 {
 "name": "Mahanadi Coalfields",
@@ -258,8 +282,9 @@
 "date": "2026-11-27",
 "issue": 136.0,
 "lg": -1.5,
-"cmp": 135.06,
-"ret": -0.7
+"cmp": 129.66,
+"ret": -4.7,
+"cmp_at": "2026-12-28"
 },
 {
 "name": "Crystal Crop Protection",
@@ -267,8 +292,9 @@
 "date": "2026-11-26",
 "issue": 272.0,
 "lg": 2.2,
-"cmp": 227.27,
-"ret": -16.4
+"cmp": 202.94,
+"ret": -25.4,
+"cmp_at": "2026-12-28"
 },
 {
 "name": "Bombay Coated & Special Steels",
@@ -276,8 +302,9 @@
 "date": "2026-11-05",
 "issue": 82.0,
 "lg": 11.0,
-"cmp": 82.06,
-"ret": 0.1
+"cmp": 80.94,
+"ret": -1.3,
+"cmp_at": "2026-12-28"
 },
 {
 "name": "M.K.Sons Fine Jewels",
@@ -285,8 +312,9 @@
 "date": "2026-11-04",
 "issue": 162.0,
 "lg": 5.6,
-"cmp": 162.98,
-"ret": 0.6
+"cmp": 197.74,
+"ret": 22.1,
+"cmp_at": "2026-12-28"
 },
 {
 "name": "SFC Environmental Tech",
@@ -294,8 +322,9 @@
 "date": "2026-11-03",
 "issue": 330.0,
 "lg": 7.6,
-"cmp": 463.5,
-"ret": 40.5
+"cmp": 445.45,
+"ret": 35.0,
+"cmp_at": "2026-12-28"
 },
 {
 "name": "BLS Polymers",
@@ -303,8 +332,9 @@
 "date": "2026-11-03",
 "issue": 150.0,
 "lg": 65.3,
-"cmp": 331.55,
-"ret": 121.0
+"cmp": 268.85,
+"ret": 79.2,
+"cmp_at": "2026-12-28"
 },
 {
 "name": "EAAA India Alternatives",
@@ -312,8 +342,9 @@
 "date": "2026-11-02",
 "issue": 1665.0,
 "lg": 0.6,
-"cmp": 1868.0,
-"ret": 12.2
+"cmp": 1927.0,
+"ret": 15.7,
+"cmp_at": "2026-12-28"
 },
 {
 "name": "Jio Platforms",
@@ -321,8 +352,9 @@
 "date": "2026-10-28",
 "issue": 1119.0,
 "lg": 21.4,
-"cmp": 1386.0,
-"ret": 23.9
+"cmp": 1376.0,
+"ret": 23.0,
+"cmp_at": "2026-12-28"
 },
 {
 "name": "Paras Healthcare",
@@ -330,8 +362,9 @@
 "date": "2026-10-28",
 "issue": 693.0,
 "lg": 3.9,
-"cmp": 923.25,
-"ret": 33.2
+"cmp": 872.7,
+"ret": 25.9,
+"cmp_at": "2026-12-28"
 },
 {
 "name": "Zetwerk Manufacturing",
@@ -339,8 +372,9 @@
 "date": "2026-10-23",
 "issue": 151.0,
 "lg": 5.5,
-"cmp": 240.86,
-"ret": 59.5
+"cmp": 239.07,
+"ret": 58.3,
+"cmp_at": "2026-12-28"
 },
 {
 "name": "Sahajanand Medical Tech",
@@ -348,8 +382,9 @@
 "date": "2026-10-23",
 "issue": 344.0,
 "lg": 7.9,
-"cmp": 530.75,
-"ret": 54.3
+"cmp": 660.25,
+"ret": 91.9,
+"cmp_at": "2026-12-28"
 },
 {
 "name": "Bonfiglioli Transmissions",
@@ -357,8 +392,9 @@
 "date": "2026-10-23",
 "issue": 586.0,
 "lg": 0.0,
-"cmp": 725.4,
-"ret": 23.8
+"cmp": 716.2,
+"ret": 22.2,
+"cmp_at": "2026-12-28"
 },
 {
 "name": "Tonbo Imaging India",
@@ -366,8 +402,9 @@
 "date": "2026-10-23",
 "issue": 700.0,
 "lg": 65.7,
-"cmp": 1617.0,
-"ret": 131.0
+"cmp": 1743.0,
+"ret": 149.0,
+"cmp_at": "2026-12-28"
 },
 {
 "name": "Fusion CX",
@@ -375,8 +412,9 @@
 "date": "2026-10-22",
 "issue": 289.0,
 "lg": 5.5,
-"cmp": 277.0,
-"ret": -4.2
+"cmp": 271.7,
+"ret": -6.0,
+"cmp_at": "2026-12-28"
 },
 {
 "name": "HD Fire Protect",
@@ -384,8 +422,9 @@
 "date": "2026-10-21",
 "issue": 271.0,
 "lg": 23.6,
-"cmp": 314.95,
-"ret": 16.2
+"cmp": 319.15,
+"ret": 17.8,
+"cmp_at": "2026-12-28"
 },
 {
 "name": "Vishal Nirmiti",
@@ -393,8 +432,9 @@
 "date": "2026-10-08",
 "issue": 220.0,
 "lg": -2.3,
-"cmp": 113.34,
-"ret": -48.5
+"cmp": 115.01,
+"ret": -47.7,
+"cmp_at": "2026-12-28"
 },
 {
 "name": "Nityas Gems & Jewellery",
@@ -402,8 +442,9 @@
 "date": "2026-10-08",
 "issue": 75.0,
 "lg": 6.7,
-"cmp": 59.63,
-"ret": -20.5
+"cmp": 55.7,
+"ret": -25.7,
+"cmp_at": "2026-12-28"
 },
 {
 "name": "SRIT India",
@@ -411,8 +452,9 @@
 "date": "2026-10-06",
 "issue": 130.0,
 "lg": 13.8,
-"cmp": 102.02,
-"ret": -21.5
+"cmp": 99.68,
+"ret": -23.3,
+"cmp_at": "2026-12-28"
 },
 {
 "name": "Shah Investor's Home",
@@ -420,8 +462,9 @@
 "date": "2026-10-06",
 "issue": 167.0,
 "lg": 2.4,
-"cmp": 131.33,
-"ret": -21.4
+"cmp": 134.02,
+"ret": -19.7,
+"cmp_at": "2026-12-28"
 },
 {
 "name": "Orient Cables (India)",
@@ -429,8 +472,9 @@
 "date": "2026-10-05",
 "issue": 272.0,
 "lg": 65.4,
-"cmp": 350.55,
-"ret": 28.9
+"cmp": 339.4,
+"ret": 24.8,
+"cmp_at": "2026-12-28"
 },
 {
 "name": "Runwal Enterprises",
@@ -438,8 +482,9 @@
 "date": "2026-10-05",
 "issue": 305.0,
 "lg": 0.0,
-"cmp": 277.34,
-"ret": -9.1
+"cmp": 280.03,
+"ret": -8.2,
+"cmp_at": "2026-12-28"
 },
 {
 "name": "German Green Steel & Power",
@@ -447,8 +492,9 @@
 "date": "2026-10-05",
 "issue": 139.0,
 "lg": 2.2,
-"cmp": 105.47,
-"ret": -24.1
+"cmp": 104.16,
+"ret": -25.1,
+"cmp_at": "2026-12-28"
 },
 {
 "name": "Acevector",
@@ -456,8 +502,9 @@
 "date": "2026-10-05",
 "issue": 32.0,
 "lg": -11.5,
-"cmp": 16.38,
-"ret": -48.8
+"cmp": 17.12,
+"ret": -46.5,
+"cmp_at": "2026-12-28"
 },
 {
 "name": "Moneyview",
@@ -465,8 +512,9 @@
 "date": "2026-10-01",
 "issue": 34.0,
 "lg": 61.8,
-"cmp": 48.98,
-"ret": 44.1
+"cmp": 42.51,
+"ret": 25.0,
+"cmp_at": "2026-12-28"
 },
 {
 "name": "A-One Steels India",
@@ -474,8 +522,9 @@
 "date": "2026-10-01",
 "issue": 405.0,
 "lg": 12.3,
-"cmp": 570.9,
-"ret": 41.0
+"cmp": 454.0,
+"ret": 12.1,
+"cmp_at": "2026-12-28"
 },
 {
 "name": "Swastika Infra",
@@ -483,8 +532,9 @@
 "date": "2026-09-30",
 "issue": 185.0,
 "lg": 8.1,
-"cmp": 191.28,
-"ret": 3.4
+"cmp": 178.93,
+"ret": -3.3,
+"cmp_at": "2026-12-28"
 },
 {
 "name": "Adroit Industries (India)",
@@ -492,8 +542,9 @@
 "date": "2026-09-30",
 "issue": 134.0,
 "lg": 75.4,
-"cmp": 158.18,
-"ret": 18.0
+"cmp": 152.17,
+"ret": 13.6,
+"cmp_at": "2026-12-28"
 },
 {
 "name": "Elevate Campuses",
@@ -501,8 +552,9 @@
 "date": "2026-09-30",
 "issue": 362.0,
 "lg": -1.9,
-"cmp": 300.65,
-"ret": -16.9
+"cmp": 279.75,
+"ret": -22.7,
+"cmp_at": "2026-12-28"
 },
 {
 "name": "ArMee Infotech",
@@ -510,8 +562,9 @@
 "date": "2026-09-30",
 "issue": 375.0,
 "lg": 0.0,
-"cmp": 349.3,
-"ret": -6.9
+"cmp": 343.35,
+"ret": -8.4,
+"cmp_at": "2026-12-28"
 },
 {
 "name": "Varmora Granito",
@@ -519,8 +572,9 @@
 "date": "2026-09-29",
 "issue": 148.0,
 "lg": 4.7,
-"cmp": 139.55,
-"ret": -5.7
+"cmp": 134.37,
+"ret": -9.2,
+"cmp_at": "2026-12-28"
 },
 {
 "name": "National Stock Exchange",
@@ -528,8 +582,9 @@
 "date": "2026-09-24",
 "issue": 1785.0,
 "lg": 0.8,
-"cmp": 2693.0,
-"ret": 50.9
+"cmp": 2542.0,
+"ret": 42.4,
+"cmp_at": "2026-12-28"
 },
 {
 "name": "Sonaselection India",
@@ -537,8 +592,9 @@
 "date": "2026-09-24",
 "issue": 99.0,
 "lg": 3.3,
-"cmp": 134.03,
-"ret": 35.4
+"cmp": 114.29,
+"ret": 15.4,
+"cmp_at": "2026-12-28"
 },
 {
 "name": "Hero Motors",
@@ -546,8 +602,9 @@
 "date": "2026-09-23",
 "issue": 84.0,
 "lg": -2.4,
-"cmp": 110.26,
-"ret": 31.3
+"cmp": 99.38,
+"ret": 18.3,
+"cmp_at": "2026-12-28"
 },
 {
 "name": "SS Retail",
@@ -555,8 +612,9 @@
 "date": "2026-09-23",
 "issue": 424.0,
 "lg": 47.2,
-"cmp": 634.05,
-"ret": 49.5
+"cmp": 605.6,
+"ret": 42.8,
+"cmp_at": "2026-12-28"
 },
 {
 "name": "Jindal Supreme (India)",
@@ -564,8 +622,9 @@
 "date": "2026-09-23",
 "issue": 93.0,
 "lg": 29.0,
-"cmp": 155.86,
-"ret": 67.6
+"cmp": 141.75,
+"ret": 52.4,
+"cmp_at": "2026-12-28"
 },
 {
 "name": "Manika Plastech",
@@ -573,8 +632,9 @@
 "date": "2026-09-21",
 "issue": 43.0,
 "lg": 0.0,
-"cmp": 45.14,
-"ret": 5.0
+"cmp": 40.47,
+"ret": -5.9,
+"cmp_at": "2026-12-28"
 },
 {
 "name": "Veegaland Developers",
@@ -582,8 +642,9 @@
 "date": "2026-09-18",
 "issue": 140.0,
 "lg": 10.0,
-"cmp": 142.18,
-"ret": 1.6
+"cmp": 147.11,
+"ret": 5.1,
+"cmp_at": "2026-12-28"
 },
 {
 "name": "Karamtara Engineering",
@@ -591,8 +652,9 @@
 "date": "2026-09-17",
 "issue": 254.0,
 "lg": 26.0,
-"cmp": 360.2,
-"ret": 41.8
+"cmp": 353.25,
+"ret": 39.1,
+"cmp_at": "2026-12-28"
 },
 {
 "name": "LCC Projects",
@@ -600,8 +662,9 @@
 "date": "2026-09-17",
 "issue": 146.0,
 "lg": 29.5,
-"cmp": 118.71,
-"ret": -18.7
+"cmp": 118.74,
+"ret": -18.7,
+"cmp_at": "2026-12-28"
 },
 {
 "name": "Steamhouse India",
@@ -609,8 +672,9 @@
 "date": "2026-09-17",
 "issue": 81.0,
 "lg": 16.7,
-"cmp": 153.43,
-"ret": 89.4
+"cmp": 143.63,
+"ret": 77.3,
+"cmp_at": "2026-12-28"
 },
 {
 "name": "Manipal Payment & Identity",
@@ -618,8 +682,9 @@
 "date": "2026-09-17",
 "issue": 339.0,
 "lg": -2.7,
-"cmp": 299.35,
-"ret": -11.7
+"cmp": 276.35,
+"ret": -18.5,
+"cmp_at": "2026-12-28"
 },
 {
 "name": "Asset Reconstruction Co.",
@@ -627,8 +692,9 @@
 "date": "2026-09-17",
 "issue": 139.0,
 "lg": 0.0,
-"cmp": 119.63,
-"ret": -13.9
+"cmp": 118.09,
+"ret": -15.0,
+"cmp_at": "2026-12-28"
 },
 {
 "name": "Rentomojo",
@@ -636,8 +702,9 @@
 "date": "2026-09-17",
 "issue": 404.0,
 "lg": 19.4,
-"cmp": 615.1,
-"ret": 52.3
+"cmp": 652.6,
+"ret": 61.5,
+"cmp_at": "2026-12-28"
 },
 {
 "name": "Glass Wall Systems",
@@ -645,8 +712,9 @@
 "date": "2026-09-16",
 "issue": 182.0,
 "lg": 6.6,
-"cmp": 246.9,
-"ret": 35.7
+"cmp": 235.0,
+"ret": 29.1,
+"cmp_at": "2026-12-28"
 },
 {
 "name": "Prasol Chemicals",
@@ -654,8 +722,9 @@
 "date": "2026-09-16",
 "issue": 676.0,
 "lg": -9.8,
-"cmp": 700.0,
-"ret": 3.6
+"cmp": 751.2,
+"ret": 11.1,
+"cmp_at": "2026-12-28"
 },
 {
 "name": "Kanohar Electricals",
@@ -663,8 +732,9 @@
 "date": "2026-09-16",
 "issue": 632.0,
 "lg": 8.5,
-"cmp": 912.6,
-"ret": 44.4
+"cmp": 930.4,
+"ret": 47.2,
+"cmp_at": "2026-12-28"
 },
 {
 "name": "Pranav Constructions",
@@ -672,8 +742,9 @@
 "date": "2026-09-15",
 "issue": 124.0,
 "lg": 33.1,
-"cmp": 81.34,
-"ret": -34.4
+"cmp": 82.99,
+"ret": -33.1,
+"cmp_at": "2026-12-28"
 },
 {
 "name": "Deepa Jewellers",
@@ -681,8 +752,9 @@
 "date": "2026-09-08",
 "issue": 177.0,
 "lg": 24.9,
-"cmp": 174.8,
-"ret": -1.2
+"cmp": 169.34,
+"ret": -4.3,
+"cmp_at": "2026-12-28"
 },
 {
 "name": "Rays of Belief",
@@ -691,7 +763,8 @@
 "issue": 239.0,
 "lg": 0.0,
 "cmp": 290.75,
-"ret": 21.7
+"ret": 21.7,
+"cmp_at": null
 },
 {
 "name": "Purple Style Labs",
@@ -699,8 +772,9 @@
 "date": "2026-09-07",
 "issue": 575.0,
 "lg": -7.0,
-"cmp": 553.55,
-"ret": -3.7
+"cmp": 477.05,
+"ret": -17.0,
+"cmp_at": "2026-12-28"
 },
 {
 "name": "ESDS Software Solution",
@@ -708,8 +782,9 @@
 "date": "2026-09-04",
 "issue": 429.0,
 "lg": 76.5,
-"cmp": 1016.0,
-"ret": 136.8
+"cmp": 1018.0,
+"ret": 137.3,
+"cmp_at": "2026-12-28"
 },
 {
 "name": "Priority Jewels",
@@ -717,8 +792,9 @@
 "date": "2026-09-04",
 "issue": 200.0,
 "lg": 15.0,
-"cmp": 233.0,
-"ret": 16.5
+"cmp": 221.9,
+"ret": 10.9,
+"cmp_at": "2026-12-28"
 },
 {
 "name": "Lumino Industries",
@@ -726,8 +802,9 @@
 "date": "2026-09-03",
 "issue": 82.0,
 "lg": 34.1,
-"cmp": 87.35,
-"ret": 6.5
+"cmp": 82.87,
+"ret": 1.1,
+"cmp_at": "2026-12-28"
 },
 {
 "name": "Annu Projects",
@@ -735,8 +812,9 @@
 "date": "2026-09-02",
 "issue": 99.0,
 "lg": -27.3,
-"cmp": 35.17,
-"ret": -64.5
+"cmp": 35.34,
+"ret": -64.3,
+"cmp_at": "2026-12-28"
 },
 {
 "name": "Hy-Tech Engineers",
@@ -744,8 +822,9 @@
 "date": "2026-09-01",
 "issue": 53.0,
 "lg": 41.5,
-"cmp": 78.11,
-"ret": 47.4
+"cmp": 78.52,
+"ret": 48.2,
+"cmp_at": "2026-12-28"
 },
 {
 "name": "Symbiotec Pharmalab",
@@ -753,8 +832,9 @@
 "date": "2026-09-01",
 "issue": 988.0,
 "lg": 0.0,
-"cmp": 1751.0,
-"ret": 77.2
+"cmp": 1762.0,
+"ret": 78.3,
+"cmp_at": "2026-12-28"
 },
 {
 "name": "Skyways Air Services",
@@ -762,8 +842,9 @@
 "date": "2026-09-01",
 "issue": 138.0,
 "lg": -10.1,
-"cmp": 118.94,
-"ret": -13.8
+"cmp": 109.56,
+"ret": -20.6,
+"cmp_at": "2026-12-28"
 },
 {
 "name": "Augmont Enterprises",
@@ -771,8 +852,9 @@
 "date": "2026-08-31",
 "issue": 788.0,
 "lg": 22.0,
-"cmp": 828.4,
-"ret": 5.1
+"cmp": 851.15,
+"ret": 8.0,
+"cmp_at": "2026-12-28"
 },
 {
 "name": "Tempsens Instruments",
@@ -780,8 +862,9 @@
 "date": "2026-08-28",
 "issue": 300.0,
 "lg": 111.0,
-"cmp": 591.75,
-"ret": 97.2
+"cmp": 607.1,
+"ret": 102.4,
+"cmp_at": "2026-12-28"
 },
 {
 "name": "Gaja Alternative AM",
@@ -789,8 +872,9 @@
 "date": "2026-08-26",
 "issue": 160.0,
 "lg": 15.6,
-"cmp": 122.08,
-"ret": -23.7
+"cmp": 116.99,
+"ret": -26.9,
+"cmp_at": "2026-12-28"
 },
 {
 "name": "Sunshine Pictures",
@@ -799,7 +883,8 @@
 "issue": 360.0,
 "lg": 10.0,
 "cmp": 579.95,
-"ret": 61.1
+"ret": 61.1,
+"cmp_at": null
 },
 {
 "name": "Shankesh Jewellers",
@@ -807,8 +892,9 @@
 "date": "2026-08-25",
 "issue": 93.0,
 "lg": 11.1,
-"cmp": 70.51,
-"ret": -24.2
+"cmp": 67.14,
+"ret": -27.8,
+"cmp_at": "2026-12-28"
 },
 {
 "name": "Horizon Industrial Parks",
@@ -816,8 +902,9 @@
 "date": "2026-08-24",
 "issue": 60.0,
 "lg": 0.4,
-"cmp": 45.44,
-"ret": -24.3
+"cmp": 44.02,
+"ret": -26.6,
+"cmp_at": "2026-12-28"
 },
 {
 "name": "Lalithaa Jewellery Mart",
@@ -825,8 +912,9 @@
 "date": "2026-08-24",
 "issue": 201.0,
 "lg": 31.8,
-"cmp": 264.8,
-"ret": 31.7
+"cmp": 279.1,
+"ret": 38.9,
+"cmp_at": "2026-12-28"
 },
 {
 "name": "Behari Lal Engineering",
@@ -834,8 +922,9 @@
 "date": "2026-08-19",
 "issue": 285.0,
 "lg": 63.2,
-"cmp": 383.15,
-"ret": 34.4
+"cmp": 378.25,
+"ret": 32.7,
+"cmp_at": "2026-12-28"
 },
 {
 "name": "Shiprocket",
@@ -843,8 +932,9 @@
 "date": "2026-08-19",
 "issue": 97.0,
 "lg": 35.1,
-"cmp": 115.1,
-"ret": 18.7
+"cmp": 113.13,
+"ret": 16.6,
+"cmp_at": "2026-12-28"
 },
 {
 "name": "Milky Mist Dairy Food",
@@ -852,8 +942,9 @@
 "date": "2026-08-18",
 "issue": 140.0,
 "lg": 17.9,
-"cmp": 311.0,
-"ret": 122.1
+"cmp": 310.65,
+"ret": 121.9,
+"cmp_at": "2026-12-28"
 },
 {
 "name": "Molbio Diagnostics",
@@ -861,8 +952,9 @@
 "date": "2026-08-17",
 "issue": 807.0,
 "lg": 21.4,
-"cmp": 1415.0,
-"ret": 75.3
+"cmp": 1473.0,
+"ret": 82.5,
+"cmp_at": "2026-12-28"
 },
 {
 "name": "Dhoot Transmission",
@@ -870,8 +962,9 @@
 "date": "2026-08-17",
 "issue": 871.0,
 "lg": 37.8,
-"cmp": 1878.0,
-"ret": 115.6
+"cmp": 1881.0,
+"ret": 116.0,
+"cmp_at": "2026-12-28"
 },
 {
 "name": "LEAP India",
@@ -879,8 +972,9 @@
 "date": "2026-08-14",
 "issue": 159.0,
 "lg": 4.3,
-"cmp": 152.55,
-"ret": -4.1
+"cmp": 146.47,
+"ret": -7.9,
+"cmp_at": "2026-12-28"
 },
 {
 "name": "Technocraft Ventures",
@@ -888,8 +982,9 @@
 "date": "2026-08-14",
 "issue": 212.0,
 "lg": 34.0,
-"cmp": 584.8,
-"ret": 175.8
+"cmp": 502.2,
+"ret": 136.9,
+"cmp_at": "2026-12-28"
 },
 {
 "name": "Ardee Industries",
@@ -897,8 +992,9 @@
 "date": "2026-08-12",
 "issue": 53.0,
 "lg": 35.8,
-"cmp": 37.84,
-"ret": -28.6
+"cmp": 34.78,
+"ret": -34.4,
+"cmp_at": "2026-12-28"
 },
 {
 "name": "MV Electrosystems",
@@ -906,8 +1002,9 @@
 "date": "2026-08-06",
 "issue": 425.0,
 "lg": 22.4,
-"cmp": 670.95,
-"ret": 57.9
+"cmp": 696.4,
+"ret": 63.9,
+"cmp_at": "2026-12-28"
 },
 {
 "name": "Juniper Green Energy",
@@ -915,8 +1012,9 @@
 "date": "2026-08-06",
 "issue": 225.0,
 "lg": 8.9,
-"cmp": 250.27,
-"ret": 11.2
+"cmp": 247.22,
+"ret": 9.9,
+"cmp_at": "2026-12-28"
 },
 {
 "name": "Manipal Health Enterprises",
@@ -924,8 +1022,9 @@
 "date": "2026-08-05",
 "issue": 590.0,
 "lg": 10.5,
-"cmp": 788.05,
-"ret": 33.6
+"cmp": 795.5,
+"ret": 34.8,
+"cmp_at": "2026-12-28"
 },
 {
 "name": "Indo-MIM",
@@ -933,8 +1032,9 @@
 "date": "2026-07-30",
 "issue": 485.0,
 "lg": 44.3,
-"cmp": 1609.0,
-"ret": 231.8
+"cmp": 1524.0,
+"ret": 214.2,
+"cmp_at": "2026-12-29T15:04+05:30"
 },
 {
 "name": "Lohia Corp",
@@ -942,8 +1042,9 @@
 "date": "2026-07-30",
 "issue": 425.0,
 "lg": 8.5,
-"cmp": 490.15,
-"ret": 15.3
+"cmp": 465.0,
+"ret": 9.4,
+"cmp_at": "2026-12-29T15:04+05:30"
 },
 {
 "name": "Xtranet Technologies",
@@ -951,8 +1052,9 @@
 "date": "2026-07-30",
 "issue": 127.0,
 "lg": 7.1,
-"cmp": 215.1,
-"ret": 69.4
+"cmp": 208.35,
+"ret": 64.1,
+"cmp_at": "2026-12-29T15:04+05:30"
 },
 {
 "name": "Caliber Mining & Logistics",
@@ -960,8 +1062,9 @@
 "date": "2026-07-24",
 "issue": 424.0,
 "lg": 18.0,
-"cmp": 575.5,
-"ret": 35.7
+"cmp": 532.5,
+"ret": 25.6,
+"cmp_at": "2026-12-29T15:04+05:30"
 },
 {
 "name": "Alpine Texworld",
@@ -969,8 +1072,9 @@
 "date": "2026-07-21",
 "issue": 105.0,
 "lg": 0.0,
-"cmp": 37.65,
-"ret": -64.1
+"cmp": 35.3,
+"ret": -66.4,
+"cmp_at": "2026-12-29T15:04+05:30"
 },
 {
 "name": "SBI Funds Management",
@@ -978,8 +1082,9 @@
 "date": "2026-07-21",
 "issue": 574.0,
 "lg": 6.8,
-"cmp": 548.9,
-"ret": -4.4
+"cmp": 498.2,
+"ret": -13.2,
+"cmp_at": "2026-12-29T15:04+05:30"
 },
 {
 "name": "Laser Power & Infra",
@@ -987,8 +1092,9 @@
 "date": "2026-07-16",
 "issue": 214.0,
 "lg": 25.7,
-"cmp": 208.35,
-"ret": -2.6
+"cmp": 190.45,
+"ret": -11.0,
+"cmp_at": "2026-12-29T15:04+05:30"
 },
 {
 "name": "Kusumgar",
@@ -996,8 +1102,9 @@
 "date": "2026-07-15",
 "issue": 419.0,
 "lg": 37.0,
-"cmp": 540.15,
-"ret": 28.9
+"cmp": 522.8,
+"ret": 24.8,
+"cmp_at": "2026-12-29T15:04+05:30"
 },
 {
 "name": "Knack Packaging",
@@ -1005,8 +1112,9 @@
 "date": "2026-07-08",
 "issue": 170.0,
 "lg": 9.4,
-"cmp": 193.25,
-"ret": 13.7
+"cmp": 175.05,
+"ret": 3.0,
+"cmp_at": "2026-12-29T15:04+05:30"
 },
 {
 "name": "Aastha Spintex",
@@ -1017,7 +1125,8 @@
 "cmp": 21.43,
 "ret": -68.5,
 "adj": 2,
-"adj_note": "after 1:1 bonus (28 Sep 2026)"
+"adj_note": "after 1:1 bonus (28 Sep 2026)",
+"cmp_at": null
 },
 {
 "name": "CSM Technologies",
@@ -1025,8 +1134,9 @@
 "date": "2026-07-02",
 "issue": 113.0,
 "lg": 0.0,
-"cmp": 75.69,
-"ret": -33.0
+"cmp": 78.5,
+"ret": -30.5,
+"cmp_at": "2026-12-29T15:04+05:30"
 },
 {
 "name": "Waterways Leisure Tourism",
@@ -1037,7 +1147,8 @@
 "cmp": 90.15,
 "ret": 11.6,
 "adj": 10,
-"adj_note": "after 1:10 split (25 Aug 2026)"
+"adj_note": "after 1:10 split (25 Aug 2026)",
+"cmp_at": null
 },
 {
 "name": "Advit Jewels",
@@ -1045,8 +1156,9 @@
 "date": "2026-07-01",
 "issue": 138.0,
 "lg": 36.9,
-"cmp": 294.0,
-"ret": 113.0
+"cmp": 260.4,
+"ret": 88.7,
+"cmp_at": "2026-12-29T15:04+05:30"
 },
 {
 "name": "Turtlemint Fintech",
@@ -1054,8 +1166,9 @@
 "date": "2026-06-29",
 "issue": 152.0,
 "lg": -10.4,
-"cmp": 56.17,
-"ret": -63.0
+"cmp": 54.76,
+"ret": -64.0,
+"cmp_at": "2026-12-29T15:04+05:30"
 }
 ],
 "upcoming": [
@@ -1101,7 +1214,7 @@
 "upper": 265,
 "lot": 56,
 "size": 429,
-"sub": 3.04,
+"sub": 3.3,
 "limited": false
 },
 {
@@ -1131,7 +1244,7 @@
 "upper": 106,
 "lot": 141,
 "size": 435,
-"sub": 1.23,
+"sub": 1.36,
 "limited": false
 },
 {

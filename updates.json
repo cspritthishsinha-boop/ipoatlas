@@ -1,6 +1,22 @@
 {
- "updated_at": "2026-12-29T16:05+05:30",
+ "updated_at": "2026-12-29T18:15+05:30",
  "items": [
+  {
+   "time": "2026-12-29T18:15+05:30",
+   "name": "Transline Technologies",
+   "kind": "Subscription",
+   "text": "At the end of day 2 (29 Dec), the issue was subscribed 3.30 times: QIB 0.79x, NII 9.12x, retail 2.24x. Bidding closes on 30 Dec.",
+   "src": "IPOGyani 17:20 IST (HDFC Sky 3.30x at 17:05)",
+   "url": "https://ipogyani.com/ipo/transline-technologies-ipo/subscription"
+  },
+  {
+   "time": "2026-12-29T18:15+05:30",
+   "name": "Oswal Cables",
+   "kind": "Subscription",
+   "text": "At the end of day 2 (29 Dec), the issue was subscribed 1.36 times: QIB 0.46x, NII 1.76x, retail 1.68x. HDFC Sky reported 1.40 times (QIB 0.46x) at 17:05. Bidding closes on 30 Dec.",
+   "src": "IPOGyani 17:20 IST; HDFC Sky 17:05 IST",
+   "url": "https://ipogyani.com/ipo/oswal-cables/subscription"
+  },
   {
    "time": "2026-12-29T16:05+05:30",
    "name": "Transline Technologies",
