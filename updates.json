@@ -1,6 +1,30 @@
 {
- "updated_at": "2026-12-29T13:05+05:30",
+ "updated_at": "2026-12-29T14:10+05:30",
  "items": [
+  {
+   "time": "2026-12-29T14:05+05:30",
+   "name": "Transline Technologies",
+   "kind": "Subscription",
+   "text": "Intraday on day 2 (14:05 IST), the issue was subscribed 2.68 times: QIB 0.67x, NII 7.52x, retail 1.76x. The figure will change until bidding closes on 30 Dec.",
+   "src": "IPOGyani (Univest 2.2x at 12:00, QIB 0.66x)",
+   "url": "https://ipogyani.com/ipo/transline-technologies-ipo/subscription"
+  },
+  {
+   "time": "2026-12-29T14:05+05:30",
+   "name": "Oswal Cables",
+   "kind": "Subscription",
+   "text": "Intraday on day 2 (14:05 IST), the issue was subscribed 1.00 times: QIB 0.29x, NII 1.13x, retail 1.34x. The figure will change until bidding closes on 30 Dec.",
+   "src": "IPOGyani (IPO Guru 0.93x at 13:22, QIB 0.29x)",
+   "url": "https://ipogyani.com/ipo/oswal-cables/subscription"
+  },
+  {
+   "time": "2026-12-29T14:05+05:30",
+   "name": "Shriram Food Industry",
+   "kind": "Subscription",
+   "text": "Intraday on day 2 (14:05 IST), the issue was subscribed 4.78 times: QIB 15.74x, NII 11.89x, retail 1.69x. The figure will change until bidding closes on 30 Dec.",
+   "src": "IPOGyani (IPO Guru 4.55x at 13:22, QIB 15.71x)",
+   "url": "https://ipogyani.com/ipo/shriram-food-industry/subscription"
+  },
   {
    "time": "2026-12-29T13:05+05:30",
    "name": "Shriram Food Industry",
