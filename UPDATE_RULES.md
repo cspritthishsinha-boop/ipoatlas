@@ -86,7 +86,7 @@ Never invent figures. Label intraday numbers as intraday. If a source fails, kee
 ## Freshness on bidding days (added 22 Dec)
 - While any mainboard IPO is open for bidding, its subscription figure (`sub`, total times) counts as a material change: update it on EVERY hourly run from the exchange or a reliable live-subscription page, even if nothing else changed. Users compare it with other sites.
 - Closing evening (added 30 Dec 2026, LESSONS L10): after the 5 pm close, every hourly run keeps looking for the closing figures until financials.json `d` [QIB, NII, Retail, Total] is filled from two sources that agree (exchange or two trackers), and sets `sub`/`qib` to them, with an updates.json item. If sources differ, store the pair that agrees and name the other value in the item. audit.py fails from 7 pm IST on the closing day if this is not done.
-- Closing prices (added 30 Dec 2026): if by the 18:07 hourly run the listed prices still carry the previous day's date on a trading day (the 5:23 pm refresh did not publish), that hourly run refreshes them to the day's close per the Prices rule.
+- Closing prices (added 30 Dec 2026): on a trading day, if any hourly run from 18:07 to 22:07 finds the listed prices still dated before that day's close (the 5:23 pm refresh did not publish), it refreshes them to the day's close per the Prices rule (second named source for any move over 25%). audit.py warns on every price older than the last NSE close (from 4 pm IST) and fails on prices more than 4 days older.
 - Fill any missing `lot` (shares per lot) as soon as the price band is announced. Anjali LabTech's lot is 27 shares.
 
 ## Company analysis pages (js/analysis.js)

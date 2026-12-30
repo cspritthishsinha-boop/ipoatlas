@@ -64,10 +64,12 @@ for u in D.get("listed", []):
     d = iso(u.get("date"))
     if d and not _td(d): err(f"{u['name']}: listing date {d} is not an NSE trading day")
 # ---------- price freshness: every price carries its own date ----------
-_lc = today
+_lc = today if _ist_hour >= 16 else today - dt.timedelta(days=1)  # last NSE close: today's from 4 pm IST (LESSONS L8)
 while not _td(_lc): _lc -= dt.timedelta(days=1)
-_stale = [u["name"] for u in D.get("listed", []) if not u.get("cmp_at") or iso(u["cmp_at"]) < _lc - dt.timedelta(days=4)]
-if _stale: warn(f"{len(_stale)} listed prices are undated or older than 4 days (shown as delayed): " + ", ".join(_stale[:8]) + ("…" if len(_stale) > 8 else ""))
+_stale = [u["name"] for u in D.get("listed", []) if not u.get("cmp_at") or iso(u["cmp_at"]) < _lc]
+if _stale: warn(f"{len(_stale)} listed prices are undated or older than the last NSE close {_lc} (shown as delayed): " + ", ".join(_stale[:8]) + ("…" if len(_stale) > 8 else ""))
+_old = [u["name"] for u in D.get("listed", []) if u.get("cmp_at") and iso(u["cmp_at"]) < _lc - dt.timedelta(days=4)]
+if _old: err(f"{len(_old)} listed prices are more than 4 days older than the last close: " + ", ".join(_old[:8]))
 
 # ---------- current issues ----------
 for u in D.get("upcoming", []):
