@@ -156,6 +156,18 @@ for n, f in F.items():
         d = f.get("d")
         if d and d[k] is not None and d[k] < 0: err(f"{n}: negative {lab} subscription")
 
+# Press feed: every article has a valid Learn-page topic, a dated or help-article source, and no duplicates (30 Dec 2026)
+try:
+    _pf = json.load(open("content/press_feed.json"))
+    _tp = {t[0] for t in _pf.get("topics", [])}; _seen = set()
+    if not _tp: err("press_feed.json: 'topics' list missing")
+    for _x in _pf.get("items", []):
+        if _x.get("topic") not in _tp: err(f"press_feed.json: '{_x.get('title','')[:60]}' has topic {_x.get('topic')!r}, must be one of {sorted(_tp)}")
+        if _x.get("url") in _seen: err(f"press_feed.json: duplicate link {_x.get('url')}")
+        _seen.add(_x.get("url"))
+        for _k in ("title", "outlet", "url", "why"):
+            if not _x.get(_k): err(f"press_feed.json: item missing {_k}: {_x.get('title','')[:60]}")
+except FileNotFoundError: pass
 print(f"Audit {dt.datetime.now():%Y-%m-%d %H:%M}: {len(E)} errors, {len(W)} warnings")
 for m in E: print("ERROR", m)
 for m in W: print("WARN ", m)

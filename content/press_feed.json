@@ -1,63 +1,730 @@
 {
-  "_note": "IPO Atlas press feed. Shown on the homepage runner and as 'From the press' on hub pages (js/nav.js reads this file; no rebuild needed). Rules: only links you opened or that a search result returned with that exact URL; headline exactly as published; one line 'why' in our own words, no copied text, no GMP figures, no buy/sell views of our own; tags from: news, gmp, subscription, listing, performance, allotment, reviews, anchor, apply, tax. Newest first; keep at most 60 items.",
-  "updated": "2026-12-30",
-  "items": [
-    {"title": "Krishna Buildspace shares list at up to 3% premium over IPO price", "outlet": "Business Standard", "date": "2026-12-30", "url": "https://www.business-standard.com/markets/news/krishna-buildspace-shares-list-at-up-to-3-premium-over-ipo-price-126123000192_1.html", "why": "Shows how a well-subscribed EPC builder still opened only slightly above its issue price on both exchanges.", "tags": ["listing", "performance", "news"]},
-    {"title": "Oswal Cables IPO Last Day: Strong retail, NII response, but QIBs lag; what does Anil Singhvi recommend?", "outlet": "Zee Business", "date": "2026-12-30", "url": "https://www.zeebiz.com/markets/ipo/news-oswal-cables-ipo-last-day-strong-retail-nii-response-but-qibs-lag-what-does-anil-singhvi-recommend-407862", "why": "Closing-day look at which investor groups backed the cable maker's issue, with a market commentator's view as reported.", "tags": ["subscription", "reviews"]},
-    {"title": "Transline Technologies IPO: Should investors bid on the final day? Anil Singhvi explains", "outlet": "Zee Business", "date": "2026-12-30", "url": "https://www.zeebiz.com/markets/ipo/news-transline-technologies-ipo-should-investors-bid-on-the-final-day-anil-singhvi-explains-407868", "why": "Final-day read on Transline's demand and a TV analyst's reasoning, useful context before the bidding window shuts.", "tags": ["subscription", "reviews"]},
-    {"title": "Sagar Defence, Supreet Chemicals shares make decent debuts; Krishna Buildspace list on positive note", "outlet": "Business Today", "date": "2026-12-30", "url": "https://www.businesstoday.in/markets/trending-stocks/story/sagar-defence-supreet-chemicals-shares-make-decent-debuts-krishna-buildspace-list-on-positive-note-576311-2026-12-30", "why": "One place to see how all three mainboard IPOs from the Dec 22-24 window opened against their issue prices.", "tags": ["listing", "performance"]},
-    {"title": "Sagar Defence Engineering Makes Positive Market Debut, 7% Listing Premium Gives Way To Selling Pressure", "outlet": "Free Press Journal", "date": "2026-12-30", "url": "https://www.freepressjournal.in/business/sagar-defence-engineering-makes-positive-market-debut-7-listing-premium-gives-way-to-selling-pressure", "why": "Shows how quickly an opening premium can fade during the first day of trading.", "tags": ["listing", "performance"]},
-    {"title": "Best Performing IPOs Of 2026: Companies That Delivered The Highest Listing Gains", "outlet": "Outlook Money", "date": "2026-12-28", "url": "https://www.outlookmoney.com/invest/best-performing-ipos-of-2026-companies-that-delivered-the-highest-listing-gains", "why": "Year-end look at the biggest debut-day winners of 2026 and how several later diverged from their listing pop.", "tags": ["performance", "listing"]},
-    {"title": "Anjali Labtech makes stellar debut, lists at 50% premium over IPO price", "outlet": "Business Standard", "date": "2026-12-28", "url": "https://www.business-standard.com/markets/news/anjali-labtech-makes-stellar-debut-lists-at-50-premium-over-ipo-price-126122800172_1.html", "why": "Listing-day result for the lab-grown diamond maker, with its opening price on both exchanges and how each investor category bid.", "tags": ["listing", "performance", "news"]},
-    {"title": "IPO Alert! Oswal Cables, Shriram Food Industry, Transline Technologies Open For Subscription: All Details", "outlet": "ETV Bharat", "date": "2026-12-28", "url": "https://www.etvbharat.com/en/business/ipo-alert-oswal-cables-shriram-food-industry-ipo-transline-technologies-ipo-open-for-subscription-all-details-enn26122803785", "why": "One-stop sheet on this week's three open issues: size, price band, bidding deadline and expected listing date.", "tags": ["news", "apply", "subscription"]},
-    {"title": "IPOs this week: 3 issues to raise over ₹1,000 crore; Anjali Labtech, Sagar Defence among 5 listings", "outlet": "Business Today", "date": "2026-12-28", "url": "https://www.businesstoday.in/markets/ipo-corner/story/ipos-this-week-3-issues-to-raise-over-rs1000-crore-anjali-labtech-sagar-defence-among-5-listings-575814-2026-12-28", "why": "Weekly calendar showing which issues open and which recent IPOs debut on the exchanges in the last week of 2026.", "tags": ["news", "listing"]},
-    {"title": "Transline Technologies' IPO subscribed 1.63 times on Day 1", "outlet": "The Hans India", "date": "2026-12-28", "url": "https://www.thehansindia.com/business/transline-technologies-ipo-subscribed-163-times-on-day-1-1156877", "why": "Opening-day bids by investor category from NSE data, showing non-institutional demand running well ahead of retail and QIB books.", "tags": ["subscription", "news"]},
-    {"title": "IPO mobilisation hits ₹1.97 trn in 2026, ₹3.56 trn in pipeline for 2027", "outlet": "Business Standard", "date": "2026-12-28", "url": "https://www.business-standard.com/markets/ipo/ipo-mobilisation-hits-1-97-trn-in-2026-3-56-trn-in-pipeline-for-2027-126122800245_1.html", "why": "A year-end tally of how much Indian companies raised through IPOs in 2026 and how big next year's queue looks.", "tags": ["news", "performance"]},
-    {"title": "Oswal Cables IPO: Brokerages mixed on ₹435-cr issue; check key details", "outlet": "Business Standard", "date": "2026-12-28", "url": "https://www.business-standard.com/markets/news/oswal-cables-ipo-brokerages-mixed-on-435-cr-issue-check-key-details-126122800146_1.html", "why": "Sets out where brokerages disagree on Oswal Cables, from expansion plans to valuation against listed peers.", "tags": ["reviews", "apply"]},
-    {"title": "Transline Technologies IPO: Why analysts find it a compelling long-term bet", "outlet": "Business Standard", "date": "2026-12-28", "url": "https://www.business-standard.com/markets/news/transline-technologies-ipo-why-analysts-find-it-a-compelling-long-term-bet-126122800149_1.html", "why": "Reports the analyst case on Transline Technologies' business and financials as the issue opens; read alongside the offer document.", "tags": ["reviews", "apply"]},
-    {"title": "Shriram Food Industry IPO: Why SBI Securities recommends avoiding the issue", "outlet": "Business Standard", "date": "2026-12-28", "url": "https://www.business-standard.com/amp/markets/news/shriram-food-industry-ipo-why-sbi-securities-recommends-avoiding-the-issue-126122800139_1.html", "why": "Explains the concerns one brokerage raised on Shriram Food Industry, a useful counterpoint for anyone weighing the issue.", "tags": ["reviews", "apply"]},
-    {"title": "Startup IPOs In 2027: A Bigger Pipeline, But A Higher Bar", "outlet": "Inc42", "date": "2026-12-27", "url": "https://inc42.com/features/startup-ipos-in-2027-a-bigger-pipeline-but-a-higher-bar/", "why": "Looks back at this year's startup listings and the names lining up for 2027, and why profits may matter more than growth.", "tags": ["news", "performance"]},
-    {"title": "पैसा रखें तैयार! इस हफ्ते 3 IPO से कमाई का मौका, ₹14,112 से निवेश शुरू", "outlet": "Business Standard Hindi", "date": "2026-12-27", "url": "https://hindi.business-standard.com/markets/ipo/ipos-this-week-oswal-cables-shriram-food-industry-transline-technologies-price-band-lot-size-id-17950538173", "why": "Hindi round-up of the three mainboard issues opening 28 December, with price bands, lot sizes and minimum application amounts.", "tags": ["news", "apply"]},
-    {"title": "Year Ender 2026 | More Companies, Smaller Issues And A Changing Indian IPO Market", "outlet": "Outlook Business", "date": "2026-12-25", "url": "https://www.outlookbusiness.com/corporate/year-ender-2026-more-companies-smaller-issues-and-a-changing-indian-ipo-market", "why": "A look back at 2026: more listings, smaller median issue sizes, choosier demand and how early returns changed over the year.", "tags": ["news", "performance", "listing"]},
-    {"title": "Oswal Cables raises Rs 130.5 cr from anchor investors Rs 435-cr IPO to open on Dec 28", "outlet": "The Week", "date": "2026-12-24", "url": "https://www.theweek.in/wire-updates/business/2026/12/24/oswal-cables-raises-rs-130-5-cr-from-anchor-investors-rs-435-cr-ipo-to-open-on-dec-28.html", "why": "Shows the anchor demand and the fresh-issue versus offer-for-sale split before the Oswal Cables issue opens.", "tags": ["anchor", "news"]},
-    {"title": "Transline Technologies IPO Opens December 28: Profit Up 45%, Cash Flow Turns Positive; Should You Subscribe?", "outlet": "Goodreturns", "date": "2026-12-24", "url": "https://www.goodreturns.in/news/transline-technologies-ipo-opens-december-28-profit-up-cash-flow-turns-positive-should-you-subscribe-1556419.html", "why": "Walks through Transline's prospectus numbers and notes the issue is a pure offer for sale, with one brokerage's view as reported.", "tags": ["reviews", "news"]},
-    {"title": "Shriram Food Industry IPO opens on December 28: Check price band, lot size and key risks", "outlet": "News24", "date": "2026-12-24", "url": "https://news24online.com/business/ipo/shriram-food-industry-ipo-opens-on-december-28-check-price-band-lot-size-and-key-risks/965668/", "why": "Lists the rice exporter's issue terms and the business risks a brokerage flagged, such as export dependence and low capacity use.", "tags": ["reviews", "apply"]},
-    {"title": "Krishna Buildspace IPO subscribed 6.52 times on final day", "outlet": "The Week", "date": "2026-12-24", "url": "https://www.theweek.in/wire-updates/business/2026/12/24/krishna-buildspace-ipo-subscribed-6-52-times-on-final-day.html", "why": "Final-day demand for the construction firm's small issue, with the listing date, from exchange data.", "tags": ["subscription", "news"]},
-    {"title": "Ahead of IPO Transline Technologies secures Rs 129 cr from anchor investors", "outlet": "The Week", "date": "2026-12-24", "url": "https://www.theweek.in/wire-updates/business/2026/12/24/ahead-of-ipo-transline-technologies-secures-rs-129-cr-from-anchor-investors.html", "why": "Anchor round before the fully offer-for-sale issue opens on 28 December, plus the planned listing date.", "tags": ["anchor", "news"]},
-    {"title": "Carlsberg India shares: Anand Rathi, Elara & 6 others initiate coverage; check price targets", "outlet": "Business Today", "date": "2026-12-24", "url": "https://www.businesstoday.in/markets/trending-stocks/story/carlsberg-india-shares-anand-rathi-elara-6-others-initiate-coverage-check-price-targets-575536-2026-12-24", "why": "Collects how several brokerages started covering Carlsberg India right after its debut, as each firm's own view.", "tags": ["reviews", "performance", "listing"]},
-    {"title": "Sagar Defence IPO fully booked on Day 3; issue closes today — key details", "outlet": "Business Today", "date": "2026-12-24", "url": "https://www.businesstoday.in/markets/ipo-corner/story/sagar-defence-ipo-fully-booked-on-day-3-issue-closes-today-key-details-575503-2026-12-24", "why": "Final-day category-wise demand for Sagar Defence, showing where bids came from before the book closed.", "tags": ["subscription", "news"]},
-    {"title": "Carlsberg India shares makes strong D-Street debut, lists at 20% premium", "outlet": "Business Standard", "date": "2026-12-24", "url": "https://www.business-standard.com/markets/news/carlsberg-india-shares-makes-strong-d-street-debut-lists-at-20-premium-126122400182_1.html", "why": "Listing-day result for the year's big brewery offer, an all-OFS issue that drew heavy demand, with opening prices on both exchanges.", "tags": ["listing", "performance"]},
-    {"title": "SEBI Monthly Bulletin, December 2026", "outlet": "SEBI", "date": "2026-12-23", "url": "https://www.sebi.gov.in/sebi_data/attachdocs/dec-2026/1798009162810.pdf", "why": "Official monthly data on November's IPOs, including demand by investor category and how many issues listed above or below price.", "tags": ["performance", "listing"]},
-    {"title": "Sagar Defence IPO: SEBI scrutiny, fund manager stakes and expensive valuations raise concerns", "outlet": "Business Today", "date": "2026-12-23", "url": "https://www.businesstoday.in/markets/ipo-corner/story/sagar-defence-ipo-sebi-scrutiny-fund-manager-stakes-and-expensive-valuations-raise-concerns-575200-2026-12-23", "why": "Explains the regulator's look at fund managers' personal stakes and sets out the split brokerage opinions on valuation.", "tags": ["news", "reviews", "anchor"]},
-    {"title": "Sebi's revised SME IPO norms to reshape listing choices, improve access", "outlet": "Business Standard", "date": "2026-12-23", "url": "https://www.business-standard.com/markets/news/sebi-s-revised-sme-ipo-norms-to-reshape-listing-choices-improve-access-126122300960_1.html", "why": "Explains how the new market-cap test lets mid-sized firms choose a platform, and what smaller tickets mean for SME investors.", "tags": ["news", "apply"]},
-    {"title": "Svatantra Microfin makes muted market debut, lists at 1.8% premium on NSE", "outlet": "Business Standard", "date": "2026-12-23", "url": "https://www.business-standard.com/amp/markets/ipo/svatantra-microfin-makes-muted-market-debut-lists-at-1-8-premium-on-nse-126122301299_1.html", "why": "Listing-day report with the category-wise subscription behind the debut.", "tags": ["listing", "news", "subscription"]},
-    {"title": "Shriram Food Industry IPO To Open On 28 December", "outlet": "BW Businessworld", "date": "2026-12-23", "url": "https://www.businessworld.in/article/shriram-food-industry-ipo-to-open-on-28-december-639735", "why": "Sets out the rice exporter's issue dates, price band, fresh-issue and OFS split, debt-repayment plan and recent financials in one place.", "tags": ["news", "apply"]},
-    {"title": "Sagar Defence Engineering IPO opens: Should you subscribe or skip? Check ratings, reviews & risks", "outlet": "Business Today", "date": "2026-12-22", "url": "https://www.businesstoday.in/markets/ipo-corner/story/sagar-defence-engineering-ipo-opens-should-you-subscribe-or-skip-check-ratings-reviews-risks-574872-2026-12-22", "why": "Rounds up how brokerages split on the Sagar Defence issue and the risks each flagged.", "tags": ["reviews"]},
-    {"title": "SEBI Overhauls SME IPO Rules, Caps Exchange MD Terms at 5 Years, Raises AIF Investor Consent Threshold to 75%", "outlet": "Moneylife", "date": "2026-12-22", "url": "https://www.moneylife.in/article/sebi-overhauls-sme-ipo-rules-caps-exchange-md-terms-at-5-years-raises-aif-investor-consent-threshold-to-75-percentage/82541.html", "why": "Plain list of the new SME IPO rules, from smaller minimum applications to more allottees and monitoring agencies.", "tags": ["news", "apply"]},
-    {"title": "Krishna Buildspace IPO opens today: Should you subscribe or avoid this issue?", "outlet": "Business Today", "date": "2026-12-22", "url": "https://www.businesstoday.in/markets/ipo-corner/story/krishna-buildspace-ipo-opens-today-should-you-subscribe-or-avoid-this-issue-574888-2026-12-22", "why": "Rounds up how several brokerages read the issue, including concerns on cash conversion and pricing against peers.", "tags": ["reviews"]},
-    {"title": "Oswal Cables IPO to open on December 28; check price band, issue size & more", "outlet": "Business Today", "date": "2026-12-22", "url": "https://www.businesstoday.in/markets/ipo-corner/story/oswal-cables-ipo-to-open-on-december-28-check-price-band-issue-size-more-574907-2026-12-22", "why": "Quick reference for dates, price band, fresh issue versus promoter sale and planned use of proceeds.", "tags": ["news", "apply"]},
-    {"title": "Key decisions taken in the SEBI Board Meeting dated 22nd December, 2026", "outlet": "SEBI", "date": "2026-12-22", "url": "https://www.sebi.gov.in/sebi_data/attachdocs/dec-2026/1797943932566.pdf", "why": "The regulator's own summary of the SME IPO overhaul: ₹1 lakh minimum application, profit tests, lock-ins and monitoring of proceeds.", "tags": ["news", "apply", "anchor"]},
-    {"title": "Transline Technologies IPO to open on December 28; check issue details & financials", "outlet": "Business Today", "date": "2026-12-21", "url": "https://www.businesstoday.in/markets/ipo-corner/story/transline-technologies-ipo-to-open-on-december-28-check-issue-details-financials-574667-2026-12-21", "why": "Dates, price band and structure of next week's Transline issue, including that it is entirely an offer for sale.", "tags": ["news", "apply"]},
-    {"title": "India’s ₹1.97 Lakh Crore IPO Boom In 2026: Which Companies Struck Gold & Which Left Investors Disappointed?", "outlet": "Free Press Journal", "date": "2026-12-21", "url": "https://freepressjournal.in/business/indias-197-lakh-crore-ipo-boom-in-2026-which-companies-struck-gold-which-left-investors-disappointed", "why": "Year-end look at 2026's record fundraising, naming both the strongest debuts and the listings that fell below issue price.", "tags": ["performance", "listing"]},
-    {"title": "PRISM Ends Debut Session 13.2% Above IPO Price On BSE", "outlet": "Inc42", "date": "2026-12-18", "url": "https://inc42.com/buzz/oyo-parent-prism-makes-stock-market-debut-at-3-85-premium-to-ipo-price/", "why": "How OYO parent's shares moved from a small listing pop to a stronger close, and where fresh issue money is going.", "tags": ["listing", "performance"]},
-    {"title": "SEBI's GMP clampdown: Will retail IPO participation take a hit?", "outlet": "Business Standard", "date": "2026-12-18", "url": "https://www.business-standard.com/markets/news/sebi-s-gmp-clampdown-will-retail-ipo-participation-take-a-hit-126121800070_1.html", "why": "How retail subscription has trended over a decade, and what market experts expect after SEBI's GMP advisory.", "tags": ["gmp", "subscription", "news"]},
-    {"title": "SEBI cracks down on IPO grey market premium publicity", "outlet": "Moneylife", "date": "2026-12-17", "url": "https://www.moneylife.in/article/sebi-cracks-down-on-ipo-grey-market-premium-publicity-tells-intermediaries-not-to-publish-gmp-figures/82482.html", "why": "What the 16 December SEBI advisory asks exchanges and brokers to stop doing.", "tags": ["gmp", "news"]},
-    {"title": "Carlsberg IPO review: Strong brands, growth plans drive 'subscribe' calls", "outlet": "Business Standard", "date": "2026-12-17", "url": "https://www.business-standard.com/amp/markets/news/carlsberg-ipo-review-strong-brands-growth-plans-drive-subscribe-calls-126121700186_1.html", "why": "A round-up of what named brokerages said about the issue; their views, not ours.", "tags": ["reviews"]},
-    {"title": "Advisory on publication and dissemination of information relating to Grey Market Premium", "outlet": "SEBI", "date": "2026-12-16", "url": "https://www.sebi.gov.in/sebi_data/attachdocs/dec-2026/1797420314167.pdf", "why": "The regulator's December advisory, in full.", "tags": ["gmp", "news"]},
-    {"title": "FIBE IPO opens: Strong growth, scalable model underpin 'Subscribe' call", "outlet": "Business Standard", "date": "2026-12-10", "url": "https://www.business-standard.com/amp/markets/news/fibe-ipo-subscription-open-should-you-subscribe-or-avoid-review-risk-126121000420_1.html", "why": "Brokerage views and valuation on the Social Worth Technologies (FIBE) issue, as reported.", "tags": ["reviews"]},
-    {"title": "Travelstack Tech to float ₹663 cr IPO on Dec 4, sets price band at ₹166-175", "outlet": "Business Standard", "date": "2026-12-01", "url": "https://www.business-standard.com/amp/markets/ipo/travelstack-tech-to-float-663-cr-ipo-on-dec-4-sets-price-band-at-166-175-126120100196_1.html", "why": "Issue structure, quota split and anchor date announced for the issue.", "tags": ["news", "anchor"]},
-    {"title": "Don't rely on grey market premium for IPOs, SEBI asks intermediaries to stop publishing GMP figures", "outlet": "Moneylife", "date": "2026-11-24", "url": "https://www.moneylife.in/article/dont-rely-on-grey-market-premium-for-ipos-sebi-asks-intermediaries-to-stop-publishing-gmp-figures/82261.html", "why": "Plain summary of SEBI's November advisory on GMP.", "tags": ["gmp", "news"]},
-    {"title": "Advisory regarding unregulated pre-listing premium (GMP) for upcoming IPOs, PR No. 75/2026", "outlet": "SEBI", "date": "2026-11-23", "url": "https://www.sebi.gov.in/sebi_data/attachdocs/nov-2026/1795441481174.pdf", "why": "SEBI's own press release on why GMP is unreliable.", "tags": ["gmp", "news"]},
-    {"title": "23 companies to see IPO lock-in expiry by Nov-end; Jio Platforms in focus", "outlet": "Business Standard", "date": "2026-11-16", "url": "https://www.business-standard.com/amp/markets/news/23-companies-to-see-ipo-lock-in-expiry-by-nov-end-jio-platforms-in-focus-126111600876_1.html", "why": "Which recent listings had anchor shares unlocking, and where they traded against issue price.", "tags": ["anchor", "performance"]},
-    {"title": "IPOs delivered 21% average listing gains, but did investors actually make money?", "outlet": "Business Today", "date": "2026-11-04", "url": "https://www.businesstoday.in/personal-finance/story/ipos-delivered-21-average-listing-gains-but-did-investors-actually-make-money-565507-2026-11-04", "why": "Uses a six-year study of mainboard listings to separate day-one pops from later returns, with a checklist of what to examine before bidding.", "tags": ["performance", "apply"]},
-    {"title": "Jio Platforms IPO fully subscribed in less than 35 minutes of opening", "outlet": "Business Standard", "date": "2026-10-21", "url": "https://www.business-standard.com/amp/markets/ipo/jio-platforms-ipo-subscription-qib-retail-anchor-investor-126102100328_1.html", "why": "How institutional, NII and retail demand built up on day one, and who led the anchor book.", "tags": ["subscription", "anchor"]},
-    {"title": "What should you do with your loss-making investments in SME IPOs?", "outlet": "Business Standard", "date": "2026-10-08", "url": "https://www.business-standard.com/amp/finance/personal-finance/what-should-you-do-with-your-loss-making-investments-in-sme-ipos-126100801592_1.html", "why": "About half of 2026's SME listings trade below issue; how to think about weak holdings.", "tags": ["performance", "listing"]},
-    {"title": "Blockbuster IPOs, lacklustre returns: 7 of 11 trade below issue price", "outlet": "Business Standard", "date": "2026-09-30", "url": "https://www.business-standard.com/amp/markets/news/blockbuster-ipos-lacklustre-returns-7-of-11-trade-below-issue-price-126093000224_1.html", "why": "India's biggest IPOs since 2021 and why issue pricing matters.", "tags": ["performance", "listing"]},
-    {"title": "Nifty IPO index up 19.5% in 2026 as broad market slips, shows data", "outlet": "Business Standard", "date": "2026-09-28", "url": "https://www.business-standard.com/markets/news/nifty-ipo-index-is-up-19-5-ytd-as-the-broad-market-slips-126092801118_1.html", "why": "The other side of the story: new listings as a group versus the Nifty.", "tags": ["performance"]},
-    {"title": "IPO frenzy: Why retail investors need to look beyond subscription, GMP buzz", "outlet": "Business Standard", "date": "2026-08-26", "url": "https://www.business-standard.com/markets/ipo/ipo-frenzy-why-retail-investors-need-to-look-beyond-subscription-gmp-buzz-126082600720_1.html", "why": "Why heavy subscription and grey-market chatter can mislead small investors.", "tags": ["subscription", "gmp"]},
-    {"title": "52 of 112 FY26 IPOs below issue price; analysts advise selective buying", "outlet": "Business Standard", "date": "2026-05-04", "url": "https://www.business-standard.com/markets/ipo/over-50-fy26-ipos-fall-below-issue-price-analysts-advise-selective-buying-126050400834_1.html", "why": "Nearly half of last financial year's mainboard IPOs fell below their offer price.", "tags": ["performance", "listing"]},
-    {"title": "Subscribed to Fabtech Tech IPO? Here's how to check allotment status online", "outlet": "Business Standard", "date": "2025-10-03", "url": "https://www.business-standard.com/amp/markets/ipo/subscribed-to-fabtech-tech-ipo-here-s-how-to-check-allotment-status-online-direct-links-latest-gmp-125100300156_1.html", "why": "Step-by-step walk-through of BSE, NSE and registrar status pages (works for any IPO).", "tags": ["allotment", "apply"]},
-    {"title": "What should I do if I have not received the IPO mandate?", "outlet": "Upstox help centre", "date": "", "url": "https://upstox.com/help-center/248994", "why": "A broker's checklist, including the 5 pm mandate cut-off on the closing day.", "tags": ["apply", "allotment"]},
-    {"title": "Why is the IPO allotment status not available on the RTA's portal?", "outlet": "Zerodha support", "date": "", "url": "https://support.zerodha.com/category/console/ipo/articles/ipo-allotment-rta", "why": "Why registrars sometimes show “No records found” for applications that were not allotted.", "tags": ["allotment"]}
+ "_note": "IPO Atlas press feed. Shown on the homepage runner and as 'From the press' on hub pages (js/nav.js reads this file; no rebuild needed). Rules: only links you opened or that a search result returned with that exact URL; headline exactly as published; one line 'why' in our own words, no copied text, no GMP figures, no buy/sell views of our own; tags from: news, gmp, subscription, listing, performance, allotment, reviews, anchor, apply, tax. Newest first; keep at most 60 items. Every item must have 'topic', one of: trends, rules, apply, issues, demand, listing, views (see 'topics'); choose the one that best fits what a reader learns from the article. The Learn page groups articles by topic.",
+ "updated": "2026-12-30",
+ "items": [
+  {
+   "title": "Krishna Buildspace shares list at up to 3% premium over IPO price",
+   "outlet": "Business Standard",
+   "date": "2026-12-30",
+   "url": "https://www.business-standard.com/markets/news/krishna-buildspace-shares-list-at-up-to-3-premium-over-ipo-price-126123000192_1.html",
+   "why": "Shows how a well-subscribed EPC builder still opened only slightly above its issue price on both exchanges.",
+   "tags": [
+    "listing",
+    "performance",
+    "news"
+   ],
+   "topic": "listing"
+  },
+  {
+   "title": "Oswal Cables IPO Last Day: Strong retail, NII response, but QIBs lag; what does Anil Singhvi recommend?",
+   "outlet": "Zee Business",
+   "date": "2026-12-30",
+   "url": "https://www.zeebiz.com/markets/ipo/news-oswal-cables-ipo-last-day-strong-retail-nii-response-but-qibs-lag-what-does-anil-singhvi-recommend-407862",
+   "why": "Closing-day look at which investor groups backed the cable maker's issue, with a market commentator's view as reported.",
+   "tags": [
+    "subscription",
+    "reviews"
+   ],
+   "topic": "views"
+  },
+  {
+   "title": "Transline Technologies IPO: Should investors bid on the final day? Anil Singhvi explains",
+   "outlet": "Zee Business",
+   "date": "2026-12-30",
+   "url": "https://www.zeebiz.com/markets/ipo/news-transline-technologies-ipo-should-investors-bid-on-the-final-day-anil-singhvi-explains-407868",
+   "why": "Final-day read on Transline's demand and a TV analyst's reasoning, useful context before the bidding window shuts.",
+   "tags": [
+    "subscription",
+    "reviews"
+   ],
+   "topic": "views"
+  },
+  {
+   "title": "Sagar Defence, Supreet Chemicals shares make decent debuts; Krishna Buildspace list on positive note",
+   "outlet": "Business Today",
+   "date": "2026-12-30",
+   "url": "https://www.businesstoday.in/markets/trending-stocks/story/sagar-defence-supreet-chemicals-shares-make-decent-debuts-krishna-buildspace-list-on-positive-note-576311-2026-12-30",
+   "why": "One place to see how all three mainboard IPOs from the Dec 22-24 window opened against their issue prices.",
+   "tags": [
+    "listing",
+    "performance"
+   ],
+   "topic": "listing"
+  },
+  {
+   "title": "Sagar Defence Engineering Makes Positive Market Debut, 7% Listing Premium Gives Way To Selling Pressure",
+   "outlet": "Free Press Journal",
+   "date": "2026-12-30",
+   "url": "https://www.freepressjournal.in/business/sagar-defence-engineering-makes-positive-market-debut-7-listing-premium-gives-way-to-selling-pressure",
+   "why": "Shows how quickly an opening premium can fade during the first day of trading.",
+   "tags": [
+    "listing",
+    "performance"
+   ],
+   "topic": "listing"
+  },
+  {
+   "title": "Best Performing IPOs Of 2026: Companies That Delivered The Highest Listing Gains",
+   "outlet": "Outlook Money",
+   "date": "2026-12-28",
+   "url": "https://www.outlookmoney.com/invest/best-performing-ipos-of-2026-companies-that-delivered-the-highest-listing-gains",
+   "why": "Year-end look at the biggest debut-day winners of 2026 and how several later diverged from their listing pop.",
+   "tags": [
+    "performance",
+    "listing"
+   ],
+   "topic": "trends"
+  },
+  {
+   "title": "Anjali Labtech makes stellar debut, lists at 50% premium over IPO price",
+   "outlet": "Business Standard",
+   "date": "2026-12-28",
+   "url": "https://www.business-standard.com/markets/news/anjali-labtech-makes-stellar-debut-lists-at-50-premium-over-ipo-price-126122800172_1.html",
+   "why": "Listing-day result for the lab-grown diamond maker, with its opening price on both exchanges and how each investor category bid.",
+   "tags": [
+    "listing",
+    "performance",
+    "news"
+   ],
+   "topic": "listing"
+  },
+  {
+   "title": "IPO Alert! Oswal Cables, Shriram Food Industry, Transline Technologies Open For Subscription: All Details",
+   "outlet": "ETV Bharat",
+   "date": "2026-12-28",
+   "url": "https://www.etvbharat.com/en/business/ipo-alert-oswal-cables-shriram-food-industry-ipo-transline-technologies-ipo-open-for-subscription-all-details-enn26122803785",
+   "why": "One-stop sheet on this week's three open issues: size, price band, bidding deadline and expected listing date.",
+   "tags": [
+    "news",
+    "apply",
+    "subscription"
+   ],
+   "topic": "issues"
+  },
+  {
+   "title": "IPOs this week: 3 issues to raise over ₹1,000 crore; Anjali Labtech, Sagar Defence among 5 listings",
+   "outlet": "Business Today",
+   "date": "2026-12-28",
+   "url": "https://www.businesstoday.in/markets/ipo-corner/story/ipos-this-week-3-issues-to-raise-over-rs1000-crore-anjali-labtech-sagar-defence-among-5-listings-575814-2026-12-28",
+   "why": "Weekly calendar showing which issues open and which recent IPOs debut on the exchanges in the last week of 2026.",
+   "tags": [
+    "news",
+    "listing"
+   ],
+   "topic": "issues"
+  },
+  {
+   "title": "Transline Technologies' IPO subscribed 1.63 times on Day 1",
+   "outlet": "The Hans India",
+   "date": "2026-12-28",
+   "url": "https://www.thehansindia.com/business/transline-technologies-ipo-subscribed-163-times-on-day-1-1156877",
+   "why": "Opening-day bids by investor category from NSE data, showing non-institutional demand running well ahead of retail and QIB books.",
+   "tags": [
+    "subscription",
+    "news"
+   ],
+   "topic": "demand"
+  },
+  {
+   "title": "IPO mobilisation hits ₹1.97 trn in 2026, ₹3.56 trn in pipeline for 2027",
+   "outlet": "Business Standard",
+   "date": "2026-12-28",
+   "url": "https://www.business-standard.com/markets/ipo/ipo-mobilisation-hits-1-97-trn-in-2026-3-56-trn-in-pipeline-for-2027-126122800245_1.html",
+   "why": "A year-end tally of how much Indian companies raised through IPOs in 2026 and how big next year's queue looks.",
+   "tags": [
+    "news",
+    "performance"
+   ],
+   "topic": "trends"
+  },
+  {
+   "title": "Oswal Cables IPO: Brokerages mixed on ₹435-cr issue; check key details",
+   "outlet": "Business Standard",
+   "date": "2026-12-28",
+   "url": "https://www.business-standard.com/markets/news/oswal-cables-ipo-brokerages-mixed-on-435-cr-issue-check-key-details-126122800146_1.html",
+   "why": "Sets out where brokerages disagree on Oswal Cables, from expansion plans to valuation against listed peers.",
+   "tags": [
+    "reviews",
+    "apply"
+   ],
+   "topic": "views"
+  },
+  {
+   "title": "Transline Technologies IPO: Why analysts find it a compelling long-term bet",
+   "outlet": "Business Standard",
+   "date": "2026-12-28",
+   "url": "https://www.business-standard.com/markets/news/transline-technologies-ipo-why-analysts-find-it-a-compelling-long-term-bet-126122800149_1.html",
+   "why": "Reports the analyst case on Transline Technologies' business and financials as the issue opens; read alongside the offer document.",
+   "tags": [
+    "reviews",
+    "apply"
+   ],
+   "topic": "views"
+  },
+  {
+   "title": "Shriram Food Industry IPO: Why SBI Securities recommends avoiding the issue",
+   "outlet": "Business Standard",
+   "date": "2026-12-28",
+   "url": "https://www.business-standard.com/amp/markets/news/shriram-food-industry-ipo-why-sbi-securities-recommends-avoiding-the-issue-126122800139_1.html",
+   "why": "Explains the concerns one brokerage raised on Shriram Food Industry, a useful counterpoint for anyone weighing the issue.",
+   "tags": [
+    "reviews",
+    "apply"
+   ],
+   "topic": "views"
+  },
+  {
+   "title": "Startup IPOs In 2027: A Bigger Pipeline, But A Higher Bar",
+   "outlet": "Inc42",
+   "date": "2026-12-27",
+   "url": "https://inc42.com/features/startup-ipos-in-2027-a-bigger-pipeline-but-a-higher-bar/",
+   "why": "Looks back at this year's startup listings and the names lining up for 2027, and why profits may matter more than growth.",
+   "tags": [
+    "news",
+    "performance"
+   ],
+   "topic": "trends"
+  },
+  {
+   "title": "पैसा रखें तैयार! इस हफ्ते 3 IPO से कमाई का मौका, ₹14,112 से निवेश शुरू",
+   "outlet": "Business Standard Hindi",
+   "date": "2026-12-27",
+   "url": "https://hindi.business-standard.com/markets/ipo/ipos-this-week-oswal-cables-shriram-food-industry-transline-technologies-price-band-lot-size-id-17950538173",
+   "why": "Hindi round-up of the three mainboard issues opening 28 December, with price bands, lot sizes and minimum application amounts.",
+   "tags": [
+    "news",
+    "apply"
+   ],
+   "topic": "issues"
+  },
+  {
+   "title": "Year Ender 2026 | More Companies, Smaller Issues And A Changing Indian IPO Market",
+   "outlet": "Outlook Business",
+   "date": "2026-12-25",
+   "url": "https://www.outlookbusiness.com/corporate/year-ender-2026-more-companies-smaller-issues-and-a-changing-indian-ipo-market",
+   "why": "A look back at 2026: more listings, smaller median issue sizes, choosier demand and how early returns changed over the year.",
+   "tags": [
+    "news",
+    "performance",
+    "listing"
+   ],
+   "topic": "trends"
+  },
+  {
+   "title": "Oswal Cables raises Rs 130.5 cr from anchor investors Rs 435-cr IPO to open on Dec 28",
+   "outlet": "The Week",
+   "date": "2026-12-24",
+   "url": "https://www.theweek.in/wire-updates/business/2026/12/24/oswal-cables-raises-rs-130-5-cr-from-anchor-investors-rs-435-cr-ipo-to-open-on-dec-28.html",
+   "why": "Shows the anchor demand and the fresh-issue versus offer-for-sale split before the Oswal Cables issue opens.",
+   "tags": [
+    "anchor",
+    "news"
+   ],
+   "topic": "demand"
+  },
+  {
+   "title": "Transline Technologies IPO Opens December 28: Profit Up 45%, Cash Flow Turns Positive; Should You Subscribe?",
+   "outlet": "Goodreturns",
+   "date": "2026-12-24",
+   "url": "https://www.goodreturns.in/news/transline-technologies-ipo-opens-december-28-profit-up-cash-flow-turns-positive-should-you-subscribe-1556419.html",
+   "why": "Walks through Transline's prospectus numbers and notes the issue is a pure offer for sale, with one brokerage's view as reported.",
+   "tags": [
+    "reviews",
+    "news"
+   ],
+   "topic": "issues"
+  },
+  {
+   "title": "Shriram Food Industry IPO opens on December 28: Check price band, lot size and key risks",
+   "outlet": "News24",
+   "date": "2026-12-24",
+   "url": "https://news24online.com/business/ipo/shriram-food-industry-ipo-opens-on-december-28-check-price-band-lot-size-and-key-risks/965668/",
+   "why": "Lists the rice exporter's issue terms and the business risks a brokerage flagged, such as export dependence and low capacity use.",
+   "tags": [
+    "reviews",
+    "apply"
+   ],
+   "topic": "issues"
+  },
+  {
+   "title": "Krishna Buildspace IPO subscribed 6.52 times on final day",
+   "outlet": "The Week",
+   "date": "2026-12-24",
+   "url": "https://www.theweek.in/wire-updates/business/2026/12/24/krishna-buildspace-ipo-subscribed-6-52-times-on-final-day.html",
+   "why": "Final-day demand for the construction firm's small issue, with the listing date, from exchange data.",
+   "tags": [
+    "subscription",
+    "news"
+   ],
+   "topic": "demand"
+  },
+  {
+   "title": "Ahead of IPO Transline Technologies secures Rs 129 cr from anchor investors",
+   "outlet": "The Week",
+   "date": "2026-12-24",
+   "url": "https://www.theweek.in/wire-updates/business/2026/12/24/ahead-of-ipo-transline-technologies-secures-rs-129-cr-from-anchor-investors.html",
+   "why": "Anchor round before the fully offer-for-sale issue opens on 28 December, plus the planned listing date.",
+   "tags": [
+    "anchor",
+    "news"
+   ],
+   "topic": "demand"
+  },
+  {
+   "title": "Carlsberg India shares: Anand Rathi, Elara & 6 others initiate coverage; check price targets",
+   "outlet": "Business Today",
+   "date": "2026-12-24",
+   "url": "https://www.businesstoday.in/markets/trending-stocks/story/carlsberg-india-shares-anand-rathi-elara-6-others-initiate-coverage-check-price-targets-575536-2026-12-24",
+   "why": "Collects how several brokerages started covering Carlsberg India right after its debut, as each firm's own view.",
+   "tags": [
+    "reviews",
+    "performance",
+    "listing"
+   ],
+   "topic": "views"
+  },
+  {
+   "title": "Sagar Defence IPO fully booked on Day 3; issue closes today — key details",
+   "outlet": "Business Today",
+   "date": "2026-12-24",
+   "url": "https://www.businesstoday.in/markets/ipo-corner/story/sagar-defence-ipo-fully-booked-on-day-3-issue-closes-today-key-details-575503-2026-12-24",
+   "why": "Final-day category-wise demand for Sagar Defence, showing where bids came from before the book closed.",
+   "tags": [
+    "subscription",
+    "news"
+   ],
+   "topic": "demand"
+  },
+  {
+   "title": "Carlsberg India shares makes strong D-Street debut, lists at 20% premium",
+   "outlet": "Business Standard",
+   "date": "2026-12-24",
+   "url": "https://www.business-standard.com/markets/news/carlsberg-india-shares-makes-strong-d-street-debut-lists-at-20-premium-126122400182_1.html",
+   "why": "Listing-day result for the year's big brewery offer, an all-OFS issue that drew heavy demand, with opening prices on both exchanges.",
+   "tags": [
+    "listing",
+    "performance"
+   ],
+   "topic": "listing"
+  },
+  {
+   "title": "SEBI Monthly Bulletin, December 2026",
+   "outlet": "SEBI",
+   "date": "2026-12-23",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/dec-2026/1798009162810.pdf",
+   "why": "Official monthly data on November's IPOs, including demand by investor category and how many issues listed above or below price.",
+   "tags": [
+    "performance",
+    "listing"
+   ],
+   "topic": "trends"
+  },
+  {
+   "title": "Sagar Defence IPO: SEBI scrutiny, fund manager stakes and expensive valuations raise concerns",
+   "outlet": "Business Today",
+   "date": "2026-12-23",
+   "url": "https://www.businesstoday.in/markets/ipo-corner/story/sagar-defence-ipo-sebi-scrutiny-fund-manager-stakes-and-expensive-valuations-raise-concerns-575200-2026-12-23",
+   "why": "Explains the regulator's look at fund managers' personal stakes and sets out the split brokerage opinions on valuation.",
+   "tags": [
+    "news",
+    "reviews",
+    "anchor"
+   ],
+   "topic": "views"
+  },
+  {
+   "title": "Sebi's revised SME IPO norms to reshape listing choices, improve access",
+   "outlet": "Business Standard",
+   "date": "2026-12-23",
+   "url": "https://www.business-standard.com/markets/news/sebi-s-revised-sme-ipo-norms-to-reshape-listing-choices-improve-access-126122300960_1.html",
+   "why": "Explains how the new market-cap test lets mid-sized firms choose a platform, and what smaller tickets mean for SME investors.",
+   "tags": [
+    "news",
+    "apply"
+   ],
+   "topic": "rules"
+  },
+  {
+   "title": "Svatantra Microfin makes muted market debut, lists at 1.8% premium on NSE",
+   "outlet": "Business Standard",
+   "date": "2026-12-23",
+   "url": "https://www.business-standard.com/amp/markets/ipo/svatantra-microfin-makes-muted-market-debut-lists-at-1-8-premium-on-nse-126122301299_1.html",
+   "why": "Listing-day report with the category-wise subscription behind the debut.",
+   "tags": [
+    "listing",
+    "news",
+    "subscription"
+   ],
+   "topic": "listing"
+  },
+  {
+   "title": "Shriram Food Industry IPO To Open On 28 December",
+   "outlet": "BW Businessworld",
+   "date": "2026-12-23",
+   "url": "https://www.businessworld.in/article/shriram-food-industry-ipo-to-open-on-28-december-639735",
+   "why": "Sets out the rice exporter's issue dates, price band, fresh-issue and OFS split, debt-repayment plan and recent financials in one place.",
+   "tags": [
+    "news",
+    "apply"
+   ],
+   "topic": "issues"
+  },
+  {
+   "title": "Sagar Defence Engineering IPO opens: Should you subscribe or skip? Check ratings, reviews & risks",
+   "outlet": "Business Today",
+   "date": "2026-12-22",
+   "url": "https://www.businesstoday.in/markets/ipo-corner/story/sagar-defence-engineering-ipo-opens-should-you-subscribe-or-skip-check-ratings-reviews-risks-574872-2026-12-22",
+   "why": "Rounds up how brokerages split on the Sagar Defence issue and the risks each flagged.",
+   "tags": [
+    "reviews"
+   ],
+   "topic": "views"
+  },
+  {
+   "title": "SEBI Overhauls SME IPO Rules, Caps Exchange MD Terms at 5 Years, Raises AIF Investor Consent Threshold to 75%",
+   "outlet": "Moneylife",
+   "date": "2026-12-22",
+   "url": "https://www.moneylife.in/article/sebi-overhauls-sme-ipo-rules-caps-exchange-md-terms-at-5-years-raises-aif-investor-consent-threshold-to-75-percentage/82541.html",
+   "why": "Plain list of the new SME IPO rules, from smaller minimum applications to more allottees and monitoring agencies.",
+   "tags": [
+    "news",
+    "apply"
+   ],
+   "topic": "rules"
+  },
+  {
+   "title": "Krishna Buildspace IPO opens today: Should you subscribe or avoid this issue?",
+   "outlet": "Business Today",
+   "date": "2026-12-22",
+   "url": "https://www.businesstoday.in/markets/ipo-corner/story/krishna-buildspace-ipo-opens-today-should-you-subscribe-or-avoid-this-issue-574888-2026-12-22",
+   "why": "Rounds up how several brokerages read the issue, including concerns on cash conversion and pricing against peers.",
+   "tags": [
+    "reviews"
+   ],
+   "topic": "views"
+  },
+  {
+   "title": "Oswal Cables IPO to open on December 28; check price band, issue size & more",
+   "outlet": "Business Today",
+   "date": "2026-12-22",
+   "url": "https://www.businesstoday.in/markets/ipo-corner/story/oswal-cables-ipo-to-open-on-december-28-check-price-band-issue-size-more-574907-2026-12-22",
+   "why": "Quick reference for dates, price band, fresh issue versus promoter sale and planned use of proceeds.",
+   "tags": [
+    "news",
+    "apply"
+   ],
+   "topic": "issues"
+  },
+  {
+   "title": "Key decisions taken in the SEBI Board Meeting dated 22nd December, 2026",
+   "outlet": "SEBI",
+   "date": "2026-12-22",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/dec-2026/1797943932566.pdf",
+   "why": "The regulator's own summary of the SME IPO overhaul: ₹1 lakh minimum application, profit tests, lock-ins and monitoring of proceeds.",
+   "tags": [
+    "news",
+    "apply",
+    "anchor"
+   ],
+   "topic": "rules"
+  },
+  {
+   "title": "Transline Technologies IPO to open on December 28; check issue details & financials",
+   "outlet": "Business Today",
+   "date": "2026-12-21",
+   "url": "https://www.businesstoday.in/markets/ipo-corner/story/transline-technologies-ipo-to-open-on-december-28-check-issue-details-financials-574667-2026-12-21",
+   "why": "Dates, price band and structure of next week's Transline issue, including that it is entirely an offer for sale.",
+   "tags": [
+    "news",
+    "apply"
+   ],
+   "topic": "issues"
+  },
+  {
+   "title": "India’s ₹1.97 Lakh Crore IPO Boom In 2026: Which Companies Struck Gold & Which Left Investors Disappointed?",
+   "outlet": "Free Press Journal",
+   "date": "2026-12-21",
+   "url": "https://freepressjournal.in/business/indias-197-lakh-crore-ipo-boom-in-2026-which-companies-struck-gold-which-left-investors-disappointed",
+   "why": "Year-end look at 2026's record fundraising, naming both the strongest debuts and the listings that fell below issue price.",
+   "tags": [
+    "performance",
+    "listing"
+   ],
+   "topic": "trends"
+  },
+  {
+   "title": "PRISM Ends Debut Session 13.2% Above IPO Price On BSE",
+   "outlet": "Inc42",
+   "date": "2026-12-18",
+   "url": "https://inc42.com/buzz/oyo-parent-prism-makes-stock-market-debut-at-3-85-premium-to-ipo-price/",
+   "why": "How OYO parent's shares moved from a small listing pop to a stronger close, and where fresh issue money is going.",
+   "tags": [
+    "listing",
+    "performance"
+   ],
+   "topic": "listing"
+  },
+  {
+   "title": "SEBI's GMP clampdown: Will retail IPO participation take a hit?",
+   "outlet": "Business Standard",
+   "date": "2026-12-18",
+   "url": "https://www.business-standard.com/markets/news/sebi-s-gmp-clampdown-will-retail-ipo-participation-take-a-hit-126121800070_1.html",
+   "why": "How retail subscription has trended over a decade, and what market experts expect after SEBI's GMP advisory.",
+   "tags": [
+    "gmp",
+    "subscription",
+    "news"
+   ],
+   "topic": "rules"
+  },
+  {
+   "title": "SEBI cracks down on IPO grey market premium publicity",
+   "outlet": "Moneylife",
+   "date": "2026-12-17",
+   "url": "https://www.moneylife.in/article/sebi-cracks-down-on-ipo-grey-market-premium-publicity-tells-intermediaries-not-to-publish-gmp-figures/82482.html",
+   "why": "What the 16 December SEBI advisory asks exchanges and brokers to stop doing.",
+   "tags": [
+    "gmp",
+    "news"
+   ],
+   "topic": "rules"
+  },
+  {
+   "title": "Carlsberg IPO review: Strong brands, growth plans drive 'subscribe' calls",
+   "outlet": "Business Standard",
+   "date": "2026-12-17",
+   "url": "https://www.business-standard.com/amp/markets/news/carlsberg-ipo-review-strong-brands-growth-plans-drive-subscribe-calls-126121700186_1.html",
+   "why": "A round-up of what named brokerages said about the issue; their views, not ours.",
+   "tags": [
+    "reviews"
+   ],
+   "topic": "views"
+  },
+  {
+   "title": "Advisory on publication and dissemination of information relating to Grey Market Premium",
+   "outlet": "SEBI",
+   "date": "2026-12-16",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/dec-2026/1797420314167.pdf",
+   "why": "The regulator's December advisory, in full.",
+   "tags": [
+    "gmp",
+    "news"
+   ],
+   "topic": "rules"
+  },
+  {
+   "title": "FIBE IPO opens: Strong growth, scalable model underpin 'Subscribe' call",
+   "outlet": "Business Standard",
+   "date": "2026-12-10",
+   "url": "https://www.business-standard.com/amp/markets/news/fibe-ipo-subscription-open-should-you-subscribe-or-avoid-review-risk-126121000420_1.html",
+   "why": "Brokerage views and valuation on the Social Worth Technologies (FIBE) issue, as reported.",
+   "tags": [
+    "reviews"
+   ],
+   "topic": "views"
+  },
+  {
+   "title": "Travelstack Tech to float ₹663 cr IPO on Dec 4, sets price band at ₹166-175",
+   "outlet": "Business Standard",
+   "date": "2026-12-01",
+   "url": "https://www.business-standard.com/amp/markets/ipo/travelstack-tech-to-float-663-cr-ipo-on-dec-4-sets-price-band-at-166-175-126120100196_1.html",
+   "why": "Issue structure, quota split and anchor date announced for the issue.",
+   "tags": [
+    "news",
+    "anchor"
+   ],
+   "topic": "issues"
+  },
+  {
+   "title": "Don't rely on grey market premium for IPOs, SEBI asks intermediaries to stop publishing GMP figures",
+   "outlet": "Moneylife",
+   "date": "2026-11-24",
+   "url": "https://www.moneylife.in/article/dont-rely-on-grey-market-premium-for-ipos-sebi-asks-intermediaries-to-stop-publishing-gmp-figures/82261.html",
+   "why": "Plain summary of SEBI's November advisory on GMP.",
+   "tags": [
+    "gmp",
+    "news"
+   ],
+   "topic": "rules"
+  },
+  {
+   "title": "Advisory regarding unregulated pre-listing premium (GMP) for upcoming IPOs, PR No. 75/2026",
+   "outlet": "SEBI",
+   "date": "2026-11-23",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/nov-2026/1795441481174.pdf",
+   "why": "SEBI's own press release on why GMP is unreliable.",
+   "tags": [
+    "gmp",
+    "news"
+   ],
+   "topic": "rules"
+  },
+  {
+   "title": "23 companies to see IPO lock-in expiry by Nov-end; Jio Platforms in focus",
+   "outlet": "Business Standard",
+   "date": "2026-11-16",
+   "url": "https://www.business-standard.com/amp/markets/news/23-companies-to-see-ipo-lock-in-expiry-by-nov-end-jio-platforms-in-focus-126111600876_1.html",
+   "why": "Which recent listings had anchor shares unlocking, and where they traded against issue price.",
+   "tags": [
+    "anchor",
+    "performance"
+   ],
+   "topic": "listing"
+  },
+  {
+   "title": "IPOs delivered 21% average listing gains, but did investors actually make money?",
+   "outlet": "Business Today",
+   "date": "2026-11-04",
+   "url": "https://www.businesstoday.in/personal-finance/story/ipos-delivered-21-average-listing-gains-but-did-investors-actually-make-money-565507-2026-11-04",
+   "why": "Uses a six-year study of mainboard listings to separate day-one pops from later returns, with a checklist of what to examine before bidding.",
+   "tags": [
+    "performance",
+    "apply"
+   ],
+   "topic": "trends"
+  },
+  {
+   "title": "Jio Platforms IPO fully subscribed in less than 35 minutes of opening",
+   "outlet": "Business Standard",
+   "date": "2026-10-21",
+   "url": "https://www.business-standard.com/amp/markets/ipo/jio-platforms-ipo-subscription-qib-retail-anchor-investor-126102100328_1.html",
+   "why": "How institutional, NII and retail demand built up on day one, and who led the anchor book.",
+   "tags": [
+    "subscription",
+    "anchor"
+   ],
+   "topic": "demand"
+  },
+  {
+   "title": "What should you do with your loss-making investments in SME IPOs?",
+   "outlet": "Business Standard",
+   "date": "2026-10-08",
+   "url": "https://www.business-standard.com/amp/finance/personal-finance/what-should-you-do-with-your-loss-making-investments-in-sme-ipos-126100801592_1.html",
+   "why": "About half of 2026's SME listings trade below issue; how to think about weak holdings.",
+   "tags": [
+    "performance",
+    "listing"
+   ],
+   "topic": "listing"
+  },
+  {
+   "title": "Blockbuster IPOs, lacklustre returns: 7 of 11 trade below issue price",
+   "outlet": "Business Standard",
+   "date": "2026-09-30",
+   "url": "https://www.business-standard.com/amp/markets/news/blockbuster-ipos-lacklustre-returns-7-of-11-trade-below-issue-price-126093000224_1.html",
+   "why": "India's biggest IPOs since 2021 and why issue pricing matters.",
+   "tags": [
+    "performance",
+    "listing"
+   ],
+   "topic": "trends"
+  },
+  {
+   "title": "Nifty IPO index up 19.5% in 2026 as broad market slips, shows data",
+   "outlet": "Business Standard",
+   "date": "2026-09-28",
+   "url": "https://www.business-standard.com/markets/news/nifty-ipo-index-is-up-19-5-ytd-as-the-broad-market-slips-126092801118_1.html",
+   "why": "The other side of the story: new listings as a group versus the Nifty.",
+   "tags": [
+    "performance"
+   ],
+   "topic": "trends"
+  },
+  {
+   "title": "IPO frenzy: Why retail investors need to look beyond subscription, GMP buzz",
+   "outlet": "Business Standard",
+   "date": "2026-08-26",
+   "url": "https://www.business-standard.com/markets/ipo/ipo-frenzy-why-retail-investors-need-to-look-beyond-subscription-gmp-buzz-126082600720_1.html",
+   "why": "Why heavy subscription and grey-market chatter can mislead small investors.",
+   "tags": [
+    "subscription",
+    "gmp"
+   ],
+   "topic": "apply"
+  },
+  {
+   "title": "52 of 112 FY26 IPOs below issue price; analysts advise selective buying",
+   "outlet": "Business Standard",
+   "date": "2026-05-04",
+   "url": "https://www.business-standard.com/markets/ipo/over-50-fy26-ipos-fall-below-issue-price-analysts-advise-selective-buying-126050400834_1.html",
+   "why": "Nearly half of last financial year's mainboard IPOs fell below their offer price.",
+   "tags": [
+    "performance",
+    "listing"
+   ],
+   "topic": "trends"
+  },
+  {
+   "title": "Subscribed to Fabtech Tech IPO? Here's how to check allotment status online",
+   "outlet": "Business Standard",
+   "date": "2025-10-03",
+   "url": "https://www.business-standard.com/amp/markets/ipo/subscribed-to-fabtech-tech-ipo-here-s-how-to-check-allotment-status-online-direct-links-latest-gmp-125100300156_1.html",
+   "why": "Step-by-step walk-through of BSE, NSE and registrar status pages (works for any IPO).",
+   "tags": [
+    "allotment",
+    "apply"
+   ],
+   "topic": "apply"
+  },
+  {
+   "title": "What should I do if I have not received the IPO mandate?",
+   "outlet": "Upstox help centre",
+   "date": "",
+   "url": "https://upstox.com/help-center/248994",
+   "why": "A broker's checklist, including the 5 pm mandate cut-off on the closing day.",
+   "tags": [
+    "apply",
+    "allotment"
+   ],
+   "topic": "apply"
+  },
+  {
+   "title": "Why is the IPO allotment status not available on the RTA's portal?",
+   "outlet": "Zerodha support",
+   "date": "",
+   "url": "https://support.zerodha.com/category/console/ipo/articles/ipo-allotment-rta",
+   "why": "Why registrars sometimes show “No records found” for applications that were not allotted.",
+   "tags": [
+    "allotment"
+   ],
+   "topic": "apply"
+  }
+ ],
+ "topics": [
+  [
+   "trends",
+   "The bigger picture",
+   "Year-end reviews, money raised, the 2027 pipeline and how IPOs have done overall."
+  ],
+  [
+   "rules",
+   "Rules and regulators",
+   "SEBI decisions and advisories, including its warnings on grey market premium."
+  ],
+  [
+   "apply",
+   "Applying and allotment",
+   "How to apply sensibly, fix a missing UPI mandate and check allotment."
+  ],
+  [
+   "issues",
+   "New issues explained",
+   "Price bands, lot sizes, issue sizes and company details as issues are announced."
+  ],
+  [
+   "demand",
+   "Demand and anchor books",
+   "Subscription by investor group, and the anchor investors who bid before an issue opens."
+  ],
+  [
+   "listing",
+   "Listing day and after",
+   "How shares opened on listing day, and what happened next."
+  ],
+  [
+   "views",
+   "What analysts said",
+   "Brokerage and analyst views, kept for learning. IPO Atlas does not endorse any view."
   ]
+ ]
 }
