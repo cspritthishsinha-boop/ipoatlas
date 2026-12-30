@@ -6,7 +6,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from chrome import FOOT, MENU, NAVCSS, TICKER, TICKER_JS, DEVJS, DEVCSS, CSS as CCSS, page as cpage, themed
 
 SITE = "https://ipoatlas.in"
-STATUS_JS = r"""<script>(function(){var t=new Date(Date.now()+5.5*3600e3).toISOString().slice(0,10),r=/^\d{4}-\d{2}-\d{2}$/;document.querySelectorAll('.tag[data-open]').forEach(function(e){var o=e.dataset.open,c=e.dataset.close,l=e.dataset.listing;if(!r.test(o)||!r.test(c))return;e.textContent=t<o?'Upcoming':t<=c?'Open for bidding':(!r.test(l)||t<l)?'Closed, awaiting listing':'Listed'})})();</script>
+STATUS_JS = r"""<script>(function(){var n=new Date(Date.now()+5.5*3600e3).toISOString(),t=n.slice(0,10),h=+n.slice(11,13),r=/^\d{4}-\d{2}-\d{2}$/;document.querySelectorAll('.tag[data-open]').forEach(function(e){var o=e.dataset.open,c=e.dataset.close,l=e.dataset.listing;if(!r.test(o)||!r.test(c))return;e.textContent=t<o?'Upcoming':(t<c||(t===c&&h<17))?'Open for bidding':(!r.test(l)||t<l)?'Closed, awaiting listing':'Listed'})})();</script>
 """
 d = json.load(open(sys.argv[1]))
 esc = lambda s: html.escape(str(s if s is not None else ""))

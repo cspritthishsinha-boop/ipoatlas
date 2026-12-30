@@ -122,7 +122,7 @@ table.ilist tr:hover td{background:#f7fbf9}
 .coi a{color:#12302b;font-weight:600;text-decoration:none}.coi a:hover{color:#1f7a63;text-decoration:underline}.coi small{display:block;color:#5b6f69;font-size:12.5px}
 .num{white-space:nowrap;font-variant-numeric:tabular-nums}
 .cdn{display:block;font-size:12px;color:#a8701a;font-weight:600}
-.subx{font-weight:700}.subx.hot{color:#1f9d6b}
+.subx{font-weight:700}.subx.hot{color:#157a52}
 .scb{display:inline-block;white-space:nowrap;background:#fbefd9;color:#7a5410;border:1px solid #f1d9a6;border-radius:16px;padding:5px 11px;font:600 13px Inter,sans-serif;text-decoration:none}.scb:hover{background:#f6e2bb}
 .rmd{color:#1f7a63;font-size:13px;white-space:nowrap;text-decoration:none}.rmd:hover{text-decoration:underline}
 .pos{color:#1f9d6b}.neg{color:#d4553f}
@@ -631,13 +631,13 @@ const signInBox=(why)=>open(`<h3 id="mt">${why||'Unlock the full analysis'}</h3>
 document.addEventListener('submit',async e=>{
  if(e.target.id==='sf'){e.preventDefault();const em=$('se').value.trim();if(!$('sagree').checked){$('smsg').innerHTML='<span class="err">Please tick the box to accept the Disclaimer and Terms.</span>';return}try{localStorage.setItem('ia_terms_pre',String(Date.now()))}catch(_){}try{const kp=$('skeep')&&$('skeep').checked;localStorage.setItem('ia_keep',kp?'1':'0');if(!kp)document.cookie='ia_live=1; path=/; SameSite=Lax; Secure'}catch(_){}$('smsg').textContent='Sending…';
   const {error}=await sb.auth.signInWithOtp({email:em,options:{emailRedirectTo:location.origin+location.pathname}});
-  if(error){$('smsg').innerHTML=`<span class="err">${esc(error.message)}</span>`;return}
+  if(error){($('smsg')||{}).innerHTML=`<span class="err">${esc(error.message)}</span>`;return}
   open(`<h3 id="mt">Check your email</h3><p>We sent a sign-in email to <b>${esc(em)}</b>. It can take a minute; check spam too.</p>
    <p><b>On this device?</b> Tap the link in the email.<br><b>Email on another device?</b> Type the code from the email here:</p>
    <form id="cf" data-em="${esc(em)}"><label class="small" for="code">Sign-in code</label><input class="field" id="code" required inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6,10}" maxlength="10" placeholder="6-digit code"><button class="btn" type="submit" style="width:100%">Sign in</button><p class="small" id="cmsg" role="status" style="margin:10px 0 0"></p></form>`)}
  if(e.target.id==='cf'){e.preventDefault();const em=e.target.dataset.em,tok=$('code').value.trim();$('cmsg').textContent='Checking…';
   const {error}=await sb.auth.verifyOtp({email:em,token:tok,type:'email'});
-  if(error){$('cmsg').innerHTML=`<span class="err">That code didn't work (${esc(error.message)}). Use the newest email, or request a new code.</span>`;return}
+  if(error){($('cmsg')||{}).innerHTML=`<span class="err">That code didn't work (${esc(error.message)}). Use the newest email, or request a new code.</span>`;return}
   close()}
 });
 const joinWaitlist=async()=>{const {error}=await sb.from('expert_waitlist').insert({email:user.email});const m=$('wlmsg');

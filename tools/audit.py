@@ -35,6 +35,7 @@ def band(s):
     return nums
 
 today = dt.date.today()
+_ist_hour = dt.datetime.now(dt.timezone(dt.timedelta(hours=5, minutes=30))).hour  # bidding closes at 5 pm IST
 names = [u["name"] for u in D.get("upcoming", [])] + [u["name"] for u in D.get("listed", [])] + [u["name"] for u in D.get("pipeline", [])]
 for n in set(names):
     if names.count(n) > 1 and not (n in [u["name"] for u in D.get("upcoming", [])] and n in [u["name"] for u in D.get("listed", [])]):
@@ -101,7 +102,7 @@ for u in D.get("upcoming", []):
         lo, hi = min(d[:3]), max(d[:3])
         if not (lo - 0.01 <= d[3] <= hi + 0.01): err(f"{n}: overall subscription {d[3]}x is outside its category range {d[:3]}")
     st = u.get("status", "")
-    want = "Upcoming" if o and today < o else "Open" if c and today <= c else "Listed" if l and today >= l else "Closed"
+    want = "Upcoming" if o and today < o else "Open" if c and (today < c or (today == c and _ist_hour < 17)) else "Listed" if l and today >= l else "Closed"
     if want == "Open" and "Open" not in st or want == "Upcoming" and "Upcoming" not in st:
         warn(f"{n}: status text '{st}' but dates say {want} (site/app compute status from dates)")
     if u.get("size") and u["size"] <= 0: err(f"{n}: bad issue size")
