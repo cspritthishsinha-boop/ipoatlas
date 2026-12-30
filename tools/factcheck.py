@@ -84,5 +84,9 @@ for _r in _mk.get("manual", []):
         except ValueError: out.append(("Market", "date", f"{_r.get('k')} read names an impossible date {_d} {_m}"))
     if _ds and max(_ds) < _lim:
         out.append(("Market", "stale", f"{_r.get('k')} read's newest date is {max(_ds).isoformat()}, more than 2 trading days old: '{_r.get('read')}'"))
+# Market news (premium page) is shown as current news: nothing older than 7 days (Quality standard "Current"; LESSONS L12)
+for _n in _mk.get("news", []):
+    if (_n.get("date") or "") < (_today - _dt.timedelta(days=7)).isoformat():
+        out.append(("Market", "stale", f"market.news item dated {_n.get('date')} is older than 7 days: replace it with a newer item ('{(_n.get('gist') or '')[:60]}…')"))
 for x in out: print(f"{x[1]:7} {x[0]}: {x[2]}")
 print(f"factcheck: {len(out)} items")

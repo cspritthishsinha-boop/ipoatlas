@@ -95,3 +95,10 @@ Never loosen a check to make it pass. Fix the data.
 - Check: factcheck.py now fails when any market.manual read names dates and none is within 2 trading days (a test copy with the Macro risk read dated 24 Dec fails; current data passes). With the existing Nifty, G-sec, price and closing-subscription checks, every dated input now has a freshness limit.
 - Rule change: the G-sec is refreshed by the first hourly run from 18:07 (closing yield), not the 4:07 pm run.
 - Principle: P3.
+
+**L12 · 31 Dec 2026 · Premium market news kept items more than 7 days old**
+- What happened: the premium page's market news (`market.news`) still showed four items dated 21–23 Dec on 31 Dec. Two read as current but were overtaken: Brent "near $93" (it settled at $89.37 on 29 Dec) and Sagar Defence's "thin subscription so far" (it closed and listed on 30 Dec). Found by the 01:50 QA sweep.
+- Root cause: the rule said "the 8 most recent items", and the hourly runs only add items when there is new market news; nothing removed items once they aged past 7 days, and L11's freshness check covered `market.manual` but not `market.news`.
+- Fix: four 21–23 Dec items replaced with 28–30 Dec items (Business Today, Business Standard x2, ETV Bharat); the 24 Dec Nifty item's "issues opening 28 Dec" now reads in the past tense. Master data, premium 'full' and site updated.
+- Check: factcheck.py fails on any `market.news` item older than 7 days (the 30 Dec master data gives 4 items; the fixed data gives 0). Fewer than 8 items is fine in a quiet week; an old item is not.
+- Principle: P3 (every dated input has a freshness limit).
