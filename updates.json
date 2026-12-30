@@ -1,6 +1,14 @@
 {
- "updated_at": "2026-12-30T17:25+05:30",
+ "updated_at": "2026-12-30T18:55+05:30",
  "items": [
+  {
+   "time": "2026-12-30T18:55+05:30",
+   "name": "Oswal Cables",
+   "kind": "Subscription",
+   "text": "Bidding closed on 30 Dec. At the close the issue was subscribed 5.89 times: QIB 1.44x, NII 14.01x, retail 4.89x. Allotment is due on 31 Dec and listing on 4 Jan.",
+   "src": "IPO Nex (after the 5 pm close); IPO Decode 5.89x; HDFC Sky shows 6.08x at 4:59 pm",
+   "url": "https://iponex.com/ipo/oswal-cables"
+  },
   {
    "time": "2026-12-30T17:25+05:30",
    "name": "Transline Technologies",

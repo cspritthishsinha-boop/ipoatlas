@@ -34,8 +34,10 @@ def band(s):
     nums = [float(x.replace(",", "")) for x in re.findall(r"[\d,]+(?:\.\d+)?", str(s or ""))]
     return nums
 
-today = dt.date.today()
-_ist_hour = dt.datetime.now(dt.timezone(dt.timedelta(hours=5, minutes=30))).hour  # bidding closes at 5 pm IST
+import os
+_now = dt.datetime.fromisoformat(os.environ["AUDIT_NOW"]) if os.environ.get("AUDIT_NOW") else dt.datetime.now(dt.timezone(dt.timedelta(hours=5, minutes=30)))  # IST; AUDIT_NOW lets a check be proved on old data
+today = _now.date()
+_ist_hour = _now.hour  # bidding closes at 5 pm IST
 names = [u["name"] for u in D.get("upcoming", [])] + [u["name"] for u in D.get("listed", [])] + [u["name"] for u in D.get("pipeline", [])]
 for n in set(names):
     if names.count(n) > 1 and not (n in [u["name"] for u in D.get("upcoming", [])] and n in [u["name"] for u in D.get("listed", [])]):
@@ -98,6 +100,15 @@ for u in D.get("upcoming", []):
     d = (F.get(n) or {}).get("d")
     if d and len(d) == 4 and s is not None and c and today > c and abs(d[3] - s) > 0.02 * max(1, s):
         warn(f"{n}: final overall subscription {d[3]}x (financials) differs from data.json {s}x")
+    # L10 (30 Dec 2026): closing-day figures must be filled the same evening. From 7 pm IST on the closing day,
+    # financials.json d (final QIB, NII, retail, total) must be stored and data.json sub must equal its total.
+    if c and (today > c or (today == c and _ist_hour >= 19)):
+        if not (d and len(d) == 4 and all(x is not None for x in d)):
+            err(f"{n}: bidding closed {c} but the closing subscription (financials.json d) is not filled; take it from two trackers or the exchange")
+        elif s is None or abs(d[3] - s) > 0.005:
+            err(f"{n}: data.json sub {s}x is not the closing figure {d[3]}x (financials.json d)")
+        elif u.get("qib") is not None and abs(d[0] - u["qib"]) > 0.005:
+            err(f"{n}: data.json qib {u['qib']}x is not the closing QIB figure {d[0]}x (financials.json d)")
     if d and len(d) == 4:
         lo, hi = min(d[:3]), max(d[:3])
         if not (lo - 0.01 <= d[3] <= hi + 0.01): err(f"{n}: overall subscription {d[3]}x is outside its category range {d[:3]}")

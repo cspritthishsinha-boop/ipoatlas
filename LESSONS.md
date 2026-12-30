@@ -80,3 +80,10 @@ Never loosen a check to make it pass. Fix the data.
 - Fix: the status script (tools/make_pages.py), the homepage strip and js/guides.js treat an issue as closed from 5 pm IST on its closing date.
 - Check: audit.py now uses the same 5 pm rule, so it no longer warns on correct "Closed" text and still warns if the data says closed while bidding is open.
 - Principle: P3.
+
+**L10 · 30 Dec 2026 · Closing subscription left at a 4 pm reading after the close**
+- What happened: at 6:40 pm on the closing day, Oswal Cables still showed 5.67x (a 4:09 pm reading) as its subscription, with no closing figures in financials.json `d`, although two trackers (IPO Nex, IPO Decode) agreed on 5.89x at the close (found by Dobbie's manager). The IPO page's newest update still said "Bidding closes at 5 pm".
+- Root cause: the hourly rule to refresh subscription applies only "while an IPO is open for bidding". At 5:25 pm the second source was missing, so the figure was rightly held back, but once the status turned "Closed" no rule said to come back for it, and the 5:23 pm full refresh did not publish.
+- Fix: 5.89x (QIB 1.44x, NII 14.01x, retail 4.89x) from IPO Nex and IPO Decode; HDFC Sky's 6.08x at 4:59 pm named alongside it. Stored in data.json, financials.json `d`, updates.json, the market read and both premium_data rows.
+- Check: audit.py fails from 7 pm IST on the closing day if `d` is missing or `sub`/`qib` differ from it (AUDIT_NOW=2026-12-30T19:05+05:30 on the old data gives the error). Swept the three calendar IPOs; Transline and Shriram Food were already filled.
+- Principles: P3, P4 (a missing figure is chased, not left standing as the latest).
