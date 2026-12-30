@@ -1,6 +1,6 @@
 {
 "as_of": "2026-12-30",
-"updated_at": "2026-12-30T16:20+05:30",
+"updated_at": "2026-12-30T17:25+05:30",
 "market": {
 "nifty": 25078.65,
 "nifty_date": "2026-12-30",
@@ -1206,7 +1206,7 @@
 "name": "Transline Technologies",
 "sector": "Tech & internet",
 "ind": "Surveillance & IT systems integration",
-"status": "Open",
+"status": "Closed, awaiting listing",
 "open": "2026-12-28",
 "close": "2026-12-30",
 "listing": "2027-01-04",
@@ -1214,14 +1214,14 @@
 "upper": 265,
 "lot": 56,
 "size": 429,
-"sub": 9.7,
+"sub": 12.2,
 "limited": false
 },
 {
 "name": "Oswal Cables",
 "sector": "Capital goods & electricals",
 "ind": "Power conductors & cables",
-"status": "Open",
+"status": "Closed, awaiting listing",
 "open": "2026-12-28",
 "close": "2026-12-30",
 "listing": "2027-01-04",
@@ -1236,7 +1236,7 @@
 "name": "Shriram Food Industry",
 "sector": "Consumer & retail",
 "ind": "Rice exports (B2B)",
-"status": "Open",
+"status": "Closed, awaiting listing",
 "open": "2026-12-28",
 "close": "2026-12-30",
 "listing": "2027-01-04",
@@ -1244,7 +1244,7 @@
 "upper": 57,
 "lot": 260,
 "size": 150,
-"sub": 12.17,
+"sub": 12.51,
 "limited": false
 }
 ],
@@ -1554,7 +1554,7 @@
 "name": "Oswal Cables",
 "sector": "Capital goods & electricals",
 "ind": "Power conductors & cables",
-"status": "Open",
+"status": "Closed, awaiting listing",
 "open": "2026-12-28",
 "close": "2026-12-30",
 "listing": "2027-01-04",
@@ -1603,7 +1603,7 @@
 "url": "https://www.newsbytesapp.com/news/business/oswal-cables-ipo-gets-anand-rathis-subscribe-long-term/tldr"
 }
 ],
-"take": "Brokerage views are split: Anand Rathi rates the issue subscribe for the long term on repeat customers and expansion, while Sushil Finance is cautious on weak cash conversion, high receivables and borrowings that rose to about Rs 314 cr. At the upper band the issue is priced at about 80x FY26 earnings on the post-issue market cap (about 69x on pre-issue EPS), above the RHP peer median of about 39x, although first-half FY27 profit already exceeds the whole of FY26. Anchors took Rs 130.5 cr; bidding runs from 28 to 30 Dec."
+"take": "Brokerage views are split: Anand Rathi rates the issue subscribe for the long term on repeat customers and expansion, while Sushil Finance is cautious on weak cash conversion, high receivables and borrowings that rose to about Rs 314 cr. At the upper band the issue is priced at about 80x FY26 earnings on the post-issue market cap (about 69x on pre-issue EPS), above the RHP peer median of about 39x, although first-half FY27 profit already exceeds the whole of FY26. Anchors took Rs 130.5 cr; bidding closed on 30 Dec, with allotment due on 31 Dec and listing on 4 Jan."
 },
 "market": {
 "gsec": 7.3,
@@ -1630,7 +1630,7 @@
 },
 {
 "k": "Institutional appetite",
-"read": "Mixed: Carlsberg and Anjali QIB books very strong; Sagar Defence (Rs 3,409 cr) QIB 1.47x; on 30 Dec intraday, Shriram Food QIB 23.03x (4:15 pm), Oswal 1.44x (4:09 pm), Transline 1.23x (3:04 pm)",
+"read": "Mixed: Carlsberg and Anjali QIB books very strong; Sagar Defence (Rs 3,409 cr) QIB 1.47x; at the 30 Dec close, Shriram Food QIB 23.03x, Transline 1.64x; Oswal 1.44x at 4:09 pm",
 "v": 0.5
 }
 ]

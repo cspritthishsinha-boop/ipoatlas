@@ -1,6 +1,22 @@
 {
- "updated_at": "2026-12-30T16:20+05:30",
+ "updated_at": "2026-12-30T17:25+05:30",
  "items": [
+  {
+   "time": "2026-12-30T17:25+05:30",
+   "name": "Transline Technologies",
+   "kind": "Subscription",
+   "text": "Bidding closed on 30 Dec. At 5:04 pm IST the issue was subscribed 12.20 times: QIB 1.64x, NII 36.42x, retail 7.85x. Allotment is due on 31 Dec and listing on 4 Jan.",
+   "src": "IPO Platform, 5:04 pm IST; IPO Decode 12.20x",
+   "url": "https://www.ipoplatform.com/ipo/subscription/transline-technologies-ipo/4260"
+  },
+  {
+   "time": "2026-12-30T17:25+05:30",
+   "name": "Shriram Food Industry",
+   "kind": "Subscription",
+   "text": "Bidding closed on 30 Dec. At 5:03 pm IST the issue was subscribed 12.51 times: QIB 23.03x, NII 24.68x, retail 7.34x. Allotment is due on 31 Dec and listing on 4 Jan.",
+   "src": "IPO Nex, 5:03 pm IST; IPO Decode 12.51x",
+   "url": "https://iponex.com/ipo/shriram-food-industry"
+  },
   {
    "time": "2026-12-30T16:20+05:30",
    "name": "Oswal Cables",
