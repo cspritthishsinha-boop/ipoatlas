@@ -260,3 +260,11 @@ tr.xtr>td{padding:4px 6px 10px!important;background:#fff!important;white-space:n
 .xhint{font-size:13.5px;color:#4F676D;margin:-2px 0 10px}
 @media(max-width:760px){.xp{grid-template-columns:1fr}.xpc{border-left:0;border-top:1px solid #E1EDEE}.xpc:first-child{border-top:0}}
 @media print{.xbtn,.xlab .xi,.ac .xi{display:none}}
+
+/* ---- brand: banded globe logo (brand/, tools/make_brand.py) ---- */
+.mbar a.brand{display:inline-flex!important;align-items:center;gap:10px;color:#0E3B40!important;text-decoration:none;flex:none}.mbar a.brand .bm{width:38px;height:38px;flex:none}.mbar a.brand .bw{height:23px;width:auto;flex:none}@media(max-width:760px){.mbar a.brand{gap:8px}.mbar a.brand .bm{width:32px;height:32px}.mbar a.brand .bw{height:19px}}
+@media(max-width:480px){.mbar a.brand{gap:7px}.mbar a.brand .bm{width:28px;height:28px}.mbar a.brand .bw{height:16px}
+.mbar .gs{flex:0 0 40px!important;min-width:40px!important;width:40px!important;position:relative}.mbar .gs input{padding:8px 0 8px 36px!important;color:transparent!important;cursor:pointer}.mbar .gs input::placeholder{color:transparent!important}
+.mbar .gs input:focus{position:absolute;left:auto;right:-150px;width:250px!important;color:#122B30!important;z-index:60;background-color:#fff!important;padding-left:34px!important}.mbar .gs input:focus::placeholder{color:#4F676D!important}}
+@media(max-width:480px){.mbar .w{column-gap:6px!important}.mbar a.brand .bw{height:15px}}
+@media(max-width:380px){.mbar .w{column-gap:5px!important}.mbar .gs{flex-basis:36px!important;min-width:36px!important;width:36px!important}.mbar .who{padding:7px 11px!important;font-size:13px!important}.nplan .pchip{padding:4px 6px!important;gap:0!important}.nplan .pchip i{display:none!important}.nplan .up{padding:4px 9px!important;font-size:12.5px!important}.mbar a.brand .bm{width:26px;height:26px}.mbar a.brand .bw{height:14px}}

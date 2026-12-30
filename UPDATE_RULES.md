@@ -348,3 +348,10 @@ This is an educational site; students and first-time investors learn from it. Ev
 ## Guides batch (Dobbie weekly research, 30 Dec 2026)
 - New guides /guides/ipo-allotment-refund-listing-timeline/ (T+1, T+2, T+3 with SEBI cut-off times) and /guides/retail-vs-hni-quota/ (categories, cut-off price, allotment). Both load js/guides.js (live examples from data.json); its next-trading-day helper now uses the NSE holiday list in js/when.js (IA.addTD). Bump ?v= on js/guides.js in make_others.py when it changes.
 - Every guide carries Article JSON-LD and a visible "Facts last checked" date from GREVIEWED in make_others.py. Change a guide's date only after rechecking its facts against the sources named in it.
+
+## Brand and logo (set 30 Dec 2026 by the owner — do not change)
+- The logo is the banded globe mark with the "IPOatlas" wordmark (IPO in Plex SemiBold, atlas in Plex Regular), in Teal #0E7C86 / dark teal #0A5F67 with one Coral #F2725E band; wordmark Deep Sea #0E3B40, or white on dark backgrounds.
+- All logo files live in brand/ and the site icons at the root (favicon.svg, favicon-32.png, apple-touch-icon.png, icon-192.png, icon-512.png, og.png, manifest.webmanifest). Rebuild them only with `python3 tools/make_brand.py --png`; never hand-edit, recolour, stretch or re-letter them.
+- Header logo size: mark 38px / wordmark 23px on desktop, 32/19 on phones, 28/15–26/14 on very small phones. It must never wrap the menu onto a second line: check at 1366, 390 and 360 px wide after any header change.
+- Sharing images for IPO pages (og/ipo/*.png) come from tools/og_images.py and must carry the white logo.
+- Any change to the logo itself needs the owner's approval.

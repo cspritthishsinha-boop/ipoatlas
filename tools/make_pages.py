@@ -229,7 +229,7 @@ def page(name, kind, rows, intro, extra="", info=None, faq=None, desc=None, card
         OGITEMS.append((s, name, card[0], card[1], card[2])); img = f"{SITE}/og/ipo/{s}.png"
     return s, f"""<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">{DEVJS}
 <title>{esc(title)}</title><meta name="description" content="{esc(desc)}"><link rel="canonical" href="{SITE}/ipo/{s}/">{og(title, desc, SITE + "/ipo/" + s + "/", img)}{ld}
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230d2b27'/%3E%3Cpath d='M8 22l6-7 4 4 6-9' stroke='%233FA586' stroke-width='3' fill='none'/%3E%3C/svg%3E">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="manifest" href="/manifest.webmanifest"><meta name="theme-color" content="#0E7C86">
 <style>{CSS}</style><style>{TICKCSS}{NAVCSS}{DEVCSS}</style></head><body>
 {TICKER}
 {MENU}
