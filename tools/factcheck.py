@@ -34,5 +34,21 @@ for u in D.get("upcoming", []) + D.get("pipeline", []):
         if u.get("de") is None: out.append((n, "D/E", f"not shown, but borrowings/net worth ({labs[i]}) is {de:.2f}"))
         elif abs(de - u["de"]) > max(0.05, de * 0.1): out.append((n, "D/E", f"shown {u['de']}, borrowings/net worth ({labs[i]}) is {de:.2f}"))
     if P is not None and P < 0 and u.get("pe") and u["pe"] > 0: out.append((n, "P/E", "loss-making in the latest full year but a positive P/E is shown"))
+# Market reads must be current (added by Dobbie's manager, 30 Dec 2026: the reads said 24 Dec while nifty_date was 29 Dec).
+import datetime as _dt
+_H = set(json.load(open(os.path.join(ROOT, "holidays.json"))).get("nse", []))
+def _trading_days_back(n):
+    d = _dt.datetime.now(_dt.timezone(_dt.timedelta(hours=5, minutes=30))).date(); k = 0
+    while k < n:
+        d -= _dt.timedelta(days=1)
+        if d.weekday() < 5 and d.isoformat() not in _H: k += 1
+    return d
+_mk = D.get("market", {}); _nd = _mk.get("nifty_date")
+if _nd:
+    if _nd < _trading_days_back(2).isoformat(): out.append(("Market", "stale", f"nifty_date {_nd} is more than 2 trading days old"))
+    _day = _dt.date.fromisoformat(_nd); _lab = f"{_day.day} {_day.strftime('%b')}"
+    for _r in _mk.get("manual", []):
+        if _r.get("k") == "Index trend" and _lab not in (_r.get("read") or ""):
+            out.append(("Market", "stale", f"Index trend read does not mention the Nifty date {_lab}: '{_r.get('read')}'"))
 for x in out: print(f"{x[1]:7} {x[0]}: {x[2]}")
 print(f"factcheck: {len(out)} items")

@@ -307,6 +307,7 @@ Do this on every run (hourly, 5:30 pm, on-demand) and whenever the owner reports
 - `roe` = latest full-year PAT ÷ closing net worth of that year.
 - `growth` = year-on-year PAT growth for the latest full year; `sales`/`pat` = that year's figures.
 - Before publishing, run `python3 tools/factcheck.py <full data.json>`; it must report 0 items (it checks these against financials.json and the retail lot minimum).
+- factcheck.py also fails when `market.nifty_date` is more than 2 trading days old, or when the "Index trend" read does not name that same date (added 30 Dec 2026: the Nifty figure was moved to 29 Dec but the five reads still described 24 Dec). Whenever you change any market figure, rewrite all five `market.manual` reads and their `v` scores the same run.
 
 ## Dobbie and the three-tier rule (owner's instruction, 30 Dec 2026)
 IPO Atlas is run by **Dobbie**, the set of scheduled tasks whose names start with "Dobbie:".
