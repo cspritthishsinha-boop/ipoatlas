@@ -254,7 +254,7 @@ for u in d.get("upcoming", []):
     intro = f"{u.get('status')}. Bidding {dm(u.get('open'))} to {dm(u.get('close'))}, price band {band}."
     n = u["name"]; ad = allot_date(n, u.get("close")); regn, regu = reg_link(n)
     faq = []
-    if u.get("open"): faq.append((f"When does the {n} IPO open and close?", f"Bidding opens on {dm(u.get('open'))} and closes on {dm(u.get('close'))}."))
+    if u.get("open"): faq.append((f"When does the {n} IPO open and close?", f"The bidding window is {dm(u.get('open'))} to {dm(u.get('close'))}, closing at 5 pm IST on the last day."))
     if band: faq.append((f"What is the {n} IPO price band?", f"The price band is {esc(band)} per share." + (f" The issue size is Rs {u['size']:,} crore." if u.get("size") else "")))
     if lot: faq.append((f"What is the {n} IPO lot size?", f"One lot is {lot} shares" + (f", so the minimum retail application at the upper price is Rs {round(lot*up):,}." if up else ".")))
     if ad: faq.append((f"What is the {n} IPO allotment date?", f"The basis of allotment is expected on {fd(ad)}, one working day after bidding closes."))
