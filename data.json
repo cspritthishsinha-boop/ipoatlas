@@ -1,6 +1,6 @@
 {
-"as_of": "2026-12-29",
-"updated_at": "2026-12-29T18:15+05:30",
+"as_of": "2026-12-30",
+"updated_at": "2026-12-30T09:10+05:30",
 "market": {
 "nifty": 25274.85,
 "nifty_date": "2026-12-29",
@@ -36,6 +36,36 @@
 "news": []
 },
 "listed": [
+{
+"name": "Supreet Chemicals",
+"sector": "Chemicals & materials",
+"date": "2026-12-30",
+"issue": 142,
+"lg": null,
+"cmp": null,
+"ret": null,
+"cmp_at": null
+},
+{
+"name": "Sagar Defence Engineering",
+"sector": "Defence & precision",
+"date": "2026-12-30",
+"issue": 98,
+"lg": null,
+"cmp": null,
+"ret": null,
+"cmp_at": null
+},
+{
+"name": "Krishna Buildspace",
+"sector": "Real estate & construction",
+"date": "2026-12-30",
+"issue": 136,
+"lg": null,
+"cmp": null,
+"ret": null,
+"cmp_at": null
+},
 {
 "name": "Anjali LabTech",
 "sector": "Jewellery",
@@ -1173,36 +1203,6 @@
 ],
 "upcoming": [
 {
-"name": "Supreet Chemicals",
-"sector": "Chemicals & materials",
-"ind": "Specialty chemical intermediates",
-"status": "Closed, awaiting listing",
-"open": "2026-12-22",
-"close": "2026-12-24",
-"listing": "2026-12-30",
-"band": "Rs 134–142",
-"upper": 142,
-"lot": 105,
-"size": 400,
-"sub": 45.24,
-"limited": false
-},
-{
-"name": "Sagar Defence Engineering",
-"sector": "Defence & precision",
-"ind": "Autonomous defence systems",
-"status": "Closed, awaiting listing",
-"open": "2026-12-22",
-"close": "2026-12-24",
-"listing": "2026-12-30",
-"band": "Rs 93–98",
-"upper": 98,
-"lot": 153,
-"size": 3409,
-"sub": 1.84,
-"limited": false
-},
-{
 "name": "Transline Technologies",
 "sector": "Tech & internet",
 "ind": "Surveillance & IT systems integration",
@@ -1215,21 +1215,6 @@
 "lot": 56,
 "size": 429,
 "sub": 3.3,
-"limited": false
-},
-{
-"name": "Krishna Buildspace",
-"sector": "Real estate & construction",
-"ind": "Civil EPC contractor",
-"status": "Closed, awaiting listing",
-"open": "2026-12-22",
-"close": "2026-12-24",
-"listing": "2026-12-30",
-"band": "Rs 129–136",
-"upper": 136,
-"lot": 110,
-"size": 135,
-"sub": 6.52,
 "limited": false
 },
 {
@@ -1522,7 +1507,7 @@
 "prev_rank": {},
 "log": [
 {
-"date": "2026-12-29",
+"date": "2026-12-30",
 "text": "Data updated."
 },
 {
@@ -1558,103 +1543,67 @@
 "text": "Data updated."
 },
 {
-"date": "2026-12-28",
+"date": "2026-12-29",
 "text": "Data updated."
 }
 ],
 "free_sample": {
-"name": "Transline Technologies",
-"date": "2026-12-29",
+"name": "Oswal Cables",
+"date": "2026-12-30",
 "row": {
-"name": "Transline Technologies",
-"sector": "Tech & internet",
-"ind": "Surveillance & IT systems integration",
+"name": "Oswal Cables",
+"sector": "Capital goods & electricals",
+"ind": "Power conductors & cables",
 "status": "Open",
 "open": "2026-12-28",
 "close": "2026-12-30",
 "listing": "2027-01-04",
-"band": "Rs 252–265",
-"size": 429,
-"fresh_pct": 0,
-"pe": 33.8,
-"peer_pe": null,
-"peer": "Peers range 16x–495x",
-"roe": 36.9,
-"growth": 45.4,
-"de": null,
-"sub": 3.3,
-"qib": 0.79,
+"band": "Rs 100–106",
+"upper": 106,
+"lot": 141,
+"size": 435,
+"mcap": 2303,
+"fresh_pct": 69,
+"pe": 69.3,
+"peer_pe": 38.6,
+"peer": "KEI / Apar / Universal Cables",
+"pb": 14.6,
+"peer_pb": null,
+"roe": 21.1,
+"growth": -2.8,
+"de": 1.7,
+"sales": 615,
+"pat": 28.9,
+"sub": 1.36,
+"qib": 0.46,
 "gmp": null,
-"eq": 0,
+"eq": 0.5,
 "conc": 0.5,
 "limited": false,
-"note": "FY26 PAT +45%. Negative operating cash flow; loss in June 2026 quarter; all OFS (Rs 429 cr). P/E ~33.8x FY26 at upper band.",
-"upper": 265,
-"mcap": 2376,
-"pb": null,
-"peer_pb": null,
-"sales": 488,
-"pat": 70,
+"note": "Fresh Rs 300 cr + OFS Rs 135 cr. FY26 sales and PAT flat to slightly lower; H1 FY27 (to Sep 2026) sales Rs 647 cr and PAT Rs 44 cr already above all of FY26. P/E 69.3x on pre-issue FY26 EPS (about 80x on post-issue shares); D/E 1.7. Operating cash flow −Rs 52.5 cr in FY26, +Rs 7.1 cr in H1. Top customer 21.6%, top 10 78.8% of H1 revenue.",
+"news_adj": 0,
+"news_note": null,
 "views": [
-{
-"src": "DSIJ",
-"tier": "B",
-"stance": 0,
-"label": "Growth vs cash flow",
-"date": "2026-12-18",
-"gist": "Profit CAGR ~41%, but a net loss of Rs 2.27 cr in the June 2026 quarter.",
-"url": "https://insights.dsij.in/dsijarticledetail/transline-technologies-ipo-opens-on-december-28-can-it-become-a-multibagger-61089"
-},
-{
-"src": "Swastika Investmart blog",
-"tier": "C",
-"stance": -0.5,
-"label": "Cash-flow concern",
-"date": "2026-12-19",
-"gist": "Negative operating cash flow and high working capital are key concerns.",
-"url": "https://www.swastika.co.in/blog/transline-technologies-ipo-2026-dates-issue-details-financials-and-review"
-},
 {
 "src": "Sushil Finance",
 "tier": "A",
-"stance": 1,
-"label": "Subscribe",
+"stance": -0.5,
+"label": "Cautious",
 "date": "2026-12-22",
-"gist": "Cites ~47% revenue CAGR, 33x FY26 P/E and CCTV testing rules; flags negative cash flow and a June-quarter loss.",
-"url": "https://www.sushilfinance.com/blogs/IPO-Note/Transline-Technologies-IPO"
-},
-{
-"src": "Chanakya Nipothi",
-"tier": "B",
-"stance": 0.5,
-"label": "Selective (3/5)",
-"date": "2026-12-24",
-"gist": "FY26 growth weighed against a June-quarter loss, customer concentration and negative operating cash flow.",
-"url": "https://chanakyanipothi.com/transline-technologies-ipo-review/"
+"gist": "Strong first half on exports, but profit not converting to cash, receivables Rs 370 cr and debt up sharply.",
+"url": "https://www.sushilfinance.com/blogs/IPO-Note/Oswal-Cables-IPO"
 },
 {
 "src": "Anand Rathi",
 "tier": "A",
 "stance": 1,
-"label": "Subscribe",
-"date": "2026-12-27",
-"gist": "Listed as subscribe in Chittorgarh's broker roundup (27 Dec); the note itself was not opened.",
-"url": "https://www.chittorgarh.com/ipo-recommendation/transline-technologies-ipo/2575/"
-},
-{
-"src": "SBICAP Securities",
-"tier": "A",
-"stance": 1,
-"label": "Subscribe",
-"date": "2026-12-27",
-"gist": "Listed as subscribe in Chittorgarh's broker roundup (27 Dec); the note itself was not opened.",
-"url": "https://www.chittorgarh.com/ipo-recommendation/transline-technologies-ipo/2575/"
+"label": "Subscribe – long term",
+"date": "2026-12-24",
+"gist": "Cites 50 years in conductors, plants in Jaipur and Medak, 79% repeat-customer revenue; notes pricing at the top end.",
+"url": "https://www.newsbytesapp.com/news/business/oswal-cables-ipo-gets-anand-rathis-subscribe-long-term/tldr"
 }
 ],
-"take": "Three brokerages (Sushil Finance, Anand Rathi, SBICAP Securities) rate the issue subscribe on growth and the CCTV security-testing rules, while Chanakya Nipothi is selective and DSIJ and Swastika focus on negative operating cash flow and the June 2026 quarter loss. At the upper band of Rs 265 the issue is priced at about 34x FY26 earnings, inside a wide peer range. The offer is entirely an offer for sale, so the company receives no proceeds; anchors took Rs 128.7 cr and bidding opens on 28 Dec.",
-"news_adj": 0,
-"news_note": null,
-"lot": 56
+"take": "Brokerage views are split: Anand Rathi rates the issue subscribe for the long term on repeat customers and expansion, while Sushil Finance is cautious on weak cash conversion, high receivables and borrowings that rose to about Rs 314 cr. At the upper band the issue is priced at about 69x FY26 earnings, above the RHP peer median of about 39x, although first-half FY27 profit already exceeds the whole of FY26. Anchors took Rs 130.5 cr; bidding opens on 28 Dec."
 },
 "market": {
 "gsec": 7.27,
@@ -1686,6 +1635,6 @@
 }
 ]
 },
-"others": 5
+"others": 2
 }
 }
