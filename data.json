@@ -1,6 +1,6 @@
 {
 "as_of": "2026-12-30",
-"updated_at": "2026-12-30T09:10+05:30",
+"updated_at": "2026-12-30T10:10+05:30",
 "market": {
 "nifty": 25274.85,
 "nifty_date": "2026-12-29",
@@ -41,30 +41,30 @@
 "sector": "Chemicals & materials",
 "date": "2026-12-30",
 "issue": 142,
-"lg": null,
-"cmp": null,
-"ret": null,
-"cmp_at": null
+"lg": 7.7,
+"cmp": 153,
+"ret": 7.7,
+"cmp_at": "2026-12-30T10:00+05:30"
 },
 {
 "name": "Sagar Defence Engineering",
 "sector": "Defence & precision",
 "date": "2026-12-30",
 "issue": 98,
-"lg": null,
-"cmp": null,
-"ret": null,
-"cmp_at": null
+"lg": 7.1,
+"cmp": 105,
+"ret": 7.1,
+"cmp_at": "2026-12-30T10:00+05:30"
 },
 {
 "name": "Krishna Buildspace",
 "sector": "Real estate & construction",
 "date": "2026-12-30",
 "issue": 136,
-"lg": null,
-"cmp": null,
-"ret": null,
-"cmp_at": null
+"lg": 2.2,
+"cmp": 138.99,
+"ret": 2.2,
+"cmp_at": "2026-12-30T10:00+05:30"
 },
 {
 "name": "Anjali LabTech",
@@ -1511,7 +1511,7 @@
 "text": "Data updated."
 },
 {
-"date": "2026-12-29",
+"date": "2026-12-30",
 "text": "Data updated."
 },
 {

@@ -1,6 +1,30 @@
 {
- "updated_at": "2026-12-30T09:10+05:30",
+ "updated_at": "2026-12-30T10:10+05:30",
  "items": [
+  {
+   "time": "2026-12-30T10:10+05:30",
+   "name": "Supreet Chemicals",
+   "kind": "Listing",
+   "text": "Shares opened on NSE at Rs 153 on 30 Dec 2026, 7.7% above the issue price of Rs 142. On BSE the first trade was at Rs 155.",
+   "src": "Upstox (10:07 IST) and Business Standard (10:04 IST)",
+   "url": "https://www.business-standard.com/markets/news/supreet-chemicals-stock-lists-at-8-premium-after-massive-45x-subscription-126123000198_1.html"
+  },
+  {
+   "time": "2026-12-30T10:10+05:30",
+   "name": "Sagar Defence Engineering",
+   "kind": "Listing",
+   "text": "Shares opened on NSE at Rs 105 on 30 Dec 2026, 7.1% above the issue price of Rs 98. On BSE the first trade was at Rs 104.9.",
+   "src": "Upstox (09:50 IST) and Business Standard (10:00 IST)",
+   "url": "https://business-standard.com/markets/news/sagar-defence-engineering-shares-see-a-soft-start-list-at-7-premium-126123000185_1.html"
+  },
+  {
+   "time": "2026-12-30T10:10+05:30",
+   "name": "Krishna Buildspace",
+   "kind": "Listing",
+   "text": "Shares opened on NSE at Rs 138.99 on 30 Dec 2026, 2.2% above the issue price of Rs 136. On BSE the first trade was at Rs 140.",
+   "src": "Upstox (10:07 IST) and Business Standard (10:05 IST)",
+   "url": "https://business-standard.com/markets/news/krishna-buildspace-shares-list-at-up-to-3-premium-over-ipo-price-126123000192_1.html"
+  },
   {
    "time": "2026-12-30T09:10+05:30",
    "name": "Supreet Chemicals",
