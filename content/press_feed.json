@@ -3,6 +3,42 @@
  "updated": "2026-12-30",
  "items": [
   {
+   "title": "85 IPO stocks sustain gains in 2026; 5 deliver over 150% returns",
+   "outlet": "Business Standard",
+   "date": "2026-12-30",
+   "url": "https://www.business-standard.com/markets/news/85-ipo-stocks-sustain-gains-in-2026-5-deliver-over-150-returns-126122900504_1.html",
+   "why": "A year-end scorecard of how many 2026 mainboard listings still trade above their issue price, with the biggest winners and losers.",
+   "tags": [
+    "performance",
+    "listing"
+   ],
+   "topic": "trends"
+  },
+  {
+   "title": "SME IPO fundraising falls 17% in 2026; listing day gains moderate sharply",
+   "outlet": "Business Standard",
+   "date": "2026-12-30",
+   "url": "https://www.business-standard.com/amp/markets/news/sme-ipo-fundraising-falls-17-in-2026-listing-day-gains-moderate-sharply-126122900455_1.html",
+   "why": "Shows how SME IPO money and first-day gains shrank this year, a useful reality check before bidding in small issues.",
+   "tags": [
+    "performance",
+    "listing",
+    "news"
+   ],
+   "topic": "trends"
+  },
+  {
+   "title": "Transline Technologies' IPO subscribed over 12 times on day 3, NII portion 36.42 times",
+   "outlet": "India TV",
+   "date": "2026-12-30",
+   "url": "https://www.indiatvnews.com/business/markets/transline-technologies-ipo-subscribed-over-12-times-on-day-3-nii-portion-36-30-times-2026-12-30-1063221",
+   "why": "Closing-day demand for Transline broken down by investor group, showing where the heaviest bidding came from.",
+   "tags": [
+    "subscription"
+   ],
+   "topic": "demand"
+  },
+  {
    "title": "Year Ender 2026 | More IPO Exits, Smaller Cheques And A Changing Equation For PE/VC Investors",
    "outlet": "Outlook Business",
    "date": "2026-12-30",
@@ -550,29 +586,6 @@
    "topic": "rules"
   },
   {
-   "title": "FIBE IPO opens: Strong growth, scalable model underpin 'Subscribe' call",
-   "outlet": "Business Standard",
-   "date": "2026-12-10",
-   "url": "https://www.business-standard.com/amp/markets/news/fibe-ipo-subscription-open-should-you-subscribe-or-avoid-review-risk-126121000420_1.html",
-   "why": "Brokerage views and valuation on the Social Worth Technologies (FIBE) issue, as reported.",
-   "tags": [
-    "reviews"
-   ],
-   "topic": "views"
-  },
-  {
-   "title": "Travelstack Tech to float ₹663 cr IPO on Dec 4, sets price band at ₹166-175",
-   "outlet": "Business Standard",
-   "date": "2026-12-01",
-   "url": "https://www.business-standard.com/amp/markets/ipo/travelstack-tech-to-float-663-cr-ipo-on-dec-4-sets-price-band-at-166-175-126120100196_1.html",
-   "why": "Issue structure, quota split and anchor date announced for the issue.",
-   "tags": [
-    "news",
-    "anchor"
-   ],
-   "topic": "issues"
-  },
-  {
    "title": "Don't rely on grey market premium for IPOs, SEBI asks intermediaries to stop publishing GMP figures",
    "outlet": "Moneylife",
    "date": "2026-11-24",
@@ -619,18 +632,6 @@
     "apply"
    ],
    "topic": "trends"
-  },
-  {
-   "title": "Jio Platforms IPO fully subscribed in less than 35 minutes of opening",
-   "outlet": "Business Standard",
-   "date": "2026-10-21",
-   "url": "https://www.business-standard.com/amp/markets/ipo/jio-platforms-ipo-subscription-qib-retail-anchor-investor-126102100328_1.html",
-   "why": "How institutional, NII and retail demand built up on day one, and who led the anchor book.",
-   "tags": [
-    "subscription",
-    "anchor"
-   ],
-   "topic": "demand"
   },
   {
    "title": "What should you do with your loss-making investments in SME IPOs?",
