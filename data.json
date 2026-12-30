@@ -1,11 +1,11 @@
 {
 "as_of": "2026-12-30",
-"updated_at": "2026-12-30T22:10+05:30",
+"updated_at": "2026-12-30T22:55+05:30",
 "market": {
 "nifty": 25078.65,
 "nifty_date": "2026-12-30",
-"gsec": 7.3,
-"gsec_date": "2026-12-29",
+"gsec": 7.27,
+"gsec_date": "2026-12-30",
 "manual": [
 {
 "k": "Index trend",
@@ -1617,7 +1617,7 @@
 "take": "Brokerage views are split: Anand Rathi rates the issue subscribe for the long term on repeat customers and expansion, while Sushil Finance is cautious on weak cash conversion, high receivables and borrowings that rose to about Rs 314 cr. At the upper band the issue is priced at about 80x FY26 earnings on the post-issue market cap (about 69x on pre-issue EPS), above the RHP peer median of about 39x, although first-half FY27 profit already exceeds the whole of FY26. Anchors took Rs 130.5 cr; bidding closed on 30 Dec, with allotment due on 31 Dec and listing on 4 Jan."
 },
 "market": {
-"gsec": 7.3,
+"gsec": 7.27,
 "manual": [
 {
 "k": "Index trend",

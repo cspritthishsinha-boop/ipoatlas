@@ -69,5 +69,20 @@ if _nd:
 _gd = _mk.get("gsec_date")
 if not _gd: out.append(("Market", "stale", "market.gsec_date missing: record the date of the 10-year G-sec yield"))
 elif _gd < _trading_days_back(2).isoformat(): out.append(("Market", "stale", f"10-year G-sec yield is dated {_gd}, more than 2 trading days old: refresh it from a named source"))
+# One freshness rule for every dated market read (manager, 30 Dec 2026, after stale-input mistakes L3, L6, L8 and L10):
+# a read that names dates ("29 Dec") must name at least one within 2 trading days, so no read describes old data as current.
+import re as _re
+_MON = {m: i for i, m in enumerate(["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"], 1)}
+_today = _dt.datetime.now(_dt.timezone(_dt.timedelta(hours=5, minutes=30))).date(); _lim = _trading_days_back(2)
+for _r in _mk.get("manual", []):
+    _ds = []
+    for _d, _m in _re.findall(r"\b(\d{1,2}) (Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)\b", _r.get("read") or ""):
+        try:
+            _x = _dt.date(_today.year, _MON[_m], int(_d))
+            if _x > _today: _x = _x.replace(year=_today.year - 1)
+            _ds.append(_x)
+        except ValueError: out.append(("Market", "date", f"{_r.get('k')} read names an impossible date {_d} {_m}"))
+    if _ds and max(_ds) < _lim:
+        out.append(("Market", "stale", f"{_r.get('k')} read's newest date is {max(_ds).isoformat()}, more than 2 trading days old: '{_r.get('read')}'"))
 for x in out: print(f"{x[1]:7} {x[0]}: {x[2]}")
 print(f"factcheck: {len(out)} items")

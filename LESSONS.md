@@ -88,3 +88,10 @@ Never loosen a check to make it pass. Fix the data.
 - Check: audit.py fails from 7 pm IST on the closing day if `d` is missing or `sub`/`qib` differ from it (AUDIT_NOW=2026-12-30T19:05+05:30 on the old data gives the error). Swept the three calendar IPOs; Transline and Shriram Food were already filled.
 - Principles: P3, P4 (a missing figure is chased, not left standing as the latest).
 - Same review: L8 said audit.py warns once prices are older than the last close, but it only warned after 4 days (Bug #30). Now it warns on every price older than the last NSE close (today's from 4 pm IST) and fails on prices more than 4 days older; hourly runs from 18:07 refresh closing prices if the 5:23 pm refresh has not. The 5:23 pm task cannot push to GitHub (Bug #23, second time): needs the owner.
+
+**L11 · 30 Dec 2026 · Stale inputs, third time: one freshness rule for every market read**
+- What happened: stale inputs reached the site three times today (L3 G-sec, L6 market reads, L8/L10 prices and closing subscription). The weekly research run proposed one combined freshness check. Also, the G-sec stayed at 29 Dec all evening because the rule tied its refresh to the 4:07 pm run, before the bond market's 5 pm close.
+- Fix: G-sec moved to 7.27% at the 30 Dec close (Trading Economics; NewsBytes 7.2707%) in master data, site and premium 'full'.
+- Check: factcheck.py now fails when any market.manual read names dates and none is within 2 trading days (a test copy with the Macro risk read dated 24 Dec fails; current data passes). With the existing Nifty, G-sec, price and closing-subscription checks, every dated input now has a freshness limit.
+- Rule change: the G-sec is refreshed by the first hourly run from 18:07 (closing yield), not the 4:07 pm run.
+- Principle: P3.
