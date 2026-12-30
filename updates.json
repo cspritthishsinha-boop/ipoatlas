@@ -1,6 +1,30 @@
 {
- "updated_at": "2026-12-30T14:20+05:30",
+ "updated_at": "2026-12-30T15:20+05:30",
  "items": [
+  {
+   "time": "2026-12-30T15:20+05:30",
+   "name": "Transline Technologies",
+   "kind": "Subscription",
+   "text": "On the final bidding day the issue was subscribed 9.70 times at 3:04 pm IST (indicative, intraday): QIB 1.23x, NII 29.67x, retail 5.98x. Bidding closes at 5 pm.",
+   "src": "IPO Platform, 3:04 pm IST; IPO Decode 9.64x, QIB 1.23x",
+   "url": "https://www.ipoplatform.com/ipo/subscription/transline-technologies-ipo/4260"
+  },
+  {
+   "time": "2026-12-30T15:20+05:30",
+   "name": "Oswal Cables",
+   "kind": "Subscription",
+   "text": "On the final bidding day the issue was subscribed 3.84 times at 2:42 pm IST (indicative, intraday, NSE data): QIB 0.67x, NII 8.25x, retail 3.71x. Bidding closes at 5 pm.",
+   "src": "Upstox (NSE data), 2:42 pm IST; ipoguru 3.42x at 2:22 pm",
+   "url": "https://upstox.com/news/market-news/ipo/oswal-cables-ipo-subscribed-3-84-times-so-far-on-day-3-check-allotment-date-and-steps/article-205824/"
+  },
+  {
+   "time": "2026-12-30T15:20+05:30",
+   "name": "Shriram Food Industry",
+   "kind": "Subscription",
+   "text": "On the final bidding day the issue was subscribed 10.84 times at 3:06 pm IST (indicative, intraday): QIB 18.90x, NII 22.57x, retail 5.88x. Bidding closes at 5 pm.",
+   "src": "IPO Nex, 3:06 pm IST; IPO Decode 10.76x, QIB 18.90x",
+   "url": "https://iponex.com/ipo/shriram-food-industry"
+  },
   {
    "time": "2026-12-30T14:20+05:30",
    "name": "Shriram Food Industry",
