@@ -307,3 +307,18 @@ Do this on every run (hourly, 5:30 pm, on-demand) and whenever the owner reports
 - `roe` = latest full-year PAT ÷ closing net worth of that year.
 - `growth` = year-on-year PAT growth for the latest full year; `sales`/`pat` = that year's figures.
 - Before publishing, run `python3 tools/factcheck.py <full data.json>`; it must report 0 items (it checks these against financials.json and the retail lot minimum).
+
+## Dobbie and the three-tier rule (owner's instruction, 30 Dec 2026)
+IPO Atlas is run by **Dobbie**, the set of scheduled tasks whose names start with "Dobbie:".
+1. **Dobbie manages the site**: news, prices, dates, analysis, pages, checks and fixes.
+2. **Claude (the "Dobbie manager" task) manages Dobbie's work**: reviews every change Dobbie made, re-checks figures against sources, corrects mistakes, and keeps Dobbie's instructions right.
+3. **The owner is told only when something needs the owner's attention.** Dobbie never messages the owner; it records anything that needs the owner as "Needs owner" on the Bugs sheet, and the manager decides and tells the owner. (Exception: if the site is down or a publish has broken pages and cannot be fixed, the Dobbie task may message the owner directly.)
+
+### Quality standard: no errors
+This is an educational site; students and first-time investors learn from it. Every word and figure must be accurate, crisp, true and current. Word by word:
+- **Accurate**: every figure from a named source; issue facts (price band, lot, dates, registrar, subscription, listing) agree in two independent sources, exchange notice or RHP first; ratios follow the Ratio method; every price dated (cmp_at).
+- **True**: say only what the sources show. No guesses presented as facts, no invented quotes, no GMP, no buy/sell/apply advice, nothing that makes IPO Atlas sound SEBI-registered.
+- **Crisp**: plain English a student can follow; short sentences; explain a term the first time it appears; no padding.
+- **Current**: nothing out of date is shown as current: prices refreshed every trading day, market reads within 2 trading days, wording that the calendar has overtaken fixed the same hour, news older than 7 days moved to Learnings.
+- **Checked before it goes live**: audit.py 0 errors, factcheck.py 0 items, qa.py clean, before every push. When unsure, leave the old (dated) figure and log it rather than publish a doubtful one.
+- **Corrected fast**: any error found is fixed in the master data, the members' data and the site in the same run, and logged on the Bugs sheet.
