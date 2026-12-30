@@ -1,6 +1,6 @@
 {
 "as_of": "2026-12-30",
-"updated_at": "2026-12-30T10:10+05:30",
+"updated_at": "2026-12-30T11:15+05:30",
 "market": {
 "nifty": 25274.85,
 "nifty_date": "2026-12-29",
@@ -1214,7 +1214,7 @@
 "upper": 265,
 "lot": 56,
 "size": 429,
-"sub": 3.3,
+"sub": 4.28,
 "limited": false
 },
 {
@@ -1229,7 +1229,7 @@
 "upper": 106,
 "lot": 141,
 "size": 435,
-"sub": 1.36,
+"sub": 1.91,
 "limited": false
 },
 {
@@ -1244,7 +1244,7 @@
 "upper": 57,
 "lot": 260,
 "size": 150,
-"sub": 5.28,
+"sub": 6.67,
 "limited": false
 }
 ],
@@ -1523,7 +1523,7 @@
 "text": "Data updated."
 },
 {
-"date": "2026-12-29",
+"date": "2026-12-30",
 "text": "Data updated."
 },
 {
@@ -1574,8 +1574,8 @@
 "de": 1.7,
 "sales": 615,
 "pat": 28.9,
-"sub": 1.36,
-"qib": 0.46,
+"sub": 1.91,
+"qib": 0.47,
 "gmp": null,
 "eq": 0.5,
 "conc": 0.5,
