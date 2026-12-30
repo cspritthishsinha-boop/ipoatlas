@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="en"><head><script src="/js/when.js?v=1229zd" id="whenjs"></script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><script>(function(d){var c=d.documentElement.classList,m=function(q){return matchMedia(q).matches},n=navigator,cn=n.connection||{};
+<!DOCTYPE html><html lang="en"><head><script src="/js/when.js?v=1230a" id="whenjs"></script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><script>(function(d){var c=d.documentElement.classList,m=function(q){return matchMedia(q).matches},n=navigator,cn=n.connection||{};
 if(m("(pointer:coarse)"))c.add("touch");if(m("(max-width:760px)"))c.add("phone");
 if(cn.saveData||/(^|-)2g|3g/.test(cn.effectiveType||"")||(n.deviceMemory&&n.deviceMemory<=2)||(n.hardwareConcurrency&&n.hardwareConcurrency<=2)||m("(prefers-reduced-motion:reduce)"))c.add("lite");
 if(/iPhone|iPad|iPod/.test(n.userAgent)||(n.platform==="MacIntel"&&n.maxTouchPoints>1))c.add("ios");if(/Android/.test(n.userAgent))c.add("android");
@@ -116,7 +116,7 @@ html.phone .gs input{padding-left:30px;padding-right:6px;background-position:10p
 .briefs{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px;margin:16px 0}.brief{display:block;background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px 18px;text-decoration:none;color:var(--ink);transition:border-color .15s,box-shadow .15s}.brief:hover{border-color:#3FA586;box-shadow:0 6px 18px rgba(15,46,42,.08)}
 .brief .bh{display:flex;align-items:center;gap:8px;margin-bottom:8px}.brief .bh span{font-size:20px}.brief .bh b{font:700 17px "Source Serif 4",serif;flex:1}.brief .bh em{font-style:normal;font-size:13px;font-weight:600;color:#1f7a63}.brief .bn{margin:0 0 6px;font-size:14.5px}.brief ul{margin:4px 0 0;padding-left:18px;font-size:13.5px;color:var(--mute)}.brief .g{color:#1f7a63}.brief .r{color:#b4412f}
 .mback{margin:14px 0 4px}.mback a{font-weight:600;color:#1f7a63;text-decoration:none}
-</style><script src="/js/supabase.js"></script><script src="/js/my.js?v=1229za" defer></script><link rel="stylesheet" href="/css/theme.css?v=1229zd" id="themecss"></head><body>
+</style><script src="/js/supabase.js"></script><script src="/js/my.js?v=1229za" defer></script><link rel="stylesheet" href="/css/theme.css?v=1230a" id="themecss"></head><body>
 <div class="tick" aria-label="Recent IPO prices"><div class="tlab"><i></i>IPO BOARD</div><div class="tvp"><div class="ttrack" id="ttrack"></div></div><button class="tpb" type="button" aria-label="Pause or play the price board" aria-pressed="false" onclick="var k=this.closest('.tick'),p=k.classList.toggle('tp');this.setAttribute('aria-pressed',p);this.textContent=p?'▶':'❚❚'">❚❚</button></div>
 <nav class="mbar" aria-label="Main"><div class="w">
  <a class="brand" href="/">IPO <span>Atlas</span></a>
@@ -179,4 +179,4 @@ fetch('/data.json',{cache:'no-store'}).then(r=>r.json()).then(D=>{const e=s=>Str
 document.querySelectorAll('[data-open]').forEach(function(e){var o=e.dataset.open,c=e.dataset.close,s;
  if(!r.test(o||'')&&!r.test(c||'')){s=e.dataset.def||'Announced';e.className='spill up';e.textContent=s;return}
  if(r.test(o)&&t<o){e.className='spill up';e.textContent='Upcoming'}else if(!r.test(c)||t<=c){e.className='spill open';e.innerHTML='<i></i>Open'}else{e.className='spill closed';e.textContent='Closed'}})})();</script>
-<link rel="stylesheet" href="/css/theme.css?v=1229zd" id="themecss2"></body></html>
+<link rel="stylesheet" href="/css/theme.css?v=1230a" id="themecss2"></body></html>

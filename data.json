@@ -4,8 +4,8 @@
 "market": {
 "nifty": 25274.85,
 "nifty_date": "2026-12-29",
-"gsec": 7.27,
-"gsec_date": "2026-12-24",
+"gsec": 7.3,
+"gsec_date": "2026-12-29",
 "manual": [
 {
 "k": "Index trend",
@@ -1566,7 +1566,7 @@
 "fresh_pct": 69,
 "pe": 79.6,
 "peer_pe": 38.6,
-"peer": "KEI / Apar / Universal Cables",
+"peer": "Median of 5 RHP peers: KEI, Apar, Universal Cables, Dynamic Cables, Diamond Power",
 "pb": 4.8,
 "peer_pb": null,
 "roe": 21.0,
@@ -1606,7 +1606,7 @@
 "take": "Brokerage views are split: Anand Rathi rates the issue subscribe for the long term on repeat customers and expansion, while Sushil Finance is cautious on weak cash conversion, high receivables and borrowings that rose to about Rs 314 cr. At the upper band the issue is priced at about 80x FY26 earnings on the post-issue market cap (about 69x on pre-issue EPS), above the RHP peer median of about 39x, although first-half FY27 profit already exceeds the whole of FY26. Anchors took Rs 130.5 cr; bidding runs from 28 to 30 Dec."
 },
 "market": {
-"gsec": 7.27,
+"gsec": 7.3,
 "manual": [
 {
 "k": "Index trend",

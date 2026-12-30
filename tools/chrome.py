@@ -163,7 +163,7 @@ def page(path, title, desc, h1, sub, body, crumb="", extra_head=""):
 </body></html>"""
 
 
-THEME_V = "1229zd"  # bump when css/theme.css changes
+THEME_V = "1230a"  # bump when css/theme.css changes
 def themed(h):
     """Add the shared theme (css/theme.css) at the end of <head> and again at the end of <body>."""
     h = re.sub(r'<link rel="stylesheet" href="/css/theme\.css\?v=[^"]*" id="themecss2?">', '', h)

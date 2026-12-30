@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="en"><head><script src="/js/when.js?v=1229zd" id="whenjs"></script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><script>(function(d){var c=d.documentElement.classList,m=function(q){return matchMedia(q).matches},n=navigator,cn=n.connection||{};
+<!DOCTYPE html><html lang="en"><head><script src="/js/when.js?v=1230a" id="whenjs"></script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><script>(function(d){var c=d.documentElement.classList,m=function(q){return matchMedia(q).matches},n=navigator,cn=n.connection||{};
 if(m("(pointer:coarse)"))c.add("touch");if(m("(max-width:760px)"))c.add("phone");
 if(cn.saveData||/(^|-)2g|3g/.test(cn.effectiveType||"")||(n.deviceMemory&&n.deviceMemory<=2)||(n.hardwareConcurrency&&n.hardwareConcurrency<=2)||m("(prefers-reduced-motion:reduce)"))c.add("lite");
 if(/iPhone|iPad|iPod/.test(n.userAgent)||(n.platform==="MacIntel"&&n.maxTouchPoints>1))c.add("ios");if(/Android/.test(n.userAgent))c.add("android");
@@ -71,7 +71,7 @@ html.touch summary{padding-top:8px;padding-bottom:8px}
 html.touch .btab a{min-height:48px;justify-content:center}
 html.touch .sv a,html.touch .cta a{min-height:44px;display:inline-flex;align-items:center}
 html.phone .gs input{padding-left:30px;padding-right:6px;background-position:10px center}
-</style><link rel="stylesheet" href="/css/theme.css?v=1229zd" id="themecss"></head><body>
+</style><link rel="stylesheet" href="/css/theme.css?v=1230a" id="themecss"></head><body>
 <div class="tick" aria-label="Recent IPO prices"><div class="tlab"><i></i>IPO BOARD</div><div class="tvp"><div class="ttrack" id="ttrack"></div></div><button class="tpb" type="button" aria-label="Pause or play the price board" aria-pressed="false" onclick="var k=this.closest('.tick'),p=k.classList.toggle('tp');this.setAttribute('aria-pressed',p);this.textContent=p?'▶':'❚❚'">❚❚</button></div>
 <nav class="mbar" aria-label="Main"><div class="w">
  <a class="brand" href="/">IPO <span>Atlas</span></a>
@@ -129,7 +129,7 @@ table.ft{width:100%;border-collapse:collapse;font-size:14px}.ft th{background:#0
 .ft td{padding:9px 10px;border-bottom:1px solid #eef1f0;text-align:right;white-space:nowrap}.ft td:first-child{text-align:left;color:#12302b;font-weight:500;white-space:normal}.ft td small{display:block;font-size:11.5px}.ft tr.sep td{background:#f6f9f8;font-weight:700;color:#5b6f69;text-align:left;font-size:12.5px;letter-spacing:.05em;text-transform:uppercase}.ft tr.rr td{background:#fcfdfd}
 .pos{color:#1f9d6b}.neg{color:#d4553f}.scroll{overflow-x:auto}
 .sbars{display:grid;gap:10px;margin:10px 0}.sb{display:grid;grid-template-columns:150px 1fr 90px;gap:10px;align-items:center;font-size:14px}.sb .t{height:14px;background:#eef1f0;border-radius:7px;overflow:hidden}.sb .t i{display:block;height:14px;border-radius:7px;background:linear-gradient(90deg,#3FA586,#d9a441)}.sb b{text-align:right}
-@media(max-width:560px){.sb{grid-template-columns:100px 1fr 70px;font-size:13px}.sc{padding:14px}}</style><script src="/js/study.js?v=1229y" defer></script>
+@media(max-width:560px){.sb{grid-template-columns:100px 1fr 70px;font-size:13px}.sc{padding:14px}}</style><script src="/js/explain.js?v=1230a" defer></script><script src="/js/study.js?v=1230a" defer></script>
 
 <div class="card"><b>Check allotment</b><p class="small" style="margin:4px 0 8px">The registrar for this IPO is <b>Bigshare Services</b>, as named in the offer document.</p><p style="margin:0"><a class="stk-btn" href="https://ipo.bigshareonline.com/ipo_status.html" rel="noopener">Check on Bigshare Services</a><span class="small"> · or check on <a href="https://www.bseindia.com/investors/appli_check.aspx" rel="noopener">BSE</a> or <a href="https://www.nseindia.com/products/dynaContent/equities/ipos/ipo_login.jsp" rel="noopener">NSE</a></span></p></div>
 <p class="small">IPO Atlas is an independent information and education site and is not registered with SEBI. Scores and assessments are analysis for information and education, not investment advice. IPO Atlas does not publish grey market premium (GMP) figures. Read the offer document before investing.</p></main>
@@ -147,4 +147,4 @@ fetch('/data.json',{cache:'no-store'}).then(r=>r.json()).then(D=>{const e=s=>Str
  const h=L.map(r=>`<a class="ti" href="/ipo/${sl(r.name)}/"><b>${e(r.name)}</b><span>₹${(+r.cmp).toLocaleString('en-IN',{maximumFractionDigits:2})}</span><span class="ch ${r.ret>=0?'u':'d'}">${r.ret>=0?'▲':'▼'} ${sg(r.ret)}</span><span class="lg">issue ₹${(+r.issue).toLocaleString('en-IN')}</span></a>`).join('');
  const t=document.getElementById('ttrack');if(t)t.innerHTML=h+h;window.__D=D;document.dispatchEvent(new Event('ipodata'))}).catch(()=>{});
 </script>
-<script src="/js/nav.js?v=1229y" defer></script><link rel="stylesheet" href="/css/theme.css?v=1229zd" id="themecss2"></body></html>
+<script src="/js/nav.js?v=1229y" defer></script><link rel="stylesheet" href="/css/theme.css?v=1230a" id="themecss2"></body></html>

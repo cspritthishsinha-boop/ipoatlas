@@ -321,5 +321,13 @@ This is an educational site; students and first-time investors learn from it. Ev
 - **True**: say only what the sources show. No guesses presented as facts, no invented quotes, no GMP, no buy/sell/apply advice, nothing that makes IPO Atlas sound SEBI-registered.
 - **Crisp**: plain English a student can follow; short sentences; explain a term the first time it appears; no padding.
 - **Current**: nothing out of date is shown as current: prices refreshed every trading day, market reads within 2 trading days, wording that the calendar has overtaken fixed the same hour, news older than 7 days moved to Learnings.
-- **Checked before it goes live**: audit.py 0 errors, factcheck.py 0 items, qa.py clean, before every push. When unsure, leave the old (dated) figure and log it rather than publish a doubtful one.
+- **Checked before it goes live**: audit.py 0 errors, factcheck.py 0 items, explaincheck.js 0 problems, qa.py clean, before every push. When unsure, leave the old (dated) figure and log it rather than publish a doubtful one.
 - **Corrected fast**: any error found is fixed in the master data, the members' data and the site in the same run, and logged on the Bugs sheet.
+
+## Explainers: what it is, how it is worked out, why it matters (30 Dec 2026, owner's "Change 5")
+- Every ratio and test on IPO pages has an explainer: tap a price tile, "How it's worked out" under each of the nine tests, the score and the listing outlook, or a ratio name in the yearly table. Each shows (1) what it is, (2) the formula plus the company's own figures, (3) why it matters in general and for this IPO.
+- Definitions live in `content/metrics.json` (one source for the site, the guide /guides/ipo-ratios-explained/ and the checks). After editing it run `python3 tools/make_explain.py` (writes js/explain.js and the guide). Thresholds there must match js/analysis.js and premium.html.
+- Worked figures are built in js/analysis.js (`WK`) and js/study.js (`SWK`) from data.json and financials.json. Each recomputes the number on screen from the stored inputs; if they disagree the panel shows the definition only.
+- Before every push run `node tools/explaincheck.js <full data.json>`; it must report 0 problems. A problem means the stored inputs do not reproduce a figure on the page (for example PAT stored as 70 while P/E was worked from 70.28). Fix the data from the offer document; never loosen the check.
+- Store offer-document figures in financials.json and the upcoming row (pat, sales) at the precision the source gives (2 decimals in ₹ crore), so every worked line can be reproduced by a reader with a calculator.
+- `market.gsec` and `market.gsec_date` (10-year G-sec) feed justified P/B and earnings yield; refresh them at least weekly from a named source.

@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
-<head><script src="/js/when.js?v=1229zd" id="whenjs"></script>
+<head><script src="/js/when.js?v=1230a" id="whenjs"></script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><script>(function(d){var c=d.documentElement.classList,m=function(q){return matchMedia(q).matches},n=navigator,cn=n.connection||{};
 if(m("(pointer:coarse)"))c.add("touch");if(m("(max-width:760px)"))c.add("phone");
@@ -95,7 +95,7 @@ h2{position:relative}h2:after{content:"";display:block;width:44px;height:3px;mar
 .kpis b,.score4 b{letter-spacing:-.01em}
 .nav{top:40px!important}.pos{color:var(--up)!important}.neg{color:var(--dn)!important}
 </style>
-<script>window.__sl=function(n){return String(n).toLowerCase().replace(/&/g," and ").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"")};window.__cl=function(n){var s=String(n).toLowerCase().replace(/&/g," and ").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");var e=String(n).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c]});return '<a class="cl" href="/ipo/'+s+'/">'+e+'</a>'};</script><style>a.cl{color:inherit;text-decoration:none;border-bottom:1px dotted currentColor}a.cl:hover{color:#1f7a63;border-bottom-style:solid}</style><style id="justify">body,.sdisc,.small{text-align:justify;text-justify:inter-word;-webkit-hyphens:auto;hyphens:auto;overflow-wrap:break-word}h1,h2,h3,h4,h5,h6,td,th,label,input,button,select,textarea,nav,.mbar,.membar,.prun,footer.ft,.ft th,.ft td{text-align:left;-webkit-hyphens:manual;hyphens:manual}</style><style>.fewtag{font-style:normal;font:600 11px "IBM Plex Sans",sans-serif;color:#7A4C0C;background:#FEF3E2;border:1px solid #F2D3A0;border-radius:20px;padding:1px 7px;white-space:nowrap}</style><link rel="stylesheet" href="/css/theme.css?v=1229zd" id="themecss"></head>
+<script>window.__sl=function(n){return String(n).toLowerCase().replace(/&/g," and ").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"")};window.__cl=function(n){var s=String(n).toLowerCase().replace(/&/g," and ").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");var e=String(n).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c]});return '<a class="cl" href="/ipo/'+s+'/">'+e+'</a>'};</script><style>a.cl{color:inherit;text-decoration:none;border-bottom:1px dotted currentColor}a.cl:hover{color:#1f7a63;border-bottom-style:solid}</style><style id="justify">body,.sdisc,.small{text-align:justify;text-justify:inter-word;-webkit-hyphens:auto;hyphens:auto;overflow-wrap:break-word}h1,h2,h3,h4,h5,h6,td,th,label,input,button,select,textarea,nav,.mbar,.membar,.prun,footer.ft,.ft th,.ft td{text-align:left;-webkit-hyphens:manual;hyphens:manual}</style><style>.fewtag{font-style:normal;font:600 11px "IBM Plex Sans",sans-serif;color:#7A4C0C;background:#FEF3E2;border:1px solid #F2D3A0;border-radius:20px;padding:1px 7px;white-space:nowrap}</style><link rel="stylesheet" href="/css/theme.css?v=1230a" id="themecss"></head>
 <body>
 
 <style>
@@ -558,7 +558,7 @@ const drawRatios=()=>{const ke=(D.market.gsec||7.2)+ERP;$('ke').textContent=`Cos
  <td class="${x.head==null?'':x.head>=.2?'good':x.head>=-.2?'warn':'bad'}">${x.fair!=null?'Rs '+Math.round(x.fair).toLocaleString('en-IN'):'n/a'}<br><span class="small">${x.head!=null?pc(x.head)+' vs band':''}</span></td>
  <td><span class="tag ${vtag(x.verdict)}">${x.verdict}</span></td></tr>`}).join('');
  $('impl').innerHTML=U.map(u=>{const x=ratios(u);const s=[];
-  if(x.prem!=null)s.push(x.prem<=0?`At ${u.pe}x earnings it is ${pc(-x.prem).replace('+','')} cheaper than ${esc(u.peer)} (${u.peer_pe}x). At the peer multiple the share would be worth about Rs ${Math.round(x.fair)}, leaving room for a listing gain if demand holds.`:`At ${u.pe}x earnings it costs ${pc(x.prem)} more than ${esc(u.peer)} (${u.peer_pe}x). Profits would need to grow about ${Math.round(x.prem*100)}% just to justify today's price at the peer multiple, which limits listing upside.`);
+  if(x.prem!=null)s.push(x.prem<=0?`At ${u.pe}x earnings it is ${pc(-x.prem).replace('+','')} cheaper than its listed peers (median ${u.peer_pe}x). At the peer multiple the share would be worth about Rs ${Math.round(x.fair)}, leaving room for a listing gain if demand holds.`:`At ${u.pe}x earnings it costs ${pc(x.prem)} more than its listed peers (median ${u.peer_pe}x). Profits would need to grow about ${Math.round(x.prem*100)}% just to justify today's price at the peer multiple, which limits listing upside.`);
   else if(u.pe!=null)s.push(`At ${u.pe}x earnings there is no clean listed peer, so the listing price will depend more on demand than on value.`);
   if(x.pbx!=null)s.push(x.pbx<=1?`P/B of ${u.pb}x is at or below the ${f1(x.jpb)}x that its ${u.roe}% return on equity justifies, so net worth gives the price a cushion.`:`P/B of ${u.pb}x is ${f1(x.pbx)} times the ${f1(x.jpb)}x that a ${u.roe}% return on equity justifies, so the price is paying for growth that hasn't arrived yet.`);
   if(x.ey!=null)s.push(`Its earnings yield of ${f1(x.ey)}% compares with ${D.market.gsec}% on a risk-free government bond.`);
@@ -649,7 +649,7 @@ addEventListener('claude:export',e=>{e.detail.setRows('#alltab',D.listed.map(r=>
  if(!session){done=true;clearTimeout(wd);const nx=encodeURIComponent('/premium.html');$('stamp').textContent="Today's free score is below. Sign in for the rest.";
  const ES=t=>String(t==null?'':t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])),SL=n=>String(n).toLowerCase().replace(/&/g,' and ').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
  document.querySelector('main').innerHTML='<div class="wrap" style="padding:36px 20px;max-width:760px"><div id="fsfree"></div><div class="card" style="padding:24px;margin-top:18px"><h2 style="margin-top:0">The other scores are for members</h2><p>Every other open and upcoming IPO gets the same nine tests, price check and listing outlook once you sign in. Joining is free with your email: we send a one-time code, no password.</p><p style="display:flex;gap:10px;flex-wrap:wrap;margin:16px 0 6px"><a href="/?signin=1&next='+nx+'" style="background:#0E7C86;color:#fff;padding:11px 18px;border-radius:10px;text-decoration:none;font-weight:600">Sign in or join free</a><a href="/join/" style="padding:11px 4px;font-weight:600">Founding Pass · ₹49/month</a></p><p class="small" style="margin:12px 0 0">After signing in you come straight back here. Educational scores only, not investment advice.</p></div></div>';
- const loadA=()=>new Promise(res=>{if(window.__ipoScore)return res();const sc=document.createElement('script');sc.src='/js/analysis.js?v=1229y';sc.onload=res;sc.onerror=res;document.head.appendChild(sc)});
+ const loadA=()=>new Promise(res=>{if(window.__ipoScore)return res();const sc=document.createElement('script');sc.src='/js/analysis.js?v=1230a';sc.onload=res;sc.onerror=res;document.head.appendChild(sc)});
  Promise.all([fetch('/data.json',{cache:'no-cache'}).then(r=>r.json()),loadA()]).then(([P])=>{const f=P.free_sample,box=document.getElementById('fsfree');if(!f||!box)return;
   const D2=JSON.parse(JSON.stringify(P));D2.market.gsec=f.market.gsec||D2.market.gsec;D2.market.manual=f.market.manual||D2.market.manual;D2.upcoming=(D2.upcoming||[]).map(z=>z.name===f.name?f.row:z);
   let R=null;try{R=window.__ipoScore?window.__ipoScore(D2,f.row):null}catch(e){}
@@ -698,5 +698,5 @@ const st=document.getElementById('stamp'),cs=document.getElementById('cstamp');c
  const a=document.getElementById('tasof');if(a)a.textContent='Last 15 listings · each price shows its date, not live';
 };go()})();
 </script>
-<script src="/js/nav.js?v=1229y" defer></script><link rel="stylesheet" href="/css/theme.css?v=1229zd" id="themecss2"></body>
+<script src="/js/nav.js?v=1229y" defer></script><link rel="stylesheet" href="/css/theme.css?v=1230a" id="themecss2"></body>
 </html>

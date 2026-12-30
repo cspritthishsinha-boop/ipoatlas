@@ -101,13 +101,13 @@
     var R_ = per.map(function (p, i) { return ratio(i); });
     var th = '<tr><th>₹ crore</th>' + per.map(function (p) { return "<th>" + esc(p.lab) + "</th>"; }).join("") + "</tr>";
     var line = function (lab, k, tip) { if (!F[k]) return ""; return '<tr><td title="' + esc(tip) + '">' + lab + "</td>" + per.map(function (p, i) { var x = v(k, i), g = yo(k, i); return "<td>" + cr(x) + (g != null ? '<small class="' + (g >= 0 ? "pos" : "neg") + '">' + pc(g, 0) + "</small>" : "") + "</td>"; }).join("") + "</tr>"; };
-    var rline = function (lab, f, fmt, tip) { return '<tr class="rr"><td title="' + esc(tip) + '">' + lab + "</td>" + R_.map(function (r) { return "<td>" + fmt(r[f]) + "</td>"; }).join("") + "</tr>"; };
+    var rline = function (lab, f, fmt, tip) { return '<tr class="rr"><td title="' + esc(tip) + '"><button type="button" class="xlab" data-x="' + f + '" data-xm="tr" aria-expanded="false">' + lab + (window.IAX ? IAX.ICON : "") + "</button></td>" + R_.map(function (r) { return "<td>" + fmt(r[f]) + "</td>"; }).join("") + "</tr>"; };
     var tbl = '<div class="scroll"><table class="ft"><thead>' + th + "</thead><tbody>" +
       (F.hasSplit ? line("Sales (revenue from operations)", "S", "Money earned from the business itself") + line("Other income", "X", "Interest, investment gains and other income outside the main business") + line("Total income", "T", "Sales plus other income") : line("Revenue / total income", "R", "Money earned from operations and other income")) + line("Profit after tax (PAT)", "P", "What is left after all costs and tax") + line("Net worth", "N", "Shareholders' own money in the business") + line("Total borrowing", "B", "Loans the company owes") + line("Total assets", "A", "Everything the company owns") +
       '<tr class="sep"><td colspan="' + (N + 1) + '">Key ratios</td></tr>' +
       rline("Profit margin", "pm", function (x) { return pl(x); }, (F.useS ? "PAT ÷ sales" : "PAT ÷ revenue / total income")) + rline("Return on equity (ROE)", "roe", function (x) { return pl(x); }, "PAT ÷ net worth, annualised for part years") +
       rline("Debt to equity", "de", function (x) { return x == null ? "–" : x.toFixed(2) + "×"; }, "Borrowing ÷ net worth") + rline("Return on assets", "roa", function (x) { return pl(x); }, "PAT ÷ total assets, annualised") +
-      "</tbody></table></div><p class='small'>Restated figures from the offer document. Small green/red numbers are growth over the previous full year. Part-year columns (e.g. 3m, 6m) are not comparable with full years for revenue and profit; their ROE and ROA are annualised.</p>";
+      "</tbody></table></div><p class='small'>Restated figures from the offer document. Small green/red numbers are growth over the previous full year. Part-year columns (e.g. 3m, 6m) are not comparable with full years for revenue and profit; their ROE and ROA are annualised. Tap a ratio's name to see what it is and how each figure is worked out.</p><div data-xbox data-xrow><button type='button' class='xbtn' data-x='growth' aria-expanded='false'>How the growth figures are worked out</button></div>";
 
     /* summary + checklist from full years */
     var fy = full.slice().reverse(); /* oldest -> newest */
@@ -166,12 +166,61 @@
       labs.forEach(function (l, i) { s += '<text x="' + xs(i) + '" y="' + (H - 12) + '" text-anchor="middle" class="tld">' + esc(l) + "</text>"; });
       return '<div class="fc"><b>' + title + '</b><div class="lg">' + series.map(function (se, k) { return '<span><i style="background:' + cols[k] + '"></i>' + se.n + "</span>"; }).join("") + "</div>" + s + "</div>";
     };
+    FX = { F: F, per: per, full: full, fy: fy, v: v, R_: R_, first: first, last: last, yrs: yrs, rc: rc, pcg: pcg, tiny: tiny, yo: yo };
     var charts = '<div class="fgrid">' + bars("Revenue and profit", [{ n: "Revenue", v: fy.map(function (i) { return v("R", i); }) }, { n: "Profit", v: fy.map(function (i) { return v("P", i); }) }], ["#0f5c4e", "#d9a441"]) +
       lines("Margin and return on equity", [{ n: "Profit margin", v: fy.map(function (i) { return R_[i].pm; }) }, { n: "ROE", v: fy.map(function (i) { return R_[i].roe; }) }], ["#3FA586", "#d9a441"]) +
       (F.N || F.B ? bars("Own funds vs borrowing", [{ n: "Net worth", v: fy.map(function (i) { return v("N", i); }) }, { n: "Borrowing", v: fy.map(function (i) { return v("B", i); }) }], ["#3FA586", "#b9c7c2"]) : "") + "</div>";
     return '<div class="sc"><div class="sch"><h3>Financial study</h3><span class="pill">' + full.length + " full year" + (full.length === 1 ? "" : "s") + (N > full.length ? " + latest part year" : "") + "</span></div>" + head +
-      '<div class="fsum"><div><h4>In plain words</h4><p>' + sum.join(" ") + "</p></div><div><h4>Health checks</h4>" + checks + "</div></div>" + charts + "<h4>Year by year</h4>" + tbl + "</div>";
+      '<div class="fsum"><div><h4>In plain words</h4><p>' + sum.join(" ") + "</p>" + (rc != null || pcg != null ? "<div data-xbox data-xrow><button type='button' class='xbtn' data-x='cagr' aria-expanded='false'>How the yearly growth rates are worked out</button></div>" : "") + "</div><div><h4>Health checks</h4>" + checks + "</div></div>" + charts + "<h4>Year by year</h4>" + tbl + "</div>";
   }
+
+
+  /* ---------- worked explanations for the yearly table (js/explain.js) ---------- */
+  var FX = null;
+  function SWK(key) {
+    var X = window.IAX, C = FX; if (!C) return { ok: false };
+    var per = C.per, v = C.v, R_ = C.R_, F = C.F, w = [], here = "", c = X.cr, n = X.n, b = X.b;
+    var lab = function (i) { return esc(per[i].lab); }, salesW = F.useS ? "sales" : F.hasSplit ? "total income" : "revenue";
+    var L = C.last, Fi = C.first, multi = C.yrs > 0, part = per.map(function (p, i) { return p.full ? -1 : i; }).filter(function (i) { return i >= 0; });
+    var ann = function (i) { return per[i].full ? "" : " × 12 ÷ " + per[i].months + " = " + c(X.rd(v("P", i) * 12 / per[i].months, 2)) + " a year;"; };
+    switch (key) {
+      case "pm":
+        per.forEach(function (p, i) { var R = v("R", i), P = v("P", i); w.push(lab(i) + ": " + (R && P != null ? c(P) + " ÷ " + c(R) + " × 100 = " + b(n(P / R * 100, 1) + "%") : "not available")); });
+        if (R_[L].pm != null) here = "In " + lab(L) + " the company kept ₹" + n(R_[L].pm, 1) + " of every ₹100 of " + salesW + " as profit" + (multi && R_[Fi].pm != null ? ", against ₹" + n(R_[Fi].pm, 1) + " in " + lab(Fi) + (C.tiny ? "." : R_[L].pm > R_[Fi].pm ? ", so the margin widened." : R_[L].pm < R_[Fi].pm ? ", so the margin narrowed." : ".") : ".");
+        break;
+      case "roe":
+        per.forEach(function (p, i) { var P = v("P", i), Nw = v("N", i); w.push(lab(i) + ": " + (P != null && Nw > 0 ? c(P) + ann(i) + (per[i].full ? " ÷ " : " ÷ ") + c(Nw) + " × 100 = " + b(n(R_[i].roe, 1) + "%") : Nw != null && Nw <= 0 ? "net worth is negative, so ROE has no meaning" : "not available")); });
+        if (R_[L].roe != null) here = "Latest full-year ROE is " + n(R_[L].roe, 1) + "% (" + lab(L) + "). In the nine tests, 20% or more passes and 15% to 20% is partial." + (multi && R_[Fi].roe != null ? " It was " + n(R_[Fi].roe, 1) + "% in " + lab(Fi) + (R_[L].roe < R_[Fi].roe ? "; a lower ROE means net worth grew faster than profit." : R_[L].roe > R_[Fi].roe ? "; a higher ROE means profit grew faster than net worth." : ".") : "") + (part.length ? " The " + lab(part[0]) + " figure is annualised, which assumes the rest of the year matches that period." : "");
+        break;
+      case "de":
+        per.forEach(function (p, i) { var B = v("B", i), Nw = v("N", i); w.push(lab(i) + ": " + (B != null && Nw > 0 ? c(B) + " ÷ " + c(Nw) + " = " + b(n(B / Nw, 2) + "×") : "not available")); });
+        if (R_[L].de != null) here = "In " + lab(L) + " the company owed ₹" + n(R_[L].de, 2) + " for every ₹1 of its own funds" + (R_[L].de > 1 ? ", more than its own funds." : R_[L].de > .5 ? ", a moderate level." : ", a low level.") + (multi && R_[Fi].de != null ? " In " + lab(Fi) + " it was " + n(R_[Fi].de, 2) + "×." : "") + (part.length && R_[part[0]].de != null ? " At " + lab(part[0]) + " it was " + n(R_[part[0]].de, 2) + "×." : "");
+        break;
+      case "roa":
+        per.forEach(function (p, i) { var P = v("P", i), A = v("A", i); w.push(lab(i) + ": " + (P != null && A ? c(P) + ann(i) + " ÷ " + c(A) + " × 100 = " + b(n(R_[i].roa, 1) + "%") : "not available")); });
+        if (R_[L].roa != null && R_[L].roe != null) here = "In " + lab(L) + " ROA was " + n(R_[L].roa, 1) + "% against ROE of " + n(R_[L].roe, 1) + "%. The gap between the two shows how much borrowing and other liabilities lift the return to shareholders.";
+        break;
+      case "growth":
+        var j = C.full[C.full.indexOf(L) + 1];
+        if (j == null) { w.push("Only one full year is shown, so there is no growth figure."); break; }
+        [["R", F.useS ? "Sales" : F.hasSplit ? "Total income" : "Revenue"], ["P", "Profit after tax"]].forEach(function (k) {
+          var a = v(k[0], L), z = v(k[0], j); if (a == null || !(z > 0)) return; var g = (a / z - 1) * 100;
+          w.push(k[1] + ", " + lab(L) + " against " + lab(j) + ": (" + c(a) + " ÷ " + c(z) + " − 1) × 100 = " + b(X.sgn(g, 1) + "%") + ", shown rounded as " + X.sgn(g, 0) + "%"); });
+        here = "Growth is only shown for full years. A loss in the earlier year gives no growth figure, because a percentage change from a loss has no meaning.";
+        break;
+      case "cagr":
+        if (C.tiny) { w.push("Not worked out: the first full year is under 5% of the latest, too small a base for a fair rate."); break; }
+        var yrs = C.yrs;
+        [["R", F.useS ? "Sales" : F.hasSplit ? "Total income" : "Revenue", C.rc], ["P", "Profit after tax", C.pcg]].forEach(function (k) {
+          if (k[2] == null) return; var a = v(k[0], Fi), z = v(k[0], L);
+          w.push(k[1] + ": (" + c(z) + " ÷ " + c(a) + ") ^ (1 ÷ " + yrs + ") − 1 = " + b(n(k[2], 1) + "%") + " a year, from " + lab(Fi) + " to " + lab(L) + " (shown rounded as " + Math.round(k[2]) + "%)"); });
+        if (C.rc != null && C.pcg != null) here = C.pcg > C.rc ? "Profit grew faster than " + (F.useS ? "sales" : "revenue") + ", so margins widened over these years." : "Profit grew more slowly than " + (F.useS ? "sales" : "revenue") + ", so margins narrowed over these years.";
+        break;
+      default: return { ok: false };
+    }
+    return { work: w, here: here, co: I.name };
+  }
+  window.__studySWK = function (F) { FX = null; finance(F); return SWK; };
 
   /* ---------- 3. Subscription & peers ---------- */
   function demand(F) {
@@ -193,5 +242,6 @@
   fetch("/financials.json").then(function (r) { return r.json(); }).catch(function () { return {}; }).then(function (all) {
     var F = all[I.name];
     box.innerHTML = '<h2 class="sth">Complete study: ' + esc(I.name) + "</h2>" + timeline(F) + finance(F) + demand(F);
+    if (window.IAX) IAX.wire(box, SWK);
   });
 })();
