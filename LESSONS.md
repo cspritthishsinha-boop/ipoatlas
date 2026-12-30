@@ -1,0 +1,76 @@
+# IPO Atlas lessons register
+
+Dobbie reads this file before every run, together with UPDATE_RULES.md. Every mistake found on the site, by anyone, gets an entry here in the same run it is fixed. The owner's standard: no errors. A mistake that is fixed but not learned from will come back.
+
+## The learning loop (do all six steps, every time)
+1. **Fix** the error from the primary source (offer document, exchange, SEBI, RBI), and name the source in the commit.
+2. **Find the root cause**: why the wrong figure got onto the site, and why no check caught it.
+3. **Add a permanent check** to tools/factcheck.py, tools/explaincheck.js, tools/audit.py or tools/qa.py that would have caught it. Re-run the check on the old data to prove it fails there.
+4. **Sweep for the same kind of mistake** across every company and page, not only the one found.
+5. **Write the lesson** below (number, date, what happened, root cause, fix, check, principle) and add a line to UPDATE_RULES.md if a working rule changes.
+6. **Log it** in the log book. Dobbie's manager tells the owner only if a decision is needed.
+
+Never loosen a check to make it pass. Fix the data.
+
+## Principles (apply them to new situations, not only to the cases below)
+- **P1 Reproducible.** Every number on the site must be reproducible from stored inputs, by a reader with a calculator. Store source figures at the precision the source gives (₹ crore to 2 decimals).
+- **P2 Labels come from data.** Any label or sentence that describes a number ("median of 5 peers", "52% below", "fell 2.8%") is generated from the data or checked against it. Never hand-typed.
+- **P3 Every input is dated.** Every external input (prices, Nifty, G-sec, subscription, peer P/Es) carries its date, has a freshness limit, and a check fails when it is stale.
+- **P4 Missing is not a result.** Missing or not-yet-available data is shown as missing or scored neutral, never as a pass or a fail.
+- **P5 Tight tolerances.** A check's tolerance is display rounding, nothing wider. A loose tolerance hides errors.
+- **P6 One method, everywhere.** A ratio is worked out one way (UPDATE_RULES.md "Ratio method") on every page, in the app and in the Study Pack.
+- **P7 Smallest safe change to live data.** Read the record before writing, change only what is needed, read it back after. Prefer regenerating a record with its standard script.
+
+## Lessons
+
+**L1 · 30 Dec 2026 · Stored figures rounded, checks too loose**
+- What happened: Transline's FY26 profit was stored as ₹70 cr (offer document ₹70.28 cr) and the yearly table had ₹70.3 / ₹48.3 cr. The PAT margin showed 14.3% (correct 14.4%) and the figures did not reproduce the 45.4% growth shown.
+- Root cause: figures were rounded at data entry; factcheck.py allowed PAT off by up to ₹1 cr, growth by 3 points and ROE by 4 points, so the mismatch passed.
+- Fix: exact figures restored (₹70.28, 48.33, 35.47, −2.27 cr), confirmed in three sources.
+- Check: factcheck.py tolerances cut to display rounding; P/B now checked; explaincheck.js reproduces all 891 worked figures on every run.
+- Principles: P1, P5.
+
+**L2 · 30 Dec 2026 · Hand-typed label did not match the number**
+- What happened: Oswal Cables' peer P/E 38.6 was labelled "KEI / Apar / Universal Cables", but it is the median of five offer-document peers. Shriram had the same fault.
+- Root cause: the label was typed by hand, not generated from the peer table.
+- Fix: labels now read "Median of 5 RHP peers: …"; the tile text is generated from the data.
+- Check: factcheck.py fails unless peer P/E equals the median of the peer table and the label starts "Median of N".
+- Principle: P2.
+
+**L3 · 30 Dec 2026 · Stale input with no freshness limit**
+- What happened: the 10-year G-sec yield (7.27%, 24 Dec) fed justified P/B and earnings yield while 7.30% (29 Dec) was available. Oswal's justified P/B showed 3.36 instead of 3.33.
+- Root cause: no rule said when to refresh it and no check looked at its date.
+- Fix: updated to 7.30% (29 Dec), source named.
+- Check: factcheck.py fails when market.gsec_date is missing or more than 2 trading days old. It is refreshed with the 4:07 pm closing run.
+- Principle: P3.
+
+**L4 · 30 Dec 2026 · Missing data scored as a fail**
+- What happened: before bidding opened, the Demand test scored Fail (0) because there were no bids yet, which reads as a judgement on the company.
+- Root cause: the test treated "no data" the same as "weak demand".
+- Fix (owner's decision): neutral (0.5) until bidding opens, then re-scored from live exchange data every hourly run through the bidding days. Same change in js/analysis.js and premium.html.
+- Check: explaincheck.js runs every panel with subscription data removed; the panel must say it is neutral.
+- Principle: P4.
+
+**L5 · 30 Dec 2026 · A live-data write added a key to the wrong record**
+- What happened: a targeted update meant for premium_data 'full' also ran on 'current', which has a different shape, and added an empty "upcoming" list to it. Caught by reading the record back; 'current' was regenerated with make_premium.py.
+- Root cause: jsonb_set creates missing keys by default, and the update did not filter by record shape.
+- Fix and check: use jsonb_set(..., false), filter on the record's shape, read back after every write; regenerate 'current' with make_premium.py rather than editing it.
+- Principle: P7.
+
+**L6 · 30 Dec 2026 · Market reads older than the figures beside them**
+- What happened: the five market reads described 24 Dec while the Nifty figure was for 29 Dec (found by Dobbie's manager).
+- Check: factcheck.py fails when nifty_date is more than 2 trading days old or the Index trend read does not name that date.
+- Principle: P3.
+
+**L7 · 29 Dec 2026 · Ratios worked out on different bases**
+- What happened: Oswal's P/E showed 69.3 (pre-issue earnings) in one place and its P/B 14.6; on the site's method they are 79.6 and 4.8. Shriram and Transline ratios also differed.
+- Root cause: figures copied from different sources that use different bases.
+- Fix: one ratio method written into UPDATE_RULES.md; all ratios recomputed.
+- Check: factcheck.py recomputes P/E, P/B, ROE, growth and D/E from financials.json.
+- Principle: P6.
+
+**L8 · 29 Dec 2026 · Prices stuck at an old close**
+- What happened: about 100 listed prices stayed at the 28 Dec close because the evening update was waiting for approval.
+- Fix: every price carries cmp_at; the 5:23 pm refresh runs without waiting for approval.
+- Check: audit.py warns when prices are older than the last trading close.
+- Principle: P3.

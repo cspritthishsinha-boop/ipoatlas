@@ -7,33 +7,48 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 D = json.load(open(sys.argv[1])); F = json.load(open(os.path.join(ROOT, "financials.json")))
 out = []
 def rel(a, b): return abs(a - b) / max(abs(b), 1e-9)
+# Tolerances are display rounding only (tightened 30 Dec 2026 after LESSONS.md L1: loose tolerances let PAT 70 vs 70.28 through).
+def dp(v): s = repr(float(v)); return 0 if float(v).is_integer() else len(s.split(".")[1])
+def ok(shown, calc, d=None):
+    d = dp(shown) if d is None else d; return abs(round(calc, d) - shown) <= 0.5 * 10 ** -d + 1e-9
+import statistics as _st
 for u in D.get("upcoming", []) + D.get("pipeline", []):
     n = u["name"]; f = F.get(n)
     if not f or not f.get("p"): continue
     labs = f["p"].split(","); full = [i for i, l in enumerate(labs) if l.strip().startswith("31-Mar")]
     if not full: continue
+    up = u in D.get("upcoming", [])
     i = full[0]; R = (f.get("O") or f.get("R") or [None]*9)[i]; P = (f.get("P") or [None]*9)[i]; N = (f.get("N") or [None]*9)[i]
     pe, mcap, pat, sales = u.get("pe"), u.get("mcap"), u.get("pat"), u.get("sales")
-    if pe and mcap and P and P > 0 and rel(pe, mcap / P) > 0.06: out.append((n, "P/E", f"shown {pe}, market cap/PAT gives {mcap/P:.1f}"))
-    if sales and R and rel(sales, R) > 0.05: out.append((n, "sales", f"shown {sales} cr, financials {labs[i]} {R} cr"))
-    if pat is not None and P is not None and abs(pat - P) > max(1, abs(P) * 0.05): out.append((n, "PAT", f"shown {pat} cr, financials {labs[i]} {P} cr"))
+    if pe and mcap and P and P > 0 and not ok(pe, mcap / P, 1): out.append((n, "P/E", f"shown {pe}, market cap {mcap} / PAT {P} = {mcap/P:.2f}"))
+    if sales and R and abs(sales - R) > 0.5 + 1e-9: out.append((n, "sales", f"shown {sales} cr, financials {labs[i]} {R} cr (store the source figure)"))
+    if pat is not None and P is not None and abs(pat - P) > 0.05 + 1e-9: out.append((n, "PAT", f"shown {pat} cr, financials {labs[i]} {P} cr (store the source figure, 2 decimals)"))
     if u.get("growth") is not None and len(full) > 1:
         P0 = f["P"][full[1]]
-        if P0 and P0 > 0 and P is not None:
-            g = (P / P0 - 1) * 100
-            if abs(g - u["growth"]) > 3: out.append((n, "growth", f"shown {u['growth']}%, year-on-year PAT growth is {g:.1f}%"))
-    if u.get("roe") and P and N and N > 0:
-        r = P / N * 100
-        if abs(r - u["roe"]) > max(4, r * 0.25): out.append((n, "ROE", f"shown {u['roe']}%, PAT/net worth ({labs[i]}) is {r:.1f}% (check the RHP's RoNW)"))
-    if u.get("lot") and u.get("upper") and u in D.get("upcoming", []):
+        if P0 and P0 > 0 and P is not None and not ok(u["growth"], (P / P0 - 1) * 100, 1): out.append((n, "growth", f"shown {u['growth']}%, ({P} / {P0} - 1) x 100 = {(P/P0-1)*100:.2f}%"))
+    if u.get("roe") is not None and P is not None and N and N > 0 and not ok(u["roe"], P / N * 100, 1): out.append((n, "ROE", f"shown {u['roe']}%, PAT {P} / net worth {N} ({labs[i]}) = {P/N*100:.2f}%"))
+    if u.get("lot") and u.get("upper") and up:
         m = u["lot"] * u["upper"]
         if not (10000 <= m <= 15000): out.append((n, "lot", f"lot {u['lot']} x ₹{u['upper']} = ₹{m:,}, outside the usual ₹10,000-15,000 retail minimum"))
     Bw = (f.get("B") or [None]*9)[i]
-    if Bw is not None and N and N > 0 and u in D.get("upcoming", []):
-        de = Bw / N
-        if u.get("de") is None: out.append((n, "D/E", f"not shown, but borrowings/net worth ({labs[i]}) is {de:.2f}"))
-        elif abs(de - u["de"]) > max(0.05, de * 0.1): out.append((n, "D/E", f"shown {u['de']}, borrowings/net worth ({labs[i]}) is {de:.2f}"))
+    if Bw is not None and N and N > 0 and up:
+        if u.get("de") is None: out.append((n, "D/E", f"not shown, but borrowings/net worth ({labs[i]}) is {Bw/N:.2f}"))
+        elif not ok(u["de"], Bw / N): out.append((n, "D/E", f"shown {u['de']}, borrowings {Bw} / net worth {N} = {Bw/N:.3f}"))
     if P is not None and P < 0 and u.get("pe") and u["pe"] > 0: out.append((n, "P/E", "loss-making in the latest full year but a positive P/E is shown"))
+    # P/B = market cap / (latest net worth + fresh issue)  (L1)
+    N0 = (f.get("N") or [None])[0]
+    if up and u.get("pb") is not None and mcap and N0 and u.get("size") is not None and u.get("fresh_pct") is not None:
+        fr = round(u["size"] * u["fresh_pct"] / 100)
+        if not ok(u["pb"], mcap / (N0 + fr)): out.append((n, "P/B", f"shown {u['pb']}, {mcap} / ({N0} + fresh {fr}) = {mcap/(N0+fr):.2f}"))
+    # Peer P/E must be the median of the offer document's peers, and the label must say so, generated from the data (L2)
+    if up:
+        pp = [float(x[1]) for x in f.get("pe", []) if str(x[1]).replace(".", "", 1).replace("-", "", 1).isdigit()]
+        if u.get("peer_pe") is not None:
+            if not pp: out.append((n, "peer", "peer P/E shown but no peer table in financials.json"))
+            else:
+                if not ok(u["peer_pe"], _st.median(pp), 1): out.append((n, "peer", f"peer P/E {u['peer_pe']} is not the median {_st.median(pp)} of {len(pp)} offer-document peers"))
+                if not str(u.get("peer", "")).startswith(f"Median of {len(pp)} "): out.append((n, "peer", f"label must start 'Median of {len(pp)} RHP peers', got '{u.get('peer')}'"))
+        elif pp and not any(w in str(u.get("peer", "")) for w in ("range", "No comparable")): out.append((n, "peer", f"no peer P/E but label '{u.get('peer')}' does not explain why"))
 # Market reads must be current (added by Dobbie's manager, 30 Dec 2026: the reads said 24 Dec while nifty_date was 29 Dec).
 import datetime as _dt
 _H = set(json.load(open(os.path.join(ROOT, "holidays.json"))).get("nse", []))
@@ -50,5 +65,9 @@ if _nd:
     for _r in _mk.get("manual", []):
         if _r.get("k") == "Index trend" and _lab not in (_r.get("read") or ""):
             out.append(("Market", "stale", f"Index trend read does not mention the Nifty date {_lab}: '{_r.get('read')}'"))
+# Every external input carries a date and a freshness limit (L3): 10-year G-sec within 2 trading days, refreshed with the closing run
+_gd = _mk.get("gsec_date")
+if not _gd: out.append(("Market", "stale", "market.gsec_date missing: record the date of the 10-year G-sec yield"))
+elif _gd < _trading_days_back(2).isoformat(): out.append(("Market", "stale", f"10-year G-sec yield is dated {_gd}, more than 2 trading days old: refresh it from a named source"))
 for x in out: print(f"{x[1]:7} {x[0]}: {x[2]}")
 print(f"factcheck: {len(out)} items")

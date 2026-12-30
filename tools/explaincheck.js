@@ -36,6 +36,13 @@ let na = 0;
   if (u.peer_pe != null && !(F.pe && F.pe.length)) probs.push(u.name + ": peer P/E shown but no peer table in financials.json");
 });
 
+/* 1b. before bidding opens: the Demand test must be neutral (LESSONS.md L4) and every panel still valid */
+(D.upcoming || []).forEach((u0) => {
+  const u = Object.assign({}, u0, { sub: null, qib: null }), R = CMP(D, u), F = FIN[u.name] || {};
+  if (R.t[6] !== 0.5) probs.push(u.name + ": Demand test must be neutral (0.5) before bidding, got " + R.t[6]);
+  ["t_demand", "score", "outlook"].forEach((k) => chk(u.name + " · before bidding · " + k, WK(k, D, u, R, F)));
+});
+
 /* 2. yearly-table explainers for every company in financials.json */
 let ns = 0;
 Object.keys(FIN).forEach((name) => {

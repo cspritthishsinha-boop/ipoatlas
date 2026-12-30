@@ -483,7 +483,7 @@ const tests=u=>{const sec=SS.find(x=>x.s===u.sector);const t=[];
  {let g=u.growth==null?.5:u.growth>=20?1:u.growth>=0?.5:0;if(g===1&&u.pat&&u.sales&&u.pat/u.sales<.03)g=.5;t.push(g)}
  t.push(u.de==null?.5:u.de<=.5?1:u.de<=1?.5:0);
  t.push(u.fresh_pct==null?.5:u.fresh_pct>=50?1:u.fresh_pct>=20?.5:0);
- t.push((u.qib??0)>=1&&(u.sub??0)>=3?1:((u.sub??0)>=1)?.5:0);
+ t.push(u.sub==null?.5:(u.qib??0)>=1&&u.sub>=3?1:(u.sub>=1)?.5:0);
  t.push(u.eq??.5);t.push(u.conc??.5);return t};
 
 const sixStats=()=>{const asOf=new Date(D.as_of+'T00:00:00'),c6=new Date(asOf-183*864e5);const six=D.listed.filter(r=>new Date(r.date+'T00:00:00')>=c6);return{six,br:Math.round(100*six.filter(r=>r.ret>0).length/(six.length||1)),md:r1(med(six.map(r=>r.ret)))}};
@@ -649,7 +649,7 @@ addEventListener('claude:export',e=>{e.detail.setRows('#alltab',D.listed.map(r=>
  if(!session){done=true;clearTimeout(wd);const nx=encodeURIComponent('/premium.html');$('stamp').textContent="Today's free score is below. Sign in for the rest.";
  const ES=t=>String(t==null?'':t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])),SL=n=>String(n).toLowerCase().replace(/&/g,' and ').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
  document.querySelector('main').innerHTML='<div class="wrap" style="padding:36px 20px;max-width:760px"><div id="fsfree"></div><div class="card" style="padding:24px;margin-top:18px"><h2 style="margin-top:0">The other scores are for members</h2><p>Every other open and upcoming IPO gets the same nine tests, price check and listing outlook once you sign in. Joining is free with your email: we send a one-time code, no password.</p><p style="display:flex;gap:10px;flex-wrap:wrap;margin:16px 0 6px"><a href="/?signin=1&next='+nx+'" style="background:#0E7C86;color:#fff;padding:11px 18px;border-radius:10px;text-decoration:none;font-weight:600">Sign in or join free</a><a href="/join/" style="padding:11px 4px;font-weight:600">Founding Pass · ₹49/month</a></p><p class="small" style="margin:12px 0 0">After signing in you come straight back here. Educational scores only, not investment advice.</p></div></div>';
- const loadA=()=>new Promise(res=>{if(window.__ipoScore)return res();const sc=document.createElement('script');sc.src='/js/analysis.js?v=1230a';sc.onload=res;sc.onerror=res;document.head.appendChild(sc)});
+ const loadA=()=>new Promise(res=>{if(window.__ipoScore)return res();const sc=document.createElement('script');sc.src='/js/analysis.js?v=1230b';sc.onload=res;sc.onerror=res;document.head.appendChild(sc)});
  Promise.all([fetch('/data.json',{cache:'no-cache'}).then(r=>r.json()),loadA()]).then(([P])=>{const f=P.free_sample,box=document.getElementById('fsfree');if(!f||!box)return;
   const D2=JSON.parse(JSON.stringify(P));D2.market.gsec=f.market.gsec||D2.market.gsec;D2.market.manual=f.market.manual||D2.market.manual;D2.upcoming=(D2.upcoming||[]).map(z=>z.name===f.name?f.row:z);
   let R=null;try{R=window.__ipoScore?window.__ipoScore(D2,f.row):null}catch(e){}

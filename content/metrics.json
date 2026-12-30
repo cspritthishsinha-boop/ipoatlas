@@ -227,7 +227,7 @@
       "what": "How strongly investors have bid for the shares.",
       "formula": "Subscription = shares bid for ÷ shares on offer, from stock exchange data. QIB = qualified institutional buyers such as mutual funds, insurers and banks.",
       "why": "Institutions do detailed research before bidding, so their demand is a useful signal. Overall subscription shows total appetite.",
-      "use": "QIB 1× or more together with overall 3× or more passes; overall 1× or more is partial; below that fails."
+      "use": "QIB 1× or more together with overall 3× or more passes; overall 1× or more is partial; below that fails. Before bidding opens there is no data, so the test is scored neutral (partial) and re-scored from live exchange data once bids come in."
     },
     "t_eq": {
       "name": "Earnings quality",

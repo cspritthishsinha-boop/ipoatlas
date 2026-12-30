@@ -47,7 +47,7 @@
     var gr = u.growth == null ? .5 : u.growth >= 20 ? 1 : u.growth >= 0 ? .5 : 0; if (gr === 1 && u.pat && u.sales && u.pat / u.sales < .03) gr = .5; t.push(gr);
     t.push(u.de == null ? .5 : u.de <= .5 ? 1 : u.de <= 1 ? .5 : 0);
     t.push(u.fresh_pct == null ? .5 : u.fresh_pct >= 50 ? 1 : u.fresh_pct >= 20 ? .5 : 0);
-    t.push((u.qib || 0) >= 1 && (u.sub || 0) >= 3 ? 1 : (u.sub || 0) >= 1 ? .5 : 0);
+    t.push(u.sub == null ? .5 : (u.qib || 0) >= 1 && u.sub >= 3 ? 1 : u.sub >= 1 ? .5 : 0); /* neutral until bidding opens; scored from live bids after that (owner, 30 Dec 2026) */
     t.push(u.eq == null ? .5 : u.eq); t.push(u.conc == null ? .5 : u.conc);
     var tw = W.reduce(function (p, q) { return p + q; }, 0), score = Math.round(100 * t.reduce(function (p, v, i) { return p + v * W[i]; }, 0) / tw);
     /* analysts */
@@ -73,7 +73,7 @@
       u.growth == null ? "Not disclosed" : "Profit growth " + u.growth + "%" + (x.pm != null ? " · PAT margin " + x.pm.toFixed(1) + "%" : ""),
       u.de == null ? "Not disclosed" : "Debt to equity " + u.de,
       u.fresh_pct == null ? "Not disclosed" : u.fresh_pct + "% fresh issue" + (u.fresh_pct === 0 ? " (all offer for sale)" : ""),
-      u.sub == null ? "Bidding not started" : "Overall " + u.sub + "×" + (u.qib != null ? " · QIB " + u.qib + "×" : ""),
+      u.sub == null ? "Bidding not started: scored neutral until bids come in" : "Overall " + u.sub + "×" + (u.qib != null ? " · QIB " + u.qib + "×" : ""),
       "Assessed from the offer document", "Assessed from the offer document"];
     return { t: t, W: W, score: score, x: x, k: k, l: l, adj: adj, ol: ol, regime: regime, reads: reads, sec: sec, gsec: gsec };
   }
@@ -199,7 +199,7 @@
         here = u.fresh_pct >= 50 ? "50% or more passes." : u.fresh_pct >= 20 ? "Between 20% and 50% is partial." : "Below 20% fails" + (u.fresh_pct === 0 ? ": the company itself receives none of the IPO money." : ".");
         break;
       case "t_demand":
-        if (u.sub == null) { w.push("Bidding has not started, so there is no subscription data yet."); here = "Until bids come in, this test cannot pass."; break; }
+        if (u.sub == null) { w.push("Bidding has not started, so there is no subscription data yet: scored neutral, " + b("0.5 (Partial)") + "."); here = "The test is re-scored from live exchange data as soon as bidding opens, and the score updates through the bidding days."; break; }
         w.push("Overall subscription " + b(u.sub + "×") + (u.qib != null ? ", QIB " + b(u.qib + "×") : "") + ", from stock exchange data" + (D.updated_at ? " as of " + X.esc(window.IA && IA.fmtTime ? IA.fmtTime(D.updated_at) : D.updated_at) : "") + " → " + RES(R.t[6]));
         here = (u.qib || 0) >= 1 && u.sub >= 3 ? "QIB at 1× or more with overall at 3× or more passes." : u.sub >= 1 ? "Overall is at least 1×, but " + ((u.qib || 0) < 1 ? "QIB is below 1×" : "overall is below 3×") + ", so the test is partial." : "Overall below 1× fails: fewer shares were bid for than offered.";
         break;
