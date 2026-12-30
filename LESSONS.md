@@ -74,3 +74,9 @@ Never loosen a check to make it pass. Fix the data.
 - Fix: every price carries cmp_at; the 5:23 pm refresh runs without waiting for approval.
 - Check: audit.py warns when prices are older than the last trading close.
 - Principle: P3.
+
+**L9 · 30 Dec 2026 · "Open for bidding" after the 5 pm close**
+- What happened: on the closing day, IPO pages, the homepage headline and the guides kept saying "Open for bidding" / "Bidding closes today, 5 pm" until midnight, because they compared dates only.
+- Fix: the status script (tools/make_pages.py), the homepage strip and js/guides.js treat an issue as closed from 5 pm IST on its closing date.
+- Check: audit.py now uses the same 5 pm rule, so it no longer warns on correct "Closed" text and still warns if the data says closed while bidding is open.
+- Principle: P3.
