@@ -1,6 +1,30 @@
 {
- "updated_at": "2026-12-30T13:15+05:30",
+ "updated_at": "2026-12-30T14:20+05:30",
  "items": [
+  {
+   "time": "2026-12-30T14:20+05:30",
+   "name": "Shriram Food Industry",
+   "kind": "Subscription",
+   "text": "On the final bidding day the issue was subscribed 9.37 times at 2:05 pm IST (indicative, intraday): QIB 16.53x, NII 19.67x, retail 5.01x. Bidding closes at 5 pm.",
+   "src": "IPO Gyani, 2:05 pm IST; IPO Decode 9.37x, QIB 16.53x",
+   "url": "https://ipogyani.com/ipo/shriram-food-industry/subscription"
+  },
+  {
+   "time": "2026-12-30T14:20+05:30",
+   "name": "Oswal Cables",
+   "kind": "Subscription",
+   "text": "On the final bidding day the issue was subscribed 2.78 times at 1:15 pm IST (indicative, intraday): QIB 0.46x, NII 5.15x, retail 3.06x. Bidding closes at 5 pm.",
+   "src": "Alphave, 1:15 pm IST; ipoguru 2.71x at 1:04 pm",
+   "url": "https://www.alphave.in/ipo/oswal-cables"
+  },
+  {
+   "time": "2026-12-30T14:20+05:30",
+   "name": "Transline Technologies",
+   "kind": "Subscription",
+   "text": "On the final bidding day the issue was subscribed 6.35 times at 1:12 pm IST (indicative, intraday): QIB 0.97x, NII 18.14x, retail 4.37x. Bidding closes at 5 pm.",
+   "src": "Alphave, 1:12 pm IST; ipoguru 6.24x at 1:04 pm",
+   "url": "https://www.alphave.in/ipo/transline-technologies"
+  },
   {
    "time": "2026-12-30T13:15+05:30",
    "name": "Transline Technologies",
