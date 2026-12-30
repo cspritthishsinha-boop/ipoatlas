@@ -286,7 +286,7 @@ write("services/index.html", page("services/", "Services: free IPO tools, member
 
 # ---------------- User reviews ----------------
 body = """<div class="rvwrap"><aside><div class="card" id="rvsum"><p class="small">Loading…</p></div>
-<div class="card qrc"><div class="qrf"><img src="/assets/review-qr.svg" alt="QR code to leave a review of IPO Atlas" width="150" height="150"></div><div><b>Review from your phone</b><p class="small">Scan with your phone camera to open this page.</p><div class="qrd"><a href="/assets/review-qr-card.png" download="IPO-Atlas-review-QR.png">⬇ Printable card</a><a href="/assets/review-qr.svg" download="IPO-Atlas-review-QR.svg">⬇ QR (SVG)</a></div></div></div>
+<div class="card qrc"><div class="qrf"><img src="/assets/review-qr.svg" alt="QR code to leave a review of IPO Atlas" width="150" height="150"></div><div><b>Review from your phone</b><p class="small">Scan with your phone camera to open this page.</p><div class="qrd"><a href="/assets/review-qr-card.png" download="IPO-Atlas-review-QR.png">Download printable card</a><a href="/assets/review-qr.svg" download="IPO-Atlas-review-QR.svg">Download QR (SVG)</a></div></div></div>
 <div class="card"><h3 style="margin:0 0 8px;font:700 19px 'Source Serif 4',serif">Write a review</h3><div id="rvform" class="rvf"><p class="small">Loading…</p></div></div></aside>
 <div><div class="card" id="rvmod" hidden style="border-color:#d9a441"><h3 style="margin:0 0 8px">Waiting for your approval (owner only)</h3><div id="rvmodlist"></div></div>
 <div id="rvlist"></div></div></div>

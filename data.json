@@ -1,6 +1,6 @@
 {
 "as_of": "2026-12-30",
-"updated_at": "2026-12-30T13:15+05:30",
+"updated_at": "2026-12-30T13:45+05:30",
 "market": {
 "nifty": 25274.85,
 "nifty_date": "2026-12-29",
@@ -1535,7 +1535,7 @@
 "text": "Data updated."
 },
 {
-"date": "2026-12-29",
+"date": "2026-12-30",
 "text": "Data updated."
 },
 {
@@ -1610,18 +1610,18 @@
 "manual": [
 {
 "k": "Index trend",
-"read": "Nifty closed at 25,280 on 24 Dec (−0.96% on the day, −1.7% for the week); markets shut 25 Dec",
+"read": "Nifty closed at 25,274.85 on 29 Dec (−0.46% on the day), after 25,390.65 on 28 Dec; below its record high and not rising",
 "v": 0.5
 },
 {
 "k": "Foreign flows",
-"read": "Dec net buying Rs 31,958 cr to 24 Dec (depository data); 2026 net outflow about Rs 1.06 lakh cr",
+"read": "Dec net buying Rs 31,958 cr to 24 Dec (latest weekly depository data); 2026 net outflow about Rs 1.06 lakh cr",
 "v": 0.5
 },
 {
 "k": "Macro risk",
-"read": "Brent settled at $90.80 on 24 Dec after touching ~$93.9 mid-week; still above $90",
-"v": 0
+"read": "Brent settled at $89.37 on 29 Dec (−0.9%), back below $90 after tanker incidents in the Gulf",
+"v": 0.5
 },
 {
 "k": "New-issue pricing",
@@ -1630,7 +1630,7 @@
 },
 {
 "k": "Institutional appetite",
-"read": "Mixed: Carlsberg and Anjali QIB books very strong; Sagar Defence (Rs 3,409 cr) QIB only 1.47x",
+"read": "Mixed: Carlsberg and Anjali QIB books very strong; Sagar Defence (Rs 3,409 cr) QIB 1.47x; on 30 Dec intraday, Shriram Food QIB 16x, Transline 0.97x, Oswal 0.46x",
 "v": 0.5
 }
 ]
