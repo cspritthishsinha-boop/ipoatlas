@@ -344,3 +344,7 @@ This is an educational site; students and first-time investors learn from it. Ev
 - The Learn page shows the 4 newest press articles as pointer cards, then every stored article in topic tabs (js/nav.js, from content/press_feed.json).
 - Every item in press_feed.json must have a `topic`: trends (the bigger picture), rules (rules and regulators), apply (applying and allotment), issues (new issues explained), demand (demand and anchor books), listing (listing day and after), views (what analysts said). Pick the one that best fits what a reader learns from the article. audit.py fails on a missing or unknown topic, a duplicate link, or a missing title, outlet, link or 'why'.
 - Keep at most 60 items; when trimming, drop the oldest news-of-the-day items first and keep articles that explain how things work (rules, applying, trends).
+
+## Guides batch (Dobbie weekly research, 30 Dec 2026)
+- New guides /guides/ipo-allotment-refund-listing-timeline/ (T+1, T+2, T+3 with SEBI cut-off times) and /guides/retail-vs-hni-quota/ (categories, cut-off price, allotment). Both load js/guides.js (live examples from data.json); its next-trading-day helper now uses the NSE holiday list in js/when.js (IA.addTD). Bump ?v= on js/guides.js in make_others.py when it changes.
+- Every guide carries Article JSON-LD and a visible "Facts last checked" date from GREVIEWED in make_others.py. Change a guide's date only after rechecking its facts against the sources named in it.

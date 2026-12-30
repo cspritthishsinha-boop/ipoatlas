@@ -7,7 +7,8 @@
   var T = new Date(Date.now() + 5.5 * 36e5).toISOString().slice(0, 10);
   var iso = function (s) { return /^\d{4}-\d\d-\d\d$/.test(s || ""); };
   var dm = function (s) { if (!iso(s)) return "TBA"; var d = new Date(s + "T00:00:00Z"); return d.toLocaleDateString("en-IN", { weekday: "short", day: "numeric", month: "short", timeZone: "UTC" }); };
-  var nextWd = function (s) { var x = new Date(s + "T00:00:00Z"); do { x.setUTCDate(x.getUTCDate() + 1); } while (x.getUTCDay() === 0 || x.getUTCDay() === 6); return x.toISOString().slice(0, 10); };
+  /* next trading day: uses the NSE holiday list in js/when.js (window.IA) when loaded; weekends only otherwise */
+  var nextWd = function (s) { if (window.IA && IA.addTD) return IA.addTD(s, 1).toISOString().slice(0, 10); var x = new Date(s + "T00:00:00Z"); do { x.setUTCDate(x.getUTCDate() + 1); } while (x.getUTCDay() === 0 || x.getUTCDay() === 6); return x.toISOString().slice(0, 10); };
   var link = function (u) { return '<a href="/ipo/' + sl(u.name) + '/">' + esc(u.name) + "</a>"; };
   var box = function (title, html) { return '<div class="glive"><div class="glt"><i></i>' + title + '</div>' + html + '<p class="gls">From today\'s IPO calendar, updated through the day. Information and education only.</p></div>'; };
 
@@ -81,9 +82,9 @@
       g.innerHTML = box("Why a listing-day buzz is not enough", h);
     }
     if (k === "t3") {
-      var e = open[0] || soon[0];
-      if (e) { var a3 = nextWd(e.close), r3 = nextWd(a3);
-        h = "<p>Real timetable for <b>" + link(e) + "</b>:</p><ol class=\"gtl\"><li><b>" + dm(e.open) + " to " + dm(e.close) + "</b><span>Bidding. Mandate approval by 5 pm on the last day (T).</span></li><li><b>" + dm(a3) + "</b><span>Allotment decided (T+1). Check status from the evening.</span></li><li><b>" + dm(r3) + "</b><span>Refunds released and shares credited to demat (T+2).</span></li><li><b>" + dm(e.listing) + "</b><span>Listing day (T+3 working days; exchange holidays push it later).</span></li></ol>";
+      var e = open[0] || allot[0] || soon[0];
+      if (e) { var a3 = nextWd(e.close), r3 = nextWd(a3), l3 = iso(e.listing) ? e.listing : nextWd(r3);
+        h = "<p>Timetable for <b>" + link(e) + "</b>, worked out in trading days from its closing date:</p><ol class=\"gtl\"><li><b>" + dm(e.open) + " to " + dm(e.close) + "</b><span>Bidding. UPI mandate approval by 5 pm on the last day (T).</span></li><li><b>" + dm(a3) + "</b><span>Allotment decided (T+1). Registrar status usually from the evening.</span></li><li><b>" + dm(r3) + "</b><span>Money for bids not allotted released; shares credited to demat (T+2).</span></li><li><b>" + dm(l3) + "</b><span>Listing day (T+3)" + (iso(e.listing) ? ", as announced" : ", expected") + ".</span></li></ol><p class=\"gls\">Check the company's page and the registrar for the final dates.</p>";
         g.innerHTML = box("The T+3 timetable on a live IPO", h); }
     }
   }).catch(function () {});

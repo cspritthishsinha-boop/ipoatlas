@@ -439,7 +439,7 @@ for hp, hh in hubs.items():
 
 today = datetime.date.today().isoformat()
 urls = [f"{SITE}/", f"{SITE}/upcoming-ipo/", f"{SITE}/ipo-allotment-status/", f"{SITE}/ipo-listing-performance/", f"{SITE}/ipos-this-week/", f"{SITE}/ipo-news/"] + [f"{SITE}/ipo/{s}/" for s in sorted(out)]
-STATIC = ["subscription/","buyback/","rights-issue/","ncd/","ofs/","calculators/","reports/","reviews/","brokers/","registrars/","lead-managers/","anchor-investors/","podcast/","learn/","services/","user-reviews/","compare/","join/","refund/","delivery/","about/","contact/","disclaimer/","privacy/","terms/","guides/","guides/upi-mandate-not-received/","guides/ipo-allotment-no-record-found/","guides/how-to-judge-an-ipo-without-gmp/","guides/ipo-ratios-explained/","widget/"]
+STATIC = ["subscription/","buyback/","rights-issue/","ncd/","ofs/","calculators/","reports/","reviews/","brokers/","registrars/","lead-managers/","anchor-investors/","podcast/","learn/","services/","user-reviews/","compare/","join/","refund/","delivery/","about/","contact/","disclaimer/","privacy/","terms/","guides/","guides/upi-mandate-not-received/","guides/ipo-allotment-no-record-found/","guides/how-to-judge-an-ipo-without-gmp/","guides/ipo-allotment-refund-listing-timeline/","guides/retail-vs-hni-quota/","guides/ipo-ratios-explained/","widget/"]
 urls += [f"{SITE}/{u}" for u in STATIC if f"{SITE}/{u}" not in urls]
 open("sitemap.xml", "w").write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
     "".join(f"<url><loc>{u}</loc><lastmod>{today}</lastmod></url>\n" for u in urls) + "</urlset>\n")

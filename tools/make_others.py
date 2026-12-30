@@ -273,6 +273,46 @@ GUIDES = [
 <h2>5. What does the company itself say could go wrong?</h2><p>Read the <b>risk factors</b> section: customer concentration, pending cases, related-party dealings, debt and cash flow. These are disclosed by the company and verified by the lead managers.</p>
 <p class="warn">These checks are for understanding a company, not a recommendation to apply or avoid. Read the offer document before investing.</p>
 <p>Try it on a live IPO from the <a href="/upcoming-ipo/">IPO calendar</a>, or see how past IPOs did in the <a href="/reports/">IPO Report Card</a>.</p>""" + GFOOT),
+ ("ipo-allotment-refund-listing-timeline", "IPO timeline after bidding closes: allotment (T+1), refund and demat credit (T+2), listing (T+3)",
+  "What happens each day after an IPO closes under SEBI's T+3 timetable: when allotment is decided, when blocked money is released, when shares reach your demat account, and when they list.",
+  "IPO timeline: T+1, T+2, T+3", "What happens each working day after bidding closes, and the cut-off times in SEBI's timetable.",
+  """<div class="card gd"><p class="tip"><b>Short answer:</b> since 1 December 2023, every mainboard IPO must list within <b>three working days</b> of closing. Call the closing day <b>T</b>. Allotment is decided on <b>T+1</b>, money for bids that were not allotted is released and allotted shares reach demat accounts on <b>T+2</b>, and the shares list on <b>T+3</b>. Working days are exchange trading days, so weekends and NSE holidays are not counted.</p>
+<div data-g="t3"></div>
+<h2>1. Day by day</h2>
+<div class="gtw"><table><tr><th>Day</th><th>What happens</th><th>Cut-off in SEBI's timetable</th></tr>
+<tr><td><b>T</b><br>closing day</td><td>Bidding ends. Bids can be changed until the close.</td><td>4 pm for QIB and NII bids; 5 pm for retail and reserved categories. UPI mandates must be approved by 5 pm.</td></tr>
+<tr><td><b>T+1</b></td><td>The registrar and the exchange finalise the <b>basis of allotment</b>. Registrar sites usually show your status in the evening.</td><td>Basis of allotment by 6 pm; exchange approval by 9 pm.</td></tr>
+<tr><td><b>T+2</b></td><td>Money blocked for bids that were not allotted is released. Allotted shares are credited to demat accounts.</td><td>Unblocking by 4 pm; demat credit by 6 pm.</td></tr>
+<tr><td><b>T+3</b></td><td>Listing day: the shares start trading on NSE and BSE.</td><td>Normal trading starts at 10 am, after a special pre-open session that sets the opening price.</td></tr></table></div>
+<p class="warn"><b>Earlier cut-offs:</b> banks and brokers often stop taking bids before the exchange closes, sometimes by early afternoon on the closing day. Check your app's cut-off, not only the exchange's.</p>
+<h2>2. Why the dates move</h2><p>The count is in <b>working days</b>. If a weekend or an NSE trading holiday falls after closing, each later step moves by a day. For example, an IPO that closes on a Thursday lists on the following Tuesday, not on Sunday. Each IPO's offer document and its page on IPO Atlas show the dates for that issue.</p>
+<h2>3. If you were not allotted</h2><p>You do not need to do anything. The amount blocked in your bank account is released on T+2. If it is still blocked after that, ask your bank first, then the registrar, quoting your application number.</p>
+<h2>4. If you were allotted</h2><p>The shares appear in your demat account on T+2, and you can see them in your broker's holdings, but you can sell them only from listing day (T+3). The issue price is the final price fixed within the band; if you bid at the cut-off price and the final price is lower than the top of the band, the difference is released with the rest of the blocked amount.</p>
+<p class="small">Sources: SEBI circular of 9 August 2023 on reducing the listing timeline to T+3 (voluntary from 1 September 2023, mandatory from 1 December 2023), and SEBI's T+3 timetable as set out in its board papers; closing times also as published by Chittorgarh.</p>
+<p>See the dates for every open issue on <a href="/ipos-this-week/">IPOs this week</a>, and registrar links on the <a href="/ipo-allotment-status/">allotment status page</a>.</p>
+<script src="/js/guides.js?v=1230b" defer></script>""" + GFOOT),
+ ("retail-vs-hni-quota", "Retail, HNI (NII) and QIB quotas in an IPO: how much you can apply for and how shares are allotted",
+  "Who counts as retail, small HNI, big HNI and QIB in an Indian IPO, how much each can bid, what share of the issue each gets, and how allotment works when an IPO is oversubscribed.",
+  "Retail, HNI and QIB quotas", "Who can bid how much, what share of the issue each group gets, and how shares are allotted when demand is high.",
+  """<div class="card gd"><p class="tip"><b>Short answer:</b> every mainboard IPO is split into investor categories. <b>Retail</b> individuals bid up to ₹2 lakh. <b>Non-institutional investors</b> (NII, often called HNI) bid more than ₹2 lakh. <b>Qualified institutional buyers</b> (QIB) are institutions such as mutual funds, banks and insurers. When the retail portion is oversubscribed, as many applicants as possible get one lot each, chosen by a computerised draw.</p>
+<h2>1. The categories</h2>
+<div class="gtw"><table><tr><th>Category</th><th>Who</th><th>Bid size</th><th>Share of the issue*</th></tr>
+<tr><td><b>Retail</b> (RII)</td><td>Individuals</td><td>Up to ₹2 lakh</td><td>At least 35%</td></tr>
+<tr><td><b>Small NII</b> (sNII)</td><td>Individuals, HUFs, companies, trusts and others that are not QIBs</td><td>Above ₹2 lakh, up to ₹10 lakh</td><td rowspan="2">At least 15% in all: one-third for small NII, two-thirds for big NII</td></tr>
+<tr><td><b>Big NII</b> (bNII)</td><td>Same as above</td><td>Above ₹10 lakh</td></tr>
+<tr><td><b>QIB</b></td><td>Mutual funds, banks, insurers, pension funds, registered foreign investors</td><td>No upper limit</td><td>Not more than 50%</td></tr></table></div>
+<p class="small">*For companies that meet SEBI's profit track-record test (Regulation 6(1) of the ICDR Regulations). A company that lists without that track record, under Regulation 6(2), must allot at least 75% to QIBs, and not more than 15% to NIIs and 10% to retail. Some IPOs also set aside shares for employees or for shareholders of a parent company; the offer document says so.</p>
+<h2>2. How much money you need</h2><p>One lot costs the lot size times the top of the price band. Retail investors can apply for as many lots as fit within ₹2 lakh. For example, if one lot costs ₹14,800, retail can apply for up to 13 lots (₹1,92,400); 14 lots (₹2,07,200) is above ₹2 lakh, so that bid counts as small NII.</p>
+<div data-g="quota"></div>
+<h2>3. The cut-off price</h2><p>Retail investors (and the employee and shareholder categories) can tick <b>cut-off</b>: they agree to pay the final price, wherever it is fixed within the band. The amount blocked is worked out at the top of the band, and any difference is released after allotment. NIIs and QIBs cannot bid at the cut-off; they bid at a stated price, and they cannot withdraw or lower a bid once placed.</p>
+<h2>4. How shares are allotted when demand is high</h2><ul>
+<li><b>Retail:</b> SEBI's rules aim to give the minimum lot to as many retail applicants as possible. If there are more applicants than lots, a computerised draw decides who gets one lot. Bidding for more lots does not add extra entries to the draw, and only one application per PAN is valid. Shares left after every successful applicant has one lot are shared out in proportion to bids.</li>
+<li><b>NII:</b> since 2022, each NII applicant is to get at least the minimum NII application (just above ₹2 lakh), subject to availability, with any shares left shared out in proportion. When there are more applicants than such blocks, a draw decides.</li>
+<li><b>QIB:</b> allotted in proportion to bids. Up to 60% of the QIB portion can go to <b>anchor investors</b> one working day before the issue opens. From 30 November 2025, 40% of the anchor portion is reserved: 33% for mutual funds and 7% for insurers and pension funds. Anchor shares are locked in: half for 30 days and the rest for 90 days after allotment (see the <a href="/anchor-investors/">anchor lock-in calendar</a>).</li></ul>
+<p class="warn">Subscription figures show how much demand there was in each category, but they do not tell you your own chance of allotment exactly: that depends on the number of applications, not only the amount bid. The registrar's basis of allotment, published after T+1, gives the final figures.</p>
+<p class="small">Sources: SEBI (Issue of Capital and Disclosure Requirements) Regulations, 2018, as amended, including the 2022 changes to NII allotment and the anchor changes reported by Business Standard (6 November 2025); category limits as also published by Chittorgarh.</p>
+<p>Track demand by category on the <a href="/subscription/">live subscription page</a>, or work out your amount with the <a href="/calculators/#app">application calculator</a>.</p>
+<script src="/js/guides.js?v=1230b" defer></script>""" + GFOOT),
 ]
 import json as _json, datetime as _dt
 try: GN = _json.load(open(os.path.join(ROOT, "content", "guides_news.json")))
@@ -290,14 +330,27 @@ def _press2(items):
     h = _press(fr) if fr else '<li class="pnone"><span class="pwhy">No new reporting on this topic in the last 7 days.</span></li>'
     if ol: h += '<li class="plh"><b>Learnings from earlier coverage</b><span class="pwhy">Older than a week, kept because they explain how things work.</span></li>' + _press(ol)
     return h
-GTOPIC = {"upi-mandate-not-received": "apply", "ipo-allotment-no-record-found": "apply", "how-to-judge-an-ipo-without-gmp": "gmp"}
+GTOPIC = {"upi-mandate-not-received": "apply", "ipo-allotment-no-record-found": "apply", "how-to-judge-an-ipo-without-gmp": "gmp", "ipo-allotment-refund-listing-timeline": "apply", "retail-vs-hni-quota": "apply"}
 GCSS += "<style>.press .plh{border-top:2px solid #CFE9EB;margin-top:6px;padding-top:14px}.press .plh b{font:600 15px 'IBM Plex Sans',sans-serif;color:#0A5F67}</style>"
 GCSS += "<style>.press{list-style:none;padding:0;margin:0}.press li{padding:12px 0;border-bottom:1px solid #eef3f1}.press li:last-child{border:0}.press a{font-weight:700;color:#0d2b27;text-decoration:none}.press a:hover{text-decoration:underline}.press a:after{content:' ↗';color:#3FA586;font-weight:400}.pmeta{display:block;font:600 12px Inter,sans-serif;color:#1f7a63;margin-top:3px;letter-spacing:.02em}.pwhy{display:block;color:#5b6f69;font-size:14px;margin-top:2px}.gtop{display:grid;grid-template-columns:1fr 1.6fr;gap:22px;align-items:start}.gtop h2{margin-top:0}.ours a{display:block;padding:9px 12px;margin:0 0 8px;border:1px solid #d9e4e0;border-radius:10px;text-decoration:none;color:#0d2b27;font-weight:600;background:#f6fbf9}.ours a:hover{border-color:#3FA586}.ours b{display:block;font:700 11px Inter,sans-serif;letter-spacing:.08em;color:#5b6f69;margin-bottom:8px}.gjump{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 16px}.gjump a{border:1px solid #d9e4e0;border-radius:18px;padding:6px 12px;font:600 13px Inter,sans-serif;text-decoration:none;color:#0d2b27;background:#fff}.peer{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.peer>div{border:1px dashed #c9d8d3;border-radius:14px;padding:16px;background:#fbfdfc}.peer .pq{font:italic 400 15px/1.5 'Source Serif 4',Georgia,serif;color:#2f4a44}.peer .pn{font:700 13px Inter,sans-serif;margin-top:10px}.peer .pr{font-size:12.5px;color:#5b6f69}.soon{display:inline-block;font:700 10.5px Inter,sans-serif;letter-spacing:.06em;background:#fff3d6;color:#8a5f12;border-radius:10px;padding:2px 8px;margin-bottom:8px}@media(max-width:860px){.gtop,.peer{grid-template-columns:1fr}}</style>"
+# Date each guide's facts were last checked against its sources (change it only when you recheck the guide).
+GREVIEWED = {"upi-mandate-not-received": "2026-12-30", "ipo-allotment-no-record-found": "2026-12-30", "how-to-judge-an-ipo-without-gmp": "2026-12-30",
+             "ipo-allotment-refund-listing-timeline": "2026-12-30", "retail-vs-hni-quota": "2026-12-30"}
+GCSS += "<style>.gtw{overflow-x:auto;margin:8px 0 14px}.gtw table,.glive table{border-collapse:collapse;width:100%;font-size:14.5px}.gtw th,.gtw td,.glive th,.glive td{border-bottom:1px solid #DDEDEF;padding:9px 10px;text-align:left;vertical-align:top}.gtw th,.glive th{background:#E8F6F7;color:#122B30;font-weight:600}.glive{border:1px solid #CFE9EB;border-radius:10px;padding:12px 16px;margin:14px 0;background:#fff}.glt{font:600 13px 'IBM Plex Sans',sans-serif;color:#0A5F67;letter-spacing:.02em;margin-bottom:6px}.glt i{display:inline-block;width:8px;height:8px;border-radius:50%;background:#F2725E;margin-right:7px}.gls{font-size:13px!important;color:#4F676D!important;margin:8px 0 0}.gtl{padding-left:20px}.gtl li{margin:6px 0}.gtl b{display:block;color:#122B30}.gtl span{color:#47636A}.grev{font-size:13px;color:#4F676D;margin:14px 0 0}</style>"
+def _guide_ld(gslug, title, desc, rev):
+    ld = {"@context": "https://schema.org", "@type": "Article", "headline": title[:110], "description": desc,
+          "mainEntityOfPage": f"https://ipoatlas.in/guides/{gslug}/", "inLanguage": "en-IN", "dateModified": rev,
+          "author": {"@type": "Organization", "name": "IPO Atlas (Sinha & Sinha Associates)", "url": "https://ipoatlas.in/about/"},
+          "publisher": {"@type": "Organization", "name": "IPO Atlas", "url": "https://ipoatlas.in/"}}
+    return '<script type="application/ld+json">' + _json.dumps(ld, ensure_ascii=False) + '</script>'
 for gslug, title, desc, h1, sub, body in GUIDES:
     _t = next((t for t in GN["topics"] if t["id"] == GTOPIC.get(gslug)), None)
+    _rev = GREVIEWED.get(gslug)
+    if _rev:
+        body = body.replace(GFOOT, f'<p class="grev">Facts last checked against their sources on {_dfmt(_rev)}.</p>' + GFOOT)
     if _t and _t.get("press"):
         body = body.replace(GFOOT, '<h2>Read more in the press</h2><p class="small">Reporting from the last 7 days comes first; older pieces sit under Learnings. Links open the original source.</p><ul class="press">' + _press2(_t["press"]) + "</ul>" + GFOOT)
-    write(f"guides/{gslug}/index.html", page(f"guides/{gslug}/", title + " | IPO Atlas", desc, h1, sub, GCSS + body, "Guides"))
+    write(f"guides/{gslug}/index.html", page(f"guides/{gslug}/", title + " | IPO Atlas", desc, h1, sub, GCSS + body, "Guides", _guide_ld(gslug, title, desc, _rev) if _rev else ""))
     pages.append(f"guides/{gslug}/")
 _tp = GN["topics"]
 _jump = '<div class="gjump">' + "".join(f'<a href="#{t["id"]}">{esc(t["title"])}</a>' for t in _tp) + '<a href="#peers">Advice from industry peers</a></div>'
