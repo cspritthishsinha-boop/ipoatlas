@@ -74,7 +74,7 @@
     me = r.data || { email: user.email };
     var pr = await sb.from("profiles").select("first_name,last_name").eq("user_id", user.id).maybeSingle(); PN = pr.data ? [pr.data.first_name, pr.data.last_name].filter(Boolean).join(" ") : "";
     PASS = !!me.is_owner || (["founding", "founding_y", "plus"].indexOf(me.sub_plan) >= 0 && me.paid_until && new Date(me.paid_until) > new Date());
-    var q = await sb.rpc("my_quota"); QT = q.error ? { tier: PASS ? "founding" : "member" } : q.data;
+    var q = await sb.rpc("my_quota"); QT = (q.error || !q.data) ? { tier: PASS ? "founding" : "member" } : q.data; /* a null reply must not break the dashboard */
     if (!q.error && q.data) PASS = ["owner", "plus", "founding"].indexOf(q.data.tier) >= 0;
     var j = function (u) { return fetch(u, { cache: "no-cache" }).then(function (x) { return x.json(); }); };
     var got = await Promise.all([j("/data.json"), j("/financials.json").catch(function () { return {}; }), j("/symbols.json").catch(function () { return {}; }), j("/updates.json").catch(function () { return {}; })]);
@@ -107,7 +107,7 @@
     return '<section class="myhero"><div><div class="small" style="color:#cfe3dc">Welcome back</div><h2>' + esc(PN || me.email || user.email) + '</h2>' +
       '<div class="chips"><span class="chip gold">' + plan + '</span>' + (me.is_tester ? '<span class="chip">Tester access</span>' : "") + (me.founding_no ? '<span class="chip">Founding #' + me.founding_no + '</span>' : "") + (me.card_no ? '<span class="chip">Member No. ' + me.card_no + '</span>' : "") +
       (me.paid_until && new Date(me.paid_until) > new Date() ? '<span class="chip">Active till ' + fd(new Date(me.paid_until)) + '</span>' : "") +
-      (QT.tier === "founding" ? '<span class="chip">' + QT.packs_left + ' of 5 Study Packs left</span><span class="chip">' + QT.alerts_left + ' of 5 alerts left</span>' : "") + '</div></div>' +
+      (QT.tier === "founding" && QT.packs_left != null ? '<span class="chip">' + QT.packs_left + ' of 5 Study Packs left</span><span class="chip">' + (QT.alerts_left != null ? QT.alerts_left : 5) + ' of 5 alerts left</span>' : "") + '</div></div>' +
       '<div class="mytiles" id="tiles"></div></section>' +
       (TAB ? '<p class="mback"><a href="/my/">← My dashboard</a></p>' : '<div class="briefs" id="briefs">' + Object.keys(PAGES).map(function (k) { var g = PAGES[k]; return '<a class="brief" href="' + g[3] + '" id="b-' + k + '"><div class="bh"><span>' + g[1] + '</span><b>' + esc(g[2]) + '</b><em>Open →</em></div><div class="bb">Loading…</div></a>'; }).join("") + "</div>") +
       '<div id="mydetail"' + (TAB ? "" : " hidden") + ">" +
@@ -288,7 +288,7 @@
     var seen = {}, grp = function (lab, arr) { var o = arr.filter(function (x) { if (seen[x.name]) return false; seen[x.name] = 1; return true; }).map(function (x) { return '<option value="' + esc(x.name) + '">' + esc(x.name) + (F[x.name] ? "" : " (no financials yet)") + "</option>"; }).join(""); return o ? '<optgroup label="' + lab + '">' + o + "</optgroup>" : ""; };
     var mineL = mine().map(function (n) { return { name: n }; });
     var opts = grp("My watchlist &amp; applications", mineL) + grp("IPO calendar", (D.upcoming || [])) + grp("Listed IPOs", (D.listed || []).slice().sort(function (a, b) { return String(b.date).localeCompare(String(a.date)); })) + grp("Pipeline (DRHP filed)", (D.pipeline || []).filter(function (x) { return F[x.name]; }));
-    return '<div class="pkpick"><h3>Download a Study Pack</h3><p class="small">' + (QT.tier === "plus" || QT.tier === "owner" ? "Unlimited with Founding Plus. " : QT.tier === "founding" ? QT.packs_left + " of 5 left this month on your Founding Pass (resets on the 1st); more with ₹9 pay as you go (2 IPOs). " : (QT.free_pack ? "Your first one is free; then " : "") + "₹9 pay as you go for 2 IPO picks (until they list), or 5 a month with the Founding Pass. ") + 'Each pack is a designed <b>PDF</b>: key facts, timeline, subscription, financials with charts, ratios, peers and sourced updates.</p>' +
+    return '<div class="pkpick"><h3>Download a Study Pack</h3><p class="small">' + (QT.tier === "plus" || QT.tier === "owner" ? "Unlimited with Founding Plus. " : QT.tier === "founding" && QT.packs_left != null ? QT.packs_left + " of 5 left this month on your Founding Pass (resets on the 1st); more with ₹9 pay as you go (2 IPOs). " : (QT.free_pack ? "Your first one is free; then " : "") + "₹9 pay as you go for 2 IPO picks (until they list), or 5 a month with the Founding Pass. ") + 'Each pack is a designed <b>PDF</b>: key facts, timeline, subscription, financials with charts, ratios, peers and sourced updates.</p>' +
       '<div class="addw"><label class="sr" for="pksel">Choose an IPO</label><select id="pksel"><option value="">Choose an IPO…</option>' + opts + '</select> <button class="jbtn" type="button" data-act="pack">⬇ Download PDF</button></div></div>';
   }
   function packLib() { return window.IPOPack ? Promise.resolve() : new Promise(function (ok, no) { var s = document.createElement("script"); s.src = "/js/pack.js?v=4"; s.onload = ok; s.onerror = no; document.head.appendChild(s); }); }

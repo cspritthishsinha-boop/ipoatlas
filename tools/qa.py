@@ -1,0 +1,82 @@
+"""Full-site QA crawl. Serves nothing itself: run `python3 -m http.server 8765` in the repo first.
+Opens every HTML page (desktop 1366 px and phone 390 px, signed-out, Supabase stubbed) and reports:
+script errors, NaN/undefined/Infinity/[object]/"null" in visible text, empty data tables, horizontal overflow on phones,
+links to local files that don't exist, broken images, missing title/description, emoji, and GMP figures.
+Usage: python3 tools/qa.py [--quick] [page ...]   Exit code 1 if any problem is found."""
+import asyncio, os, re, sys, json
+from urllib.parse import urlparse, unquote
+from playwright.async_api import async_playwright
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); B = "http://localhost:8765"
+SKIP_DIRS = {".git", "app", "node_modules", "admin"}
+SKIP_FILES = re.compile(r"^google[0-9a-f]+\.html$")
+def pages():
+    out = []
+    for dp, dn, fn in os.walk(ROOT):
+        dn[:] = [d for d in dn if d not in SKIP_DIRS]
+        for f in fn:
+            if f.endswith(".html") and not SKIP_FILES.match(f):
+                rel = os.path.relpath(os.path.join(dp, f), ROOT).replace(os.sep, "/")
+                out.append("/" + (rel[:-10] if rel.endswith("index.html") else rel))
+    return sorted(out)
+STUB = """Object.defineProperty(window,'supabase',{configurable:true,get(){return {createClient:()=>({auth:{getSession:async()=>({data:{session:null}}),getUser:async()=>({data:{user:null}}),onAuthStateChange:()=>({data:{subscription:{unsubscribe(){}}}}),signInWithOtp:async()=>({}),signOut:async()=>({})},from:()=>{const q={select:()=>q,eq:()=>q,order:()=>q,limit:()=>q,in:()=>q,maybeSingle:async()=>({data:null}),single:async()=>({data:null}),insert:async()=>({}),upsert:async()=>({}),then:(r)=>r({data:[],error:null})};return q},rpc:async()=>({data:null}),functions:{invoke:async()=>({data:null})}})}},set(v){}});"""
+TXT = r"""()=>{const t=document.body.innerText;const bad=[];
+ const re=/(?:\bNaN\b|\bundefined\b|\bInfinity\b|\[object [A-Za-z]+\]|₹\s*null|\bnull\s*(?:%|cr|x)|\b(?:Invalid Date)\b)/g;let m;while((m=re.exec(t))&&bad.length<6)bad.push(t.slice(Math.max(0,m.index-40),m.index+30).replace(/\s+/g,' '));
+ const emp=[...document.querySelectorAll('tbody')].filter(b=>b.offsetParent&&!b.children.length&&!b.closest('[hidden]')).map(b=>(b.id||b.parentElement.id||'tbody'));
+ const imgs=[...document.images].filter(i=>i.complete&&i.naturalWidth===0&&i.offsetParent&&!/supabase|googletag|razorpay/.test(i.src)).map(i=>i.src);
+ const links=[...document.querySelectorAll('a[href]')].map(a=>a.getAttribute('href')).filter(h=>h&&h.startsWith('/')&&!h.startsWith('//'));
+ const ov=document.documentElement.scrollWidth-innerWidth;
+ const gmp=(t.match(/GMP[^\n]{0,25}₹\s?\d|grey market premium (?:of|is|at) ₹?\d/gi)||[]).slice(0,3);
+ const emo=(t.match(/\p{Extended_Pictographic}/gu)||[]).filter(c=>!'✓✗✔✘★☆❚☰©®™↗→←↑↓▲▼'.includes(c)).slice(0,5);
+ return {bad,emp,imgs,links:[...new Set(links)],ov,title:document.title,desc:!!document.querySelector('meta[name=description]')||/noindex/.test((document.querySelector('meta[name=robots]')||{}).content||''),gmp,emo}}"""
+def local_exists(h):
+    p = unquote(urlparse(h).path)
+    if p in ("/", ""): return True
+    f = os.path.join(ROOT, p.lstrip("/"))
+    return os.path.isfile(f) or os.path.isfile(os.path.join(f, "index.html")) or os.path.isfile(f.rstrip("/") + ".html")
+async def run(sel):
+    probs = []; checked = 0
+    async with async_playwright() as p:
+        b = await p.chromium.launch()
+        for vw, mob in ((1366, False), (390, True)):
+            ctx = await b.new_context(viewport={"width": vw, "height": 900}, is_mobile=mob, has_touch=mob)
+            await ctx.add_init_script(STUB)
+            await ctx.route(re.compile(r"https://(?!localhost).*"), lambda r: r.abort() if not r.request.url.startswith(("https://cdn.jsdelivr.net", "https://fonts.")) else r.continue_())
+            pg = await ctx.new_page()
+            errs = []
+            pg.on("pageerror", lambda e: errs.append(str(e)[:200]))
+            for u in sel:
+                errs.clear()
+                try:
+                    await pg.goto(B + u, wait_until="load", timeout=20000); await pg.wait_for_timeout(1600)
+                    r = await pg.evaluate(TXT)
+                except Exception as e:
+                    probs.append((u, vw, "load", str(e)[:150])); continue
+                checked += 1
+                tag = f"{vw}px"
+                for e in errs: probs.append((u, tag, "script error", e))
+                for x in r["bad"]: probs.append((u, tag, "bad text", x))
+                for x in r["emp"]: probs.append((u, tag, "empty table", x))
+                for x in r["imgs"]: probs.append((u, tag, "broken image", x))
+                for x in r["gmp"]: probs.append((u, tag, "GMP figure", x))
+                if r["emo"] and not u.startswith("/my"): probs.append((u, tag, "emoji", " ".join(r["emo"])))
+                if mob and r["ov"] > 2: probs.append((u, tag, "phone overflow", f"{r['ov']}px wider than screen"))
+                if not mob:
+                    if not r["title"]: probs.append((u, tag, "no title", ""))
+                    if not r["desc"] and u not in ("/404.html",): probs.append((u, tag, "no description", ""))
+                    for h in r["links"]:
+                        if not local_exists(h): probs.append((u, tag, "broken link", h))
+            await ctx.close()
+        await b.close()
+    return probs, checked
+if __name__ == "__main__":
+    args = [a for a in sys.argv[1:] if not a.startswith("--")]
+    sel = args or pages()
+    if "--quick" in sys.argv: sel = [u for u in sel if not u.startswith("/ipo/")] + [u for u in sel if u.startswith("/ipo/")][:12]
+    probs, n = asyncio.run(run(sel))
+    seen = set()
+    for u, vw, kind, msg in probs:
+        k = (u, kind, msg)
+        if k in seen: continue
+        seen.add(k); print(f"{kind:15} {u}  [{vw}]  {msg}")
+    print(f"QA: {len(sel)} pages x 2 widths checked ({n} loads), {len(seen)} problems")
+    sys.exit(1 if seen else 0)

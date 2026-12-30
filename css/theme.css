@@ -230,3 +230,10 @@ html body .shb.wa{background:#18733F!important;color:#fff!important}
 html body .shb.tg{background:#1F6595!important;color:#fff!important}
 html body .tgbtn{background:#1B6E9E!important;color:#fff!important}
 .stk-btn{display:inline-block;background:#0E7C86;color:#fff!important;padding:7px 13px;border-radius:8px;font-weight:600;text-decoration:none;white-space:nowrap;margin-right:8px}
+/* scores page gauge sits on a light panel now */
+html body .gauge svg #gnum{fill:#122B30!important}
+html body .gauge svg text:not(#gnum){fill:#4F676D!important}
+html body .gauge #regtxt{color:#47636A!important}
+html body .gauge .rg{color:#122B30!important}
+html body .bgrid span,html body .bgrid small,html body .sumrow span,html body .sumrow small,html body .lockgrid small,html body .evd{color:#4F676D!important}
+html body .ti .px{color:#2F4A50!important}

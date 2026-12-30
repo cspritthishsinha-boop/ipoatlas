@@ -300,3 +300,10 @@ Do this on every run (hourly, 5:30 pm, on-demand) and whenever the owner reports
 
 ## Plans
 - `content/plans.json` is the one plan list. The homepage plan cards are built from it by `tools/apply_menu.py`; the audit fails if the Join page or the homepage disagree with it. Change plans there first, then the Join page (`tools/make_more.py`).
+
+## Ratio method (one basis for every IPO; matches the glossary on the scores page)
+- `pe` = post-issue market cap at the upper band ÷ latest full-year PAT (restated). If you quote pre-issue EPS P/E from the RHP, put it in `note` as well, labelled "pre-issue".
+- `pb` = post-issue market cap ÷ (latest reported net worth + fresh issue amount).
+- `roe` = latest full-year PAT ÷ closing net worth of that year.
+- `growth` = year-on-year PAT growth for the latest full year; `sales`/`pat` = that year's figures.
+- Before publishing, run `python3 tools/factcheck.py <full data.json>`; it must report 0 items (it checks these against financials.json and the retail lot minimum).

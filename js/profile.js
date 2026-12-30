@@ -6,7 +6,7 @@
   var esc = function (s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); };
   var sb = window.supabase.createClient("https://ykxbypjgkrcfuddtkwks.supabase.co", "sb_publishable_Hl1g73gVKz87w1tx9UCwag_LHuMW8UK");
   var EDU = ["", "Class 10", "Class 12", "Diploma", "Graduate (B.Com, B.A., B.Sc., B.Tech, BBA…)", "Post-graduate (M.Com, MBA, M.A., M.Sc…)", "Professional (CA, CS, CMA, CFA, LLB…)", "Doctorate (PhD)", "Other"];
-  var fd = function (d) { try { return new Date(d).toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" }); } catch (e) { return ""; } };
+  var fd = function (d) { var x = d ? new Date(d) : null; return x && !isNaN(x) ? x.toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" }) : "–"; };
   var today = new Date(Date.now() + 5.5 * 3600e3).toISOString().slice(0, 10);
 
   async function load() {

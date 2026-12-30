@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="en"><head><script src="/js/when.js?v=1229z" id="whenjs"></script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><script>(function(d){var c=d.documentElement.classList,m=function(q){return matchMedia(q).matches},n=navigator,cn=n.connection||{};
+<!DOCTYPE html><html lang="en"><head><script src="/js/when.js?v=1229zd" id="whenjs"></script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><script>(function(d){var c=d.documentElement.classList,m=function(q){return matchMedia(q).matches},n=navigator,cn=n.connection||{};
 if(m("(pointer:coarse)"))c.add("touch");if(m("(max-width:760px)"))c.add("phone");
 if(cn.saveData||/(^|-)2g|3g/.test(cn.effectiveType||"")||(n.deviceMemory&&n.deviceMemory<=2)||(n.hardwareConcurrency&&n.hardwareConcurrency<=2)||m("(prefers-reduced-motion:reduce)"))c.add("lite");
 if(/iPhone|iPad|iPod/.test(n.userAgent)||(n.platform==="MacIntel"&&n.maxTouchPoints>1))c.add("ios");if(/Android/.test(n.userAgent))c.add("android");
@@ -84,7 +84,7 @@ html.phone .gs input{padding-left:30px;padding-right:6px;background-position:10p
 .calc .out{background:var(--mintS);border-radius:10px;padding:12px 14px;font-size:15px;line-height:1.6}.calc .out b{font-size:17px}.chips{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 4px}
 .chips a{background:#fff;border:1px solid var(--line);border-radius:20px;padding:6px 12px;text-decoration:none;color:var(--ink);font-size:14px}.chips a:hover{border-color:var(--mint)}
 .bars .r{display:grid;grid-template-columns:110px 1fr 70px;gap:10px;align-items:center;margin:6px 0;font-size:14px}.bars .t{background:#eef1f0;border-radius:6px;height:14px;position:relative}.bars .t i{position:absolute;top:0;height:14px;border-radius:6px}
-.rv{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px}.rv .card{margin:0}.btn{display:inline-block;background:var(--mint);color:#fff;text-decoration:none;padding:8px 14px;border-radius:20px;font-weight:600;font-size:14px}.btn.o{background:#fff;color:#1f7a63;border:1px solid var(--mint)}</style><link rel="stylesheet" href="/css/theme.css?v=1229z" id="themecss"></head><body>
+.rv{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px}.rv .card{margin:0}.btn{display:inline-block;background:var(--mint);color:#fff;text-decoration:none;padding:8px 14px;border-radius:20px;font-weight:600;font-size:14px}.btn.o{background:#fff;color:#1f7a63;border:1px solid var(--mint)}</style><link rel="stylesheet" href="/css/theme.css?v=1229zd" id="themecss"></head><body>
 <div class="tick" aria-label="Recent IPO prices"><div class="tlab"><i></i>IPO BOARD</div><div class="tvp"><div class="ttrack" id="ttrack"></div></div><button class="tpb" type="button" aria-label="Pause or play the price board" aria-pressed="false" onclick="var k=this.closest('.tick'),p=k.classList.toggle('tp');this.setAttribute('aria-pressed',p);this.textContent=p?'▶':'❚❚'">❚❚</button></div>
 <nav class="mbar" aria-label="Main"><div class="w">
  <a class="brand" href="/">IPO <span>Atlas</span></a>
@@ -161,4 +161,4 @@ fetch('/data.json',{cache:'no-store'}).then(r=>r.json()).then(D=>{const e=s=>Str
 document.querySelectorAll('[data-open]').forEach(function(e){var o=e.dataset.open,c=e.dataset.close,s;
  if(!r.test(o||'')&&!r.test(c||'')){s=e.dataset.def||'Announced';e.className='spill up';e.textContent=s;return}
  if(r.test(o)&&t<o){e.className='spill up';e.textContent='Upcoming'}else if(!r.test(c)||t<=c){e.className='spill open';e.innerHTML='<i></i>Open'}else{e.className='spill closed';e.textContent='Closed'}})})();</script>
-<link rel="stylesheet" href="/css/theme.css?v=1229z" id="themecss2"></body></html>
+<link rel="stylesheet" href="/css/theme.css?v=1229zd" id="themecss2"></body></html>

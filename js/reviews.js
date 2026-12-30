@@ -4,7 +4,7 @@
   var $ = function (i) { return document.getElementById(i); };
   var esc = function (s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); };
   var stars = function (n) { n = Math.round(n); return '<span class="stars" aria-label="' + n + ' out of 5">' + "★★★★★".slice(0, n) + '<span class="off">' + "★★★★★".slice(n) + "</span></span>"; };
-  var fd = function (s) { return new Date(s).toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" }); };
+  var fd = function (s) { var x = s ? new Date(s) : null; return x && !isNaN(x) ? x.toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" }) : "–"; };
   if (!window.supabase) { $("rvlist").innerHTML = '<p class="small">Reviews could not load. Please refresh the page.</p>'; return; }
   var sb = window.supabase.createClient(URL_, KEY), user = null, owner = false, mine = null, email = "";
 

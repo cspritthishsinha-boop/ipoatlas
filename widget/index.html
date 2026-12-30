@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="en"><head><script src="/js/when.js?v=1229z" id="whenjs"></script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><script>(function(d){var c=d.documentElement.classList,m=function(q){return matchMedia(q).matches},n=navigator,cn=n.connection||{};
+<!DOCTYPE html><html lang="en"><head><script src="/js/when.js?v=1229zd" id="whenjs"></script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><script>(function(d){var c=d.documentElement.classList,m=function(q){return matchMedia(q).matches},n=navigator,cn=n.connection||{};
 if(m("(pointer:coarse)"))c.add("touch");if(m("(max-width:760px)"))c.add("phone");
 if(cn.saveData||/(^|-)2g|3g/.test(cn.effectiveType||"")||(n.deviceMemory&&n.deviceMemory<=2)||(n.hardwareConcurrency&&n.hardwareConcurrency<=2)||m("(prefers-reduced-motion:reduce)"))c.add("lite");
 if(/iPhone|iPad|iPod/.test(n.userAgent)||(n.platform==="MacIntel"&&n.maxTouchPoints>1))c.add("ios");if(/Android/.test(n.userAgent))c.add("android");
@@ -79,7 +79,7 @@ html.touch summary{padding-top:8px;padding-bottom:8px}
 html.touch .btab a{min-height:48px;justify-content:center}
 html.touch .sv a,html.touch .cta a{min-height:44px;display:inline-flex;align-items:center}
 html.phone .gs input{padding-left:30px;padding-right:6px;background-position:10px center}
-</style><link rel="stylesheet" href="/css/theme.css?v=1229z" id="themecss"></head><body>
+</style><link rel="stylesheet" href="/css/theme.css?v=1229zd" id="themecss"></head><body>
 <div class="tick" aria-label="Recent IPO prices"><div class="tlab"><i></i>IPO BOARD</div><div class="tvp"><div class="ttrack" id="ttrack"></div></div><button class="tpb" type="button" aria-label="Pause or play the price board" aria-pressed="false" onclick="var k=this.closest('.tick'),p=k.classList.toggle('tp');this.setAttribute('aria-pressed',p);this.textContent=p?'▶':'❚❚'">❚❚</button></div>
 <nav class="mbar" aria-label="Main"><div class="w">
  <a class="brand" href="/">IPO <span>Atlas</span></a>
@@ -142,4 +142,4 @@ fetch('/data.json',{cache:'no-store'}).then(r=>r.json()).then(D=>{const e=s=>Str
 document.querySelectorAll('[data-open]').forEach(function(e){var o=e.dataset.open,c=e.dataset.close,s;
  if(!r.test(o||'')&&!r.test(c||'')){s=e.dataset.def||'Announced';e.className='spill up';e.textContent=s;return}
  if(r.test(o)&&t<o){e.className='spill up';e.textContent='Upcoming'}else if(!r.test(c)||t<=c){e.className='spill open';e.innerHTML='<i></i>Open'}else{e.className='spill closed';e.textContent='Closed'}})})();</script>
-<link rel="stylesheet" href="/css/theme.css?v=1229z" id="themecss2"></body></html>
+<link rel="stylesheet" href="/css/theme.css?v=1229zd" id="themecss2"></body></html>

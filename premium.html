@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
-<head><script src="/js/when.js?v=1229z" id="whenjs"></script>
+<head><script src="/js/when.js?v=1229zd" id="whenjs"></script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><script>(function(d){var c=d.documentElement.classList,m=function(q){return matchMedia(q).matches},n=navigator,cn=n.connection||{};
 if(m("(pointer:coarse)"))c.add("touch");if(m("(max-width:760px)"))c.add("phone");
@@ -95,7 +95,7 @@ h2{position:relative}h2:after{content:"";display:block;width:44px;height:3px;mar
 .kpis b,.score4 b{letter-spacing:-.01em}
 .nav{top:40px!important}.pos{color:var(--up)!important}.neg{color:var(--dn)!important}
 </style>
-<script>window.__sl=function(n){return String(n).toLowerCase().replace(/&/g," and ").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"")};window.__cl=function(n){var s=String(n).toLowerCase().replace(/&/g," and ").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");var e=String(n).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c]});return '<a class="cl" href="/ipo/'+s+'/">'+e+'</a>'};</script><style>a.cl{color:inherit;text-decoration:none;border-bottom:1px dotted currentColor}a.cl:hover{color:#1f7a63;border-bottom-style:solid}</style><style id="justify">body,.sdisc,.small{text-align:justify;text-justify:inter-word;-webkit-hyphens:auto;hyphens:auto;overflow-wrap:break-word}h1,h2,h3,h4,h5,h6,td,th,label,input,button,select,textarea,nav,.mbar,.membar,.prun,footer.ft,.ft th,.ft td{text-align:left;-webkit-hyphens:manual;hyphens:manual}</style><link rel="stylesheet" href="/css/theme.css?v=1229z" id="themecss"></head>
+<script>window.__sl=function(n){return String(n).toLowerCase().replace(/&/g," and ").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"")};window.__cl=function(n){var s=String(n).toLowerCase().replace(/&/g," and ").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");var e=String(n).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c]});return '<a class="cl" href="/ipo/'+s+'/">'+e+'</a>'};</script><style>a.cl{color:inherit;text-decoration:none;border-bottom:1px dotted currentColor}a.cl:hover{color:#1f7a63;border-bottom-style:solid}</style><style id="justify">body,.sdisc,.small{text-align:justify;text-justify:inter-word;-webkit-hyphens:auto;hyphens:auto;overflow-wrap:break-word}h1,h2,h3,h4,h5,h6,td,th,label,input,button,select,textarea,nav,.mbar,.membar,.prun,footer.ft,.ft th,.ft td{text-align:left;-webkit-hyphens:manual;hyphens:manual}</style><style>.fewtag{font-style:normal;font:600 11px "IBM Plex Sans",sans-serif;color:#7A4C0C;background:#FEF3E2;border:1px solid #F2D3A0;border-radius:20px;padding:1px 7px;white-space:nowrap}</style><link rel="stylesheet" href="/css/theme.css?v=1229zd" id="themecss"></head>
 <body>
 
 <style>
@@ -535,7 +535,7 @@ const drawPicks=()=>{const top=ROWS.slice(0,3);
  <div class="facts"><div><span>Price band</span><b>${esc(u.band)}</b></div><div><span>Dates</span><b>${dm(u.open)} → ${dm(u.close)}</b></div><div><span>P/E vs peer</span><b>${u.pe!=null?u.pe+'x':'n/a'}${x.prem!=null?` (${sg1(Math.round(x.prem*100))}%)`:''}</b></div><div><span>Fair price at peer P/E</span><b class="${x.head==null?'':x.head>=0?'pos':'neg'}">${x.fair!=null?'Rs '+Math.round(x.fair)+` (${sg1(Math.round(x.head*100))}%)`:'n/a'}</b></div><div><span>P/B vs justified</span><b>${x.pbx!=null?r1(x.pbx)+'×':'n/a'}</b></div><div><span>Analysts</span><b>${r.k.lab}${r.k.n?` (${r.k.n})`:''}</b></div></div>
  <p class="take">${esc(u.take||u.note)}</p></article>`}).join('')||'<p>No issues match the current filters.</p>';
  const av=ROWS.filter(r=>r.lv===0);$('avoidrow').innerHTML=av.length?`<span class="small"><b>Stretched on price:</b></span>${av.map(r=>`<span class="tag t-r">${esc(r.u.name)}</span>`).join('')}`:'';
- const S=SS.filter(x=>x.n>=3&&x.s!=='Other');
+ const S=SS.filter(x=>x.n>=5&&x.s!=='Other'); /* display only: 5+ listings */
  $('sectorline').innerHTML=`<div class="card"><span class="small">Strongest IPO sectors</span><br>${S.slice(0,3).map(x=>`<b>${esc(x.s)}</b> <span class="pos">${sg1(x.m)}%</span>`).join(' · ')}</div><div class="card"><span class="small">Weakest IPO sectors</span><br>${S.slice(-3).reverse().map(x=>`<b>${esc(x.s)}</b> <span class="neg">${sg1(x.m)}%</span>`).join(' · ')}</div>`;
  const t0=ROWS[0];$('pickslede').textContent=t0?`${t0.u.name} leads the ${ROWS.length} issues screened under ${mode==='auto'?regimeName.toLowerCase()+' market':'your'} weights.`:'';
  if(t0&&!document.querySelector('.lockwrap'))$('headline').textContent=`${t0.u.name} scores highest on the IPO calendar${av.length?`; ${av.length} ${av.length>1?'issues look':'issue looks'} stretched on price`:''}`};
@@ -583,12 +583,13 @@ const drawNews=()=>{$('mnews').innerHTML=(D.market.news||[]).map(n=>`<div class=
  <div class="plain"><b>Our read:</b> ${esc(u.take||'')}<br><span class="small">Assessment: ${esc(r.g[0])}</span></div></details>`}).join('')};
 
 const drawSectors=()=>{SS=sectorStats();const lo=Math.min(-20,...SS.map(x=>x.m)),hi=Math.max(40,...SS.map(x=>x.m)),sp=hi-lo,z=-lo/sp*100;
- $('secbars').innerHTML=SS.map(x=>{const a=Math.min(z,(x.m-lo)/sp*100),w=Math.abs(x.m)/sp*100,c=x.m>=10?'var(--mint)':x.m>=0?'var(--amb)':'var(--red)';return `<div class="br"><span>${esc(x.s)} <span class="small">(${x.n})</span></span><div class="trk"><div class="f" style="left:${a}%;width:${w}%;background:${c}"></div><div class="z" style="left:${z}%"></div></div><b>${sg1(x.m)}%</b></div>`}).join('');
- $('sectab').innerHTML=SS.map(x=>`<tr class="${x.m>=10?'good':x.m>=0?'warn':'bad'}"><td>${esc(x.s)}</td><td>${x.n}</td><td class="num">${sg1(x.m)}%</td><td class="num">${x.pos}%</td></tr>`).join('')};
+ const SSo=[...SS.filter(x=>x.n>=5),...SS.filter(x=>x.n<5)];
+ $('secbars').innerHTML=SSo.map(x=>{const few=x.n<5,a=Math.min(z,(x.m-lo)/sp*100),w=Math.abs(x.m)/sp*100,c=few?'#B9C9CC':x.m>=10?'var(--mint)':x.m>=0?'var(--amb)':'var(--red)';return `<div class="br"><span>${esc(x.s)} <span class="small">(${x.n} IPO${x.n===1?'':'s'})</span>${few?' <em class="fewtag">small sample</em>':''}</span><div class="trk"><div class="f" style="left:${a}%;width:${w}%;background:${c}"></div><div class="z" style="left:${z}%"></div></div><b>${sg1(x.m)}%</b></div>`}).join('');
+ $('sectab').innerHTML=SSo.map(x=>`<tr class="${x.n<5?'':x.m>=10?'good':x.m>=0?'warn':'bad'}"><td>${esc(x.s)}${x.n<5?' <em class="fewtag">small sample</em>':''}</td><td>${x.n}</td><td class="num">${sg1(x.m)}%</td><td class="num">${x.pos}%</td></tr>`).join('')};
 
-const drawHero=()=>{const {six,br,md}=sixStats();const S=sectorStats().filter(x=>x.n>=3&&x.s!=='Other');
+const drawHero=()=>{const {six,br,md}=sixStats();const S=sectorStats().filter(x=>x.n>=5&&x.s!=='Other'); /* 5+ listings: smaller samples are flagged, not ranked */
  const open=D.upcoming.filter(u=>!u.limited).length;
- $('kpis').innerHTML=[[D.market.nifty?.toLocaleString('en-IN'),`Nifty 50 · ${D.market.nifty_date}`],[sg1(md)+'%','Median return of 6-month IPOs'],[br+'%',`Trading above issue (${six.length} IPOs)`],[S[0]?sg1(S[0].m)+'%':'–',`Best sector: ${S[0]?.s||''}`],[D.market.gsec+'%','10-year G-sec yield'],[open,'Open and upcoming issues scored']].map(([b,s])=>`<div><b>${esc(b)}</b><span>${esc(s)}</span></div>`).join('');
+ $('kpis').innerHTML=[[D.market.nifty?.toLocaleString('en-IN'),`Nifty 50 · ${window.IA?IA.fmtTime(D.market.nifty_date)+' close':D.market.nifty_date}`],[sg1(md)+'%','Median return of 6-month IPOs'],[br+'%',`Trading above issue (${six.length} IPOs)`],[S[0]?sg1(S[0].m)+'%':'–',`Best sector: ${S[0]?.s||''}${S[0]?` (${S[0].n} IPOs)`:''}`],[D.market.gsec+'%','10-year G-sec yield'],[open,'Open and upcoming issues scored']].map(([b,s])=>`<div><b>${esc(b)}</b><span>${esc(s)}</span></div>`).join('');
  // histogram
  const bins=[[-1e9,-20,'< −20%'],[-20,0,'−20–0%'],[0,20,'0–20%'],[20,50,'20–50%'],[50,100,'50–100%'],[100,1e9,'> 100%']];
  const cnt=bins.map(([a,b])=>six.filter(r=>r.ret>=a&&r.ret<b).length),mx=Math.max(...cnt,1);
@@ -623,7 +624,7 @@ const boot=d=>{const __iso=/^\d{4}-\d{2}-\d{2}$/;const __today=new Date(Date.now
  (d.upcoming||[]).forEach(u=>{if(!__iso.test(u.open||'')||!__iso.test(u.close||''))return;
   if(__today<u.open)u.status='Upcoming';else if(__today<=u.close)u.status='Open';else if(!__iso.test(u.listing||'')||__today<u.listing)u.status='Closed, awaiting listing';else u.status='Listed (data updating)'});
  d.__today=__today;D=d;window.__D=d;
- $('stamp').textContent=`Data as of ${D.as_of} · updated ${D.updated_at.replace('T',' ').replace('+05:30',' IST')}`;
+ $('stamp').textContent=`Data updated ${window.IA?IA.fmtTime(D.updated_at):D.updated_at}`;
  [...new Set(D.listed.map(r=>r.sector))].sort().forEach(s=>$('fsec').add(new Option(s,s)));
  [...new Set(D.upcoming.map(u=>u.sector))].sort().forEach(s=>$('fsec2').add(new Option(s,s)));
  [...new Set(D.upcoming.map(u=>u.status))].forEach(s=>$('fstat').add(new Option(s,s)));
@@ -694,8 +695,8 @@ const st=document.getElementById('stamp'),cs=document.getElementById('cstamp');c
  const sg=v=>v==null?'–':(v>0?'+':'')+v.toFixed(1)+'%';
  const item=r=>`<a class="ti" href="/ipo/${slug(r.name)}/"><b>${esc(r.name)}</b><span class="px">₹${(+r.cmp).toLocaleString('en-IN',{maximumFractionDigits:2})}</span><span class="ch ${r.ret>=0?'u':'d'}">${r.ret>=0?'▲':'▼'} ${sg(r.ret)}</span><span class="lg">issue ₹${(+r.issue).toLocaleString('en-IN')} · listing ${sg(r.lg)}</span></a>`;
  const html=L.map(item).join('');const t=document.getElementById('ttrack');if(t)t.innerHTML=html+html;
- const a=document.getElementById('tasof');if(a)a.textContent='Last 15 listings · prices as of '+D.as_of;
+ const a=document.getElementById('tasof');if(a)a.textContent='Last 15 listings · each price shows its date, not live';
 };go()})();
 </script>
-<script src="/js/nav.js?v=1229y" defer></script><link rel="stylesheet" href="/css/theme.css?v=1229z" id="themecss2"></body>
+<script src="/js/nav.js?v=1229y" defer></script><link rel="stylesheet" href="/css/theme.css?v=1229zd" id="themecss2"></body>
 </html>
