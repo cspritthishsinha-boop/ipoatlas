@@ -829,11 +829,11 @@ setTimeout(function(){var m=document.getElementById("mod");if(m&&!m.hidden)retur
  var num=function(n){return n<words.length?words[n]:String(n)};
  var inr=function(v){return '₹'+Math.round(v).toLocaleString('en-IN')};
  var list=function(a){return a.length<2?a.join(''):a.slice(0,-1).join(', ')+' and '+a[a.length-1]};
- var open=U.filter(function(u){return u.open&&u.close&&u.open<=T&&T<=u.close});
+ var open=U.filter(function(u){return u.open&&u.close&&u.open<=T&&(T<u.close||(T===u.close&&now.getHours()<17))});
  var tomorrow=iso(nextWd(t0));
  var closingToday=open.filter(function(u){return u.close===T}),closingTmr=open.filter(function(u){return u.close===tomorrow});
  var upcoming=U.filter(function(u){return u.open&&u.open>T}).sort(function(a,b){return a.open.localeCompare(b.open)});
- var listing=U.filter(function(u){return u.listing&&u.listing>=T&&(!u.close||u.close<T)}).sort(function(a,b){return a.listing.localeCompare(b.listing)});
+ var listing=U.filter(function(u){return u.listing&&u.listing>=T&&(!u.close||u.close<T||(u.close===T&&now.getHours()>=17))}).sort(function(a,b){return a.listing.localeCompare(b.listing)});
  var h=null,sub=null,tag=null,grp=null;
  var lots=function(g){var v=g.map(function(u){return (u.upper||0)*(u.lot||0)}).filter(function(x){return x>0});if(!v.length)return '';var lo=Math.min.apply(0,v),hi=Math.max.apply(0,v);return Math.abs(hi-lo)<1500?' About '+inr(Math.round((lo+hi)/2/100)*100)+' buys the smallest lot in '+(g.length>1?'each':'it')+'.':' The smallest lot costs '+inr(lo)+' to '+inr(hi)+'.'};
  if(closingToday.length){grp=closingToday;h=num(grp.length)+' IPO'+(grp.length>1?'s close':' closes')+' for bids today. Here is what '+(grp.length>1?'each one is':'it is')+' asking for.';tag='Bidding closes today, 5 pm'}

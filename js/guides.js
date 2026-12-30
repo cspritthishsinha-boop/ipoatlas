@@ -5,6 +5,8 @@
   var sl = function (s) { return String(s).toLowerCase().replace(/&/g, " and ").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, ""); };
   var inr = function (n) { return "₹" + Math.round(n).toLocaleString("en-IN"); };
   var T = new Date(Date.now() + 5.5 * 36e5).toISOString().slice(0, 10);
+  var H = +new Date(Date.now() + 5.5 * 36e5).toISOString().slice(11, 13); /* IST hour: bidding closes at 5 pm */
+  var shut = function (u) { return u.close < T || (u.close === T && H >= 17); };
   var iso = function (s) { return /^\d{4}-\d\d-\d\d$/.test(s || ""); };
   var dm = function (s) { if (!iso(s)) return "TBA"; var d = new Date(s + "T00:00:00Z"); return d.toLocaleDateString("en-IN", { weekday: "short", day: "numeric", month: "short", timeZone: "UTC" }); };
   /* next trading day: uses the NSE holiday list in js/when.js (window.IA) when loaded; weekends only otherwise */
@@ -14,10 +16,10 @@
 
   fetch("/data.json", { cache: "no-cache" }).then(function (r) { return r.json(); }).then(function (D) {
     var U = (D.upcoming || []).filter(function (u) { return iso(u.open) && iso(u.close); });
-    var open = U.filter(function (u) { return u.open <= T && u.close >= T; });
-    var closing = U.filter(function (u) { return u.close === T; });
+    var open = U.filter(function (u) { return u.open <= T && !shut(u); });
+    var closing = U.filter(function (u) { return u.close === T && H < 17; });
     var soon = U.filter(function (u) { return u.open > T; }).sort(function (a, b) { return a.open < b.open ? -1 : 1; });
-    var allot = U.filter(function (u) { return u.close < T && (!iso(u.listing) || u.listing >= T); }).sort(function (a, b) { return a.close < b.close ? 1 : -1; });
+    var allot = U.filter(function (u) { return shut(u) && (!iso(u.listing) || u.listing >= T); }).sort(function (a, b) { return a.close < b.close ? 1 : -1; });
     var L = (D.listed || []).filter(function (x) { return x.issue && x.lg != null && iso(x.date); }).sort(function (a, b) { return a.date < b.date ? 1 : -1; });
     var LR = (D.listed || []).filter(function (x) { return x.ret != null; });
     var pick = open.filter(function (u) { return u.lot && u.upper; })[0] || soon.filter(function (u) { return u.lot && u.upper; })[0] || U.filter(function (u) { return u.lot && u.upper; })[0];
