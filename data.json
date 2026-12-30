@@ -1,6 +1,6 @@
 {
 "as_of": "2026-12-30",
-"updated_at": "2026-12-30T20:10+05:30",
+"updated_at": "2026-12-30T22:10+05:30",
 "market": {
 "nifty": 25078.65,
 "nifty_date": "2026-12-30",
@@ -1249,6 +1249,17 @@
 }
 ],
 "pipeline": [
+{
+"name": "MoveInSync Technology Solutions",
+"sector": "Tech & internet",
+"stage": "DRHP filed",
+"date": "2026-12-30",
+"size": null,
+"fresh_pct": null,
+"expected": "",
+"note": "Bengaluru employee-commute software firm; fresh issue up to ₹320 cr plus an offer for sale of up to 2.86 cr shares; FY26 PAT ₹22.4 cr.",
+"source": "https://www.businesstoday.in/markets/ipo-corner/story/nexus-ventures-bvp-india-qualcomm-backed-moveinsync-technology-solutions-files-drhp-for-ipo-576406-2026-12-30"
+},
 {
 "name": "FarEye Technologies",
 "sector": "Tech & internet",
