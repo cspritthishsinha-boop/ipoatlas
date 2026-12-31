@@ -222,6 +222,18 @@ try:
     for _m in _ic.check(_I, F, D): err("issues.json " + _m)
 except FileNotFoundError:
     pass
+# Retired score wording anywhere on the site (Change 6, 31 Dec 2026): the score is 14 power points, not "nine tests".
+_root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+_rx = re.compile(r"nine[\s\u2011\-]*(?:tests?|checks?|checkpoints?)\b|\b9[\s\u2011\-]*(?:tests|checks)\b", re.I)
+for _dp, _dn, _fn in os.walk(_root):
+    _dn[:] = [d for d in _dn if d not in (".git", "app", "tools", "node_modules", "work")]
+    for _f in _fn:
+        if not _f.endswith((".html", ".js", ".json")): continue
+        _t = open(os.path.join(_dp, _f), encoding="utf-8", errors="ignore").read()
+        for _m in _rx.finditer(_t):
+            _ctx = _t[max(0, _m.start() - 12):_m.end() + 12]
+            if re.search(r"nine market tests", _ctx, re.I): continue
+            err(f"retired wording '{_m.group(0)}' in {os.path.relpath(os.path.join(_dp, _f), _root)}")
 print(f"Audit {dt.datetime.now():%Y-%m-%d %H:%M}: {len(E)} errors, {len(W)} warnings")
 for m in E: print("ERROR", m)
 for m in W: print("WARN ", m)

@@ -5,7 +5,7 @@ def cut(a,b):
     i=h.index(a);j=h.index(b,i)+len(b);return i,j
 # 1 hero copy + right card
 h=h.replace('<h1 id="headline">Every Indian mainboard IPO, from draft filing to listing</h1>','<h1 id="headline">See what is really behind every IPO, before you bid.</h1>')
-h=re.sub(r'<p class="sub" id="sub">[^<]*</p>','<p class="sub" id="sub">Nine-test scores, valuation against listed peers, listing outlook, and what 20+ brokerages and analysts are saying, weighed by credibility. Free with an IPO Atlas account.</p>\n   <div class="herocta"><button class="btn big" type="button" data-open="signin">Unlock the full analysis, free</button><a class="btn ghostw big" href="#calendar">This week\'s IPOs</a></div>\n   <p class="small" style="color:#a9cdc1;margin-top:10px">No card, no password: sign in with your email in 30 seconds.</p>',h,1)
+h=re.sub(r'<p class="sub" id="sub">[^<]*</p>','<p class="sub" id="sub">Atlas scores from 14 power points, valuation against listed peers, listing outlook, and what 20+ brokerages and analysts are saying, weighed by credibility. Free with an IPO Atlas account.</p>\n   <div class="herocta"><button class="btn big" type="button" data-open="signin">Unlock the full analysis, free</button><a class="btn ghostw big" href="#calendar">This week\'s IPOs</a></div>\n   <p class="small" style="color:#a9cdc1;margin-top:10px">No card, no password: sign in with your email in 30 seconds.</p>',h,1)
 i,j=cut('<div class="plan">','<a class="btn" href="#pricing">See plans</a>\n  </div>')
 h=h[:i]+'''<div class="plan" id="teaser">
    <div class="small" style="color:#a9cdc1;letter-spacing:.06em;text-transform:uppercase">This week's scoreboard</div>
