@@ -88,5 +88,25 @@ for _r in _mk.get("manual", []):
 for _n in _mk.get("news", []):
     if (_n.get("date") or "") < (_today - _dt.timedelta(days=7)).isoformat():
         out.append(("Market", "stale", f"market.news item dated {_n.get('date')} is older than 7 days: replace it with a newer item ('{(_n.get('gist') or '')[:60]}…')"))
+# SEBI approval is valid for 12 months from SEBI's observations (ICDR Reg. 44), 18 months on the confidential pre-filing route
+# (ICDR Chapter IIA). A "SEBI approved" pipeline entry must carry its approval date, and a lapsed approval must not be shown (LESSONS L21).
+for _p in D.get("pipeline", []):
+    if _p.get("stage") != "SEBI approved": continue
+    _pd = _p.get("date") or ""
+    if not _re.fullmatch(r"\d{4}-\d{2}-\d{2}", _pd):
+        out.append((_p.get("name"), "pipeline", "SEBI approved but no approval date: add the date of SEBI's observations from two sources")); continue
+    _a = _dt.date.fromisoformat(_pd); _mo = 18 if "confidential" in (_p.get("note") or "").lower() else 12
+    _y, _m = divmod(_a.month - 1 + _mo, 12); _end = _a.replace(year=_a.year + _y, month=_m + 1, day=min(_a.day, 28))
+    if _end <= _today:
+        out.append((_p.get("name"), "pipeline", f"SEBI approval of {_pd} lapsed on about {_end.isoformat()} ({_mo} months): drop it unless an updated filing or open date is confirmed"))
+# A price stored as a day's close (cmp_at = date only) must have been read at or after 16:00 IST that day from a page that
+# shows the close. A "CMP" read before then is the last traded price, not NSE's closing price (LESSONS L22).
+_cl = sorted({str(_l.get("cmp_at")) for _l in D.get("listed", []) if _re.fullmatch(r"\d{4}-\d{2}-\d{2}", str(_l.get("cmp_at")))})
+if _cl:
+    _pr = str(_mk.get("px_read") or "")
+    if not _re.fullmatch(r"\d{4}-\d{2}-\d{2}T\d{2}:\d{2}\+05:30", _pr):
+        out.append(("Market", "prices", f"listed prices are stored as the {_cl[-1]} close but market.px_read (when they were read) is missing"))
+    elif _pr[:10] == _cl[-1] and _pr[11:16] < "16:00":
+        out.append(("Market", "prices", f"listed prices are stored as the {_cl[-1]} close but were read at {_pr[11:16]} IST, before 16:00: store them with that time, or re-read the close"))
 for x in out: print(f"{x[1]:7} {x[0]}: {x[2]}")
 print(f"factcheck: {len(out)} items")

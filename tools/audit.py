@@ -90,6 +90,8 @@ _lc = today if _ist_hour >= 16 else today - dt.timedelta(days=1)  # last NSE clo
 while not _td(_lc): _lc -= dt.timedelta(days=1)
 _stale = [u["name"] for u in D.get("listed", []) if not u.get("cmp_at") or iso(u["cmp_at"]) < _lc]
 if _stale: warn(f"{len(_stale)} listed prices are undated or older than the last NSE close {_lc} (shown as delayed): " + ", ".join(_stale[:8]) + ("…" if len(_stale) > 8 else ""))
+_intra = [u["name"] for u in D.get("listed", []) if len(str(u.get("cmp_at") or "")) > 10 and iso(u["cmp_at"]) == _lc and _ist_hour >= 16]
+if _intra: warn(f"{len(_intra)} listed prices for {_lc} carry a reading time, not the close: read the {_lc} close (at or after 16:00 IST) and store it date-only (LESSONS L22)")
 _old = [u["name"] for u in D.get("listed", []) if u.get("cmp_at") and iso(u["cmp_at"]) < _lc - dt.timedelta(days=4)]
 if _old: err(f"{len(_old)} listed prices are more than 4 days older than the last close: " + ", ".join(_old[:8]))
 

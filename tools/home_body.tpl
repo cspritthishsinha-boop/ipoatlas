@@ -200,7 +200,7 @@ var E=function(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){retu
 var SL=function(s){return String(s).toLowerCase().replace(/&/g,' and ').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')};
 var MO=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],DW=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
 var WORD=['No','One','Two','Three','Four','Five','Six','Seven','Eight','Nine','Ten'];
-var pd=function(s){var a=String(s).split('-').map(Number);return new Date(a[0],a[1]-1,a[2])};
+var pd=function(s){var a=String(s).slice(0,10).split('-').map(Number);return new Date(a[0],a[1]-1,a[2])};
 var dd=function(s){var d=pd(s);return d.getDate()+' '+MO[d.getMonth()]};
 var dw=function(s){var d=pd(s);return DW[d.getDay()].slice(0,3)+' '+d.getDate()+' '+MO[d.getMonth()]};
 var SG=function(v){return(v>0?'+':v<0?'−':'')+Math.abs(v).toFixed(1)+'%'};

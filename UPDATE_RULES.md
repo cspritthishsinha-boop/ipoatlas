@@ -25,7 +25,7 @@ The site is public and its owner is not SEBI-registered. All text written (take,
 
 ```
 {as_of, updated_at,
- market:{nifty, nifty_date, fii_mtd, fii_ytd, crude, gsec, gsec_date, manual:[{k,read,v}], news:[{date,src,gist,effect,url}]},
+ market:{nifty, nifty_date, fii_mtd, fii_ytd, crude, gsec, gsec_date, px_read, manual:[{k,read,v}], news:[{date,src,gist,effect,url}]},
  listed:[{name,sector,date,issue,lg,cmp,cmp_at,ret}],
  upcoming:[{name,sector,ind,status,open,close,listing,band,upper,lot,size,mcap,fresh_pct,pe,peer_pe,peer,pb,peer_pb,roe,growth,de,sales,pat,sub,qib,gmp,eq,conc,limited,note,news_adj,news_note,views:[{src,tier,stance,label,date,gist,url}],take}],
  pipeline:[{name,sector,stage,date,size,fresh_pct,expected,note,source}],
@@ -35,7 +35,7 @@ The site is public and its owner is not SEBI-registered. All text written (take,
 - `lot`: minimum bid lot in shares from the RHP or price-band announcement (null until announced). `gmp`: always null. Do NOT collect, publish or mention grey market premium anywhere (SEBI advisories of 23 Nov and 16 Dec 2026); use subscription, QIB demand and valuation instead.
 - Units: Rs crore for size, mcap, sales, pat; % for lg, ret, roe, growth, fresh_pct, gmp; x for pe, pb, sub, qib; ratio for de; unknown = null.
 - `status`: "Upcoming" (price band announced), "Open", "Closed, awaiting listing". When an issue lists, move it to `listed` with issue price, listing-day gain `lg`, `cmp` and `ret = (cmp/issue-1)*100` (1 decimal), and remove it from `upcoming`.
-- `pipeline.stage`: "Pre-filing", "DRHP filed", "SEBI approved". When a pipeline company announces its price band, move it to `upcoming` with every field you can fill, and remove it from `pipeline`. Drop pipeline entries whose SEBI approval has lapsed (12 months) or that are reported withdrawn.
+- `pipeline.stage`: "Pre-filing", "DRHP filed", "SEBI approved". When a pipeline company announces its price band, move it to `upcoming` with every field you can fill, and remove it from `pipeline`. Drop pipeline entries whose SEBI approval has lapsed (12 months) or that are reported withdrawn. (Tightened 31 Dec 2026, LESSONS L21:) `date` for a SEBI-approved entry is the date of SEBI's observations, from two Coverage-list sources (SEBI's processing status page, Chittorgarh, Business Standard, Free Press Journal/PTI and similar; never round-up or blog pages); approvals run 12 months (ICDR Reg. 44), or 18 months on the confidential pre-filing route (say "confidential" in the note). factcheck.py fails on a missing date or a lapsed approval.
 - `limited = true` when fewer than four of pe, roe, growth, de, fresh_pct are known.
 - `eq` (earnings quality): 1 clean operating cash flow and no recent loss, 0.5 mixed, 0 weak or negative cash flow. `conc` (concentration/governance): 1 low, 0.5 moderate, 0 if top customer > 30% or government > 70% of revenue.
 - `news_adj` (-2..+2) with a short `news_note` (under 8 words): only for news that shifts listing perception beyond demand data; reset to 0 when the effect has passed or is reflected in gmp, sub or qib. New issues start at 0 and "".
@@ -55,6 +55,7 @@ Mainboard IPOs only (no SME), from the day the DRHP is filed. Sources, most cred
 
 1. Prices: CMP for every listed row (ipoguru.in/ipo-performance pages 1-3, chittorgarh, exchange data as reported); recompute ret.
    - **Every price carries its own time in `cmp_at`**: `YYYY-MM-DD` for a closing price, or `YYYY-MM-DDTHH:MM+05:30` for an intraday one. Use the date the source shows, or the date of the source copy you read; never the run time. The site labels each price from `cmp_at` and marks it "delayed" when it is older than the last market close, so never stamp a time you cannot back up. Unknown → `cmp_at: null` (shown as "price date not confirmed").
+   - **A close is a close** (31 Dec 2026, LESSONS L22): store a price date-only (a closing price) only if it was read at or after 16:00 IST from a page that labels it the close (INDmoney, Equitymaster, exchange data as reported, or a broker's "previous close" the next morning). An undated "CMP" read before 16:00 is the last traded price: store it with its reading time. Record when the listed prices were read in `market.px_read` (`YYYY-MM-DDTHH:MM+05:30`); factcheck.py fails if closes were read before 16:00 or px_read is missing.
    - **Cross-check big moves**: if a new price differs from the stored one by more than 25%, confirm it with a second named source (a broker quote page or exchange data as reported) before using it. If you can't, keep the old price and its old `cmp_at`, and name the company in the log. (On 29 Dec 2026 the ipoguru list showed wrong prices for Rays of Belief and Sunshine Pictures.)
    - Bonus or split: say so in the log; don't compare an adjusted price with an unadjusted issue price.
 2. Listings, subscription, QIB and lot size for every upcoming issue; move listed issues.
