@@ -376,3 +376,38 @@ This is an educational site; students and first-time investors learn from it. Ev
 - The plans section, FAQ, sign-in box and GMP note on index.html are still hand-kept; plan cards still come from content/plans.json via apply_menu.py.
 - **Ratio rule (owner):** every worked calculation's final row names the ratio, e.g. "Value ÷ profit = P/E ratio", "Borrowing ÷ net worth = debt to equity". audit.py fails on a result row with "÷" and no " = <name>" in js/ipo2.js or js/analysis.js. Follow the same rule in study.js, make_explain.py examples and power-point working (score2.js adds the name).
 - **Launch offer (owner, 31 Dec 2026):** members who joined before 23 Dec 2026 19:15 IST: free for life; joined 23–31 Dec 2026: free until **31 Mar 2027**; joining from 1 Jan 2027: free until **31 Jan 2027**. Enforced by record_view() from site_config paywall (since, early_before = 2027-01-01, launch_until_early = 31 Mar, launch_until = 31 Jan); record_view returns each member's own launch_until, which analysis.js shows. The ₹49 early-bird price for members who join by 31 Mar 2027 is unchanged.
+
+## Dobbie's operating checklist (owner, 31 Dec 2026): read this first, every run
+Owner's words: "No compromise on any updates, checks, audits of any kind, figure or news or anything else. Presentation of data and data accuracy with educational value should be of top priority."
+
+**A. Before EVERY push (all must be clean; never loosen a check to pass)**
+1. `python3 tools/audit.py` → 0 errors (includes issuecheck, retired wording, ratio-name rule, listing-gain wording, L15 closing-time rule).
+2. `python3 tools/factcheck.py <full data.json>` → 0 items.
+3. `python3 tools/issuecheck.py` → 0 problems; `node tools/explaincheck.js <full data.json>` → 0 problems.
+4. With `python3 -m http.server 8765` running: `python3 tools/qa.py --quick` → 0 problems.
+5. `python3 tools/sweep.py` → 0 problems: opens every IPO page on a phone, taps every key-fact and health tile, and cross-checks every home-page row and lesson against that company's own page. Run `--home` alone only on a run that changed nothing but prices.
+If anything fails: fix the source data (also in the private artifact and Supabase so the next run does not undo it), rebuild, re-run everything. If you cannot make it clean, publish nothing and put it on the Bugs sheet.
+
+**B. An IPO's life: what Dobbie fills, and when (two independent sources for every figure; RHP or exchange first)**
+| Stage | Where | What |
+|---|---|---|
+| DRHP filed / SEBI approved | data.json pipeline, financials.json | stage + date + source; restated financials (p, R or O, P, N, B, A, E) only when two sources agree; leave a series out rather than guess (the page explains it) |
+| Price band / RHP | data.json upcoming, financials.json t, issues.json, lead-managers.json, about.json | band, lot, dates (t.O, t.C, t.A, t.L, t.anc), registrar, lead managers; issues.json fv, price, fresh, ofs (+ sellers), pre_sh, post_sh, res, max_allottees, obj, prom, kpi (p, roce, ebitda_m), ocf, top10, lm, reg, src |
+| Anchor day | issues.json anchor | date, ₹ cr, shares, categories, full list (sums must match) |
+| Bidding days | data.json sub, updates.json | intraday readings labelled with the time ("so far") |
+| Close (17:45 IST or later) | financials.json d + d_at, issues.json sub, data.json sub | exchanges' final count; apps; day-wise; never earlier than 17:45 (L15) |
+| Before listing | issues.json views_ext | brokerage ratings as listed by trackers |
+| Listing day and after | data.json listed | issue, lg (NSE opening price, L18), cmp with cmp_at, ret |
+The home page, journey board and lessons update themselves from these files on every `make_pages.py` run; never hand-edit the `<!--home2-->` block.
+
+**C. Presentation standard (every page, every figure)**
+- Plain words a school student can follow; short sentences; left-aligned text; amounts in ₹ (₹ cr, ₹ lakh), never "INR" or "Rs" in visible text.
+- Every number carries its time and source ("as of 30 Dec close", "read 17:54", "RHP"). Intraday figures are labelled intraday / "so far".
+- Never show NaN, undefined, Infinity, a blank where a number should be, or a figure you could not confirm. Missing data gets a plain note ("we publish it once checked sources agree"), never a guess (L19).
+- Every ratio or figure a reader can tap explains: what it is, how it is worked out with this company's own numbers in a small table, and why it matters. The final row names the ratio ("Value ÷ profit = P/E ratio").
+- One definition per figure, everywhere: P/E = company value at the upper band (post-issue shares) ÷ latest full-year profit; listing gain = NSE opening price vs issue price; return = latest close vs issue price; demand = exchanges' final count; allotment chance = "at least about 1 in (retail times subscribed)".
+- No GMP, no tips, no buy/sell/apply advice; IPO Atlas is not SEBI-registered.
+
+**D. Educational value**: when you add or change a figure, ask "would a first-time investor understand what this number means and why it matters?" If not, add or fix its explainer (content/metrics.json via tools/make_explain.py, or the sheet in js/ipo2.js) before publishing.
+
+**E. Learning loop**: every error, whoever finds it, gets: fix from the primary source, root cause, a permanent automated check proven on the old data, a sweep of every company and page for the same kind of mistake, a LESSONS.md entry, a Log row. The same kind of mistake twice means a stronger check and a tighter rule.
