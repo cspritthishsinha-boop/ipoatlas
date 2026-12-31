@@ -123,7 +123,7 @@ html.phone .gs input{padding-left:30px;padding-right:6px;background-position:10p
 </div></nav>
 <header class="ph"><div class="w"><div class="crumb"><a href="/">Home</a> · Company</div><h1>Refund and cancellation policy</h1><p>How cancellations and refunds work for IPO Atlas paid features.</p></div></header>
 <main class="w"><div class="card"><p class="small">Last updated 22 December 2026. Operator: Sinha & Sinha Associates, Kolkata, India.</p>
-<p><b>Free features.</b> Browsing and member sign-up are free, and members get 3 full analyses free. The full analysis is free for everyone until 31 March 2027 (launch offer); members who joined before 23 December 2026 keep unlimited reading, as promised at the time. Nothing is charged without your clear confirmation at checkout.</p>
+<p><b>Free features.</b> Browsing and member sign-up are free, and members get 3 full analyses free. The full analysis is free for everyone until 31 January 2027 (launch offer); members who joined before 23 December 2026 keep unlimited reading, as promised at the time. Nothing is charged without your clear confirmation at checkout.</p>
 <p><b>Chai Pass (₹5/month).</b> Unlocks unlimited reading immediately for the month paid, so that month is not refundable once active, except for a duplicate or failed payment. Cancel any time to stop the next renewal.</p>
 
 <div id="voucher"><p><b>★ ₹500 service voucher (Founding Plus): terms and conditions.</b></p><ol>
@@ -154,7 +154,7 @@ fetch('/data.json',{cache:'no-store'}).then(r=>r.json()).then(D=>{const e=s=>Str
  const h=L.map(r=>`<a class="ti" href="/ipo/${sl(r.name)}/"><b>${e(r.name)}</b><span>₹${(+r.cmp).toLocaleString('en-IN',{maximumFractionDigits:2})}</span><span class="ch ${r.ret>=0?'u':'d'}">${r.ret>=0?'▲':'▼'} ${sg(r.ret)}</span><span class="lg">issue ₹${(+r.issue).toLocaleString('en-IN')}</span></a>`).join('');
  const t=document.getElementById('ttrack');if(t)t.innerHTML=h+h;window.__D=D;document.dispatchEvent(new Event('ipodata'))}).catch(()=>{});
 </script>
-<script src="/js/nav.js?v=1231b" defer></script>
+<script src="/js/nav.js?v=1231f" defer></script>
 <script>(function(){var t=new Date(Date.now()+5.5*3600e3).toISOString().slice(0,10),r=/^\d{4}-\d{2}-\d{2}$/;
 document.querySelectorAll('[data-open]').forEach(function(e){var o=e.dataset.open,c=e.dataset.close,s;
  if(!r.test(o||'')&&!r.test(c||'')){s=e.dataset.def||'Announced';e.className='spill up';e.textContent=s;return}

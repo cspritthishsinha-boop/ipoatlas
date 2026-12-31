@@ -193,7 +193,7 @@ CO = {
 <p>Questions: <a href="mailto:{EMAIL}">{EMAIL}</a></p></div>"""),
  "refund": ("Refund and cancellation policy", "How cancellations and refunds work for IPO Atlas paid features.",
   f"""<div class="card"><p class="small">Last updated 22 December 2026. Operator: {OPERATOR}, Kolkata, India.</p>
-<p><b>Free features.</b> Browsing and member sign-up are free, and members get 3 full analyses free. The full analysis is free for everyone until 31 March 2027 (launch offer); members who joined before 23 December 2026 keep unlimited reading, as promised at the time. Nothing is charged without your clear confirmation at checkout.</p>
+<p><b>Free features.</b> Browsing and member sign-up are free, and members get 3 full analyses free. The full analysis is free for everyone until 31 January 2027 (launch offer); members who joined before 23 December 2026 keep unlimited reading, as promised at the time. Nothing is charged without your clear confirmation at checkout.</p>
 <p><b>Chai Pass (₹5/month).</b> Unlocks unlimited reading immediately for the month paid, so that month is not refundable once active, except for a duplicate or failed payment. Cancel any time to stop the next renewal.</p>
 
 <div id="voucher"><p><b>★ ₹500 service voucher (Founding Plus): terms and conditions.</b></p><ol>

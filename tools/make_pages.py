@@ -195,7 +195,7 @@ def ana_html(name, kind, s):
 <p class="lead">The Atlas score out of 100 from 14 power points in 4 groups, the price against listed peers, the listing outlook and what each brokerage note says. Every point opens with its own working. Free with an IPO Atlas account.</p>
 <div class="gp">{gq}</div>
 <p style="margin:14px 0 0"><a class="abtn" href="/?signin=1&amp;next=/ipo/{s}/%23anaw">Join free to see the score</a> <span class="small">&nbsp;No card, no password. Already a member? <a href="/?signin=1&amp;next=/ipo/{s}/%23anaw">Sign in</a></span></p></section>
-<style>.v2 .abtn{{display:inline-block;background:#0E7C86;color:#fff!important;border-radius:22px;padding:10px 18px;font-weight:600;text-decoration:none}}</style><script src="/js/supabase.js"></script><script src="/js/score2.js?v=1231a" defer></script><script src="/js/analysis.js?v=1231a" defer></script>"""
+<style>.v2 .abtn{{display:inline-block;background:#0E7C86;color:#fff!important;border-radius:22px;padding:10px 18px;font-weight:600;text-decoration:none}}</style><script src="/js/supabase.js"></script><script src="/js/score2.js?v=1231f" defer></script><script src="/js/analysis.js?v=1231f" defer></script>"""
 
 FTBLOCK = '<style id="ftcss">footer.ft{background:#0d2b27;color:#a9cdc1;font-size:13px;margin-top:40px}footer.ft .w{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:18px;padding:28px 20px;max-width:1180px;margin:0 auto}footer.ft a{color:#d8ebe4;text-decoration:none;display:block;margin:4px 0;font-size:13px}footer.ft a:hover{color:#f3c56b;text-decoration:underline}footer.ft b{color:#fff;display:block;margin-bottom:4px}footer.ft p{margin:0 0 8px;line-height:1.55}footer.ft p a{display:inline}</style>' + FOOT
 STUDYCSS = """main .card td{overflow-wrap:anywhere}#jbox .ji{display:flex;justify-content:space-between;gap:14px;align-items:center;padding:10px 0;border-bottom:1px solid #eef1f0}#jbox .ji span{display:block}.jbtn{display:inline-block;background:#3FA586;color:#fff;border:0;border-radius:22px;padding:9px 16px;font:600 14px Inter,sans-serif;cursor:pointer;white-space:nowrap}.jbtn:hover{background:#358f74}@media(max-width:560px){#jbox .ji{flex-direction:column;align-items:flex-start}}#jtoast{display:none;position:fixed;left:50%;bottom:84px;transform:translateX(-50%);background:#0d2b27;color:#fff;border:1px solid #d9a441;border-radius:12px;padding:12px 16px;z-index:90;max-width:min(520px,92vw)}#jtoast.bad{border-color:#e08a7a}#jtoast a{color:#f3c56b}@media print{.tick,.mbar,.btab,footer,.ana,#jbox,.cmpb,.lock,#jtoast{display:none!important}body{background:#fff}.sc{break-inside:avoid;border-color:#ccc}header{background:#0d2b27!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}.ft th{-webkit-print-color-adjust:exact;print-color-adjust:exact}}#study{margin:18px 0}.sth{font-family:"Source Serif 4",Georgia,serif;font-size:26px;margin:26px 0 10px}
@@ -289,7 +289,7 @@ def page(name, kind, rows, intro, extra="", info=None, faq=None, desc=None, card
 <div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="shT"><div class="bg" data-close></div><div class="pan"><button class="x" data-close aria-label="Close">×</button><div class="kick" id="shK"></div><h2 id="shT"></h2><div id="shB"></div></div></div>
 </div>
 <script>window.__IPO={json.dumps(dict(info or {}, name=name, kind=kind))};window.__IPO2={json.dumps(v2_data(name, kind, info), ensure_ascii=False).replace("</", "<\\/")}</script>
-<style>{STUDYCSS}</style><link rel="stylesheet" href="/css/ipo2.css?v=1231d"><script src="/js/ipo2.js?v=1231f" defer></script>{'<script src="/js/supabase.js"></script><script src="/js/join.js?v=1229y" defer></script>' if kind=="calendar" else ""}
+<style>{STUDYCSS}</style><link rel="stylesheet" href="/css/ipo2.css?v=1231d"><script src="/js/ipo2.js?v=1231g" defer></script>{'<script src="/js/supabase.js"></script><script src="/js/join.js?v=1229y" defer></script>' if kind=="calendar" else ""}
 {STATUS_JS}{FTBLOCK}{TICKER_JS}</body></html>"""
 
 out = {}
@@ -507,3 +507,11 @@ try:
         print("indexnow:", len(urls), "changed pages listed")
 except Exception as _e:
     print("indexnow list skipped:", _e)
+# Home page main block (journey board, fortnight table, scoreboard, today's idea) from the same data (31 Dec 2026).
+try:
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import make_home as _mh
+    _H = _mh.build()
+    print("home page block rebuilt:", len(_H["rows"]), "rows")
+except Exception as _e:
+    print("HOME BUILD FAILED:", _e); raise

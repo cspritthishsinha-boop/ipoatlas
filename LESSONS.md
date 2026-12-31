@@ -148,3 +148,11 @@ Never loosen a check to make it pass. Fix the data.
 - Fix (js/ipo2.js v=1231d): tile "Listing gain · NSE opening price vs issue"; sheet "Listing price (NSE opening), worked out from the gain ~₹153.0"; 60-second line "Issue price ₹142; opened +7.7% on listing day".
 - Check: audit.py fails if any js file describes the listing gain as a closing-price figure (proved on the old ipo2.js: 3 errors).
 - Principles: P2 (labels say exactly what the number is), P3 (every fix gets a check).
+
+## L19 · 31 Dec 2026 · A page crashed when a company had no sales series
+- What happened: Torrent Gas (added to the pipeline at 14:15) has profit and net worth but no sales, because two sources disagree on sales and the rule is to publish only agreed figures. The IPO page's financials chapter assumed sales always exist and stopped with a script error; with a partial fix it showed "₹NaN cr" and "NaN×". Caught by the pre-publish sweep of all IPO pages, before going live.
+- Root cause: ipo2.js read F.R and F.B without checking they exist.
+- Fix: missing series default to empty; the heading falls back to profit; debt to equity and ROE are shown only when their inputs exist; with no sales, a "Profit by year" table appears with a note saying sales follow once sources agree.
+- Check: the pre-publish sweep opens every key-fact and financial sheet on all IPO pages and fails on script errors, NaN, undefined, Infinity or a ratio row without its name.
+- Rule change: every new field a page reads must have a missing-data path, shown as a plain note, never a blank or NaN.
+- Principles: P3, P8.

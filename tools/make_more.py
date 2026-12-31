@@ -319,7 +319,7 @@ table.ct{width:100%;border-collapse:collapse;font-size:14.5px}.ct th{background:
 .cbtn{display:inline-block;background:#fbefd9;color:#7a5410;border:1px solid #f1d9a6;border-radius:16px;padding:6px 12px;text-decoration:none;font-weight:600;font-size:13.5px}
 .clg{display:flex;gap:14px;font-size:13px;color:var(--mute);margin:6px 0}.clg i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:5px;vertical-align:-1px}.lnk{background:none;border:0;color:#1f7a63;text-decoration:underline;cursor:pointer;font:inherit;padding:0}
 @media(max-width:640px){.ct{font-size:13px}.ct td,.ct th{padding:8px}}</style>
-<script src="/js/supabase.js"></script><script src="/js/score2.js?v=1231a"></script><script src="/js/analysis.js?v=1231a"></script><script src="/js/compare.js?v=1231a" defer></script>"""
+<script src="/js/supabase.js"></script><script src="/js/score2.js?v=1231f"></script><script src="/js/analysis.js?v=1231f"></script><script src="/js/compare.js?v=1231a" defer></script>"""
 write("compare/index.html", page("compare/", "Compare two IPOs side by side: financials, demand, returns | IPO Atlas",
  "Compare any two Indian IPOs side by side: price, demand by investor category, listing gain, revenue and profit growth, margins, ROE, debt and financial health checks.",
  "Compare two IPOs", "Pick any two IPOs, current, listed or in the pipeline, and see them side by side.", body, "Tools · Compare", EXTRA))
@@ -334,11 +334,11 @@ body = """<div id="joinpage">
 <div id="fstate"><p class="small">Loading…</p></div></div>
 <div class="fbadge"><div class="fb-ring"><span>★</span><b>FOUNDING</b><small>MEMBER</small></div></div></div>
 
-<div class="launch"><b>Launch offer:</b> the full analysis is <b>free for everyone until 31 March 2027</b>. Members who joined before 23 December 2026 keep it free for life, as promised. </div>
+<div class="launch"><b>Launch offer:</b> the full analysis is <b>free for everyone until 31 January 2027</b>. Members who joined before 23 December 2026 keep it free for life, as promised. </div>
 
 <h2 id="plans">Choose how you join</h2>
 <div class="plans two">
- <div class="pl"><div class="pn">Free member</div><div class="pp">₹0 <small>email sign-in</small></div><ul><li>Everything for visitors</li><li>All IPO calculators</li><li>Watchlist</li><li>One free IPO Study Pack</li><li><b>Full analysis free until 31 March 2027</b> (launch offer); after that, 3 full IPO analyses free</li><li>Your referral wallet</li></ul><a class="jbtn ghost" href="/?signin=1&amp;next=/join/">Join free</a></div>
+ <div class="pl"><div class="pn">Free member</div><div class="pp">₹0 <small>email sign-in</small></div><ul><li>Everything for visitors</li><li>All IPO calculators</li><li>Watchlist</li><li>One free IPO Study Pack</li><li><b>Full analysis free until 31 January 2027</b> (launch offer); after that, 3 full IPO analyses free</li><li>Your referral wallet</li></ul><a class="jbtn ghost" href="/?signin=1&amp;next=/join/">Join free</a></div>
  <div class="pl gold"><div class="tagr">Early-bird price</div><div class="pn">Founding Pass</div><div class="pp">₹49 <small>/month</small></div><div class="fpp">Early-bird price for members who join by 31 March 2027. From 1 April 2027: ₹69/month</div><ul><li><b>Unlimited analysis</b></li><li>IPO comparison</li><li><b>5 Study Packs</b> a month</li><li><b>5 allotment alerts</b> a month, for IPOs in your watchlist or portfolio</li><li>Your dashboard: watchlist, applications, portfolio</li><li>Gold numbered Member Card</li></ul><a class="jbtn" href="#top" onclick="var b=document.querySelector('#fstate button');if(b)b.click();return false">Become a Founder</a></div>
 </div>
 <details class="moreplans" id="more"><summary>More options: Visitor · Chai Pass ₹5 · Founding Plus ₹99 · Pay as you go ₹9</summary>
@@ -368,8 +368,8 @@ body = """<div id="joinpage">
 
 <h2>Good to know</h2>
 <div class="card faq2">
-<details><summary>When do I pay?</summary><p>Only if you choose a plan. During the launch offer the full analysis is free for everyone until 31 March 2027. Plans are paid securely through Razorpay by UPI, card or netbanking; monthly plans renew by Autopay, which you can turn off any time from your dashboard. The ₹9 pay-as-you-go is a one-time payment.</p></details>
-<details><summary>Is it all free right now?</summary><p>Yes. The full analysis is free for everyone until 31 March 2027. Members who joined before 23 December 2026 keep unlimited reading for life. Member Cards are free during launch too. After launch, free members get 3 full analyses free, then unlimited reading with the ₹5 a month Chai Pass or any Founding plan.</p></details>
+<details><summary>When do I pay?</summary><p>Only if you choose a plan. During the launch offer the full analysis is free for everyone until 31 January 2027. Plans are paid securely through Razorpay by UPI, card or netbanking; monthly plans renew by Autopay, which you can turn off any time from your dashboard. The ₹9 pay-as-you-go is a one-time payment.</p></details>
+<details><summary>Is it all free right now?</summary><p>Yes. The full analysis is free for everyone until 31 January 2027. Members who joined before 23 December 2026 keep unlimited reading for life. Member Cards are free during launch too. After launch, free members get 3 full analyses free, then unlimited reading with the ₹5 a month Chai Pass or any Founding plan.</p></details>
 <details><summary>How does the wallet work?</summary><p>You get ₹5 for every new friend who signs in with your link (up to 20 friends). Use it for the ₹9 pay-as-you-go (2 IPO picks) or towards any plan. Wallet credit is not cash and cannot be withdrawn.</p></details>
 <details><summary>What exactly am I paying for?</summary><p>Convenience and data: unlimited reading, alerts, downloadable Study Packs, a watchlist, Excel and an ad-free view. Founding Plus adds a yearly ₹500 discount on our firm's professional services. IPO Atlas does not sell recommendations or tips.</p></details>
 <details><summary>How do I use the ₹500 Founding Plus voucher?</summary><p>Once a year, quote your Member No. when you send an enquiry on our <a href="/services/">Services page</a>. ₹500 comes off that service's fee. It cannot be exchanged for cash.</p></details>

@@ -224,7 +224,7 @@ except FileNotFoundError:
     pass
 # Retired score wording anywhere on the site (Change 6, 31 Dec 2026): the score is 14 power points, not "nine tests".
 _root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-_rx = re.compile(r"nine[\s\u2011\-]*(?:tests?|checks?|checkpoints?)\b|\b9[\s\u2011\-]*(?:tests|checks)\b", re.I)
+_rx = re.compile(r"nine[\s\u2011\-]*(?:tests?|checks?|checkpoints?)\b|\b9[\s\u2011\-]*(?:tests?|checks?)\b", re.I)
 for _dp, _dn, _fn in os.walk(_root):
     _dn[:] = [d for d in _dn if d not in (".git", "app", "tools", "node_modules", "work")]
     for _f in _fn:
@@ -241,6 +241,11 @@ for _f in sorted(os.listdir(os.path.join(_root, "js"))):
     _t = open(os.path.join(_root, "js", _f), encoding="utf-8", errors="ignore").read()
     for _m in _lgrx.finditer(_t):
         err(f"js/{_f}: listing gain described as a closing-price figure ('{_m.group(0)}'); lg uses the NSE opening price")
+# Owner rule (31 Dec 2026): a worked calculation's final row names the ratio, e.g. "Value ÷ profit = P/E ratio".
+for _f in ("js/ipo2.js", "js/analysis.js"):
+    _t = open(os.path.join(_root, _f), encoding="utf-8").read()
+    for _m in re.finditer(r'\["([^"\[\]]*[÷][^"\[\]]*)"\s*(?:\+[^,]*)?,[^\[\]]*?,\s*1\]', _t):
+        if " = " not in _m.group(1): err(f"{_f}: result row '{_m.group(1)[:60]}' does not name its ratio (add ' = <ratio name>')")
 print(f"Audit {dt.datetime.now():%Y-%m-%d %H:%M}: {len(E)} errors, {len(W)} warnings")
 for m in E: print("ERROR", m)
 for m in W: print("WARN ", m)

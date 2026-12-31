@@ -14,6 +14,9 @@
     ["price", "Price", "Even a strong company can be a weak buy if the price is too high."],
     ["back", "Demand and backing", "Institutions, good anchors, owners who stay in and money that funds growth back the issue."]];
   /* [key, group, name, one-line meaning, unit, zero-point, ten-point] */
+  /* each calculation row ends by naming its ratio, e.g. "Profit ÷ net worth = return on equity (ROE)" */
+  var RN = { roe: "return on equity (ROE)", roce: "return on capital (ROCE)", growth: "yearly sales growth (CAGR)", cash: "cash from profit", debt: "debt to equity", margin: "profit margin", prem: "P/E premium (+) or discount (−) to peers", peg: "PEG ratio", pb: "P/B ratio (price to book)", anchor: "share of the anchor book from long-term funds", fresh: "new-money share of the issue" };
+  function nm(k, w) { if (!w || !RN[k] || !/÷|→/.test(w[0])) return w; return [w[0] + " = " + RN[k], w[1]]; }
   var PP = [
     ["roe", "biz", "Return on equity", "Profit for every ₹100 the owners have put in", "%", 5, 25],
     ["roce", "biz", "Return on capital", "Profit for every ₹100 of all money used, owners' and borrowed", "%", 8, 25],
@@ -62,7 +65,7 @@
     var X = inputs(u, F, I), pts = {}, G = {};
     PP.forEach(function (p) {
       var val = X.v[p[0]], s = p[0] === "peg" && val === Infinity ? 0 : lin(val, p[5], p[6]);
-      pts[p[0]] = { key: p[0], g: p[1], name: p[2], one: p[3], unit: p[4], zero: p[5], ten: p[6], value: val, pts: s == null ? 5 : s, missing: s == null, work: X.w[p[0]], note: X.why[p[0]] || null };
+      pts[p[0]] = { key: p[0], g: p[1], name: p[2], one: p[3], unit: p[4], zero: p[5], ten: p[6], value: val, pts: s == null ? 5 : s, missing: s == null, work: nm(p[0], X.w[p[0]]), note: X.why[p[0]] || null };
     });
     var total = 0;
     GROUPS.forEach(function (g) { var a = PP.filter(function (p) { return p[1] === g[0]; }).map(function (p) { return pts[p[0]].pts; }); G[g[0]] = { key: g[0], name: g[1], why: g[2], n: a.length, s: a.reduce(function (x, y) { return x + y; }, 0) / a.length * 2.5 }; total += G[g[0]].s; });

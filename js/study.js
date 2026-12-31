@@ -190,19 +190,19 @@
     var ann = function (i) { return per[i].full ? "" : " × 12 ÷ " + per[i].months + " = " + c(X.rd(v("P", i) * 12 / per[i].months, 2)) + " a year;"; };
     switch (key) {
       case "pm":
-        per.forEach(function (p, i) { var R = v("R", i), P = v("P", i); w.push(lab(i) + ": " + (R && P != null ? c(P) + " ÷ " + c(R) + " × 100 = " + b(n(P / R * 100, 1) + "%") : "not available")); });
+        per.forEach(function (p, i) { var R = v("R", i), P = v("P", i); w.push(lab(i) + ": " + (R && P != null ? c(P) + " ÷ " + c(R) + " × 100 = " + b(n(P / R * 100, 1) + "%") + " profit margin" : "not available")); });
         if (R_[L].pm != null) here = "In " + lab(L) + " the company kept ₹" + n(R_[L].pm, 1) + " of every ₹100 of " + salesW + " as profit" + (multi && R_[Fi].pm != null ? ", against ₹" + n(R_[Fi].pm, 1) + " in " + lab(Fi) + (C.tiny ? "." : R_[L].pm > R_[Fi].pm ? ", so the margin widened." : R_[L].pm < R_[Fi].pm ? ", so the margin narrowed." : ".") : ".");
         break;
       case "roe":
-        per.forEach(function (p, i) { var P = v("P", i), Nw = v("N", i); w.push(lab(i) + ": " + (P != null && Nw > 0 ? c(P) + ann(i) + (per[i].full ? " ÷ " : " ÷ ") + c(Nw) + " × 100 = " + b(n(R_[i].roe, 1) + "%") : Nw != null && Nw <= 0 ? "net worth is negative, so ROE has no meaning" : "not available")); });
+        per.forEach(function (p, i) { var P = v("P", i), Nw = v("N", i); w.push(lab(i) + ": " + (P != null && Nw > 0 ? c(P) + ann(i) + (per[i].full ? " ÷ " : " ÷ ") + c(Nw) + " × 100 = " + b(n(R_[i].roe, 1) + "%") + " return on equity (ROE)" : Nw != null && Nw <= 0 ? "net worth is negative, so ROE has no meaning" : "not available")); });
         if (R_[L].roe != null) here = "Latest full-year ROE is " + n(R_[L].roe, 1) + "% (" + lab(L) + "). In the Atlas score, the return on equity power point gives 0 points at 5% and the full 10 at 25% or more." + (multi && R_[Fi].roe != null ? " It was " + n(R_[Fi].roe, 1) + "% in " + lab(Fi) + (R_[L].roe < R_[Fi].roe ? "; a lower ROE means net worth grew faster than profit." : R_[L].roe > R_[Fi].roe ? "; a higher ROE means profit grew faster than net worth." : ".") : "") + (part.length ? " The " + lab(part[0]) + " figure is annualised, which assumes the rest of the year matches that period." : "");
         break;
       case "de":
-        per.forEach(function (p, i) { var B = v("B", i), Nw = v("N", i); w.push(lab(i) + ": " + (B != null && Nw > 0 ? c(B) + " ÷ " + c(Nw) + " = " + b(n(B / Nw, 2) + "×") : "not available")); });
+        per.forEach(function (p, i) { var B = v("B", i), Nw = v("N", i); w.push(lab(i) + ": " + (B != null && Nw > 0 ? c(B) + " ÷ " + c(Nw) + " = " + b(n(B / Nw, 2) + "×") + " debt to equity" : "not available")); });
         if (R_[L].de != null) here = "In " + lab(L) + " the company owed ₹" + n(R_[L].de, 2) + " for every ₹1 of its own funds" + (R_[L].de > 1 ? ", more than its own funds." : R_[L].de > .5 ? ", a moderate level." : ", a low level.") + (multi && R_[Fi].de != null ? " In " + lab(Fi) + " it was " + n(R_[Fi].de, 2) + "×." : "") + (part.length && R_[part[0]].de != null ? " At " + lab(part[0]) + " it was " + n(R_[part[0]].de, 2) + "×." : "");
         break;
       case "roa":
-        per.forEach(function (p, i) { var P = v("P", i), A = v("A", i); w.push(lab(i) + ": " + (P != null && A ? c(P) + ann(i) + " ÷ " + c(A) + " × 100 = " + b(n(R_[i].roa, 1) + "%") : "not available")); });
+        per.forEach(function (p, i) { var P = v("P", i), A = v("A", i); w.push(lab(i) + ": " + (P != null && A ? c(P) + ann(i) + " ÷ " + c(A) + " × 100 = " + b(n(R_[i].roa, 1) + "%") + " return on assets (ROA)" : "not available")); });
         if (R_[L].roa != null && R_[L].roe != null) here = "In " + lab(L) + " ROA was " + n(R_[L].roa, 1) + "% against ROE of " + n(R_[L].roe, 1) + "%. The gap between the two shows how much borrowing and other liabilities lift the return to shareholders.";
         break;
       case "growth":
@@ -210,7 +210,7 @@
         if (j == null) { w.push("Only one full year is shown, so there is no growth figure."); break; }
         [["R", F.useS ? "Sales" : F.hasSplit ? "Total income" : "Revenue"], ["P", "Profit after tax"]].forEach(function (k) {
           var a = v(k[0], L), z = v(k[0], j); if (a == null || !(z > 0)) return; var g = (a / z - 1) * 100;
-          w.push(k[1] + ", " + lab(L) + " against " + lab(j) + ": (" + c(a) + " ÷ " + c(z) + " − 1) × 100 = " + b(X.sgn(g, 1) + "%") + ", shown rounded as " + X.sgn(g, 0) + "%"); });
+          w.push(k[1] + ", " + lab(L) + " against " + lab(j) + ": (" + c(a) + " ÷ " + c(z) + " − 1) × 100 = " + b(X.sgn(g, 1) + "%") + " growth, shown rounded as " + X.sgn(g, 0) + "%"); });
         here = "Growth is only shown for full years. A loss in the earlier year gives no growth figure, because a percentage change from a loss has no meaning.";
         break;
       case "cagr":
@@ -218,7 +218,7 @@
         var yrs = C.yrs;
         [["R", F.useS ? "Sales" : F.hasSplit ? "Total income" : "Revenue", C.rc], ["P", "Profit after tax", C.pcg]].forEach(function (k) {
           if (k[2] == null) return; var a = v(k[0], Fi), z = v(k[0], L);
-          w.push(k[1] + ": (" + c(z) + " ÷ " + c(a) + ") ^ (1 ÷ " + yrs + ") − 1 = " + b(n(k[2], 1) + "%") + " a year, from " + lab(Fi) + " to " + lab(L) + " (shown rounded as " + Math.round(k[2]) + "%)"); });
+          w.push(k[1] + ": (" + c(z) + " ÷ " + c(a) + ") ^ (1 ÷ " + yrs + ") − 1 = " + b(n(k[2], 1) + "%") + " a year (CAGR), from " + lab(Fi) + " to " + lab(L) + " (shown rounded as " + Math.round(k[2]) + "%)"); });
         if (C.rc != null && C.pcg != null) here = C.pcg > C.rc ? "Profit grew faster than " + (F.useS ? "sales" : "revenue") + ", so margins widened over these years." : "Profit grew more slowly than " + (F.useS ? "sales" : "revenue") + ", so margins narrowed over these years.";
         break;
       default: return { ok: false };
