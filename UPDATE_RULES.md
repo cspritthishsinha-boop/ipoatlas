@@ -91,7 +91,7 @@ Never invent figures. Label intraday numbers as intraday. If a source fails, kee
 
 ## Company analysis pages (js/analysis.js)
 - Each calendar IPO's page (/ipo/<slug>/) shows members the full analysis, computed in the browser by `js/analysis.js` from `premium_data` id 'full'.
-- `js/analysis.js` copies the scoring in `premium.html` (nine tests, regime weights, valuation verdict, analyst consensus, assessment, listing outlook). If you change scoring in one, change the other the same way, then check one IPO shows the same score on both pages.
+- Since Change 6 (31 Dec 2026) the Atlas score (14 power points) is computed only by `js/score2.js`, loaded by the IPO pages, premium.html and compare; `js/analysis.js` keeps the valuation verdict, analyst consensus and listing outlook. The 9-test `prev_rank` in the master data is an internal ranking only; never call the score "tests" on any page (LESSONS L16).
 - Company names anywhere on the site should link to /ipo/<slug>/ (slug = lower-case, "&" → "and", non-alphanumerics → "-").
 
 ## Company study: timeline and financials (financials.json, js/study.js)
@@ -335,7 +335,7 @@ This is an educational site; students and first-time investors learn from it. Ev
 - `market.gsec` and `market.gsec_date` (10-year G-sec) feed justified P/B and earnings yield; refresh them at least weekly from a named source.
 
 ## Learning from mistakes (owner, 30 Dec 2026): read LESSONS.md before every run
-- LESSONS.md holds every mistake found so far, its root cause, the check that now catches it, and eight principles (P1 to P8). Apply the principles to new situations, not only to the listed cases.
+- LESSONS.md holds every mistake found so far, its root cause, the check that now catches it, and nine principles (P1 to P9). Apply the principles to new situations, not only to the listed cases.
 - Whenever Dobbie or the manager finds an error: fix it from the primary source, find the root cause, add a permanent automated check (and prove it fails on the old data), sweep every company for the same kind of mistake, write the lesson in LESSONS.md, and log it. Never loosen a check to make it pass.
 - Checks before every push: `python3 tools/audit.py` (0 errors), `python3 tools/factcheck.py <full data.json>` (0 items), `node tools/explaincheck.js <full data.json>` (0 problems), `python3 tools/qa.py --quick` (clean).
 - factcheck.py tolerances are display rounding only. It also checks P/B, that peer P/E is the median of the offer-document peers with a "Median of N RHP peers" label, and that the 10-year G-sec (market.gsec, market.gsec_date) is no more than 2 trading days old. Refresh the G-sec from a named source with the first hourly run from 18:07 on each trading day (the government bond market closes at 5 pm, so the 4:07 pm run only has the previous close); store the closing yield and its date. factcheck.py also fails when any market.manual read names dates and none is within 2 trading days (LESSONS L11): rewrite all five reads with the day's facts.

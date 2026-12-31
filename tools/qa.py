@@ -27,7 +27,19 @@ TXT = r"""()=>{const t=document.body.innerText;const bad=[];
  const ov=document.documentElement.scrollWidth-innerWidth;
  const gmp=(t.match(/GMP[^\n]{0,25}₹\s?\d|grey market premium (?:of|is|at) ₹?\d/gi)||[]).slice(0,3);
  const emo=(t.match(/\p{Extended_Pictographic}/gu)||[]).filter(c=>!'✓✗✔✘★☆❚☰©®™↗→←↑↓▲▼'.includes(c)).slice(0,5);
- return {bad,emp,imgs,links:[...new Set(links)],ov,title:document.title,desc:!!document.querySelector('meta[name=description]')||/noindex/.test((document.querySelector('meta[name=robots]')||{}).content||''),gmp,emo}}"""
+ return {txt:t.slice(0,200000),bad,emp,imgs,links:[...new Set(links)],ov,title:document.title,desc:!!document.querySelector('meta[name=description]')||/noindex/.test((document.querySelector('meta[name=robots]')||{}).content||''),gmp,emo}}"""
+def _slug(n): return re.sub(r"[^a-z0-9]+", "-", n.lower().replace("&", "and")).strip("-")
+def loss_years():
+    """slug -> (latest FY profit, previous FY profit) where either is a loss or zero (LESSONS L17)."""
+    out = {}
+    try: F = json.load(open(os.path.join(ROOT, "financials.json")))
+    except Exception: return out
+    for n, f in F.items():
+        per = str(f.get("p") or "").split(","); P = f.get("P") or []
+        fy = [i for i, p in enumerate(per) if "-Mar-" in p and i < len(P)]
+        if len(fy) > 1 and P[fy[0]] is not None and P[fy[1]] is not None and (P[fy[0]] <= 0 or P[fy[1]] <= 0): out[_slug(n)] = (P[fy[0]], P[fy[1]])
+    return out
+LOSS = loss_years()
 def local_exists(h):
     p = unquote(urlparse(h).path)
     if p in ("/", ""): return True
@@ -58,6 +70,8 @@ async def run(sel):
                 for x in r["emp"]: probs.append((u, tag, "empty table", x))
                 for x in r["imgs"]: probs.append((u, tag, "broken image", x))
                 for x in r["gmp"]: probs.append((u, tag, "GMP figure", x))
+                _sl = u.strip("/").split("/")[-1] if u.startswith("/ipo/") else None
+                if _sl in LOSS and re.search(r"profit (up|down) \d", r["txt"]): probs.append((u, tag, "loss as growth", f"page says 'profit up/down N%' but FY profits are {LOSS[_sl]} (a loss is not a % rise or fall)"))
                 if r["emo"] and not u.startswith("/my"): probs.append((u, tag, "emoji", " ".join(r["emo"])))
                 if mob and r["ov"] > 2: probs.append((u, tag, "phone overflow", f"{r['ov']}px wider than screen"))
                 if not mob:
@@ -71,7 +85,8 @@ async def run(sel):
 if __name__ == "__main__":
     args = [a for a in sys.argv[1:] if not a.startswith("--")]
     sel = args or pages()
-    if "--quick" in sys.argv: sel = [u for u in sel if not u.startswith("/ipo/")] + [u for u in sel if u.startswith("/ipo/")][:12]
+    if "--quick" in sys.argv: sel = [u for u in sel if not u.startswith("/ipo/")] + [u for u in sel if u.startswith("/ipo/")][:12] + [u for u in sel if u.startswith("/ipo/") and u.strip("/").split("/")[-1] in LOSS][:40]
+    sel = list(dict.fromkeys(sel))
     probs, n = asyncio.run(run(sel))
     seen = set()
     for u, vw, kind, msg in probs:

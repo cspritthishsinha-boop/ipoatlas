@@ -21,6 +21,7 @@ Never loosen a check to make it pass. Fix the data.
 - **P6 One method, everywhere.** A ratio is worked out one way (UPDATE_RULES.md "Ratio method") on every page, in the app and in the Study Pack.
 - **P7 Smallest safe change to live data.** Read the record before writing, change only what is needed, read it back after. Prefer regenerating a record with its standard script.
 - **P8 Physical limits are checks.** Where a quantity can only move one way (bids during bidding, a cumulative count) or must sit inside a range (overall between its categories), the check enforces it, because two sources can agree and still be wrong.
+- **P9 Signs before ratios.** A growth rate, ratio or multiple (P/E, ROE, profit growth) is shown only when its inputs have the signs it assumes; a loss, or a swing between loss and profit, is described in words (L17).
 
 ## Lessons
 
@@ -134,3 +135,10 @@ Never loosen a check to make it pass. Fix the data.
 - Check: audit.py now scans every built HTML, JS and JSON file for any spelling of the retired wording (nine/9, space, hyphen or non-breaking hyphen, test/check/checkpoint) and fails. Proven on a planted line.
 - Rule change: when a term is renamed, add an audit pattern for the old term in every spelling before calling the change done, and fix generators, not just their output.
 - Principles: P3, P8.
+
+**L17 · 31 Dec 2026 · A change in a loss shown as a profit rise or fall**
+- What happened: the new IPO page (Change 6, js/ipo2.js) headed the Financials chapter "Sales up N% and profit up/down N%", working the percentage on signed profits. For loss-making companies this was wrong: Razorpay read "profit down 68%" when its loss narrowed from ₹1,225.25 cr to ₹391.94 cr; Travelstack (loss ₹6.3 cr to profit ₹43.2 cr) and MV Electrosystems (profit to loss) read as large percentage falls. 27 company pages had a loss in one of the two latest full years. Found by Dobbie's manager reading the Razorpay page after the hourly run added it.
+- Root cause: (new ÷ old − 1) is only a growth rate when both figures are positive; the script did not check signs. study.js already handled this (L13), but the new script was written separately, and no check looked at loss-making companies (qa.py --quick loaded the first 12 IPO pages only).
+- Fix: js/ipo2.js v=1231e says "the loss narrowed/widened N%", "a loss turned into a profit" or "a profit turned into a loss", and leaves profit out when a year is missing. The Study Pack's Excel "Profit growth" is blank when either year is a loss (js/pack.js).
+- Check: qa.py fails when an IPO page says "profit up/down N%" while either of the two latest full-year profits is zero or a loss, and --quick now also loads every such page (old ipo2.js: Razorpay and Travelstack fail; new: 0). Swept all 27 pages: all read correctly.
+- Principle: P2 (a label must say exactly what the number is). New: P9 Signs before ratios: a percentage change, ratio or multiple is shown only when the inputs have the signs it assumes; otherwise say it in words.

@@ -309,7 +309,7 @@
       /* growth over previous full year (only between full-year columns) */
       var fullC = []; P.forEach(function (p, i) { if (p.full) fullC.push(i + 2); });
       if (R[base]) addR((base === "S" ? "Sales" : "Revenue") + " growth vs previous full year", function (L) { var c = L.charCodeAt(0) - 64, k = fullC.indexOf(c), prev = fullC[k + 1]; return k < 0 || prev == null ? null : "IFERROR(" + F_(base, L) + "/" + F_(base, col(prev)) + "-1,\"\")"; }, "0.0%");
-      if (R.P) addR("Profit growth vs previous full year", function (L) { var c = L.charCodeAt(0) - 64, k = fullC.indexOf(c), prev = fullC[k + 1]; return k < 0 || prev == null ? null : "IFERROR(IF(" + F_("P", col(prev)) + "<=0,\"\"," + F_("P", L) + "/" + F_("P", col(prev)) + "-1),\"\")"; }, "0.0%");
+      if (R.P) addR("Profit growth vs previous full year", function (L) { var c = L.charCodeAt(0) - 64, k = fullC.indexOf(c), prev = fullC[k + 1]; return k < 0 || prev == null ? null : "IFERROR(IF(OR(" + F_("P", col(prev)) + "<=0," + F_("P", L) + "<0),\"\"," + F_("P", L) + "/" + F_("P", col(prev)) + "-1),\"\")"; }, "0.0%");
       grid(rs_, 4, rN - 1, n + 1);
       rs_.addRow([]); rs_.addRow(["Annualised = part-year profit × 12 ÷ months in the period. Growth compares full years only."]).getCell(1).font = { italic: true, color: { argb: "FF5B7A72" } };
     }
