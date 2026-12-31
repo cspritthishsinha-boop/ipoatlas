@@ -27,6 +27,7 @@ pb = E["mcap"] / (E["nw"] + E["fresh"]); roe = E["pat"] / E["nw"] * 100; r = G +
 jpb = max((roe - 10) / (r - 10), .5); pbx = pb / jpb; gr = (E["pat"] / E["pat0"] - 1) * 100; peg = pe / gr
 ey = 100 / pe; pss = E["mcap"] / E["sales"]; pm = E["pat"] / E["sales"] * 100; de = E["borrow"] / E["nw"]; roa = E["pat"] / E["assets"] * 100
 fp = E["fresh"] / E["size"] * 100
+def _pt(v, z, t): return max(0, min(10, (v - z) / (t - z) * 10))
 EX = {
  "mcap": [f"Example: 4 crore shares after the IPO × upper band ₹300 = <b>₹1,200 cr</b>."],
  "pe": [f"Example: market cap ₹1,200 cr ÷ PAT ₹40 cr = <b>{f(pe)}</b>."],
@@ -44,16 +45,36 @@ EX = {
  "roa": [f"Example: ₹40 cr ÷ total assets ₹600 cr × 100 = <b>{f(roa)}%</b>, against ROE of {f(roe)}%."],
  "growth": [f"Example: (₹40 cr ÷ ₹32 cr − 1) × 100 = <b>+{f(gr, 0)}%</b>."],
  "cagr": [f"Example: sales of ₹320 cr in FY24 and ₹500 cr in FY26, two years apart: (500 ÷ 320) ^ (1 ÷ 2) − 1 = <b>{f(((500/320) ** .5 - 1) * 100)}%</b> a year."],
- "t_sector": ["Example: five sector IPOs listed in the last 183 days, now at −4%, +6%, +12%, +18%, +31% from issue. The middle value is <b>+12%</b>: a pass."],
- "t_val": [f"Example: premium +{f(prem, 0)}% scores 0.5; P/B is {f(pbx, 2)}× justified, scoring 0.5. Average <b>0.5</b>: partial."],
- "t_roe": [f"Example: ROE {f(roe)}% is between 15% and 20%: <b>partial</b>."],
- "t_growth": [f"Example: profit growth {f(gr, 0)}% with an {f(pm, 0)}% margin: <b>pass</b>."],
- "t_debt": [f"Example: debt to equity {f(de, 2)}× is at the 0.5× limit: <b>pass</b>."],
- "t_fresh": [f"Example: fresh issue ₹150 cr ÷ total issue ₹250 cr × 100 = <b>{f(fp, 0)}%</b>: pass."],
- "t_demand": ["Example: QIB 4.2× and overall 6.5×: <b>pass</b>. QIB 0.8× and overall 2.1×: partial."],
- "t_eq": ["Example: operating cash flow close to profit and other income under 5% of total income: scored 1."],
- "t_conc": ["Example: top customer 45% of revenue and large related-party sales: scored 0.5 or 0, depending on severity."],
- "score": ["Example: results 1, 0.5, 0.5, 1, 1, 1, 0.5, 1, 0.5 with equal weights of 1 add up to 7, out of 9. 7 ÷ 9 × 100 = <b>78</b>."],
+ "minv": ["Example: a lot of 50 shares × upper band ₹300 = <b>₹15,000</b>: the least a retail investor can bid."],
+ "issue_size": [f"Example: fresh issue ₹150 cr + offer for sale ₹100 cr = <b>₹250 cr</b>; new money ₹150 cr ÷ ₹250 cr = {f(fp, 0)}%."],
+ "sub_x": ["Example: 1.5 crore shares offered to retail, 7.5 crore asked for: 7.5 ÷ 1.5 = <b>5×</b>."],
+ "apps": ["Example: 4,78,826 applications across all categories, as reported with the exchanges' final count."],
+ "odds": ["Example: 1.5 crore retail shares ÷ 50-share lots = 3 lakh winning lots. Retail bid 5×, so if everyone bid one lot there were 15 lakh one-lot bids: chance <b>at least 1 in 5</b>; higher if many bid several lots."],
+ "res": ["Example: an issue of 1,000 shares: QIB 500 (anchors 300 of them), NII 150, retail 350. The baskets add up to <b>1,000</b>."],
+ "lots": ["Example: one lot = ₹15,000. Retail: ₹2,00,000 ÷ ₹15,000 = 13.3, so up to <b>13 lots</b>. Small NII: 14 to 66 lots. Big NII: 67 lots or more."],
+ "anchor": ["Example: 40 lakh anchor shares × ₹300 = <b>₹120 cr</b> anchor book, of which mutual funds ₹70 cr (58%)."],
+ "lockin": ["Example: allotment on 31 Dec: half the anchor shares unlock on <b>30 Jan</b> (+30 days), the rest on <b>31 Mar</b> (+90 days)."],
+ "prom": ["Example: promoters held 90 of 100 shares and sell 10; the company issues 20 new shares. After = (90 − 10) ÷ 120 = <b>66.7%</b>."],
+ "roce": ["Example: operating profit before interest and tax ₹60 cr ÷ capital employed (net worth ₹250 cr + debt ₹125 cr) = <b>16%</b>."],
+ "ebitda_m": ["Example: EBITDA ₹70 cr ÷ sales ₹500 cr × 100 = <b>14%</b>."],
+ "objects": ["Example: fresh issue ₹150 cr: new plant ₹90 cr, debt repayment ₹40 cr, the rest (₹20 cr) general corporate purposes and issue costs."],
+ "views": ["Example: 8 houses: 3 Apply, 3 Neutral, 2 Not rated."],
+ "sector": ["Example: five sector IPOs listed on day one at −4%, +6%, +12%, +18%, +31%. The middle (median) is <b>+12%</b>."],
+ "pp_roe": [f"Example: ROE {f(roe)}%: ({f(roe)} − 5) ÷ (25 − 5) × 10 = <b>{f(_pt(roe, 5, 25))} points</b>."],
+ "pp_roce": ["Example: ROCE 16%: (16 − 8) ÷ (25 − 8) × 10 = <b>4.7 points</b>."],
+ "pp_growth": [f"Example: sales ₹320 cr in FY24 and ₹500 cr in FY26: {f(((500/320) ** .5 - 1) * 100)}% a year, (that − 0) ÷ 25 × 10 = <b>{f(_pt(((500/320) ** .5 - 1) * 100, 0, 25))} points</b>."],
+ "pp_cash": ["Example: operating cash flow ₹30 cr ÷ profit ₹40 cr = 75%: 75 ÷ 80 × 10 = <b>9.4 points</b>."],
+ "pp_debt": [f"Example: debt to equity {f(de, 2)}×: ({f(de, 2)} − 2) ÷ (0.3 − 2) × 10 = <b>{f(_pt(de, 2, 0.3))} points</b>."],
+ "pp_margin": [f"Example: margin {f(pm)}%: ({f(pm)} − 2) ÷ (15 − 2) × 10 = <b>{f(_pt(pm, 2, 15))} points</b>."],
+ "pp_cust": ["Example: top 10 customers 55% of sales: (55 − 80) ÷ (30 − 80) × 10 = <b>5 points</b>."],
+ "pp_prem": [f"Example: premium +{f(prem, 0)}%: ({f(prem, 0)} − 50) ÷ (−20 − 50) × 10 = <b>{f(_pt(prem, 50, -20))} points</b>."],
+ "pp_peg": [f"Example: P/E {f(pe)} ÷ profit growth {f(gr, 0)}% = PEG {f(peg, 2)}: ({f(peg, 2)} − 3) ÷ (0.8 − 3) × 10 = <b>{f(_pt(peg, 3, .8))} points</b>."],
+ "pp_pb": [f"Example: P/B {f(pb)}: ({f(pb)} − 8) ÷ (2 − 8) × 10 = <b>{f(_pt(pb, 8, 2))} points</b>."],
+ "pp_qib": ["Example: QIB 4.2×: (4.2 − 0.5) ÷ (20 − 0.5) × 10 = <b>1.9 points</b>."],
+ "pp_anchor": ["Example: mutual funds and insurers ₹70 cr of a ₹120 cr anchor book = 58%: 58 ÷ 70 × 10 = <b>8.3 points</b>."],
+ "pp_stake": ["Example: promoters keep 66.7%: (66.7 − 50) ÷ (75 − 50) × 10 = <b>6.7 points</b>."],
+ "pp_fresh": [f"Example: new money {f(fp, 0)}%: {f(fp, 0)} ÷ 70 × 10 = <b>{f(_pt(fp, 0, 70))} points</b>."],
+ "score": ["Example: groups 18.5 + 12.0 + 9.6 + 16.2 (each out of 25) = <b>56</b>: Mixed."],
  "outlook": ["Example: QIB 6× (+2), overall 12× (+1), valuation Fair (0), Selective market (0): total <b>3</b>, Positive."],
 }
 for k in M:
@@ -72,9 +93,9 @@ src = "".join(f'<li><a href="{u}" target="_blank" rel="noopener">{esc(t)}</a></l
 body = f'''<style>.xg{{padding:6px 0 18px;border-bottom:1px solid #E6EFF0}}.xg:last-child{{border:0;padding-bottom:0}}.xg h3{{font:600 18px 'IBM Plex Sans',sans-serif;color:#122B30;margin:14px 0 8px}}.gjump{{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 16px}}.gjump a{{border:1px solid #CFE3E5;border-radius:18px;padding:6px 12px;font:600 13px 'IBM Plex Sans',sans-serif;text-decoration:none;color:#0A5F67;background:#fff}}</style>
 <div class="card" style="margin-bottom:16px"><p style="margin:0">Every IPO page on IPO Atlas shows ratios and tests. This page explains each one in three parts: what it is, how it is worked out, and why it matters. On the IPO pages, tap any figure to see the same explanation worked out with that company's own numbers. The examples below use a made-up company with round figures, so the arithmetic is easy to follow.</p></div>
 {jump}{secs}
-<div class="card"><h2 style="margin-top:0">Where these definitions come from</h2><ul>{src}</ul><p class="small">The thresholds used in the nine tests are IPO Atlas's own published method, applied the same way to every IPO. They are a learning tool, not a rating or a recommendation. IPO Atlas is not registered with SEBI as a research analyst or investment adviser and does not use grey market premium (GMP).</p></div>'''
-html = page("guides/ipo-ratios-explained/", "IPO ratios explained: P/E, P/B, ROE, debt to equity and the nine tests | IPO Atlas",
-            "What each IPO ratio means, the exact formula with a worked example, and why it matters: P/E, peer P/E, P/B, justified P/B, PEG, ROE, debt to equity, margins and the nine IPO Atlas tests.",
+<div class="card"><h2 style="margin-top:0">Where these definitions come from</h2><ul>{src}</ul><p class="small">The zero-points and ten-points used in the 14 power points are IPO Atlas's own published method, applied the same way to every IPO. They are a learning tool, not a rating or a recommendation. IPO Atlas is not registered with SEBI as a research analyst or investment adviser and does not use grey market premium (GMP).</p></div>'''
+html = page("guides/ipo-ratios-explained/", "IPO ratios explained: P/E, P/B, ROE, debt to equity and the 14 power points | IPO Atlas",
+            "What each IPO ratio means, the exact formula with a worked example, and why it matters: P/E, peer P/E, P/B, justified P/B, PEG, ROE, debt to equity, margins and the 14 IPO Atlas power points.",
             "IPO ratios explained", "What each ratio is, how it is worked out, and why it matters, with a worked example for every one.",
             body, '<a href="/guides/">Guides</a> · Ratios explained')
 p = os.path.join(ROOT, "guides", "ipo-ratios-explained", "index.html")

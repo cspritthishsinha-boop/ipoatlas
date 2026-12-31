@@ -214,6 +214,14 @@ try:
         for _k in ("title", "outlet", "url", "why"):
             if not _x.get(_k): err(f"press_feed.json: item missing {_k}: {_x.get('title','')[:60]}")
 except FileNotFoundError: pass
+# Offer-document issue facts (issues.json): sums, shares x price, promoter dilution, final = day 3 (added 31 Dec 2026).
+try:
+    sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__))))
+    import issuecheck as _ic
+    _I = json.load(open(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "issues.json")))
+    for _m in _ic.check(_I, F, D): err("issues.json " + _m)
+except FileNotFoundError:
+    pass
 print(f"Audit {dt.datetime.now():%Y-%m-%d %H:%M}: {len(E)} errors, {len(W)} warnings")
 for m in E: print("ERROR", m)
 for m in W: print("WARN ", m)

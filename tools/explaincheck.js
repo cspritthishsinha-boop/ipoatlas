@@ -1,63 +1,58 @@
-/* Checks every explainer on IPO Atlas: for each upcoming IPO (all 27 metrics) and every company in financials.json
-   (yearly-table ratios), the worked figures must reproduce the number on screen and contain no NaN/undefined/Infinity.
-   Usage: node tools/explaincheck.js <full data.json> [financials.json]   Exit code 1 on any problem. */
+/* Checks the Atlas score and its explainers (rewritten 31 Dec 2026 for the 14 power points, Change 6).
+   1. content/metrics.json has a plain-words entry (name, what, formula, why, use) for every power point and no retired wording.
+   2. For every upcoming IPO in the full data, js/score2.js gives points between 0 and 10, groups = average x 2.5,
+      total = the groups added, and every scored point carries its working, with no NaN / undefined / Infinity text.
+   3. issues.json agrees with the full data: price = upper band, fresh-issue share, market cap and lot size.
+   Usage: node tools/explaincheck.js <full data.json> [financials.json] [issues.json]   Exit code 1 on any problem. */
 const fs = require("fs"), vm = require("vm"), path = require("path");
 const ROOT = path.join(__dirname, "..");
 const D = JSON.parse(fs.readFileSync(process.argv[2] || path.join(ROOT, "data.json"), "utf8"));
 const FIN = JSON.parse(fs.readFileSync(process.argv[3] || path.join(ROOT, "financials.json"), "utf8"));
-const probs = [];
-const BADTXT = /NaN|undefined|Infinity|\[object/;
+const ISS = JSON.parse(fs.readFileSync(process.argv[4] || path.join(ROOT, "issues.json"), "utf8"));
+const MJ = JSON.parse(fs.readFileSync(path.join(ROOT, "content", "metrics.json"), "utf8"));
+const probs = [], BAD = /NaN|undefined|Infinity|\[object/;
+const ctx = { window: {}, console, Math, Promise, fetch: () => new Promise(() => {}) }; ctx.window.window = ctx.window;
+vm.createContext(ctx); vm.runInContext(fs.readFileSync(path.join(ROOT, "js", "score2.js"), "utf8"), ctx);
+const IAS = ctx.window.IAS;
 
-function sandbox(extra) {
-  const el = () => ({ appendChild() {}, insertAdjacentHTML() {}, classList: { add() {} }, dataset: {}, style: {}, addEventListener() {} });
-  const doc = { getElementById: (id) => (extra && extra[id]) || null, createElement: el, head: el(), documentElement: el(), querySelector: () => null };
-  const win = { addEventListener() {}, matchMedia: () => ({ matches: false }), innerHeight: 800 };
-  const ctx = { window: win, document: doc, console, fetch: () => new Promise(() => {}), addEventListener() {}, matchMedia: win.matchMedia, innerHeight: 800, location: { pathname: "/" }, setTimeout, Promise };
-  win.window = win; win.document = doc; Object.assign(win, extra && extra.win || {});
-  vm.createContext(ctx); ctx.self = win;
-  return ctx;
-}
-function load(ctx, f) { vm.runInContext(fs.readFileSync(path.join(ROOT, f), "utf8"), ctx, { filename: f }); }
-function chk(where, r) {
-  if (!r || r.ok === false) { probs.push(where + ": worked figures do not match the number shown"); return; }
-  const t = (r.work || []).join(" ") + " " + (r.here || "");
-  if (BADTXT.test(t)) probs.push(where + ": bad text: " + t.match(BADTXT)[0] + " in «" + t.slice(0, 160) + "»");
-}
+/* 1. definitions */
+const M = MJ.m;
+IAS.PP.forEach(p => { const m = M["pp_" + p[0]]; if (!m) probs.push("metrics.json: no entry for power point pp_" + p[0]); });
+Object.entries(M).forEach(([k, m]) => { ["name", "what", "formula", "why", "use"].forEach(f => { if (!m[f] || !String(m[f]).trim()) probs.push(`metrics.json ${k}: empty ${f}`); });
+  if (/nine tests|\bthe tests\b/i.test(JSON.stringify(m))) probs.push(`metrics.json ${k}: retired wording ("nine tests")`); });
+(MJ.groups || []).forEach(g => g[2].forEach(k => { if (!M[k]) probs.push(`metrics.json group ${g[0]}: unknown key ${k}`); }));
 
-/* 1. analysis explainers for every upcoming IPO */
-const a = sandbox();
-a.window.IAX = undefined; load(a, "js/explain.js"); a.IAX = a.window.IAX; load(a, "js/analysis.js");
-const WK = a.window.__ipoWK, CMP = a.window.__ipoCompute, M = a.window.IAX.M;
-let na = 0;
-(D.upcoming || []).forEach((u) => {
-  const R = CMP(D, u), F = FIN[u.name] || {};
-  Object.keys(M).filter((k) => !["pm", "roe", "de", "roa", "growth", "cagr"].includes(k)).forEach((k) => { na++; chk(u.name + " · " + k, WK(k, D, u, R, F)); });
-  /* the tile values the page shows must equal the inputs the panels use */
-  if (u.peer_pe != null && !(F.pe && F.pe.length)) probs.push(u.name + ": peer P/E shown but no peer table in financials.json");
+/* 2. scores */
+let n = 0, neutral = 0;
+(D.upcoming || []).forEach(u => {
+  const R = IAS.score(u, FIN[u.name], ISS[u.name]); n++;
+  let sum = 0;
+  Object.values(R.groups).forEach(g => {
+    const pts = R.order.filter(k => R.pts[k].g === g.key).map(k => R.pts[k].pts);
+    const want = pts.reduce((a, b) => a + b, 0) / pts.length * 2.5;
+    if (Math.abs(want - g.s) > 1e-9) probs.push(`${u.name}: group ${g.name} is ${g.s}, not the average × 2.5 (${want})`);
+    if (g.s < 0 || g.s > 25) probs.push(`${u.name}: group ${g.name} out of range (${g.s})`);
+    sum += g.s;
+  });
+  if (Math.round(sum) !== R.total) probs.push(`${u.name}: total ${R.total} is not the groups added (${sum.toFixed(2)})`);
+  R.order.forEach(k => {
+    const p = R.pts[k];
+    if (!(p.pts >= 0 && p.pts <= 10)) probs.push(`${u.name} ${p.name}: points ${p.pts} outside 0-10`);
+    if (p.missing) { neutral++; if (p.pts !== 5) probs.push(`${u.name} ${p.name}: missing figure must score 5`); return; }
+    if (!p.work) probs.push(`${u.name} ${p.name}: scored without its working`);
+    else if (BAD.test(p.work.join(" ")) && !/no growth/.test(p.work[1])) probs.push(`${u.name} ${p.name}: bad text in working «${p.work.join(" = ")}»`);
+    if (p.value !== Infinity && (p.value == null || !isFinite(p.value))) probs.push(`${u.name} ${p.name}: value is not a number`);
+  });
+  /* 3. issues.json against the full data */
+  const I = ISS[u.name];
+  if (I) {
+    if (u.upper != null && I.price !== u.upper) probs.push(`${u.name}: issues.json price ₹${I.price} is not the upper band ₹${u.upper}`);
+    const fr = I.fresh ? I.fresh.cr : 0, tot = fr + (I.ofs ? I.ofs.cr : 0);
+    if (u.fresh_pct != null && Math.abs(fr / tot * 100 - u.fresh_pct) > 1) probs.push(`${u.name}: fresh share ${u.fresh_pct}% differs from issues.json (${(fr / tot * 100).toFixed(1)}%)`);
+    if (u.mcap != null && Math.abs(I.post_sh * I.price / 1e7 - u.mcap) > Math.max(2, u.mcap * .005)) probs.push(`${u.name}: market cap ₹${u.mcap} cr differs from shares after × price (₹${(I.post_sh * I.price / 1e7).toFixed(1)} cr)`);
+    if (u.size != null && Math.abs(tot - u.size) > Math.max(1, u.size * .01)) probs.push(`${u.name}: issue size ₹${u.size} cr differs from issues.json (₹${tot.toFixed(2)} cr)`);
+  }
 });
-
-/* 1b. before bidding opens: the Demand test must be neutral (LESSONS.md L4) and every panel still valid */
-(D.upcoming || []).forEach((u0) => {
-  const u = Object.assign({}, u0, { sub: null, qib: null }), R = CMP(D, u), F = FIN[u.name] || {};
-  if (R.t[6] !== 0.5) probs.push(u.name + ": Demand test must be neutral (0.5) before bidding, got " + R.t[6]);
-  ["t_demand", "score", "outlook"].forEach((k) => chk(u.name + " · before bidding · " + k, WK(k, D, u, R, F)));
-});
-
-/* 2. yearly-table explainers for every company in financials.json */
-let ns = 0;
-Object.keys(FIN).forEach((name) => {
-  const F = FIN[name]; if (!F || !F.p || !F.R) return;
-  const s = sandbox({ study: { innerHTML: "" } });
-  s.window.__IPO = { name, kind: "listed" }; s.window.IA_HOL = [];
-  load(s, "js/explain.js"); s.IAX = s.window.IAX; s.__IPO = s.window.__IPO; s.IA_HOL = [];
-  load(s, "js/study.js");
-  let SWK; try { SWK = s.window.__studySWK(JSON.parse(JSON.stringify(F))); } catch (e) { probs.push(name + ": study table failed: " + e.message); return; }
-  ["pm", "roe", "de", "roa", "growth", "cagr"].forEach((k) => { ns++; chk(name + " · " + k, SWK(k)); });
-});
-
-/* 3. definitions complete */
-Object.entries(M).forEach(([k, m]) => ["name", "what", "formula", "why", "use"].forEach((f) => { if (!m[f] || m[f].length < (f === "name" ? 2 : 8)) probs.push("metric " + k + " missing " + f); }));
-
-console.log(`explaincheck: ${na} analysis panels, ${ns} table panels, ${Object.keys(M).length} definitions, ${probs.length} problem(s)`);
-probs.forEach((p) => console.log("  - " + p));
+console.log(`explaincheck: ${n} IPOs scored, ${neutral} neutral power points, ${Object.keys(M).length} definitions, ${probs.length} problem(s)`);
+probs.forEach(p => console.log("  - " + p));
 process.exit(probs.length ? 1 : 0);

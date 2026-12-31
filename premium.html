@@ -11,7 +11,7 @@ addEventListener("resize",function(){c.toggle("phone",m("(max-width:760px)"))},{
 <meta name="robots" content="noindex">
 <meta name="description" content="IPO Atlas scores every open and upcoming Indian mainboard IPO on fundamentals, valuation (P/E, P/B, peer fair value), demand and analyst views, and tracks how every recent listing has performed. Information and education only.">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="manifest" href="/manifest.webmanifest"><meta name="theme-color" content="#0E7C86">
-<meta name="claude:search" content="A live screener for Indian mainboard IPOs. It ranks open and upcoming issues on nine tests, checks each price with P/E, P/B, justified P/B, PEG and earnings yield, weighs brokerage and analyst views by credibility, and tracks every recent listing by sector. Deep green and teal dashboard with a market-regime gauge, top-pick cards with score rings, fair-value bars, sliders, filters and a sortable table. Also called an IPO tracker, IPO scorecard or primary market screener.">
+<meta name="claude:search" content="A live screener for Indian mainboard IPOs. It ranks open and upcoming issues on the Atlas score (14 power points in 4 groups), checks each price with P/E, P/B, justified P/B, PEG and earnings yield, weighs brokerage and analyst views by credibility, and tracks every recent listing by sector. Deep green and teal dashboard with a market-regime gauge, top-pick cards with score rings, fair-value bars, sliders, filters and a sortable table. Also called an IPO tracker, IPO scorecard or primary market screener.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -159,7 +159,7 @@ nav a:hover{background:var(--mintS)}
  <details class="dd"><summary>IPO</summary><div class="menu">
 <a href="/ipos-this-week/">IPOs this week<small>What opens, closes, allots and lists</small></a>
   <a href="/subscription/">Live subscription<small>Times subscribed, through the day</small></a>
-  <a href="/reviews/">IPO reviews<small>Every issue on the same nine tests</small></a>
+  <a href="/reviews/">IPO reviews<small>Every issue on the same 14 power points</small></a>
   <a href="/compare/">Compare two IPOs<small>Side by side · with the Founding Pass</small></a>
   <a href="/ipo-listing-performance/">Listed IPO tracker<small>Listing gain and return to date</small></a>
   <a href="/guides/">IPO guides<small>UPI mandate, allotment, judging without GMP</small></a>
@@ -176,10 +176,10 @@ nav a:hover{background:var(--mintS)}
   <a href="/ofs/">OFS<small>Promoter and government stake sales</small></a>
  </div></details>
  <details class="dd star"><summary>IPO analysis</summary><div class="menu">
-  <a href="/premium.html">Full analysis and scores<small>Nine tests, price check, listing outlook</small></a>
+  <a href="/premium.html">Full analysis and scores<small>14 power points, price check, listing outlook</small></a>
   <a href="/upcoming-ipo/">All IPOs<small>Every open, upcoming and recent issue</small></a>
   <a href="/compare/">Compare two IPOs<small>Side by side</small></a>
-  <a href="/reviews/">IPO reviews<small>Every issue on the same nine tests</small></a>
+  <a href="/reviews/">IPO reviews<small>Every issue on the same 14 power points</small></a>
  </div></details>
  <a class="mlink" href="/calculators/">Calculators</a>
  <a class="mlink" href="/reports/">Reports</a>
@@ -194,7 +194,7 @@ nav a:hover{background:var(--mintS)}
  <div class="hero">
   <div>
    <h1 id="headline">Ranking India's open and upcoming IPOs</h1>
-   <p class="sub" id="sub">Each issue is scored on nine tests and checked against its price and against what analysts say. Weights follow the market regime unless you set your own.</p>
+   <p class="sub" id="sub">Each issue gets an Atlas score out of 100 from 14 power points in 4 groups (business strength, safety, price, demand and backing), plus a price check, the listing outlook and what analysts say.</p>
    <p class="sdisc" style="margin:10px 0 0;padding:8px 12px;border-radius:10px;background:rgba(243,197,107,.12);border:1px solid rgba(243,197,107,.4);color:#f3dfb0;font:400 12.5px/1.5 Inter,sans-serif;max-width:640px"><b>Educational scores only.</b> The scores, levels and listing outlooks on IPO Atlas are learning tools. They apply a fixed, published method to public information so readers can see how an IPO may be studied. They are not investment research, a rating, a recommendation or advice of any kind, and must not be read, relied on or used as a reason to apply for, buy, hold or sell any security. IPO Atlas is not registered with SEBI as a research analyst or investment adviser. Read the offer document, make your own decision and, if you need advice, consult a SEBI-registered adviser.</p>
   </div>
   <div class="gauge">
@@ -298,9 +298,8 @@ details.box summary{cursor:pointer;font-weight:600;min-height:32px;display:flex;
 
 <section id="screen"><div class="wrap">
  <h2>The screener</h2>
- <p class="lede">Every open and upcoming mainboard issue, ranked. The score is the weighted share of nine tests passed. Valuation and analyst consensus can move the assessment up or down one level.</p>
- <div class="ctl"><span class="small">Weighting</span><span id="presets" class="ctl"></span></div>
- <details class="box" id="wbox"><summary>Adjust the weight of each of the nine tests</summary><div class="wts" id="wts"></div></details>
+ <p class="lede">Every open and upcoming mainboard issue, ranked. The Atlas score adds 14 power points in 4 groups of 25. Each power point gives 0 to 10 on a smooth scale. Bands: 80+ Strong, 65–79 Sound, 50–64 Mixed, 35–49 Weak, below 35 Fragile.</p>
+ <div hidden><span id="presets"></span><div id="wts"></div></div>
  <div class="ctl" style="margin-top:12px">
   <select id="fstat" aria-label="Status"><option value="">All statuses</option></select>
   <select id="fsec2" aria-label="Sector"><option value="">All sectors</option></select>
@@ -371,7 +370,7 @@ details.box summary{cursor:pointer;font-weight:600;min-height:32px;display:flex;
 </style>
 <section id="sectors"><div class="wrap">
  <h2>Which industries are working</h2>
- <p class="lede">Median return from issue price for each sector's IPOs in the look-back window. This feeds the first of the nine tests.</p>
+ <p class="lede">Median return from issue price for each sector's IPOs in the look-back window. It feeds the market mood behind the listing outlook and the sector record on each IPO page.</p>
  <div class="g2">
   <div class="card" style="padding:18px"><div class="bars" id="secbars"></div>
    <div class="ctl" style="margin-top:10px"><label class="small" for="look">Look-back window</label><select id="look"><option value="90">3 months</option><option value="183" selected>6 months</option><option value="365">12 months</option></select></div></div>
@@ -443,7 +442,7 @@ details.box summary{cursor:pointer;font-weight:600;min-height:32px;display:flex;
  <div><b>Company</b><a href="/about/">About</a><a href="/contact/">Contact us</a><a href="/disclaimer/">Disclaimer</a><a href="/privacy/">Privacy policy</a><a href="/terms/">Terms of use</a><a href="/refund/">Refund policy</a><a href="/delivery/">Delivery policy</a><a href="/#faq">FAQ</a></div>
 </div></footer>
 
-<script src="/js/supabase.js"></script>
+<script src="/js/supabase.js"></script><script src="/js/score2.js?v=1231a"></script>
 <script>
 {
 const $=i=>document.getElementById(i);
@@ -506,7 +505,7 @@ const sug=(sc,v,u)=>{let l=sc>=65?3:sc>=55?2:sc>=45?1:0;let adj='';if(v==='Stret
  if(u){const k=cons(u);if(k.w>=1.5&&k.c<=-.4&&l>0){l--;adj+=' ↓ analysts'}else if(k.w>=1.5&&k.c>=.5&&(v==='Cheap'||v==='Fair')&&!(u.qib!=null&&u.qib<1)&&l<3){l++;adj+=' ↑ analysts'}}
  return[LV[l][0]+adj,LV[l][1],l]};
 const vtag=v=>v==='Cheap'||v==='Fair'?'t-g':v==='Stretched'?'t-r':'t-a';
-const scol=s=>s>=65?'#3FA586':s>=55?'#7fb38a':s>=45?'#D9962B':'#c0493f';
+const scol=s=>s>=65?'#3FA586':s>=50?'#D9962B':'#c0493f';
 const ring=(s,big)=>{const r=32,c=2*Math.PI*r;return `<svg class="ring" viewBox="0 0 78 78" aria-label="Score ${s} of 100"><circle cx="39" cy="39" r="${r}" fill="none" stroke="var(--trk)" stroke-width="8"/><circle cx="39" cy="39" r="${r}" fill="none" stroke="${scol(s)}" stroke-width="8" stroke-linecap="round" stroke-dasharray="${c*s/100} ${c}" transform="rotate(-90 39 39)"/><text x="39" y="44" text-anchor="middle" font-family="Source Serif 4,serif" font-size="20" font-weight="700" fill="currentColor">${s}</text></svg>`};
 
 const outlook=(u,x)=>{let p=0;const d=[];
@@ -523,10 +522,10 @@ const drawPresets=()=>{$('presets').innerHTML=[['auto',`Follow market (${regimeN
  $('wts').innerHTML=TN.map((n,i)=>`<label for="w${i}">${n}<b id="wv${i}">${W[i]}</b><input id="w${i}" type="range" min="0" max="3" step="0.25" value="${W[i]}"></label>`).join('')};
 
 const drawRank=()=>{const st=$('fstat').value,sc2=$('fsec2').value,lim=$('flim').checked;
- ROWS=D.upcoming.filter(u=>(lim||!u.limited)&&(!st||u.status===st)&&(!sc2||u.sector===sc2)).map(u=>{const t=tests(u),tw=W.reduce((a,b)=>a+b,0)||1;const s=Math.round(100*t.reduce((a,v,i)=>a+v*W[i],0)/tw);const fails=t.filter(v=>v===0).length;const x=ratios(u);const g=sug(s,x.verdict,u);return{u,t,s,fails,x,g,k:cons(u),lv:g[2]}}).sort((a,b)=>b.lv-a.lv||b.s-a.s||a.fails-b.fails);
+ ROWS=D.upcoming.filter(u=>(lim||!u.limited)&&(!st||u.status===st)&&(!sc2||u.sector===sc2)).map(u=>{const A=IAS.of(u),s=A.total;const fails=A.order.filter(k=>!A.pts[k].missing&&A.pts[k].pts<4).length;const x=ratios(u);const g=[A.band,A.cls==='g'?'t-g':A.cls==='a'?'t-a':'t-r',4-IAS.BANDS.findIndex(b=>b[1]===A.band)];return{u,A,s,fails,x,g,k:cons(u),lv:g[2]}}).sort((a,b)=>b.s-a.s||a.fails-b.fails);
  $('rank').innerHTML=ROWS.map((r,i)=>{const u=r.u,pr=D.prev_rank?.[u.name];const mv=pr?(pr>i+1?` <span class="pos small">▲${pr-i-1}</span>`:pr<i+1?` <span class="neg small">▼${i+1-pr}</span>`:''):'';
-  return `<tr><td><span class="rk">${i+1}</span>${mv}</td><td><b>${__cl(u.name)}</b><br><span class="small">${esc(u.ind)}</span></td><td>${esc(u.status)}<br><span class="small">${esc(u.open)} → ${esc(u.close)}${u.listing?' · lists '+esc(u.listing):''}<br>${esc(u.band)}${u.size?' · Rs '+u.size.toLocaleString('en-IN')+' cr':''}</span></td><td><b class="num">${r.s}</b><span class="small">/100</span><div class="sbar"><i style="width:${r.s}%;background:${scol(r.s)}"></i></div><span class="sd" style="margin-top:6px">${r.t.map(dot).join('')}</span></td><td class="num">${u.pe!=null?`${u.pe}x P/E`:'P/E n/a'}${u.pb!=null?`<br>${u.pb}x P/B`:''}<br><span class="small">${u.peer_pe!=null?`peer ${u.peer_pe}x`:esc(u.peer)}</span></td><td class="num">${u.sub!=null?u.sub+'x':'Not open'}${u.qib!=null?`<br><span class="small">QIB ${u.qib}x</span>`:''}<br><span class="small">Retail-size lot ${u.lot?u.lot+' sh':'n/a'}</span></td><td><span class="tag ${vtag(r.x.verdict)}">${r.x.verdict}</span><br><span class="small">Analysts: ${r.k.lab}${r.k.n?` (${r.k.n})`:''}</span></td><td><span class="tag ${r.g[1]}">${esc(r.g[0])}</span></td></tr>`}).join('')||'<tr><td colspan="8">No issues match these filters.</td></tr>';
- $('detail').innerHTML=ROWS.map(r=>`<details class="box"><summary>${esc(r.u.name)} <a class="cl small" href="/ipo/${__sl(r.u.name)}/" title="Company page">↗</a> <span class="small">· why it scores ${r.s}</span></summary><p>${esc(r.u.note)}</p><p class="small">${TN.map((n,j)=>`${n}: ${r.t[j]===1?'pass':r.t[j]?'partial':'fail'} (weight ${W[j]})`).join(' · ')}</p></details>`).join('');
+  return `<tr><td><span class="rk">${i+1}</span>${mv}</td><td><b>${__cl(u.name)}</b><br><span class="small">${esc(u.ind)}</span></td><td>${esc(u.status)}<br><span class="small">${esc(u.open)} → ${esc(u.close)}${u.listing?' · lists '+esc(u.listing):''}<br>${esc(u.band)}${u.size?' · Rs '+u.size.toLocaleString('en-IN')+' cr':''}</span></td><td><b class="num">${r.s}</b><span class="small">/100</span><div class="sbar"><i style="width:${r.s}%;background:${scol(r.s)}"></i></div><span class="small" style="display:block;margin-top:6px">${['biz','safe','price','back'].map(k=>IAS.GROUPS.find(g=>g[0]===k)[1].split(' ')[0]+' '+Math.round(r.A.groups[k].s)).join(' · ')} <span title="each group out of 25">/25</span></span></td><td class="num">${u.pe!=null?`${u.pe}x P/E`:'P/E n/a'}${u.pb!=null?`<br>${u.pb}x P/B`:''}<br><span class="small">${u.peer_pe!=null?`peer ${u.peer_pe}x`:esc(u.peer)}</span></td><td class="num">${u.sub!=null?u.sub+'x':'Not open'}${u.qib!=null?`<br><span class="small">QIB ${u.qib}x</span>`:''}<br><span class="small">Retail-size lot ${u.lot?u.lot+' sh':'n/a'}</span></td><td><span class="tag ${vtag(r.x.verdict)}">${r.x.verdict}</span><br><span class="small">Analysts: ${r.k.lab}${r.k.n?` (${r.k.n})`:''}</span></td><td><span class="tag ${r.g[1]}">${esc(r.g[0])}</span></td></tr>`}).join('')||'<tr><td colspan="8">No issues match these filters.</td></tr>';
+ $('detail').innerHTML=ROWS.map(r=>`<details class="box"><summary>${esc(r.u.name)} <a class="cl small" href="/ipo/${__sl(r.u.name)}/" title="Company page">↗</a> <span class="small">· why it scores ${r.s}</span></summary><p>${esc(r.u.note)}</p><p class="small">${['biz','safe','price','back'].map(k=>`<b>${r.A.groups[k].name} ${r.A.groups[k].s.toFixed(1)}/25</b>: `+r.A.order.filter(o=>r.A.pts[o].g===k).map(o=>`${r.A.pts[o].name} ${r.A.pts[o].pts.toFixed(1)}${r.A.pts[o].missing?' (neutral)':''}`).join(', ')).join(' · ')}</p></details>`).join('');
  drawPicks();drawOutlook()};
 
 const drawPicks=()=>{const top=ROWS.slice(0,3);
@@ -534,11 +533,11 @@ const drawPicks=()=>{const top=ROWS.slice(0,3);
  <div><span class="tag ${r.g[1]}">${esc(r.g[0])}</span> <span class="tag ${vtag(x.verdict)}">${x.verdict}</span></div>
  <div class="facts"><div><span>Price band</span><b>${esc(u.band)}</b></div><div><span>Dates</span><b>${dm(u.open)} → ${dm(u.close)}</b></div><div><span>P/E vs peer</span><b>${u.pe!=null?u.pe+'x':'n/a'}${x.prem!=null?` (${sg1(Math.round(x.prem*100))}%)`:''}</b></div><div><span>Fair price at peer P/E</span><b class="${x.head==null?'':x.head>=0?'pos':'neg'}">${x.fair!=null?'Rs '+Math.round(x.fair)+` (${sg1(Math.round(x.head*100))}%)`:'n/a'}</b></div><div><span>P/B vs justified</span><b>${x.pbx!=null?r1(x.pbx)+'×':'n/a'}</b></div><div><span>Analysts</span><b>${r.k.lab}${r.k.n?` (${r.k.n})`:''}</b></div></div>
  <p class="take">${esc(u.take||u.note)}</p></article>`}).join('')||'<p>No issues match the current filters.</p>';
- const av=ROWS.filter(r=>r.lv===0);$('avoidrow').innerHTML=av.length?`<span class="small"><b>Stretched on price:</b></span>${av.map(r=>`<span class="tag t-r">${esc(r.u.name)}</span>`).join('')}`:'';
+ const av=ROWS.filter(r=>r.lv===0);$('avoidrow').innerHTML=av.length?`<span class="small"><b>Fragile on the scorecard:</b></span>${av.map(r=>`<span class="tag t-r">${esc(r.u.name)}</span>`).join('')}`:'';
  const S=SS.filter(x=>x.n>=5&&x.s!=='Other'); /* display only: 5+ listings */
  $('sectorline').innerHTML=`<div class="card"><span class="small">Strongest IPO sectors</span><br>${S.slice(0,3).map(x=>`<b>${esc(x.s)}</b> <span class="pos">${sg1(x.m)}%</span>`).join(' · ')}</div><div class="card"><span class="small">Weakest IPO sectors</span><br>${S.slice(-3).reverse().map(x=>`<b>${esc(x.s)}</b> <span class="neg">${sg1(x.m)}%</span>`).join(' · ')}</div>`;
- const t0=ROWS[0];$('pickslede').textContent=t0?`${t0.u.name} leads the ${ROWS.length} issues screened under ${mode==='auto'?regimeName.toLowerCase()+' market':'your'} weights.`:'';
- if(t0&&!document.querySelector('.lockwrap'))$('headline').textContent=`${t0.u.name} scores highest on the IPO calendar${av.length?`; ${av.length} ${av.length>1?'issues look':'issue looks'} stretched on price`:''}`};
+ const t0=ROWS[0];$('pickslede').textContent=t0?`${t0.u.name} leads the ${ROWS.length} issues on the Atlas score.`:'';
+ if(t0&&!document.querySelector('.lockwrap'))$('headline').textContent=`${t0.u.name} scores highest on the IPO calendar${av.length?`; ${av.length} ${av.length>1?'issues score':'issue scores'} fragile`:''}`};
 
 const pc=v=>v==null?'n/a':`${sg1(Math.round(v*100))}%`;const f1=v=>v==null?'n/a':String(r1(v));
 const vbar=(el,items,lo,hi,fmt,good)=>{const sp=hi-lo,z=(0-lo)/sp*100;$(el).innerHTML=items.map(([l,v,sub])=>{const vv=Math.max(lo,Math.min(hi,v));const a=Math.min(z,(vv-lo)/sp*100),w=Math.abs(vv)/sp*100;const c=good(v)?'var(--mint)':good(v)===null?'var(--amb)':'var(--red)';return `<div class="vb"><span class="lab">${esc(l)}${sub?`<br><span class="small">${esc(sub)}</span>`:''}</span><div class="trk"><div class="f" style="left:${a}%;width:${w}%;background:${c}"></div><div class="z" style="left:${z}%"></div></div><span class="n">${fmt(v)}</span></div>`}).join('')||'<p class="small">No issue has enough data.</p>'};
@@ -630,7 +629,7 @@ const boot=d=>{const __iso=/^\d{4}-\d{2}-\d{2}$/;const __today=new Date(Date.now
  [...new Set(D.upcoming.map(u=>u.status))].forEach(s=>$('fstat').add(new Option(s,s)));
  drawCalendar();
  $('logl').innerHTML=[...D.log].reverse().map(l=>`<li style="margin:4px 0"><b>${esc(l.date)}</b>: ${esc(l.text)}</li>`).join('');
- all();drawHero();drawListed();$('headline').textContent='IPO Atlas: full analysis for members';$('sub').textContent='Scores on nine tests, valuation checks against listed peers, listing outlook, analyst views weighed by credibility, news effects, sector and market tests.'};
+ all();drawHero();drawListed();$('headline').textContent='IPO Atlas: full analysis for members';$('sub').textContent='Atlas scores from 14 power points, valuation checks against listed peers, listing outlook, analyst views weighed by credibility, news effects, sector and market tests.'};
 
 $('presets').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;mode=b.dataset.p;if(mode==='custom'){$('wbox').open=true}else if(mode!=='auto')W=[...PRE[mode]];save();all()});
 $('wts').addEventListener('input',e=>{const i=+e.target.id.slice(1);if(isNaN(i))return;W[i]=+e.target.value;$('wv'+i).textContent=W[i];mode='custom';save();document.querySelectorAll('#presets button').forEach(b=>b.classList.toggle('on',b.dataset.p==='custom'));drawRank();drawRatios();drawNews()});
@@ -648,17 +647,17 @@ addEventListener('claude:export',e=>{e.detail.setRows('#alltab',D.listed.map(r=>
  const {data:{session}}=await sb.auth.getSession();
  if(!session){done=true;clearTimeout(wd);const nx=encodeURIComponent('/premium.html');$('stamp').textContent="Today's free score is below. Sign in for the rest.";
  const ES=t=>String(t==null?'':t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])),SL=n=>String(n).toLowerCase().replace(/&/g,' and ').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
- document.querySelector('main').innerHTML='<div class="wrap" style="padding:36px 20px;max-width:760px"><div id="fsfree"></div><div class="card" style="padding:24px;margin-top:18px"><h2 style="margin-top:0">The other scores are for members</h2><p>Every other open and upcoming IPO gets the same nine tests, price check and listing outlook once you sign in. Joining is free with your email: we send a one-time code, no password.</p><p style="display:flex;gap:10px;flex-wrap:wrap;margin:16px 0 6px"><a href="/?signin=1&next='+nx+'" style="background:#0E7C86;color:#fff;padding:11px 18px;border-radius:10px;text-decoration:none;font-weight:600">Sign in or join free</a><a href="/join/" style="padding:11px 4px;font-weight:600">Founding Pass · ₹49/month</a></p><p class="small" style="margin:12px 0 0">After signing in you come straight back here. Educational scores only, not investment advice.</p></div></div>';
- const loadA=()=>new Promise(res=>{if(window.__ipoScore)return res();const sc=document.createElement('script');sc.src='/js/analysis.js?v=1230b';sc.onload=res;sc.onerror=res;document.head.appendChild(sc)});
- Promise.all([fetch('/data.json',{cache:'no-cache'}).then(r=>r.json()),loadA()]).then(([P])=>{const f=P.free_sample,box=document.getElementById('fsfree');if(!f||!box)return;
+ document.querySelector('main').innerHTML='<div class="wrap" style="padding:36px 20px;max-width:760px"><div id="fsfree"></div><div class="card" style="padding:24px;margin-top:18px"><h2 style="margin-top:0">The other scores are for members</h2><p>Every other open and upcoming IPO gets the same 14 power points, price check and listing outlook once you sign in. Joining is free with your email: we send a one-time code, no password.</p><p style="display:flex;gap:10px;flex-wrap:wrap;margin:16px 0 6px"><a href="/?signin=1&next='+nx+'" style="background:#0E7C86;color:#fff;padding:11px 18px;border-radius:10px;text-decoration:none;font-weight:600">Sign in or join free</a><a href="/join/" style="padding:11px 4px;font-weight:600">Founding Pass · ₹49/month</a></p><p class="small" style="margin:12px 0 0">After signing in you come straight back here. Educational scores only, not investment advice.</p></div></div>';
+ const loadA=()=>new Promise(res=>{if(window.__ipoScore)return res();const sc=document.createElement('script');sc.src='/js/analysis.js?v=1231a';sc.onload=res;sc.onerror=res;document.head.appendChild(sc)});
+ Promise.all([fetch('/data.json',{cache:'no-cache'}).then(r=>r.json()),loadA().then(()=>window.IAS?IAS.load():null)]).then(([P])=>{const f=P.free_sample,box=document.getElementById('fsfree');if(!f||!box)return;
   const D2=JSON.parse(JSON.stringify(P));D2.market.gsec=f.market.gsec||D2.market.gsec;D2.market.manual=f.market.manual||D2.market.manual;D2.upcoming=(D2.upcoming||[]).map(z=>z.name===f.name?f.row:z);
   let R=null;try{R=window.__ipoScore?window.__ipoScore(D2,f.row):null}catch(e){}
-  const u=f.row,sc=R?Math.round(R.score):null,col=sc==null?'#0E7C86':sc>=65?'#1A7353':sc>=45?'#B8860B':'#B23A28';
+  const u=f.row,sc=R?Math.round(R.score):null,col=sc==null?'#0E7C86':sc>=65?'#1A7353':sc>=50?'#B8860B':'#B23A28';
   box.innerHTML='<div class="card" style="padding:24px;border:2px solid #F2725E;background:#FFFBFA"><div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center"><b style="background:#B83A28;color:#fff;border-radius:20px;padding:4px 12px;font-size:13px">Today\'s free score</b><span class="small">'+ES(u.status==='Open'?'Open for bidding':u.status||'')+': '+ES(window.IA?IA.fmtTime(u.open):u.open)+' to '+ES(window.IA?IA.fmtTime(u.close):u.close)+'</span></div>'+
    '<div style="display:flex;gap:22px;align-items:center;flex-wrap:wrap;margin:16px 0 8px"><div style="width:112px;height:112px;border-radius:50%;border:10px solid '+col+';display:flex;flex-direction:column;align-items:center;justify-content:center"><b style="font:600 34px Newsreader,Georgia,serif;color:#122B30">'+(sc==null?'–':sc)+'</b><span class="small">of 100</span></div>'+
    '<div style="flex:1;min-width:220px"><h2 style="margin:0 0 4px">'+ES(f.name)+'</h2><p style="margin:0 0 10px;font-size:17px">'+(R?ES(R.lab):'')+'</p><p class="small" style="margin:0">'+(R?'Valuation: <b>'+ES(R.val)+'</b> · Analysts: <b>'+ES(R.cons)+'</b>':'')+'</p></div></div>'+
    '<p style="margin:12px 0 0"><a href="/ipo/'+SL(f.name)+'/#ana" style="background:#0E7C86;color:#fff;padding:11px 18px;border-radius:10px;text-decoration:none;font-weight:600;display:inline-block">See the full free analysis</a></p>'+
-   '<p class="small" style="margin:12px 0 0">The full members\' analysis for one IPO, open to everyone today: all nine tests, the price check, listing outlook and analyst views. A different IPO each day. Educational score only, not a recommendation.</p></div>'}).catch(()=>{});return}
+   '<p class="small" style="margin:12px 0 0">The full members\' analysis for one IPO, open to everyone today: all 14 power points, the price check, listing outlook and analyst views. A different IPO each day. Educational score only, not a recommendation.</p></div>'}).catch(()=>{});return}
  let r=null;
  for(let k=0;k<3;k++){ /* retry twice on a network error before giving up */
   r=await sb.from('premium_data').select('data').eq('id','full').maybeSingle();
@@ -667,7 +666,7 @@ addEventListener('claude:export',e=>{e.detail.setRows('#alltab',D.listed.map(r=>
  }
  if(r.error&&/fetch|network|timeout|load failed/i.test(r.error.message||'')){done=true;clearTimeout(wd);return offline()}
  if(r.error||!r.data){done=true;clearTimeout(wd);$('stamp').textContent='Premium access needed.';document.querySelector('main').innerHTML='<div class="wrap" style="padding:40px 20px"><h2>Premium access needed</h2><p>Sign in to your free IPO Atlas account to see this page. <a href="/join/">See plans</a></p></div>';return}
- done=true;clearTimeout(wd);boot(r.data.data)}catch(err){done=true;clearTimeout(wd);offline(err&&err.message)}})();
+ done=true;clearTimeout(wd);(window.IAS?IAS.load():Promise.resolve()).then(()=>boot(r.data.data))}catch(err){done=true;clearTimeout(wd);offline(err&&err.message)}})();
 }
 
 (function(){const q=document.getElementById('cq');if(!q)return;

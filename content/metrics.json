@@ -1,261 +1,427 @@
 {
-  "_note": "Single source for every ratio and test explanation on IPO Atlas. Read by js/explain.js (built by tools/make_explain.py), the guide /guides/ipo-ratios-explained/ and tools/explaincheck.js. Each entry: name, what (what it is), formula (how it is worked out), why (why it matters in general), use (how IPO Atlas uses it). Keep every sentence plain, true and checkable. Change thresholds here only together with js/analysis.js and premium.html.",
-  "sources": [
-    [
-      "SEBI ICDR Regulations 2018, Schedule VI, 'Basis for Issue Price' (EPS, P/E, return on net worth, NAV and peer comparison)",
-      "https://www.sebi.gov.in/legal/regulations/sep-2018/securities-and-exchange-board-of-india-issue-of-capital-and-disclosure-requirements-regulations-2018_40258.html"
-    ],
-    [
-      "Aswath Damodaran, NYU Stern: price to book value from fundamentals, (ROE − g) ÷ (r − g)",
-      "https://pages.stern.nyu.edu/adamodar/New_Home_Page/lectures/pbv.html"
-    ],
-    [
-      "Reserve Bank of India: Government of India 10-year bond yield",
-      "https://www.rbi.org.in/"
-    ]
+ "_note": "Single source for every ratio and test explanation on IPO Atlas. Read by js/explain.js (built by tools/make_explain.py), the guide /guides/ipo-ratios-explained/ and tools/explaincheck.js. Each entry: name, what (what it is), formula (how it is worked out), why (why it matters in general), use (how IPO Atlas uses it). Keep every sentence plain, true and checkable. Change thresholds here only together with js/analysis.js and premium.html.",
+ "sources": [
+  [
+   "SEBI ICDR Regulations 2018, Schedule VI, 'Basis for Issue Price' (EPS, P/E, return on net worth, NAV and peer comparison)",
+   "https://www.sebi.gov.in/legal/regulations/sep-2018/securities-and-exchange-board-of-india-issue-of-capital-and-disclosure-requirements-regulations-2018_40258.html"
   ],
-  "groups": [
-    [
-      "price",
-      "Is the price fair?",
-      [
-        "mcap",
-        "pe",
-        "peer_pe",
-        "prem",
-        "fair",
-        "pb",
-        "jpb",
-        "peg",
-        "ey",
-        "ps"
-      ]
-    ],
-    [
-      "fin",
-      "Financial ratios",
-      [
-        "pm",
-        "roe",
-        "de",
-        "roa",
-        "growth",
-        "cagr"
-      ]
-    ],
-    [
-      "tests",
-      "The nine tests",
-      [
-        "t_sector",
-        "t_val",
-        "t_roe",
-        "t_growth",
-        "t_debt",
-        "t_fresh",
-        "t_demand",
-        "t_eq",
-        "t_conc"
-      ]
-    ],
-    [
-      "sum",
-      "Score and outlook",
-      [
-        "score",
-        "outlook"
-      ]
-    ]
+  [
+   "Aswath Damodaran, NYU Stern: price to book value from fundamentals, (ROE − g) ÷ (r − g)",
+   "https://pages.stern.nyu.edu/adamodar/New_Home_Page/lectures/pbv.html"
   ],
-  "m": {
-    "mcap": {
-      "name": "Market cap",
-      "what": "The total value of the company at the IPO price.",
-      "formula": "Market cap = total shares in issue after the IPO × upper band price.",
-      "why": "It tells you the size of the company the market is being asked to value, and it is the starting point for P/E, P/B and price to sales.",
-      "use": "IPO Atlas always uses the post-issue figure at the upper band, so the new shares created in the IPO are counted."
-    },
-    "pe": {
-      "name": "P/E at the upper band",
-      "what": "Price to earnings: how many rupees you pay for every rupee of yearly profit.",
-      "formula": "P/E = market cap at the upper band ÷ profit after tax (PAT) of the latest full financial year.",
-      "why": "It is the most common way to compare how expensive shares are. A P/E of 20 means the price equals 20 years of today's profit. A higher P/E means buyers expect faster growth, or are simply paying more.",
-      "use": "We use the post-issue market cap. Offer documents often quote P/E on pre-issue earnings per share, which comes out lower because it ignores the new shares. We compare our figure with the peer P/E."
-    },
-    "peer_pe": {
-      "name": "Peer P/E",
-      "what": "The typical P/E of listed companies in the same line of business.",
-      "formula": "Peer P/E = the median (middle value) of the P/E ratios of the listed peers named in the offer document.",
-      "why": "A P/E means little on its own. Peers show what the market already pays for similar businesses. The median is used so that one unusually high or low peer does not distort the comparison.",
-      "use": "Peer P/Es are taken as stated in the 'Basis for Offer Price' section of the offer document, on the date it gives. When the peers are too far apart to compare fairly, we show the range and do not work out a premium."
-    },
-    "prem": {
-      "name": "Premium to peers",
-      "what": "How much higher (or lower) the IPO's P/E is than the peer P/E.",
-      "formula": "Premium = (IPO P/E ÷ peer P/E − 1) × 100. Positive means costlier than peers; negative means cheaper.",
-      "why": "It puts the price in context. A premium can be justified by faster growth or better returns; without them, it leaves less room for gains after listing.",
-      "use": "Valuation test: a discount of 10% or more scores 1, up to a 20% premium scores 0.5, anything higher scores 0. A premium above 50% is one of the three 'stretched' flags."
-    },
-    "fair": {
-      "name": "Price at peer P/E",
-      "what": "The share price at which this IPO would cost the same as its peers, measured by P/E.",
-      "formula": "Price at peer P/E = upper band price × peer P/E ÷ IPO P/E. The percentage shows how far that price is from the upper band.",
-      "why": "It turns the P/E comparison into rupees per share, which is easier to picture. It is a yardstick, not a forecast of where the share will trade.",
-      "use": "Used for the 'Cheap' verdict: when this price is at least 20% above the upper band and P/B is no higher than justified, valuation is marked Cheap."
-    },
-    "pb": {
-      "name": "P/B (price to book)",
-      "what": "How many times its book value (net worth) the company is valued at.",
-      "formula": "P/B = market cap at the upper band ÷ (net worth in the latest balance sheet + money raised by the fresh issue). Net worth = share capital + reserves.",
-      "why": "Book value is roughly what shareholders have put into the business and kept in it. A P/B of 3 means paying ₹3 for every ₹1 of it. It matters most for asset-heavy businesses and lenders.",
-      "use": "Fresh issue money is added because it becomes part of net worth once the IPO is complete. Money from an offer for sale goes to the selling shareholders, not the company, so it is left out."
-    },
-    "jpb": {
-      "name": "Justified P/B",
-      "what": "The P/B a company can reasonably command, given the return it earns on its net worth compared with the return investors require.",
-      "formula": "Justified P/B = (ROE − g) ÷ (r − g). r is the required return: the 10-year government bond yield plus a 6% equity risk premium. g is long-run growth, taken as 10%. The result is never shown below 0.5.",
-      "why": "A company that earns a high return on its net worth can fairly trade well above book value; one that earns less than investors require should trade near or below it. This is the standard constant-growth (Gordon) form used in valuation textbooks.",
-      "use": "We divide the actual P/B by the justified P/B. Up to 1× scores 1 in the valuation test, up to 2× scores 0.5, higher scores 0; above 3× is a 'stretched' flag. The 6% premium and 10% growth are fixed assumptions, applied to every IPO alike."
-    },
-    "peg": {
-      "name": "PEG",
-      "what": "The P/E ratio adjusted for profit growth.",
-      "formula": "PEG = P/E ÷ profit growth (in %). Worked out only when profit grew.",
-      "why": "A high P/E can be reasonable when profit grows fast. A PEG near 1 means the P/E roughly matches the growth rate; well above 1.5 means you pay a lot for that growth.",
-      "use": "We use the last full year's reported profit growth. Textbook PEG uses expected future growth, so treat ours as a rough check. A PEG above 3, or falling profit, is a 'stretched' flag."
-    },
-    "ey": {
-      "name": "Earnings yield",
-      "what": "P/E turned upside down: a year's profit as a percentage of the price.",
-      "formula": "Earnings yield = 100 ÷ P/E. It is then compared with the 10-year Government of India bond yield.",
-      "why": "It lets you compare a share with a near risk-free investment. When the earnings yield is far below the bond yield, the price depends on strong future growth to make up the gap.",
-      "use": "Shown for understanding; it is not scored on its own."
-    },
-    "ps": {
-      "name": "Price to sales",
-      "what": "Market cap compared with one year's sales.",
-      "formula": "Price to sales = market cap at the upper band ÷ revenue from operations (sales) of the latest full financial year. PAT margin = PAT ÷ sales × 100.",
-      "why": "Useful when profit is small or uneven and P/E is unreliable. Read it with the profit margin: a high price to sales is easier to justify when margins are high.",
-      "use": "Shown for understanding; it is not scored on its own."
-    },
-    "pm": {
-      "name": "Profit margin",
-      "what": "How much of every ₹100 of sales is left as profit after all costs and tax.",
-      "formula": "Profit margin = profit after tax ÷ sales × 100. Total income is used when the offer document does not separate sales from other income.",
-      "why": "It shows how well the business turns sales into profit. A rising margin is a good sign; a very thin margin leaves little cushion if costs rise.",
-      "use": "The financial health checklist looks at whether the margin improved from the first to the latest full year. In the profit growth test, a pass is cut to partial when the margin is below 3%."
-    },
-    "roe": {
-      "name": "Return on equity (ROE)",
-      "what": "Profit earned for every ₹100 of shareholders' own money (net worth).",
-      "formula": "ROE = profit after tax ÷ net worth at the end of the period × 100. For part-year periods, profit is first annualised: multiplied by 12 ÷ number of months.",
-      "why": "It shows how well the company uses shareholders' money. Offer documents report the same measure as Return on Net Worth (RoNW), using net worth at the end of the year.",
-      "use": "Nine tests: 20% or more passes, 15% to 20% is partial, below 15% fails. Checklist: 15% or more. Annualising assumes the rest of the year matches the part year, which may not happen, especially in seasonal businesses."
-    },
-    "de": {
-      "name": "Debt to equity",
-      "what": "How much the company has borrowed for every ₹1 of its own funds.",
-      "formula": "Debt to equity = total borrowings ÷ net worth.",
-      "why": "Borrowing magnifies both gains and losses and brings interest costs. Above 1× the company owes more than its own funds. Banks and other lenders naturally run much higher ratios.",
-      "use": "Nine tests: up to 0.5× passes, up to 1× is partial, above 1× fails. Checklist: below 1×."
-    },
-    "roa": {
-      "name": "Return on assets (ROA)",
-      "what": "Profit earned for every ₹100 of everything the company owns.",
-      "formula": "ROA = profit after tax ÷ total assets × 100, annualised for part years.",
-      "why": "Unlike ROE it is not boosted by borrowing, so comparing ROA with ROE shows how much of the return comes from debt.",
-      "use": "Shown for understanding; it is not scored."
-    },
-    "growth": {
-      "name": "Growth figures",
-      "what": "The small green and red numbers under each figure: the change from the previous full financial year.",
-      "formula": "Growth = (this year ÷ previous year − 1) × 100.",
-      "why": "They show at a glance which way the business is moving, year by year.",
-      "use": "Part-year columns have no growth figure, because they cover fewer months than a full year."
-    },
-    "cagr": {
-      "name": "Yearly growth rate (CAGR)",
-      "what": "The steady yearly rate that would take a figure from the first full year shown to the latest.",
-      "formula": "CAGR = (latest ÷ first) ^ (1 ÷ number of years) − 1, shown as a percentage.",
-      "why": "It smooths out ups and downs, so growth over several years can be compared fairly between companies.",
-      "use": "Used in the summary and the checklist. Not worked out when the first year is under 5% of the latest, because so small a base gives a misleading rate."
-    },
-    "t_sector": {
-      "name": "Sector momentum",
-      "what": "Whether recent IPOs from the same sector trade above their issue price.",
-      "formula": "The median return from issue price of every IPO in this sector that listed in the last 183 days, at the latest closing prices.",
-      "why": "Investor appetite for a sector affects how new issues from it are received. It says nothing about this company's own quality.",
-      "use": "A median of +10% or more passes, 0% to 10% is partial, below 0% fails. With fewer than 3 recent listings the test is scored neutral (partial); 3 or 4 listings are marked as a small sample."
-    },
-    "t_val": {
-      "name": "Valuation (P/E and P/B)",
-      "what": "Whether the price is reasonable against listed peers and against what the company's returns justify.",
-      "formula": "Two parts, averaged and rounded to the nearest half: (1) premium to peer P/E: a 10% discount or more = 1, up to a 20% premium = 0.5, higher = 0; (2) P/B ÷ justified P/B: up to 1 = 1, up to 2 = 0.5, higher = 0.",
-      "why": "Even a good company can be a poor buy at too high a price.",
-      "use": "It carries the largest weight when the market reads Selective or Defensive. If only one part can be worked out, that part alone is used."
-    },
-    "t_roe": {
-      "name": "Return on equity",
-      "what": "Profit earned on shareholders' own money in the latest full year.",
-      "formula": "ROE = PAT of the latest full year ÷ net worth at the end of that year × 100.",
-      "why": "A company that earns well on its own capital can fund growth without constantly raising money.",
-      "use": "20% or more passes, 15% to 20% is partial, below 15% fails."
-    },
-    "t_growth": {
-      "name": "Profit growth",
-      "what": "Whether profit after tax grew in the latest full year.",
-      "formula": "Profit growth = (PAT of the latest full year ÷ PAT of the year before − 1) × 100.",
-      "why": "Growing profit supports the price paid; falling profit means the P/E rests on a shrinking base.",
-      "use": "20% or more passes, 0% to 20% is partial, a fall fails. A pass is cut to partial when the profit margin is below 3%, because very thin profits can swing widely."
-    },
-    "t_debt": {
-      "name": "Low debt",
-      "what": "How much the company has borrowed compared with its own funds, in the latest full year.",
-      "formula": "Debt to equity = total borrowings ÷ net worth, at the end of the latest full year.",
-      "why": "High borrowing raises interest costs and risk, especially when business slows.",
-      "use": "Up to 0.5× passes, up to 1× is partial, above 1× fails."
-    },
-    "t_fresh": {
-      "name": "Money to company",
-      "what": "The share of the IPO money that goes to the company (fresh issue) rather than to existing shareholders who are selling (offer for sale).",
-      "formula": "Fresh issue share = fresh issue amount ÷ total issue size × 100.",
-      "why": "Fresh money can fund growth or repay debt. An offer for sale only changes who owns the shares; the company receives nothing from it.",
-      "use": "50% or more passes, 20% to 50% is partial, below 20% fails."
-    },
-    "t_demand": {
-      "name": "Demand",
-      "what": "How strongly investors have bid for the shares.",
-      "formula": "Subscription = shares bid for ÷ shares on offer, from stock exchange data. QIB = qualified institutional buyers such as mutual funds, insurers and banks.",
-      "why": "Institutions do detailed research before bidding, so their demand is a useful signal. Overall subscription shows total appetite.",
-      "use": "QIB 1× or more together with overall 3× or more passes; overall 1× or more is partial; below that fails. Before bidding opens there is no data, so the test is scored neutral (partial) and re-scored from live exchange data once bids come in."
-    },
-    "t_eq": {
-      "name": "Earnings quality",
-      "what": "Whether reported profit is backed by cash and comes from the core business.",
-      "formula": "Judged by our reviewers from the offer document: operating cash flow compared with profit, the share of other income, and any one-off gains. Scored 1, 0.5 or 0.",
-      "why": "Profit that does not turn into cash, or that depends on one-off items, is less dependable than it looks.",
-      "use": "1 = no material concern, 0.5 = some concern, 0 = serious concern. What we found is in 'Our notes' below."
-    },
-    "t_conc": {
-      "name": "Concentration and governance",
-      "what": "Dependence on a few customers, suppliers or related parties, and governance flags such as material litigation.",
-      "formula": "Judged by our reviewers from the offer document's risk factors, related party transactions and litigation sections. Scored 1, 0.5 or 0.",
-      "why": "A business that relies on one or two customers, or deals heavily with its promoters' other companies, carries risks that ratios do not show.",
-      "use": "1 = no material concentration or governance flag, 0.5 = some, 0 = serious. What we found is in 'Our notes' below."
-    },
-    "score": {
-      "name": "IPO Atlas score",
-      "what": "One number out of 100 that sums up the nine tests.",
-      "formula": "Each test scores 1 (pass), 0.5 (partial) or 0 (fail) and is multiplied by its weight. Score = sum of (result × weight) ÷ sum of weights × 100, rounded.",
-      "why": "It lets you compare IPOs on the same scale. It is a learning tool, not a rating or a recommendation.",
-      "use": "Weights change with the market reading (Risk-on, Selective or Defensive), which is built from how recent IPOs have traded and from market measures such as the index trend, foreign flows and oil prices. The level shown (for example 'Stretched on price') comes from the score, moved one step for valuation or strong analyst views."
-    },
-    "outlook": {
-      "name": "Listing outlook",
-      "what": "A simple read of how listing day may go, built from public signals. It is not a price forecast.",
-      "formula": "Points are added up: QIB 5× or more +2, 1× or more +1, below 1× −1; overall subscription 10× or more +1, below 1× −2; valuation Cheap +1, Stretched −1; Risk-on market +1, Defensive −1; material news +1 or −1. A total of 3 or more reads Positive, 1 to 2 Neutral, below 1 Weak.",
-      "why": "Demand, price and market mood are the main public drivers of listing-day trading.",
-      "use": "No grey market premium (GMP) is used anywhere: it is unofficial and unregulated."
-    }
+  [
+   "Reserve Bank of India: Government of India 10-year bond yield",
+   "https://www.rbi.org.in/"
+  ]
+ ],
+ "groups": [
+  [
+   "price",
+   "Is the price fair?",
+   [
+    "mcap",
+    "pe",
+    "peer_pe",
+    "prem",
+    "fair",
+    "pb",
+    "jpb",
+    "peg",
+    "ey",
+    "ps"
+   ]
+  ],
+  [
+   "fin",
+   "Financial ratios",
+   [
+    "pm",
+    "roe",
+    "de",
+    "roa",
+    "growth",
+    "cagr"
+   ]
+  ],
+  [
+   "issue",
+   "The issue and demand",
+   [
+    "minv",
+    "issue_size",
+    "res",
+    "lots",
+    "sub_x",
+    "apps",
+    "odds",
+    "anchor",
+    "lockin",
+    "prom",
+    "objects",
+    "roce",
+    "ebitda_m",
+    "views",
+    "sector"
+   ]
+  ],
+  [
+   "pp",
+   "The 14 power points",
+   [
+    "pp_roe",
+    "pp_roce",
+    "pp_growth",
+    "pp_cash",
+    "pp_debt",
+    "pp_margin",
+    "pp_cust",
+    "pp_prem",
+    "pp_peg",
+    "pp_pb",
+    "pp_qib",
+    "pp_anchor",
+    "pp_stake",
+    "pp_fresh"
+   ]
+  ],
+  [
+   "sum",
+   "Score and outlook",
+   [
+    "score",
+    "outlook"
+   ]
+  ]
+ ],
+ "m": {
+  "mcap": {
+   "name": "Market cap",
+   "what": "The total value of the company at the IPO price.",
+   "formula": "Market cap = total shares in issue after the IPO × upper band price.",
+   "why": "It tells you the size of the company the market is being asked to value, and it is the starting point for P/E, P/B and price to sales.",
+   "use": "IPO Atlas always uses the post-issue figure at the upper band, so the new shares created in the IPO are counted."
+  },
+  "pe": {
+   "name": "P/E at the upper band",
+   "what": "Price to earnings: how many rupees you pay for every rupee of yearly profit.",
+   "formula": "P/E = market cap at the upper band ÷ profit after tax (PAT) of the latest full financial year.",
+   "why": "It is the most common way to compare how expensive shares are. A P/E of 20 means the price equals 20 years of today's profit. A higher P/E means buyers expect faster growth, or are simply paying more.",
+   "use": "We use the post-issue market cap. Offer documents often quote P/E on pre-issue earnings per share, which comes out lower because it ignores the new shares. We compare our figure with the peer P/E."
+  },
+  "peer_pe": {
+   "name": "Peer P/E",
+   "what": "The typical P/E of listed companies in the same line of business.",
+   "formula": "Peer P/E = the median (middle value) of the P/E ratios of the listed peers named in the offer document.",
+   "why": "A P/E means little on its own. Peers show what the market already pays for similar businesses. The median is used so that one unusually high or low peer does not distort the comparison.",
+   "use": "Peer P/Es are taken as stated in the 'Basis for Offer Price' section of the offer document, on the date it gives. When the peers are too far apart to compare fairly, we show the range and do not work out a premium."
+  },
+  "prem": {
+   "name": "Premium to peers",
+   "what": "How much higher (or lower) the IPO's P/E is than the peer P/E.",
+   "formula": "Premium = (IPO P/E ÷ peer P/E − 1) × 100. Positive means costlier than peers; negative means cheaper.",
+   "why": "It puts the price in context. A premium can be justified by faster growth or better returns; without them, it leaves less room for gains after listing.",
+   "use": "Atlas score: the P/E against peers power point gives 0 points at a 50% premium or more and the full 10 at a 20% discount or more. A premium above 50% is also one of the three 'stretched' flags in the price check."
+  },
+  "fair": {
+   "name": "Price at peer P/E",
+   "what": "The share price at which this IPO would cost the same as its peers, measured by P/E.",
+   "formula": "Price at peer P/E = upper band price × peer P/E ÷ IPO P/E. The percentage shows how far that price is from the upper band.",
+   "why": "It turns the P/E comparison into rupees per share, which is easier to picture. It is a yardstick, not a forecast of where the share will trade.",
+   "use": "Used for the 'Cheap' verdict: when this price is at least 20% above the upper band and P/B is no higher than justified, valuation is marked Cheap."
+  },
+  "pb": {
+   "name": "P/B (price to book)",
+   "what": "How many times its book value (net worth) the company is valued at.",
+   "formula": "P/B = market cap at the upper band ÷ (net worth in the latest balance sheet + money raised by the fresh issue). Net worth = share capital + reserves.",
+   "why": "Book value is roughly what shareholders have put into the business and kept in it. A P/B of 3 means paying ₹3 for every ₹1 of it. It matters most for asset-heavy businesses and lenders.",
+   "use": "Fresh issue money is added because it becomes part of net worth once the IPO is complete. Money from an offer for sale goes to the selling shareholders, not the company, so it is left out."
+  },
+  "jpb": {
+   "name": "Justified P/B",
+   "what": "The P/B a company can reasonably command, given the return it earns on its net worth compared with the return investors require.",
+   "formula": "Justified P/B = (ROE − g) ÷ (r − g). r is the required return: the 10-year government bond yield plus a 6% equity risk premium. g is long-run growth, taken as 10%. The result is never shown below 0.5.",
+   "why": "A company that earns a high return on its net worth can fairly trade well above book value; one that earns less than investors require should trade near or below it. This is the standard constant-growth (Gordon) form used in valuation textbooks.",
+   "use": "We divide the actual P/B by the justified P/B; above 3× is one of the 'stretched' flags in the price check. The 6% premium and 10% growth are fixed assumptions, applied to every IPO alike."
+  },
+  "peg": {
+   "name": "PEG",
+   "what": "The P/E ratio adjusted for profit growth.",
+   "formula": "PEG = P/E ÷ profit growth (in %). Worked out only when profit grew.",
+   "why": "A high P/E can be reasonable when profit grows fast. A PEG near 1 means the P/E roughly matches the growth rate; well above 1.5 means you pay a lot for that growth.",
+   "use": "We use the last full year's reported profit growth. Textbook PEG uses expected future growth, so treat ours as a rough check. A PEG above 3, or falling profit, is a 'stretched' flag."
+  },
+  "ey": {
+   "name": "Earnings yield",
+   "what": "P/E turned upside down: a year's profit as a percentage of the price.",
+   "formula": "Earnings yield = 100 ÷ P/E. It is then compared with the 10-year Government of India bond yield.",
+   "why": "It lets you compare a share with a near risk-free investment. When the earnings yield is far below the bond yield, the price depends on strong future growth to make up the gap.",
+   "use": "Shown for understanding; it is not scored on its own."
+  },
+  "ps": {
+   "name": "Price to sales",
+   "what": "Market cap compared with one year's sales.",
+   "formula": "Price to sales = market cap at the upper band ÷ revenue from operations (sales) of the latest full financial year. PAT margin = PAT ÷ sales × 100.",
+   "why": "Useful when profit is small or uneven and P/E is unreliable. Read it with the profit margin: a high price to sales is easier to justify when margins are high.",
+   "use": "Shown for understanding; it is not scored on its own."
+  },
+  "pm": {
+   "name": "Profit margin",
+   "what": "How much of every ₹100 of sales is left as profit after all costs and tax.",
+   "formula": "Profit margin = profit after tax ÷ sales × 100. Total income is used when the offer document does not separate sales from other income.",
+   "why": "It shows how well the business turns sales into profit. A rising margin is a good sign; a very thin margin leaves little cushion if costs rise.",
+   "use": "Atlas score: the profit margin power point gives 0 points at 2% and the full 10 at 15% or more. The financial health checklist also looks at whether the margin improved from the first to the latest full year."
+  },
+  "roe": {
+   "name": "Return on equity (ROE)",
+   "what": "Profit earned for every ₹100 of shareholders' own money (net worth).",
+   "formula": "ROE = profit after tax ÷ net worth at the end of the period × 100. For part-year periods, profit is first annualised: multiplied by 12 ÷ number of months.",
+   "why": "It shows how well the company uses shareholders' money. Offer documents report the same measure as Return on Net Worth (RoNW), using net worth at the end of the year.",
+   "use": "Atlas score: the return on equity power point gives 0 points at 5% and the full 10 at 25% or more. Checklist: 15% or more. Annualising assumes the rest of the year matches the part year, which may not happen, especially in seasonal businesses."
+  },
+  "de": {
+   "name": "Debt to equity",
+   "what": "How much the company has borrowed for every ₹1 of its own funds.",
+   "formula": "Debt to equity = total borrowings ÷ net worth.",
+   "why": "Borrowing magnifies both gains and losses and brings interest costs. Above 1× the company owes more than its own funds. Banks and other lenders naturally run much higher ratios.",
+   "use": "Atlas score: the debt power point gives 0 points at 2× or more and the full 10 at 0.3× or less. Checklist: below 1×."
+  },
+  "roa": {
+   "name": "Return on assets (ROA)",
+   "what": "Profit earned for every ₹100 of everything the company owns.",
+   "formula": "ROA = profit after tax ÷ total assets × 100, annualised for part years.",
+   "why": "Unlike ROE it is not boosted by borrowing, so comparing ROA with ROE shows how much of the return comes from debt.",
+   "use": "Shown for understanding; it is not scored."
+  },
+  "growth": {
+   "name": "Growth figures",
+   "what": "The small green and red numbers under each figure: the change from the previous full financial year.",
+   "formula": "Growth = (this year ÷ previous year − 1) × 100.",
+   "why": "They show at a glance which way the business is moving, year by year.",
+   "use": "Part-year columns have no growth figure, because they cover fewer months than a full year."
+  },
+  "cagr": {
+   "name": "Yearly growth rate (CAGR)",
+   "what": "The steady yearly rate that would take a figure from the first full year shown to the latest.",
+   "formula": "CAGR = (latest ÷ first) ^ (1 ÷ number of years) − 1, shown as a percentage.",
+   "why": "It smooths out ups and downs, so growth over several years can be compared fairly between companies.",
+   "use": "Used in the summary and the checklist. Not worked out when the first year is under 5% of the latest, because so small a base gives a misleading rate."
+  },
+  "score": {
+   "name": "Atlas score",
+   "what": "One number out of 100 that sums up 14 power points in 4 groups: business strength, safety, price, and demand and backing.",
+   "formula": "Each power point gives 0 to 10 on a straight line between its zero-point and ten-point. Each group = average of its points × 2.5 (out of 25). Atlas score = the four groups added. Bands: 80+ Strong, 65–79 Sound, 50–64 Mixed, 35–49 Weak, below 35 Fragile.",
+   "why": "It applies one published method to every IPO, so issues can be compared fairly. It is a learning tool, not advice to apply or not.",
+   "use": "Shown to members on each IPO page and ranked on the members' page; every power point opens with its own working."
+  },
+  "outlook": {
+   "name": "Listing outlook",
+   "what": "A simple read of how listing day may go, built from public signals. It is not a price forecast.",
+   "formula": "Points are added up: QIB 5× or more +2, 1× or more +1, below 1× −1; overall subscription 10× or more +1, below 1× −2; valuation Cheap +1, Stretched −1; Risk-on market +1, Defensive −1; material news +1 or −1. A total of 3 or more reads Positive, 1 to 2 Neutral, below 1 Weak.",
+   "why": "Demand, price and market mood are the main public drivers of listing-day trading.",
+   "use": "No grey market premium (GMP) is used anywhere: it is unofficial and unregulated."
+  },
+  "minv": {
+   "name": "Minimum investment",
+   "what": "The smallest amount a retail investor can bid: one lot at the top of the price band.",
+   "formula": "Lot size (shares) × upper end of the price band (₹)",
+   "why": "It tells you the cash you need blocked in your account to apply at all.",
+   "use": "Shown on every IPO page and used in the lot table to work out the most a retail investor can bid (just under ₹2 lakh)."
+  },
+  "issue_size": {
+   "name": "Issue size",
+   "what": "The total value of shares sold in the IPO: new shares the company issues (fresh issue) plus existing shares sold by current owners (offer for sale, OFS).",
+   "formula": "Fresh issue (₹ cr) + offer for sale (₹ cr), both at the upper price",
+   "why": "Only the fresh issue brings money into the company. An OFS pays the selling shareholders, so a mostly-OFS issue does not fund growth.",
+   "use": "IPO Atlas shows the split and the share of fresh money, and lists who is selling in the OFS."
+  },
+  "sub_x": {
+   "name": "Subscription (times)",
+   "what": "How many times the shares on offer in a category were bid for by the close of bidding.",
+   "formula": "Shares bid for ÷ shares offered in that category (anchor shares excluded from the total)",
+   "why": "High demand from institutions (QIB) is usually read as a sign of confidence; very high retail or NII demand mostly means a low chance of allotment.",
+   "use": "IPO Atlas stores the exchanges' final count, read at 5:45 pm or later on the closing day, and checks that each category's times equals bids ÷ shares offered."
+  },
+  "apps": {
+   "name": "Applications",
+   "what": "The number of separate bids received across all categories.",
+   "formula": "Count of valid applications reported with the final bid data",
+   "why": "It shows how widely an IPO was bid for, not just how much money came in.",
+   "use": "Shown beside the final subscription. It is a total across categories; the registrar's basis of allotment gives the retail count."
+  },
+  "odds": {
+   "name": "Chance of allotment",
+   "what": "How likely one application is to receive shares.",
+   "formula": "Retail and small NII: shares are allotted by lottery, one minimum lot per winning applicant, so chance = minimum lots available ÷ applications. If every applicant bid only one minimum lot this equals 1 ÷ subscription; when many bid more, there are fewer applicants and the chance is higher. QIB and big NII get a share in proportion to their bid.",
+   "why": "Many sites divide 1 by the subscription and call it the chance. That is only the lowest case, so IPO Atlas says 'at least'.",
+   "use": "IPO Atlas shows the lowest likely chance from the final subscription and points to the registrar's basis of allotment for the exact figure."
+  },
+  "res": {
+   "name": "Reservation",
+   "what": "How the shares on offer are divided between investor categories under SEBI rules: QIB (institutions, including anchors), NII (high-net-worth, split into small and big) and retail.",
+   "formula": "Shares reserved per category ÷ total shares on offer",
+   "why": "A bigger retail share means more lottery winners; a bigger QIB share means institutions set more of the demand.",
+   "use": "IPO Atlas checks that the categories add up to the whole issue."
+  },
+  "lots": {
+   "name": "Lot table",
+   "what": "The smallest and largest bids allowed in each category.",
+   "formula": "Retail up to ₹2 lakh; small NII above ₹2 lakh up to ₹10 lakh; big NII above ₹10 lakh. Lots = the most whole lots under each limit at the upper price.",
+   "why": "It tells you exactly how much to bid to be counted in the category you want.",
+   "use": "Worked out from the lot size and upper price, so it is always consistent with the price band."
+  },
+  "anchor": {
+   "name": "Anchor investors",
+   "what": "Large institutions allotted up to 60% of the QIB portion one working day before the IPO opens, at the issue price.",
+   "formula": "Anchor shares × anchor price = anchor amount (₹ cr)",
+   "why": "Well-known long-term funds in the anchor book are read as support for the price; their shares are locked in, so they cannot sell on listing day.",
+   "use": "IPO Atlas lists every anchor investor and checks that their shares and amounts add up to the anchor book."
+  },
+  "lockin": {
+   "name": "Anchor lock-in",
+   "what": "The period anchor investors must wait before selling: half of their shares for 30 days and the rest for 90 days after allotment.",
+   "formula": "Allotment date + 30 days (50%) and + 90 days (remaining 50%)",
+   "why": "Unlock dates can bring extra shares to the market, which can weigh on the price.",
+   "use": "IPO Atlas works both dates out from the allotment date with one rule and lists them on the anchor lock-in calendar."
+  },
+  "prom": {
+   "name": "Promoter holding",
+   "what": "The share of the company owned by its promoters (founders and their group) before and after the IPO.",
+   "formula": "After = (promoter shares before − shares they sell in the OFS) ÷ total shares after the issue",
+   "why": "A large fall can mean promoters are cashing out; a holding that stays high keeps their interests tied to other shareholders.",
+   "use": "IPO Atlas checks the after figure against the shares before, the shares sold and the new shares issued."
+  },
+  "roce": {
+   "name": "Return on capital employed (ROCE)",
+   "what": "Operating profit earned on all the long-term money in the business, from shareholders and lenders.",
+   "formula": "EBIT (profit before interest and tax) ÷ capital employed (net worth + debt, as defined in the offer document)",
+   "why": "It shows how well the business uses all its capital, not just shareholders' money, so it is fairer than ROE for companies with debt.",
+   "use": "Shown as stated in the offer document's key performance indicators, with the period it covers."
+  },
+  "ebitda_m": {
+   "name": "EBITDA margin",
+   "what": "Operating profit before interest, tax, depreciation and amortisation, as a share of sales.",
+   "formula": "EBITDA ÷ revenue from operations × 100",
+   "why": "It shows how much the core business earns on each ₹100 of sales before financing and accounting choices.",
+   "use": "IPO Atlas works it out from the offer document's EBITDA and sales and checks that it matches the margin stated there."
+  },
+  "objects": {
+   "name": "Objects of the issue",
+   "what": "What the company says it will do with the money from the fresh issue.",
+   "formula": "Amounts as stated in the offer document; general corporate purposes can be up to 25% of the fresh money",
+   "why": "Money for new plants or products can grow the business; money to repay debt lowers interest costs; an issue that is all OFS funds nothing.",
+   "use": "IPO Atlas checks that the stated amounts add up to no more than the fresh issue."
+  },
+  "views": {
+   "name": "Brokerage views",
+   "what": "The ratings brokerages and research houses published on the IPO before it opened.",
+   "formula": "Count of each rating: Apply (or Subscribe), Neutral, Avoid, Not rated",
+   "why": "A spread of independent views is a useful check, but each house uses its own method and some have ties to the issue.",
+   "use": "The tally lists the ratings trackers record. Members also see the notes IPO Atlas has read in full, weighed by the credibility of each house."
+  },
+  "sector": {
+   "name": "Sector record",
+   "what": "How other IPOs in the same sector have done after listing over the last 12 months.",
+   "formula": "Median listing-day gain and median return from issue price of recent IPOs in the same sector; count trading above issue price today",
+   "why": "It gives context on how the market has treated similar companies. Past performance does not predict how this IPO will list.",
+   "use": "Worked out from IPO Atlas's listed-IPO tracker, excluding this IPO."
+  },
+  "pp_roe": {
+   "name": "Return on equity (power point)",
+   "what": "Profit for every ₹100 the owners have put in.",
+   "formula": "Profit after tax ÷ net worth × 100. 0 points at 5%, 10 points at 25% or more.",
+   "why": "A business that earns well on its owners' money can grow without needing much new capital.",
+   "use": "One of the 14 power points in the Atlas score. It gives 0 points at the zero-point, 10 at the ten-point and a straight line between; a missing figure scores a neutral 5."
+  },
+  "pp_roce": {
+   "name": "Return on capital (power point)",
+   "what": "Profit from the business for every ₹100 of all money used, owners' and borrowed.",
+   "formula": "ROCE as stated in the offer document for the latest full year. 0 points at 8%, 10 points at 25% or more.",
+   "why": "It is fairer than ROE for companies with debt, because it counts borrowed money too.",
+   "use": "One of the 14 power points in the Atlas score. It gives 0 points at the zero-point, 10 at the ten-point and a straight line between; a missing figure scores a neutral 5."
+  },
+  "pp_growth": {
+   "name": "Sales growth (power point)",
+   "what": "How fast sales grew each year over the full years shown.",
+   "formula": "(Latest full-year sales ÷ earliest full-year sales)^(1 ÷ years) − 1. 0 points at 0%, 10 points at 25% a year or more.",
+   "why": "Growing sales are the start of growing profits.",
+   "use": "One of the 14 power points in the Atlas score. It gives 0 points at the zero-point, 10 at the ten-point and a straight line between; a missing figure scores a neutral 5."
+  },
+  "pp_cash": {
+   "name": "Cash from profit (power point)",
+   "what": "Cash the business actually brought in, for every ₹100 of profit.",
+   "formula": "Operating cash flow ÷ profit after tax, latest full year. 0 points at 0% or less, 10 points at 80% or more.",
+   "why": "Profit that never turns into cash can hide unpaid customer bills or piled-up stock.",
+   "use": "One of the 14 power points in the Atlas score. It gives 0 points at the zero-point, 10 at the ten-point and a straight line between; a missing figure scores a neutral 5."
+  },
+  "pp_debt": {
+   "name": "Debt (power point)",
+   "what": "Borrowing for every ₹1 the owners have put in.",
+   "formula": "Borrowing ÷ net worth. 0 points at 2× or more, 10 points at 0.3× or less.",
+   "why": "Heavy borrowing makes a business fragile when sales or interest rates turn against it.",
+   "use": "One of the 14 power points in the Atlas score. It gives 0 points at the zero-point, 10 at the ten-point and a straight line between; a missing figure scores a neutral 5."
+  },
+  "pp_margin": {
+   "name": "Profit margin (power point)",
+   "what": "Profit kept from every ₹100 of sales.",
+   "formula": "Profit after tax ÷ sales × 100, latest full year. 0 points at 2%, 10 points at 15% or more.",
+   "why": "Thin margins leave little room for a bad year.",
+   "use": "One of the 14 power points in the Atlas score. It gives 0 points at the zero-point, 10 at the ten-point and a straight line between; a missing figure scores a neutral 5."
+  },
+  "pp_cust": {
+   "name": "Customer spread (power point)",
+   "what": "Share of sales from the ten biggest customers.",
+   "formula": "Top-10 customers' share of sales, latest period in the offer document. 0 points at 80% or more, 10 points at 30% or less.",
+   "why": "Losing one big customer hurts far more when a few customers bring most of the sales.",
+   "use": "One of the 14 power points in the Atlas score. It gives 0 points at the zero-point, 10 at the ten-point and a straight line between; a missing figure scores a neutral 5."
+  },
+  "pp_prem": {
+   "name": "P/E against peers (power point)",
+   "what": "How much dearer or cheaper the IPO is than its listed peers on price ÷ profit.",
+   "formula": "P/E ÷ peer median P/E − 1. 0 points at +50% or dearer, 10 points at 20% cheaper or more.",
+   "why": "Even a strong company can be a weak buy if the price is too high.",
+   "use": "One of the 14 power points in the Atlas score. It gives 0 points at the zero-point, 10 at the ten-point and a straight line between; a missing figure scores a neutral 5."
+  },
+  "pp_peg": {
+   "name": "P/E against growth (power point)",
+   "what": "Price ÷ profit, divided by profit growth (PEG).",
+   "formula": "P/E ÷ profit growth, using the slower of the yearly average over the full years and the latest year. Falling profit scores 0. 0 points at 3×, 10 points at 0.8× or less.",
+   "why": "A high P/E can be fair for a fast-growing company and dear for a slow one.",
+   "use": "One of the 14 power points in the Atlas score. It gives 0 points at the zero-point, 10 at the ten-point and a straight line between; a missing figure scores a neutral 5."
+  },
+  "pp_pb": {
+   "name": "Price to book (power point)",
+   "what": "Company value ÷ net worth after the IPO.",
+   "formula": "Market cap at the upper band ÷ net worth after the IPO. 0 points at 8× or more, 10 points at 2× or less.",
+   "why": "Paying many times the book value needs high, lasting returns to justify it.",
+   "use": "One of the 14 power points in the Atlas score. It gives 0 points at the zero-point, 10 at the ten-point and a straight line between; a missing figure scores a neutral 5."
+  },
+  "pp_qib": {
+   "name": "Institutions' demand (power point)",
+   "what": "How many times institutions (QIBs) bid for their shares.",
+   "formula": "QIB times subscribed from the exchanges' count. 0 points at 0.5×, 10 points at 20× or more. Neutral 5 before bidding opens.",
+   "why": "Institutions study the offer document closely; strong demand from them is read as confidence.",
+   "use": "One of the 14 power points in the Atlas score. It gives 0 points at the zero-point, 10 at the ten-point and a straight line between; a missing figure scores a neutral 5."
+  },
+  "pp_anchor": {
+   "name": "Anchor quality (power point)",
+   "what": "Share of the anchor book taken by mutual funds and insurers.",
+   "formula": "(Mutual fund + insurer anchor amount) ÷ anchor book × 100. 0 points at 0%, 10 points at 70% or more. Neutral 5 if there is no anchor book.",
+   "why": "Long-term domestic funds tend to hold; their presence is a quality signal.",
+   "use": "One of the 14 power points in the Atlas score. It gives 0 points at the zero-point, 10 at the ten-point and a straight line between; a missing figure scores a neutral 5."
+  },
+  "pp_stake": {
+   "name": "Family stake (power point)",
+   "what": "Promoters' holding after the IPO.",
+   "formula": "Promoter holding after the issue, from the offer document. 0 points at 50% or less, 10 points at 75% (the most allowed).",
+   "why": "Owners who keep a big stake stay tied to other shareholders' interests.",
+   "use": "One of the 14 power points in the Atlas score. It gives 0 points at the zero-point, 10 at the ten-point and a straight line between; a missing figure scores a neutral 5."
+  },
+  "pp_fresh": {
+   "name": "New money (power point)",
+   "what": "Share of the IPO that is new money for the company.",
+   "formula": "Fresh issue ÷ issue size × 100. 0 points at 0% (all sold by owners), 10 points at 70% or more.",
+   "why": "Only new money funds growth or cuts debt; an all-OFS issue is owners cashing out.",
+   "use": "One of the 14 power points in the Atlas score. It gives 0 points at the zero-point, 10 at the ten-point and a straight line between; a missing figure scores a neutral 5."
   }
+ }
 }

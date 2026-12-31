@@ -195,7 +195,7 @@
         break;
       case "roe":
         per.forEach(function (p, i) { var P = v("P", i), Nw = v("N", i); w.push(lab(i) + ": " + (P != null && Nw > 0 ? c(P) + ann(i) + (per[i].full ? " ÷ " : " ÷ ") + c(Nw) + " × 100 = " + b(n(R_[i].roe, 1) + "%") : Nw != null && Nw <= 0 ? "net worth is negative, so ROE has no meaning" : "not available")); });
-        if (R_[L].roe != null) here = "Latest full-year ROE is " + n(R_[L].roe, 1) + "% (" + lab(L) + "). In the nine tests, 20% or more passes and 15% to 20% is partial." + (multi && R_[Fi].roe != null ? " It was " + n(R_[Fi].roe, 1) + "% in " + lab(Fi) + (R_[L].roe < R_[Fi].roe ? "; a lower ROE means net worth grew faster than profit." : R_[L].roe > R_[Fi].roe ? "; a higher ROE means profit grew faster than net worth." : ".") : "") + (part.length ? " The " + lab(part[0]) + " figure is annualised, which assumes the rest of the year matches that period." : "");
+        if (R_[L].roe != null) here = "Latest full-year ROE is " + n(R_[L].roe, 1) + "% (" + lab(L) + "). In the Atlas score, the return on equity power point gives 0 points at 5% and the full 10 at 25% or more." + (multi && R_[Fi].roe != null ? " It was " + n(R_[Fi].roe, 1) + "% in " + lab(Fi) + (R_[L].roe < R_[Fi].roe ? "; a lower ROE means net worth grew faster than profit." : R_[L].roe > R_[Fi].roe ? "; a higher ROE means profit grew faster than net worth." : ".") : "") + (part.length ? " The " + lab(part[0]) + " figure is annualised, which assumes the rest of the year matches that period." : "");
         break;
       case "de":
         per.forEach(function (p, i) { var B = v("B", i), Nw = v("N", i); w.push(lab(i) + ": " + (B != null && Nw > 0 ? c(B) + " ÷ " + c(Nw) + " = " + b(n(B / Nw, 2) + "×") : "not available")); });

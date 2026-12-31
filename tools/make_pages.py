@@ -189,12 +189,13 @@ ANACSS = """.ana{background:#fff;border:1px solid #d9e4e0;border-radius:16px;pad
 def ana_html(name, kind, s):
     if kind != "calendar":
         return ""
-    rows = "".join(f'<div class="at"><div><b>{t}</b><span class="ard">•••••• ••• ••••</span></div><div style="text-align:right"><span class="tdot h">•••</span></div></div>' for t in TN9)
-    return f"""<section class="ana" id="ana" data-name="{esc(name)}"><div class="ahero"><div class="lockring"></div><div style="flex:1;min-width:240px"><div class="small" style="letter-spacing:.06em;text-transform:uppercase">IPO Atlas analysis</div>
-<h2 class="ah">See how {esc(name)} scores</h2><p class="small" style="margin:4px 0 8px">Score out of 100, the result of each of the nine tests in plain words, whether the price is fair against listed peers, the listing outlook and what brokerages say. Free with an IPO Atlas account.</p>
-<a class="abtn" href="/?signin=1&amp;next=/ipo/{s}/">Join free to see the analysis</a> <span class="small">&nbsp;No card, no password. Already a member? <a href="/?signin=1&amp;next=/ipo/{s}/">Sign in</a></span></div></div>
-<h3>The nine tests</h3><div class="atests blur">{rows}</div></section>
-<style>{ANACSS}</style><script src="/js/supabase.js"></script><script src="/js/explain.js?v=1230b" defer></script><script src="/js/analysis.js?v=1230b" defer></script>"""
+    groups = [("Business strength", 4), ("Safety", 3), ("Price", 3), ("Demand and backing", 4)]
+    gq = "".join(f'<div class="gq"><div class="small">{g}</div><div class="v teaser">••<span class="small"> / 25</span></div><div class="small">{n} power points</div></div>' for g, n in groups)
+    return f"""<section id="ana" data-name="{esc(name)}"><div class="kick">Price check and scorecard · members</div><h2 style="font-size:clamp(23px,3.4vw,31px);margin:4px 0 6px">See how {esc(name)} scores</h2>
+<p class="lead">The Atlas score out of 100 from 14 power points in 4 groups, the price against listed peers, the listing outlook and what each brokerage note says. Every point opens with its own working. Free with an IPO Atlas account.</p>
+<div class="gp">{gq}</div>
+<p style="margin:14px 0 0"><a class="abtn" href="/?signin=1&amp;next=/ipo/{s}/%23anaw">Join free to see the score</a> <span class="small">&nbsp;No card, no password. Already a member? <a href="/?signin=1&amp;next=/ipo/{s}/%23anaw">Sign in</a></span></p></section>
+<style>.v2 .abtn{{display:inline-block;background:#0E7C86;color:#fff!important;border-radius:22px;padding:10px 18px;font-weight:600;text-decoration:none}}</style><script src="/js/supabase.js"></script><script src="/js/score2.js?v=1231a" defer></script><script src="/js/analysis.js?v=1231a" defer></script>"""
 
 FTBLOCK = '<style id="ftcss">footer.ft{background:#0d2b27;color:#a9cdc1;font-size:13px;margin-top:40px}footer.ft .w{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:18px;padding:28px 20px;max-width:1180px;margin:0 auto}footer.ft a{color:#d8ebe4;text-decoration:none;display:block;margin:4px 0;font-size:13px}footer.ft a:hover{color:#f3c56b;text-decoration:underline}footer.ft b{color:#fff;display:block;margin-bottom:4px}footer.ft p{margin:0 0 8px;line-height:1.55}footer.ft p a{display:inline}</style>' + FOOT
 STUDYCSS = """main .card td{overflow-wrap:anywhere}#jbox .ji{display:flex;justify-content:space-between;gap:14px;align-items:center;padding:10px 0;border-bottom:1px solid #eef1f0}#jbox .ji span{display:block}.jbtn{display:inline-block;background:#3FA586;color:#fff;border:0;border-radius:22px;padding:9px 16px;font:600 14px Inter,sans-serif;cursor:pointer;white-space:nowrap}.jbtn:hover{background:#358f74}@media(max-width:560px){#jbox .ji{flex-direction:column;align-items:flex-start}}#jtoast{display:none;position:fixed;left:50%;bottom:84px;transform:translateX(-50%);background:#0d2b27;color:#fff;border:1px solid #d9a441;border-radius:12px;padding:12px 16px;z-index:90;max-width:min(520px,92vw)}#jtoast.bad{border-color:#e08a7a}#jtoast a{color:#f3c56b}@media print{.tick,.mbar,.btab,footer,.ana,#jbox,.cmpb,.lock,#jtoast{display:none!important}body{background:#fff}.sc{break-inside:avoid;border-color:#ccc}header{background:#0d2b27!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}.ft th{-webkit-print-color-adjust:exact;print-color-adjust:exact}}#study{margin:18px 0}.sth{font-family:"Source Serif 4",Georgia,serif;font-size:26px;margin:26px 0 10px}
@@ -212,6 +213,42 @@ table.ft{width:100%;border-collapse:collapse;font-size:14px}.ft th{background:#0
 .sbars{display:grid;gap:10px;margin:10px 0}.sb{display:grid;grid-template-columns:150px 1fr 90px;gap:10px;align-items:center;font-size:14px}.sb .t{height:14px;background:#eef1f0;border-radius:7px;overflow:hidden}.sb .t i{display:block;height:14px;border-radius:7px;background:linear-gradient(90deg,#3FA586,#d9a441)}.sb b{text-align:right}
 @media(max-width:560px){.sb{grid-template-columns:100px 1fr 70px;font-size:13px}.sc{padding:14px}}"""
 
+
+try:
+    ISS = {k: v for k, v in json.load(open("issues.json")).items() if not k.startswith("_")}
+except Exception:
+    ISS = {}
+def _row(name, kind):
+    for key in (("upcoming",) if kind == "calendar" else ("pipeline",) if kind == "pipeline" else ("listed",)):
+        for r in d.get(key, []):
+            if r.get("name") == name: return r
+    return {}
+def v2_status(name, kind):
+    r = _row(name, kind)
+    return "Listed" if kind == "listed" else (r.get("stage") or "In the pipeline") if kind == "pipeline" else (r.get("status") or "Upcoming").replace(", awaiting listing", "")
+def v2_tag(name, kind):
+    r = _row(name, kind); a = ABOUT.get(name, {})
+    bits = [r.get("ind") or "", r.get("sector") or ""]
+    return " · ".join(b for b in bits if b) or (a.get("gist", "")[:90])
+def v2_data(name, kind, info):
+    r = _row(name, kind); F = FIN.get(name, {})
+    sec = r.get("sector")
+    today = datetime.date.today()
+    rec = []
+    for x in d.get("listed", []):
+        try:
+            if x.get("sector") == sec and x.get("name") != name and (today - datetime.date.fromisoformat(x["date"])).days <= 365:
+                rec.append({"lg": x.get("lg"), "ret": x.get("ret")})
+        except Exception:
+            pass
+    pub = {k: r.get(k) for k in ("sector", "ind", "status", "open", "close", "listing", "band", "upper", "lot", "size", "sub", "fresh_pct", "stage", "date", "expected") if r.get(k) is not None}
+    lm = LM.get(name, {})
+    out = {"name": name, "kind": kind, "info": info or {}, "u": pub, "fin": F, "iss": ISS.get(name), "about": ABOUT.get(name, {}),
+           "rec": rec if sec else [], "ups": [x for x in UPDS if x.get("name") == name][:30], "lm": lm.get("lm") or [], "reg": lm.get("reg")}
+    if kind == "listed":
+        try: out["pxwhen"] = re.sub(r"<[^>]+>", "", px_when(r))
+        except Exception: pass
+    return out
 def page(name, kind, rows, intro, extra="", info=None, faq=None, desc=None, card=None):
     title = f"{name} IPO: {'listing gain, share price and return' if kind=='listed' else 'date, price band, lot size, allotment status' if kind=='calendar' else 'DRHP, issue size, financials and date'} | IPO Atlas"
     desc = (desc or f"{name} IPO: {intro}")[:158]
@@ -237,13 +274,22 @@ def page(name, kind, rows, intro, extra="", info=None, faq=None, desc=None, card
 <style>{CSS}</style><style>{TICKCSS}{NAVCSS}{DEVCSS}</style></head><body>
 {TICKER}
 {MENU}
-<header><div class="w"><a href="/">All IPOs</a><h1>{esc(name)} IPO</h1><p class="sub">{esc(intro)}</p><a class="cmpb" href="/compare/?a={s}">Compare with another IPO</a>{share_bar(name, s)}</div></header><style>.shr{{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}}.shb{{display:inline-flex;align-items:center;gap:6px;border-radius:18px;padding:7px 14px;font:600 13.5px Inter,sans-serif;text-decoration:none;border:1px solid rgba(255,255,255,.25);color:#fff!important;background:rgba(255,255,255,.06);cursor:pointer}}.shb.wa{{background:#1f9d55;border-color:#1f9d55}}.shb.tg{{background:#2a8bc8;border-color:#2a8bc8}}.about{{border-left:4px solid #3FA586}}.about .abt{{font:700 11px Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#1f7a63}}.about .abg{{font:600 16px/1.5 Inter,sans-serif;color:#0d2b27;margin:6px 0 10px}}.about .abp{{display:grid;grid-template-columns:120px 1fr;gap:10px;padding:6px 0;border-top:1px solid #eef3f1;font-size:14px}}.about .abp b{{color:#1f7a63}}.about .abs{{margin:8px 0 0}}@media(max-width:560px){{.about .abp{{grid-template-columns:1fr;gap:2px}}}}</style><style>.cmpb{{display:inline-block;margin-top:12px;border:1px solid rgba(217,164,65,.7);color:#f3c56b!important;border-radius:18px;padding:7px 14px;text-decoration:none;font-weight:600;font-size:14px}}.cmpb:hover{{background:rgba(217,164,65,.12)}}</style>
-<main class="w"><p class="small">Last updated {asof_txt()} · sources: offer documents, exchange data as reported, news.</p>
-{about_card(name)}<div class="card"><table>{trs}</table></div>{upd_card(name)}{extra}{faqhtml}
-<section id="study"><p class="small">Loading the study…</p></section>{'<section class="card" id="jbox"><h3 style="margin:0 0 8px;font-family:Source Serif 4,Georgia,serif">Never miss a step</h3><div id="jitems"></div></section>' if kind=="calendar" else ""}<script>window.__IPO={json.dumps(dict(info or {}, name=name, kind=kind))}</script><style>{STUDYCSS}</style><script src="/js/explain.js?v=1230b" defer></script><script src="/js/study.js?v=1231a" defer></script>{'<script src="/js/supabase.js"></script><script src="/js/join.js?v=1229y" defer></script>' if kind=="calendar" else ""}
-{ana_html(name, kind, s)}
-{allot_card(name)}
-<p class="small">IPO Atlas is an independent information and education site and is not registered with SEBI. Scores and assessments are analysis for information and education, not investment advice. IPO Atlas does not publish grey market premium (GMP) figures. Read the offer document before investing.</p></main>
+<div class="v2">
+<section class="hero"><div class="w"><div class="crumb"><a href="/">← All IPOs</a><span class="chip"><i></i><b id="v2st">{esc(v2_status(name, kind))}</b></span></div>
+<h1>{esc(name)} IPO</h1><p class="tag">{esc(v2_tag(name, kind))}</p>
+<div class="tiles" id="v2tiles"></div>
+<p class="upd">Last updated {asof_txt()} · from offer documents and exchange data · tap any box to learn what it means{(" · " + PXCSS + live_links(name)) if kind == "listed" else ""}</p>
+<a class="cmpb" href="/compare/?a={s}">Compare with another IPO</a>{share_bar(name, s)}</div></section>
+<section class="story" id="v2story"></section>
+<nav class="jump" aria-label="Sections of this page"><div class="w" id="v2jump"></div></nav>
+<div id="v2main"></div>
+{('<section id="anaw"><div class="w">' + ana_html(name, kind, s) + '</div></section>') if kind == "calendar" else ""}
+<section class="ch" id="faqw"><div class="w">{faqhtml}{'<section class="card" id="jbox"><h3 style="margin:0 0 8px">Never miss a step</h3><div id="jitems"></div></section>' if kind=="calendar" else ""}{allot_card(name) if kind != "pipeline" else ""}
+<p class="small" style="margin-top:14px">IPO Atlas is an independent information and education site and is not registered with SEBI. Scores and assessments are analysis for information and education, not investment advice. IPO Atlas does not publish grey market premium (GMP) figures. Read the offer document before investing.</p></div></section>
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="shT"><div class="bg" data-close></div><div class="pan"><button class="x" data-close aria-label="Close">×</button><div class="kick" id="shK"></div><h2 id="shT"></h2><div id="shB"></div></div></div>
+</div>
+<script>window.__IPO={json.dumps(dict(info or {}, name=name, kind=kind))};window.__IPO2={json.dumps(v2_data(name, kind, info), ensure_ascii=False).replace("</", "<\\/")}</script>
+<style>{STUDYCSS}</style><link rel="stylesheet" href="/css/ipo2.css?v=1231a"><script src="/js/ipo2.js?v=1231a" defer></script>{'<script src="/js/supabase.js"></script><script src="/js/join.js?v=1229y" defer></script>' if kind=="calendar" else ""}
 {STATUS_JS}{FTBLOCK}{TICKER_JS}</body></html>"""
 
 out = {}

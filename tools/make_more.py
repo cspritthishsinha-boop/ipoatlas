@@ -115,7 +115,7 @@ write("reports/index.html", page("reports/", "Indian IPO market report: listing 
  "IPO market report", "How recent Indian mainboard IPOs have actually done: by month, by sector, and from best to worst. Rebuilt every time prices update.", body, "Reports", EXTRA))
 
 # ---------------- Reviews ----------------
-body = FMT + """<div class="card"><b>How IPO Atlas reviews an IPO</b><p class="small" style="margin:6px 0 0">Every open and upcoming mainboard issue is put through the same nine tests, so issues can be compared side by side: sector momentum, valuation (P/E and P/B against listed peers), return on equity, profit growth, debt, how much money goes to the company rather than selling shareholders, demand, earnings quality, and concentration and governance. We also collect what brokerages and analysts have published and weigh them by track record. Reviews describe how an issue compares; they are not advice to apply.</p></div>
+body = FMT + """<div class="card"><b>How IPO Atlas reviews an IPO</b><p class="small" style="margin:6px 0 0">Every open and upcoming mainboard issue gets the same Atlas score out of 100, from 14 power points in 4 groups, so issues can be compared side by side: business strength (return on equity, return on capital, sales growth, cash from profit), safety (debt, profit margin, customer spread), price (P/E against peers, P/E against growth, price to book) and demand and backing (institutions' demand, anchor quality, promoter stake, new money). We also collect what brokerages and analysts have published and weigh them by track record. Reviews describe how an issue compares; they are not advice to apply.</p></div>
 <h2>Current and upcoming issues</h2><div class="rv" id="rvl"></div>
 <div class="lock"><b>Expert Panel reviews are coming.</b> Video and written reviews by a SEBI-registered research analyst, for paying members. <a href="/#pricing">Join the waitlist →</a></div>
 <script>
@@ -127,9 +127,9 @@ document.addEventListener('ipodata',()=>{const D=window.__D,t=new Date(Date.now(
  <div style="display:flex;gap:8px;flex-wrap:wrap"><a class="btn" href="/premium.html">Score &amp; full review </a><a class="btn o" href="/ipo/${SL(u.name)}/">Key facts</a></div></div>`).join('');
 });
 </script>"""
-write("reviews/index.html", page("reviews/", "IPO reviews: current and upcoming Indian IPOs scored on nine tests | IPO Atlas",
- "IPO reviews for every open and upcoming Indian mainboard issue, scored on the same nine tests, with valuation against peers and analyst views.",
- "IPO reviews", "Every open and upcoming mainboard IPO, judged the same way on nine tests, so you can compare them side by side.", body, "IPO · Reviews", EXTRA))
+write("reviews/index.html", page("reviews/", "IPO reviews: current and upcoming Indian IPOs scored on 14 power points | IPO Atlas",
+ "IPO reviews for every open and upcoming Indian mainboard issue, scored on the same 14 power points, with valuation against peers and analyst views.",
+ "IPO reviews", "Every open and upcoming mainboard IPO, judged the same way on 14 power points, so you can compare them side by side.", body, "IPO · Reviews", EXTRA))
 
 # ---------------- Brokers ----------------
 BR = [("Zerodha", "https://zerodha.com/ipo/"), ("Groww", "https://groww.in/ipo"), ("Angel One", "https://www.angelone.in/ipo"),
@@ -319,7 +319,7 @@ table.ct{width:100%;border-collapse:collapse;font-size:14.5px}.ct th{background:
 .cbtn{display:inline-block;background:#fbefd9;color:#7a5410;border:1px solid #f1d9a6;border-radius:16px;padding:6px 12px;text-decoration:none;font-weight:600;font-size:13.5px}
 .clg{display:flex;gap:14px;font-size:13px;color:var(--mute);margin:6px 0}.clg i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:5px;vertical-align:-1px}.lnk{background:none;border:0;color:#1f7a63;text-decoration:underline;cursor:pointer;font:inherit;padding:0}
 @media(max-width:640px){.ct{font-size:13px}.ct td,.ct th{padding:8px}}</style>
-<script src="/js/supabase.js"></script><script src="/js/analysis.js?v=1229y"></script><script src="/js/compare.js?v=1229y" defer></script>"""
+<script src="/js/supabase.js"></script><script src="/js/score2.js?v=1231a"></script><script src="/js/analysis.js?v=1231a"></script><script src="/js/compare.js?v=1231a" defer></script>"""
 write("compare/index.html", page("compare/", "Compare two IPOs side by side: financials, demand, returns | IPO Atlas",
  "Compare any two Indian IPOs side by side: price, demand by investor category, listing gain, revenue and profit growth, margins, ROE, debt and financial health checks.",
  "Compare two IPOs", "Pick any two IPOs, current, listed or in the pipeline, and see them side by side.", body, "Tools · Compare", EXTRA))

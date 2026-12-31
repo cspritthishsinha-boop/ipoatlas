@@ -1,0 +1,734 @@
+{
+ "_note": "Offer-document issue facts per IPO: issue structure, reservation, anchor book, objects, promoter holding, KPIs as stated in the RHP, final category-wise subscription with applications and day-wise figures, lead manager and registrar, and the brokerage views listed by trackers. Shares are whole numbers, amounts in Rs crore. Checked by tools/audit.py (sums, shares x price, promoter dilution, day-3 = final). Sources named per IPO in src.",
+ "Oswal Cables": {
+  "fv": 5,
+  "price": 106,
+  "fresh": {
+   "sh": 28301886,
+   "cr": 300.0
+  },
+  "ofs": {
+   "sh": 12736000,
+   "cr": 135.0,
+   "sellers": [
+    [
+     "Manak Chand Talera",
+     "Promoter",
+     4933766,
+     52.3
+    ],
+    [
+     "Surendra Talera",
+     "Promoter",
+     4933766,
+     52.3
+    ],
+    [
+     "Shakuntala Talera",
+     "Promoter",
+     1434234,
+     15.2
+    ],
+    [
+     "Madhu Talera",
+     "Promoter",
+     1434234,
+     15.2
+    ]
+   ]
+  },
+  "pre_sh": 189000000,
+  "post_sh": 217301886,
+  "res": [
+   [
+    "anchor",
+    12311365
+   ],
+   [
+    "qib",
+    8207576
+   ],
+   [
+    "bnii",
+    4103788
+   ],
+   [
+    "snii",
+    2051894
+   ],
+   [
+    "retail",
+    14363260
+   ]
+  ],
+  "max_allottees": {
+   "bnii": 2078,
+   "snii": 1039,
+   "retail": 101867
+  },
+  "anchor": {
+   "date": "2026-12-24",
+   "cr": 130.5,
+   "sh": 12311365,
+   "cat": [
+    [
+     "Mutual funds",
+     70.0
+    ],
+    [
+     "AIFs",
+     45.0
+    ],
+    [
+     "Foreign portfolio investors",
+     10.0
+    ],
+    [
+     "NBFCs",
+     5.5
+    ]
+   ],
+   "list": [
+    [
+     "Aditya Birla Sun Life Small Cap Fund",
+     3301797,
+     35.0
+    ],
+    [
+     "Bandhan Large & Mid Cap Fund",
+     3301797,
+     35.0
+    ],
+    [
+     "Carnelian Private Growth & Innovation Fund II",
+     1886721,
+     20.0
+    ],
+    [
+     "Carnelian Private Growth & Innovation Fund",
+     471786,
+     5.0
+    ],
+    [
+     "VQ FasterCap Fund II",
+     943431,
+     10.0
+    ],
+    [
+     "Malabar Midcap Fund",
+     943431,
+     10.0
+    ],
+    [
+     "Nuvama Crossover Opportunities Fund Series III B",
+     943431,
+     10.0
+    ],
+    [
+     "Gagandeep Credit Capital Pvt Ltd",
+     518971,
+     5.5
+    ]
+   ]
+  },
+  "obj": [
+   [
+    "Capital spending on a new project (Jaipur Unit II)",
+    178.74
+   ],
+   [
+    "Repaying part of the company's borrowings",
+    48.0
+   ],
+   [
+    "General corporate purposes",
+    null
+   ]
+  ],
+  "prom": {
+   "pre": 93.0,
+   "post": 75.04
+  },
+  "kpi": {
+   "p": [
+    "Sep-26 (6m)",
+    "FY26"
+   ],
+   "roce": [
+    13.53,
+    15.27
+   ],
+   "ebitda_m": [
+    10.42,
+    9.27
+   ]
+  },
+  "sub": {
+   "at": "2026-12-30T17:54+05:30",
+   "apps": 478826,
+   "cat": [
+    [
+     "qib",
+     1.46,
+     8207576,
+     11942982
+    ],
+    [
+     "bnii",
+     14.89,
+     4103788,
+     61114899
+    ],
+    [
+     "snii",
+     13.99,
+     2051894,
+     28706895
+    ],
+    [
+     "retail",
+     5.09,
+     14363260,
+     73124292
+    ]
+   ],
+   "nii": [
+    14.59,
+    6155682,
+    89821794
+   ],
+   "total": [
+    6.09,
+    28726518,
+    174889068
+   ],
+   "days": [
+    [
+     "28 Dec",
+     0.06,
+     0.41,
+     0.55,
+     0.27
+    ],
+    [
+     "29 Dec",
+     0.46,
+     1.83,
+     1.76,
+     1.41
+    ],
+    [
+     "30 Dec",
+     1.46,
+     14.59,
+     5.09,
+     6.09
+    ]
+   ]
+  },
+  "views_ext": [
+   [
+    "Anand Rathi",
+    "Apply"
+   ],
+   [
+    "Bajaj Financial Securities",
+    "Not rated"
+   ],
+   [
+    "Beacon Capital Advisors (Equivision)",
+    "Apply"
+   ],
+   [
+    "SBICAP Securities",
+    "Neutral"
+   ],
+   [
+    "SMC Global Securities",
+    "Not rated"
+   ],
+   [
+    "Sushil Finance",
+    "Neutral"
+   ],
+   [
+    "Swastika Investmart",
+    "Neutral"
+   ],
+   [
+    "Ventura Securities",
+    "Apply"
+   ]
+  ],
+  "lm": [
+   "Pantomath Capital Advisors"
+  ],
+  "reg": "MUFG Intime India",
+  "src": "RHP (issue structure, objects, promoter holding, KPIs); anchor allocation and final BSE + NSE bid data as compiled by Chittorgarh, 30 Dec 2026 5:54 pm; checked by arithmetic. Brokerage list as compiled by Chittorgarh, 31 Dec 2026.",
+  "ocf": {
+   "p": "FY26",
+   "v": -52.5,
+   "src": "RHP, as reported by Sushil Finance and IPO Watch"
+  },
+  "top10": {
+   "p": "Sep-26 (6m)",
+   "v": 78.8,
+   "top1": 21.6,
+   "src": "RHP"
+  }
+ },
+ "Transline Technologies": {
+  "fv": 2,
+  "price": 265,
+  "fresh": null,
+  "ofs": {
+   "sh": 16191500,
+   "cr": 429.07,
+   "sellers": [
+    [
+     "Amita Gupta",
+     "Promoter",
+     5500000,
+     145.75
+    ],
+    [
+     "RKG Enterprises Pvt Ltd",
+     "Promoter",
+     7982800,
+     211.54
+    ],
+    [
+     "Arun Gupta (HUF)",
+     "Promoter",
+     2658700,
+     70.46
+    ],
+    [
+     "Rahul Jain",
+     "Other",
+     50000,
+     1.33
+    ]
+   ]
+  },
+  "pre_sh": 89675000,
+  "post_sh": 89675000,
+  "res": [
+   [
+    "anchor",
+    4857450
+   ],
+   [
+    "qib",
+    3238300
+   ],
+   [
+    "bnii",
+    1619150
+   ],
+   [
+    "snii",
+    809575
+   ],
+   [
+    "retail",
+    5667025
+   ]
+  ],
+  "max_allottees": {
+   "bnii": 2065,
+   "snii": 1032,
+   "retail": 101196
+  },
+  "anchor": {
+   "date": "2026-12-24",
+   "cr": 128.72,
+   "sh": 4857450,
+   "cat": [
+    [
+     "Foreign portfolio investors",
+     83.0
+    ],
+    [
+     "Mutual funds",
+     25.0
+    ],
+    [
+     "AIFs",
+     15.0
+    ],
+    [
+     "NBFCs",
+     5.72
+    ]
+   ],
+   "list": [
+    [
+     "Venus Investments VCC – Venus Stellar Fund",
+     754768,
+     20.0
+    ],
+    [
+     "Longthrive Capital VCC – Trendview Capital Fund",
+     566048,
+     15.0
+    ],
+    [
+     "Lords Multigrowth Fund",
+     566048,
+     15.0
+    ],
+    [
+     "Samsung India Securities Master Investment Trust (Equity)",
+     433944,
+     11.5
+    ],
+    [
+     "Samsung India Small & Mid Cap Focus Securities Master Investment Trust (Equity)",
+     434000,
+     11.5
+    ],
+    [
+     "Taurus Ethical Fund",
+     415128,
+     11.0
+    ],
+    [
+     "ITI Mid Cap Fund",
+     377384,
+     10.0
+    ],
+    [
+     "Tiger Strategies Fund 1",
+     377384,
+     10.0
+    ],
+    [
+     "Zeta Global Funds (OEIC) PCC – Zeta Series B Fund PC",
+     377384,
+     10.0
+    ],
+    [
+     "Ashika Global Finance Pvt Ltd",
+     215666,
+     5.72
+    ],
+    [
+     "Visionary Value Fund",
+     188720,
+     5.0
+    ],
+    [
+     "Taurus Mid Cap Fund",
+     150976,
+     4.0
+    ]
+   ]
+  },
+  "obj": [],
+  "prom": {
+   "pre": 70.81,
+   "post": 52.81
+  },
+  "kpi": {
+   "p": [
+    "FY25",
+    "FY26"
+   ],
+   "roce": [
+    53.37,
+    46.99
+   ],
+   "ebitda_m": [
+    21.39,
+    22.36
+   ]
+  },
+  "sub": {
+   "at": "2026-12-30T17:55+05:30",
+   "apps": 740474,
+   "cat": [
+    [
+     "qib",
+     1.64,
+     3238300,
+     5295080
+    ],
+    [
+     "bnii",
+     42.58,
+     1619150,
+     68942216
+    ],
+    [
+     "snii",
+     24.11,
+     809575,
+     19522272
+    ],
+    [
+     "retail",
+     7.85,
+     5667025,
+     44511824
+    ]
+   ],
+   "nii": [
+    36.42,
+    2428725,
+    88464488
+   ],
+   "total": [
+    12.2,
+    11334050,
+    138271392
+   ],
+   "days": [
+    [
+     "28 Dec",
+     0.66,
+     4.99,
+     0.6,
+     1.56
+    ],
+    [
+     "29 Dec",
+     0.79,
+     9.13,
+     2.25,
+     3.31
+    ],
+    [
+     "30 Dec",
+     1.64,
+     36.42,
+     7.85,
+     12.2
+    ]
+   ]
+  },
+  "views_ext": [
+   [
+    "Anand Rathi",
+    "Apply"
+   ],
+   [
+    "Bajaj Financial Securities",
+    "Not rated"
+   ],
+   [
+    "Beacon Capital Advisors (Equivision)",
+    "Neutral"
+   ],
+   [
+    "BP Equities",
+    "Apply"
+   ],
+   [
+    "GEPL Capital",
+    "Apply"
+   ],
+   [
+    "SBICAP Securities",
+    "Apply"
+   ],
+   [
+    "SMC Global Securities",
+    "Not rated"
+   ],
+   [
+    "Sushil Finance",
+    "Apply"
+   ],
+   [
+    "Swastika Investmart",
+    "Neutral"
+   ],
+   [
+    "Ventura Securities",
+    "Apply"
+   ]
+  ],
+  "lm": [
+   "Motilal Oswal Investment Advisors"
+  ],
+  "reg": "Bigshare Services",
+  "src": "RHP (issue structure, promoter holding, KPIs); anchor allocation and final BSE + NSE bid data as compiled by Chittorgarh, 30 Dec 2026 5:55 pm; checked by arithmetic. Brokerage list as compiled by Chittorgarh, 31 Dec 2026.",
+  "ocf": {
+   "p": "FY26",
+   "v": -7.56,
+   "src": "RHP, as reported by 5paisa and DSIJ"
+  },
+  "top10": null
+ },
+ "Shriram Food Industry": {
+  "fv": 10,
+  "price": 57,
+  "fresh": {
+   "sh": 21200000,
+   "cr": 120.84
+  },
+  "ofs": {
+   "sh": 5200000,
+   "cr": 29.64,
+   "sellers": [
+    [
+     "Orient Dealtrade Pvt Ltd",
+     "Promoter",
+     500000,
+     2.85
+    ],
+    [
+     "Greta Industries Pte Ltd",
+     "Promoter",
+     4700000,
+     26.79
+    ]
+   ]
+  },
+  "pre_sh": 84000070,
+  "post_sh": 105200070,
+  "res": [
+   [
+    "qib",
+    263000
+   ],
+   [
+    "bnii",
+    5084667
+   ],
+   [
+    "snii",
+    2542333
+   ],
+   [
+    "retail",
+    18410000
+   ],
+   [
+    "emp",
+    100000
+   ]
+  ],
+  "max_allottees": {
+   "bnii": 1396,
+   "snii": 698,
+   "retail": 70807
+  },
+  "anchor": null,
+  "obj": [
+   [
+    "Repaying part of its borrowings from banks and financial institutions",
+    70.0
+   ],
+   [
+    "General corporate purposes",
+    null
+   ]
+  ],
+  "prom": {
+   "pre": 100.0,
+   "post": 74.9
+  },
+  "kpi": {
+   "p": [
+    "Jun-26 (3m)",
+    "FY26"
+   ],
+   "roce": [
+    5.45,
+    15.11
+   ],
+   "ebitda_m": [
+    4.47,
+    4.25
+   ]
+  },
+  "sub": {
+   "at": "2026-12-30T17:54+05:30",
+   "apps": 463050,
+   "cat": [
+    [
+     "qib",
+     23.03,
+     263000,
+     6057480
+    ],
+    [
+     "bnii",
+     29.97,
+     5084667,
+     152399520
+    ],
+    [
+     "snii",
+     14.1,
+     2542333,
+     35856340
+    ],
+    [
+     "retail",
+     7.36,
+     18410000,
+     135462600
+    ],
+    [
+     "emp",
+     9.24,
+     100000,
+     924300
+    ]
+   ],
+   "nii": [
+    24.68,
+    7627000,
+    188255860
+   ],
+   "total": [
+    12.53,
+    26400000,
+    330700240
+   ],
+   "days": [
+    [
+     "28 Dec",
+     15.27,
+     7.78,
+     0.44,
+     2.71
+    ],
+    [
+     "29 Dec",
+     15.81,
+     13.85,
+     2.24,
+     5.74
+    ],
+    [
+     "30 Dec",
+     23.03,
+     24.68,
+     7.36,
+     12.53
+    ]
+   ]
+  },
+  "views_ext": [],
+  "lm": [
+   "Choice Capital Advisors"
+  ],
+  "reg": "MUFG Intime India",
+  "src": "RHP (issue structure, objects, promoter holding, KPIs); final BSE + NSE bid data as compiled by Chittorgarh, 30 Dec 2026 5:54 pm; checked by arithmetic. No anchor book (net offer split 1% QIB, 29% NII, 70% retail).",
+  "ocf": {
+   "p": "FY26",
+   "v": 89.0,
+   "src": "RHP, as reported by IPO Central and Multibagg"
+  },
+  "top10": {
+   "p": "Jun-26 (3m)",
+   "v": 76.87,
+   "top1": 13.99,
+   "src": "RHP, as reported by Multibagg and Ventura"
+  }
+ }
+}

@@ -117,7 +117,7 @@
     if (!PREM) rows.push('<tr><td>Score, nine tests, valuation</td><td colspan="2"><a class="cbtn" href="/?signin=1&amp;next=' + encodeURIComponent(url) + '">Join free to compare scores</a></td></tr>');
     else {
       var sc = function (x) { return x ? "<b>" + x.score + "</b>/100 · " + esc(x.lab) : '<span class="small">Not on the current calendar</span>'; };
-      row("Score and assessment", sc(sa2), sc(sb2), better(sa2 ? sa2.lvl * 1000 + sa2.score : null, sb2 ? sb2.lvl * 1000 + sb2.score : null, true), "Assessment level first (it includes valuation and analyst views), then score");
+      row("Score and assessment", sc(sa2), sc(sb2), better(sa2 ? sa2.lvl * 1000 + sa2.score : null, sb2 ? sb2.lvl * 1000 + sb2.score : null, true), "Atlas score band first, then the score out of 100");
       row("Valuation", sa2 ? esc(sa2.val) : "–", sb2 ? esc(sb2.val) : "–");
       row("Analyst consensus", sa2 ? esc(sa2.cons) : "–", sb2 ? esc(sb2.cons) : "–");
     }
@@ -158,6 +158,7 @@
     var sbc = window.supabase.createClient("https://ykxbypjgkrcfuddtkwks.supabase.co", "sb_publishable_Hl1g73gVKz87w1tx9UCwag_LHuMW8UK");
     var s = await sbc.auth.getSession(); if (!s.data.session) return;
     var r = await sbc.from("premium_data").select("data").eq("id", "full").maybeSingle(); var PD = r.data && r.data.data; if (!PD) return;
+    if (window.__ipoLoad) await window.__ipoLoad();
     PREM = {}; (PD.upcoming || []).forEach(function (u) { try { PREM[u.name] = window.__ipoScore(PD, u); } catch (e) {} });
     render();
   }
