@@ -275,7 +275,7 @@ def page(name, kind, rows, intro, extra="", info=None, faq=None, desc=None, card
 {TICKER}
 {MENU}
 <div class="v2">
-<section class="hero"><div class="w"><div class="crumb"><a href="/">← All IPOs</a><span class="chip"><i></i><b id="v2st">{esc(v2_status(name, kind))}</b></span></div>
+<section class="hero"><div class="w"><div class="crumb"><a href="/">All IPOs</a><span class="chip"><i></i><b id="v2st">{esc(v2_status(name, kind))}</b></span></div>
 <h1>{esc(name)} IPO</h1><p class="tag">{esc(v2_tag(name, kind))}</p>
 <div class="tiles" id="v2tiles"></div>
 <p class="upd">Last updated {asof_txt()} · from offer documents and exchange data · tap any box to learn what it means{(" · " + PXCSS + live_links(name)) if kind == "listed" else ""}</p>
@@ -289,7 +289,7 @@ def page(name, kind, rows, intro, extra="", info=None, faq=None, desc=None, card
 <div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="shT"><div class="bg" data-close></div><div class="pan"><button class="x" data-close aria-label="Close">×</button><div class="kick" id="shK"></div><h2 id="shT"></h2><div id="shB"></div></div></div>
 </div>
 <script>window.__IPO={json.dumps(dict(info or {}, name=name, kind=kind))};window.__IPO2={json.dumps(v2_data(name, kind, info), ensure_ascii=False).replace("</", "<\\/")}</script>
-<style>{STUDYCSS}</style><link rel="stylesheet" href="/css/ipo2.css?v=1231a"><script src="/js/ipo2.js?v=1231a" defer></script>{'<script src="/js/supabase.js"></script><script src="/js/join.js?v=1229y" defer></script>' if kind=="calendar" else ""}
+<style>{STUDYCSS}</style><link rel="stylesheet" href="/css/ipo2.css?v=1231a"><script src="/js/ipo2.js?v=1231b" defer></script>{'<script src="/js/supabase.js"></script><script src="/js/join.js?v=1229y" defer></script>' if kind=="calendar" else ""}
 {STATUS_JS}{FTBLOCK}{TICKER_JS}</body></html>"""
 
 out = {}
