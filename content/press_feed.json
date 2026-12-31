@@ -1,7 +1,19 @@
 {
  "_note": "IPO Atlas press feed. Shown on the homepage runner and as 'From the press' on hub pages (js/nav.js reads this file; no rebuild needed). Rules: only links you opened or that a search result returned with that exact URL; headline exactly as published; one line 'why' in our own words, no copied text, no GMP figures, no buy/sell views of our own; tags from: news, gmp, subscription, listing, performance, allotment, reviews, anchor, apply, tax. Newest first; keep at most 60 items. Every item must have 'topic', one of: trends, rules, apply, issues, demand, listing, views (see 'topics'); choose the one that best fits what a reader learns from the article. The Learn page groups articles by topic.",
- "updated": "2026-12-30",
+ "updated": "2026-12-31",
  "items": [
+  {
+   "title": "Transline Technologies IPO allotment: How to check status online on NSE, BSE, Bigshare Services; listing date, time revealed",
+   "outlet": "Upstox",
+   "date": "2026-12-31",
+   "url": "https://upstox.com/news/market-news/ipo/transline-technologies-ipo-allotment-how-to-check-status-online-on-nse-bse-bigshare-services-listing-date-time-revealed/article-205856/",
+   "why": "Step-by-step guide to checking whether you got Transline Technologies shares on the exchange and registrar sites, with the final demand figure.",
+   "tags": [
+    "allotment",
+    "apply"
+   ],
+   "topic": "apply"
+  },
   {
    "title": "85 IPO stocks sustain gains in 2026; 5 deliver over 150% returns",
    "outlet": "Business Standard",
@@ -123,6 +135,18 @@
     "performance"
    ],
    "topic": "listing"
+  },
+  {
+   "title": "India's IPO in 2026: Jio, NSE headline acts but many others sink",
+   "outlet": "Siasat Daily",
+   "date": "2026-12-28",
+   "url": "https://www.siasat.com/indias-ipo-in-2026-jio-nse-headline-acts-but-many-others-sink-3604665/",
+   "why": "A year-end look at how the big 2026 listings fared, noting that roughly a third of mainboard IPOs now trade below their issue price.",
+   "tags": [
+    "performance",
+    "listing"
+   ],
+   "topic": "trends"
   },
   {
    "title": "Worst Performing IPOs Of 2026: IPOs Delivered Negative Returns",
@@ -269,6 +293,18 @@
     "apply"
    ],
    "topic": "issues"
+  },
+  {
+   "title": "Big Offers, Uneven Rewards: Inside India’s 22 New-Age Tech IPOs Worth ₹32,860 Cr In 2026",
+   "outlet": "Inc42",
+   "date": "2026-12-25",
+   "url": "https://inc42.com/features/big-offers-uneven-rewards-inside-indias-22-new-age-tech-ipos-worth-₹32860-cr-in-2026/",
+   "why": "Reviews every 2026 tech-startup listing, showing how widely returns varied and how much of the money raised was fresh capital.",
+   "tags": [
+    "performance",
+    "news"
+   ],
+   "topic": "trends"
   },
   {
    "title": "Year Ender 2026 | More Companies, Smaller Issues And A Changing Indian IPO Market",
@@ -563,17 +599,6 @@
    "topic": "rules"
   },
   {
-   "title": "Carlsberg IPO review: Strong brands, growth plans drive 'subscribe' calls",
-   "outlet": "Business Standard",
-   "date": "2026-12-17",
-   "url": "https://www.business-standard.com/amp/markets/news/carlsberg-ipo-review-strong-brands-growth-plans-drive-subscribe-calls-126121700186_1.html",
-   "why": "A round-up of what named brokerages said about the issue; their views, not ours.",
-   "tags": [
-    "reviews"
-   ],
-   "topic": "views"
-  },
-  {
    "title": "Advisory on publication and dissemination of information relating to Grey Market Premium",
    "outlet": "SEBI",
    "date": "2026-12-16",
@@ -610,18 +635,6 @@
    "topic": "rules"
   },
   {
-   "title": "23 companies to see IPO lock-in expiry by Nov-end; Jio Platforms in focus",
-   "outlet": "Business Standard",
-   "date": "2026-11-16",
-   "url": "https://www.business-standard.com/amp/markets/news/23-companies-to-see-ipo-lock-in-expiry-by-nov-end-jio-platforms-in-focus-126111600876_1.html",
-   "why": "Which recent listings had anchor shares unlocking, and where they traded against issue price.",
-   "tags": [
-    "anchor",
-    "performance"
-   ],
-   "topic": "listing"
-  },
-  {
    "title": "IPOs delivered 21% average listing gains, but did investors actually make money?",
    "outlet": "Business Today",
    "date": "2026-11-04",
@@ -632,18 +645,6 @@
     "apply"
    ],
    "topic": "trends"
-  },
-  {
-   "title": "What should you do with your loss-making investments in SME IPOs?",
-   "outlet": "Business Standard",
-   "date": "2026-10-08",
-   "url": "https://www.business-standard.com/amp/finance/personal-finance/what-should-you-do-with-your-loss-making-investments-in-sme-ipos-126100801592_1.html",
-   "why": "About half of 2026's SME listings trade below issue; how to think about weak holdings.",
-   "tags": [
-    "performance",
-    "listing"
-   ],
-   "topic": "listing"
   },
   {
    "title": "Blockbuster IPOs, lacklustre returns: 7 of 11 trade below issue price",
