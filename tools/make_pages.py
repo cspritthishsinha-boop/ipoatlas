@@ -71,7 +71,8 @@ def fmt_t(t):
     except Exception:
         return esc(t)
 def upd_li(x, show_name=False):
-    nm = (f'<a href="/ipo/{slug(x["name"])}/"><b>{esc(x["name"])}</b></a> · ' if show_name and x.get("name") else "")
+    _pg = x.get("name") in {r.get("name") for k in ("upcoming", "pipeline", "listed") for r in d.get(k, [])}  # no page once a company leaves the data (L21)
+    nm = ((f'<a href="/ipo/{slug(x["name"])}/"><b>{esc(x["name"])}</b></a> · ' if _pg else f'<b>{esc(x["name"])}</b> · ') if show_name and x.get("name") else "")
     srcl = (f'<a href="{esc(x["url"])}" rel="noopener nofollow" target="_blank">{esc(x.get("src") or "source")}</a>' if x.get("url") else esc(x.get("src") or ""))
     return (f'<li style="margin:0 0 10px"><span class="small" style="color:#5b7a72">{fmt_t(x.get("time"))}' + (f' · {esc(x["kind"])}' if x.get("kind") else "") + f'</span><br>{nm}{esc(x.get("text"))}'
             + (f'<br><span class="small">Source: {srcl}</span>' if srcl else "") + "</li>")
@@ -463,7 +464,7 @@ hubs["ipo-news/"] = cpage("ipo-news/", "IPO news and updates today: listings, su
     + '<div id="pressnow"></div>'
     + ('<h2>Learnings from earlier news</h2><p class="small">Updates older than a week move here, oldest last, so you can see how each IPO developed.</p><details class="card"><summary style="cursor:pointer;font-weight:600">Show ' + str(len(_ol)) + ' earlier updates</summary><ul style="list-style:none;padding:0;margin:12px 0 0">' + _ll + '</ul></details>' if _ol else '')
     + '<div id="presslearn"></div><p class="hint">Updates come from exchange notices and pages, offer documents and named news outlets. Intraday prices are indicative and may be delayed. IPO Atlas does not publish GMP. Information and education, not investment advice.</p>',
-    "IPO updates", itemlist(list(dict.fromkeys(x["name"] for x in UPDS if x.get("name")))))
+    "IPO updates", itemlist(list(dict.fromkeys(x["name"] for x in UPDS if x.get("name") in {r.get("name") for k in ("upcoming", "pipeline", "listed") for r in d.get(k, [])}))))
 
 # ---------- Monthly IPO Report Card (public, shareable) ----------
 _L = [x for x in d.get("listed", []) if x.get("ret") is not None and re.match(r"\d{4}-\d\d-\d\d$", str(x.get("date") or ""))]
