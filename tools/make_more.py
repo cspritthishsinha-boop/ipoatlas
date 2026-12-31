@@ -234,7 +234,7 @@ SV = [("Free for everyone", "", [
         ("", "Anchor unlock calendar", "When anchor investors in recent IPOs become free to sell.", "/anchor-investors/"),
         ("", "Buyback, rights, NCD, OFS", "Current corporate actions with prices, ratios and dates.", "/buyback/")]),
       ("Free with a member account", "Sign in with your email. No card, no password.", [
-        ("", "Full IPO analysis", "Nine-test score, valuation against listed peers, listing outlook and analyst views for every open and upcoming IPO.", "/premium.html"),
+        ("", "Full IPO analysis", "Atlas score from 14 power points, valuation against listed peers, listing outlook and analyst views for every open and upcoming IPO.", "/premium.html"),
         ("", "What changed since your last visit", "A summary of new IPOs, price bands and subscription moves since you last came.", "/premium.html")]),
       ("Coming soon", "", [
         ("", "Expert Panel (paid)", "Video and written reviews by a SEBI-registered research analyst. Join the waitlist for launch pricing.", "/#pricing"),
