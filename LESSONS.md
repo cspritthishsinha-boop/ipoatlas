@@ -187,3 +187,11 @@ Never loosen a check to make it pass. Fix the data.
 - Check: audit.py warns when others.json is more than 2 days old and fails on any row closed more than 60 days ago (old file: 3 errors; fixed: 0).
 - Rule change: "Full refresh" step 6 now names the others.json refresh.
 - Principles: P3 (every dated input has a freshness limit). Also from this review: read every check's own result line before pushing; a chained command that greps the output can hide a failed check (a broken /ipo/ link was live for six minutes).
+
+## L24 · 31 Dec 2026 · A market read named only part of the cause of a move, and quoted an unconfirmed figure
+- What happened: the Macro risk read (written by the 18:07 run) said Brent was "up about 5–6% after fresh Houthi strikes on Riyadh", citing "Trading Economics about $89.1". Reuters (via EnergyNow, 31 Dec) put Brent at $89.46, up 6.1% on the March contract, and named reports that the US is weighing new strikes on Iran as the main driver, with Houthi attacks on Saudi Arabia alongside; early-day reports with the Houthi news alone showed a rise of 2–4%. The Trading Economics figure could not be confirmed. The same sentence was in the 18:07 changes entry. Found by Dobbie's manager re-verifying market figures. Score unchanged (0.5).
+- Root cause: the cause of the move was taken from one early-day headline and kept after later reports named a bigger driver; no rule said a cause must be named by two sources, and nothing checked that the reads match the stored market figures.
+- Fix: read and changes entry reworded with both causes and the Reuters figure (master data, members' 'full', site).
+- Check: factcheck.py now fails when the Index trend read does not name market.nifty, when the Macro risk read names no Brent price within 2% of market.crude, or when the Macro risk score does not follow the Brent bands (planted mismatches give 3 items; current data 0). A cause cannot be checked by script, so the rule below covers it.
+- Rule change: a market read or news line names the cause of a move only when two Coverage-list or wire sources name it, and uses the latest report of the day, not the first headline.
+- Principles: P2 (a read must match its figure), true wording (Quality standard).

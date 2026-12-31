@@ -84,6 +84,22 @@ for _r in _mk.get("manual", []):
         except ValueError: out.append(("Market", "date", f"{_r.get('k')} read names an impossible date {_d} {_m}"))
     if _ds and max(_ds) < _lim:
         out.append(("Market", "stale", f"{_r.get('k')} read's newest date is {max(_ds).isoformat()}, more than 2 trading days old: '{_r.get('read')}'"))
+# The market reads must agree with the stored market figures and their own scores (P2; LESSONS L24, manager 31 Dec 2026):
+# Index trend names market.nifty; Macro risk names a Brent price within 2% of market.crude and its v follows the Brent bands.
+for _r in _mk.get("manual", []):
+    _t = (_r.get("read") or "").replace(",", "")
+    if _r.get("k") == "Index trend" and _mk.get("nifty") is not None:
+        _nums = [float(x) for x in _re.findall(r"\b\d{4,6}(?:\.\d+)?\b", _t)]
+        if not any(abs(x - float(_mk["nifty"])) < 0.01 for x in _nums):
+            out.append(("Market", "read", f"Index trend read does not name the stored Nifty close {_mk['nifty']}: '{_r.get('read')}'"))
+    if _r.get("k") == "Macro risk" and _mk.get("crude") is not None:
+        _c = float(_mk["crude"]); _usd = [float(x) for x in _re.findall(r"\$\s?(\d+(?:\.\d+)?)", _t)]
+        _band = [x for x in _usd if x not in (75.0, 90.0)]
+        if not any(abs(x - _c) / _c <= 0.02 for x in _band):
+            out.append(("Market", "read", f"Macro risk read names no Brent price within 2% of market.crude {_c}: '{_r.get('read')}'"))
+        _v = 1 if _c < 75 else (0.5 if _c <= 90 else 0)
+        if _r.get("v") != _v:
+            out.append(("Market", "score", f"Macro risk v={_r.get('v')} but Brent {_c} gives {_v} (1 below $75, 0.5 $75-90, 0 above $90)"))
 # Market news (premium page) is shown as current news: nothing older than 7 days (Quality standard "Current"; LESSONS L12)
 for _n in _mk.get("news", []):
     if (_n.get("date") or "") < (_today - _dt.timedelta(days=7)).isoformat():
