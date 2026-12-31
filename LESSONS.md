@@ -126,3 +126,11 @@ Never loosen a check to make it pass. Fix the data.
 - Check: financials.json now records `d_at`, the time the closing figure was read. audit.py fails from 7 pm on the closing day if `d_at` is missing or earlier than 17:45 IST on the closing day (the old data gives the error; current data passes). Swept the three calendar IPOs: Oswal 17:54 and Transline 17:55 are final.
 - Rule change: the closing figure is the exchanges' final count read at 17:45 IST or later (Chittorgarh's live report or BSE/NSE), with `d_at` stored. Any earlier reading is a "near close" item only.
 - Principles: P3, P8.
+
+## L16 · 31 Dec 2026 · Retired wording survived a rename
+- What happened: after the score changed to 14 power points, "Nine-test scores" was still on the home page hero, the services page and the compare page. The owner spotted it on review.
+- Root cause: the sweep searched for "nine tests" only; the hyphenated "Nine-test" (and a copy inside the make_more.py generator) slipped through, and nothing checked the built site as a whole.
+- Fix: all three corrected at the source (index.html, make_more.py, compare.js, v4.py).
+- Check: audit.py now scans every built HTML, JS and JSON file for any spelling of the retired wording (nine/9, space, hyphen or non-breaking hyphen, test/check/checkpoint) and fails. Proven on a planted line.
+- Rule change: when a term is renamed, add an audit pattern for the old term in every spelling before calling the change done, and fix generators, not just their output.
+- Principles: P3, P8.
