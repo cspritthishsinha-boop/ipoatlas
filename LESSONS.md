@@ -118,3 +118,11 @@ Never loosen a check to make it pass. Fix the data.
 - Check: audit.py fails when any closing figure in financials.json `d` (overall, QIB, NII or retail) is below a reading published earlier in updates.json, including the second sources named in `src` (the 30 Dec data gives the error; current data passes). Swept all 119 companies with closing figures: no other case.
 - Rule change: a closing figure needs two sources from the Coverage list or the exchange, and must be at least every earlier reading; if a named source shows a higher figure, the close is rechecked, not stored.
 - Principles: P3, P5 and the new P8.
+
+### L15 (31 Dec 2026): closing subscription read before the exchanges' final count
+- What happened: Shriram Food Industry's closing subscription was stored as 12.51x (retail 7.34x), read from IPO Nex at 5:03 pm on 30 Dec. The exchanges' final count at 5:54 pm was 12.53x (retail 7.36x). Found by the manager while comparing competitor pages for the owner.
+- Root cause: bids placed up to 5 pm are still being added to the BSE + NSE count until about 5:45 pm, so a 5:03 pm reading is not final. L14's check (close never below an earlier reading) cannot catch a reading that is a little low but higher than every earlier one.
+- Fix: 12.53x (QIB 23.03x, NII 24.68x, retail 7.36x) from the exchange final count via Chittorgarh, 5:54 pm; master data, financials.json `d`, public data.json, both premium_data rows, and a Correction item in updates.json. Score unchanged.
+- Check: financials.json now records `d_at`, the time the closing figure was read. audit.py fails from 7 pm on the closing day if `d_at` is missing or earlier than 17:45 IST on the closing day (the old data gives the error; current data passes). Swept the three calendar IPOs: Oswal 17:54 and Transline 17:55 are final.
+- Rule change: the closing figure is the exchanges' final count read at 17:45 IST or later (Chittorgarh's live report or BSE/NSE), with `d_at` stored. Any earlier reading is a "near close" item only.
+- Principles: P3, P8.

@@ -127,6 +127,15 @@ for u in D.get("upcoming", []):
             err(f"{n}: data.json sub {s}x is not the closing figure {d[3]}x (financials.json d)")
         elif u.get("qib") is not None and abs(d[0] - u["qib"]) > 0.005:
             err(f"{n}: data.json qib {u['qib']}x is not the closing QIB figure {d[0]}x (financials.json d)")
+    # L15 (31 Dec 2026): the closing figure must be the exchanges' final count, which lands at about 5:45 pm IST,
+    # not a tracker's reading at 5:03 pm (Shriram Food stored 12.51x at 5:03 pm; the final was 12.53x at 5:54 pm).
+    # financials.json d_at records when the stored closing figure was taken; it must be on the closing day at or after 17:45 IST.
+    if d and len(d) == 4 and c and (today > c or (today == c and _ist_hour >= 19)):
+        da = (F.get(n) or {}).get("d_at") or ""
+        if not da:
+            err(f"{n}: closing subscription has no d_at time (financials.json); store when the final count was read (17:45 IST or later)")
+        elif da[:10] == c.isoformat() and da[11:16] < "17:45":
+            err(f"{n}: closing subscription was read at {da[11:16]} IST, before the exchanges' final count (17:45 or later); recheck the close")
     if d and len(d) == 4:
         lo, hi = min(d[:3]), max(d[:3])
         if not (lo - 0.01 <= d[3] <= hi + 0.01): err(f"{n}: overall subscription {d[3]}x is outside its category range {d[:3]}")

@@ -1,6 +1,14 @@
 {
- "updated_at": "2026-12-31T09:55+05:30",
+ "updated_at": "2026-12-31T12:40+05:30",
  "items": [
+  {
+   "time": "2026-12-31T12:40+05:30",
+   "name": "Shriram Food Industry",
+   "kind": "Correction",
+   "text": "Correction: the final subscription at the close of bidding on 30 Dec was 12.53 times (QIB 23.03x, NII 24.68x, retail 7.36x), not 12.51 times. The earlier figure was taken at 5:03 pm, before the exchanges' final count. Allotment is due on 31 Dec and listing on 4 Jan.",
+   "src": "Exchange final count (BSE + NSE) at 5:54 pm IST, via Chittorgarh; InvestorGain 12.53x",
+   "url": "https://www.chittorgarh.com/report/ipo-subscription-status-live-bidding-data-bse-nse/21/"
+  },
   {
    "time": "2026-12-31T09:55+05:30",
    "name": "Oswal Cables",
