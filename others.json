@@ -255,39 +255,6 @@
    "retail": "2026-12-11",
    "note": "Floor about 8.8% below the 9 Dec close of Rs 162.25. 10% reserved for retail.",
    "source": "Business Today, Multibagg"
-  },
-  {
-   "name": "Life Insurance Corporation (LIC)",
-   "seller": "Government of India",
-   "floor": 382,
-   "stake": "Up to 6.5%",
-   "size": "Over Rs 31,500 cr raised",
-   "nonretail": "2026-08-04",
-   "retail": null,
-   "note": "",
-   "source": "Kotak Neo, NewKerala"
-  },
-  {
-   "name": "Coal India",
-   "seller": "Government of India",
-   "floor": 412,
-   "stake": "Up to 2%",
-   "size": "About Rs 5,000 cr",
-   "nonretail": "2026-05-27",
-   "retail": "2026-05-29",
-   "note": "Floor about 10% below market.",
-   "source": "Business Today, Tribune"
-  },
-  {
-   "name": "Indian Railway Finance Corp (IRFC)",
-   "seller": "Government of India",
-   "floor": 104,
-   "stake": "Up to 4%",
-   "size": "Up to Rs 5,430 cr",
-   "nonretail": "2026-02-25",
-   "retail": "2026-02-26",
-   "note": "",
-   "source": "Asianet, Free Press Journal"
   }
  ]
 }

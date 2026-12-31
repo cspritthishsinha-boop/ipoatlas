@@ -179,3 +179,11 @@ Never loosen a check to make it pass. Fix the data.
 - Check: factcheck.py fails when listed prices are stored as a day's close and market.px_read is missing or earlier than 16:00 IST that day (old data fails; fixed data passes); audit.py warns after 16:00 on any of today's prices that still carry a reading time, so the evening hourly runs re-read the close. qa.py's NaN check covers the home table with timed prices.
 - Rule change: a closing price is read at or after 16:00 IST from a page that labels it the close (or the previous close the next morning); record the reading time in market.px_read. A CMP read earlier is stored with its time.
 - Principles: P1, P3, and from L19: every format the rules allow must have a working display path.
+
+## L23 · 31 Dec 2026 · A daily job that nobody's task pointed to
+- What happened: others.json (buybacks, rights issues, NCDs, OFS) was last refreshed on 22 Dec, nine days ago, and still held three OFS rows from Feb–Aug 2026 (IRFC, Coal India, LIC), against the rule to drop rows closed more than 60 days ago. Found by Dobbie's manager while covering for the 5:23 pm refresh, which left no trace today.
+- Root cause: the 5:23 pm task follows the "Full refresh" steps, but the others.json work was written in a separate section and was not one of those steps; no check looked at the file's age or its old rows.
+- Fix: the three old OFS rows dropped and /ofs/ rebuilt. New items since 22 Dec are not yet researched: the 5:23 pm refresh does it from 1 Jan (audit warns until then).
+- Check: audit.py warns when others.json is more than 2 days old and fails on any row closed more than 60 days ago (old file: 3 errors; fixed: 0).
+- Rule change: "Full refresh" step 6 now names the others.json refresh.
+- Principles: P3 (every dated input has a freshness limit). Also from this review: read every check's own result line before pushing; a chained command that greps the output can hide a failed check (a broken /ipo/ link was live for six minutes).

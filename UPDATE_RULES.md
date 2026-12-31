@@ -62,7 +62,8 @@ Mainboard IPOs only (no SME), from the day the DRHP is filed. Sources, most cred
 3. New mainboard price bands for the next ~3 weeks and new DRHP filings or SEBI approvals: add to `upcoming` or `pipeline`.
 4. New views and takes; review `news_adj`.
 5. Market figures (Nifty close and date, FII MTD and YTD, Brent, 10-year G-sec) and the five manual tests; market news.
-6. Changes, log, `as_of`, `updated_at`; validate with `python3 -c "import json;json.load(open('data.json'))"`.
+6. Buybacks, rights issues, NCDs and OFS: refresh `others.json` exactly as the "Others" section below says (new rows, changed dates, drop rows closed more than 60 days ago, set its `updated_at`), then `python3 tools/make_others.py`. audit.py warns when others.json is more than 2 days old and fails on a row closed more than 60 days ago (added 31 Dec 2026, LESSONS L23).
+7. Changes, log, `as_of`, `updated_at`; validate with `python3 -c "import json;json.load(open('data.json'))"`.
 
 ## Hourly monitor
 

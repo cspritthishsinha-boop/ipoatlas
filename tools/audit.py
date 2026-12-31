@@ -254,6 +254,16 @@ for _f in ("js/ipo2.js", "js/analysis.js"):
     _t = open(os.path.join(_root, _f), encoding="utf-8").read()
     for _m in re.finditer(r'\["([^"\[\]]*[÷][^"\[\]]*)"\s*(?:\+[^,]*)?,[^\[\]]*?,\s*1\]', _t):
         if " = " not in _m.group(1): err(f"{_f}: result row '{_m.group(1)[:60]}' does not name its ratio (add ' = <ratio name>')")
+# Buyback / rights / NCD / OFS (others.json): refreshed on every 5:23 pm run; rows closed more than 60 days ago are dropped (LESSONS L23)
+_oth = json.load(open(os.path.join(_root, "others.json")))
+_ou = str(_oth.get("updated_at") or "")[:10]
+if not _ou or dt.date.fromisoformat(_ou) < today - dt.timedelta(days=2):
+    warn(f"others.json last refreshed {_ou or 'never'}: the 5:23 pm full refresh must research new buybacks, rights issues, NCDs and OFS every day")
+for _k, _keys in (("buyback", ("close",)), ("rights", ("close",)), ("ncd", ("close",)), ("ofs", ("retail", "nonretail"))):
+    for _r in _oth.get(_k, []):
+        _c = next((_r.get(x) for x in _keys if _r.get(x)), None)
+        if _c and dt.date.fromisoformat(str(_c)[:10]) < today - dt.timedelta(days=60):
+            err(f"others.json {_k}: {_r.get('name')} closed {_c}, more than 60 days ago: drop the row")
 print(f"Audit {dt.datetime.now():%Y-%m-%d %H:%M}: {len(E)} errors, {len(W)} warnings")
 for m in E: print("ERROR", m)
 for m in W: print("WARN ", m)
