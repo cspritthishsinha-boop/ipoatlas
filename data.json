@@ -1,6 +1,6 @@
 {
 "as_of": "2026-12-30",
-"updated_at": "2026-12-31T12:25+05:30",
+"updated_at": "2026-12-31T14:15+05:30",
 "market": {
 "nifty": 25078.65,
 "nifty_date": "2026-12-30",
@@ -1404,6 +1404,28 @@
 "source": "https://www.chittorgarh.com/ipo/premier-industrial-corporation-ipo/2674/"
 },
 {
+"name": "Cult.fit",
+"sector": "Consumer & retail",
+"stage": "SEBI approved",
+"date": "2026-10-12",
+"size": 4000,
+"fresh_pct": null,
+"expected": "",
+"note": "Fitness centres and home-fitness company. SEBI gave its observations on 12 Oct 2026 (Inc42); fresh issue of up to ₹950 cr plus an offer for sale of up to 17.86 cr shares; size of about ₹4,000 cr is an estimate (PRIME Database via Business Today). FY26 net loss ₹251.86 cr on revenue from operations of ₹1,720.61 cr.",
+"source": "https://inc42.com/buzz/cult-fit-gets-sebi-clearance-for-₹950-cr-ipo/"
+},
+{
+"name": "Torrent Gas",
+"sector": "Metals, mining & energy",
+"stage": "SEBI approved",
+"date": "2026-06-25",
+"size": null,
+"fresh_pct": 0,
+"expected": "",
+"note": "City gas distribution company of the Torrent group. Filed through SEBI's confidential pre-filing route in March 2026; SEBI cleared the draft in June 2026; updated draft filed in September 2026. The whole issue is an offer for sale of up to 33.5 cr shares by promoter Torrent Investments, so the company gets no money. FY26 PAT ₹280.85 cr.",
+"source": "https://www.chittorgarh.com/ipo/torrent-gas-ipo/2982/"
+},
+{
 "name": "Avaada Electro",
 "sector": "Metals, mining & energy",
 "stage": "SEBI approved",
@@ -1548,7 +1570,7 @@
 "text": "Data updated."
 },
 {
-"date": "2026-12-30",
+"date": "2026-12-31",
 "text": "Data updated."
 },
 {
