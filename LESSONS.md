@@ -142,3 +142,9 @@ Never loosen a check to make it pass. Fix the data.
 - Fix: js/ipo2.js v=1231e says "the loss narrowed/widened N%", "a loss turned into a profit" or "a profit turned into a loss", and leaves profit out when a year is missing. The Study Pack's Excel "Profit growth" is blank when either year is a loss (js/pack.js).
 - Check: qa.py fails when an IPO page says "profit up/down N%" while either of the two latest full-year profits is zero or a loss, and --quick now also loads every such page (old ipo2.js: Razorpay and Travelstack fail; new: 0). Swept all 27 pages: all read correctly.
 - Principle: P2 (a label must say exactly what the number is). New: P9 Signs before ratios: a percentage change, ratio or multiple is shown only when the inputs have the signs it assumes; otherwise say it in words.
+## L18 · 31 Dec 2026 · A fixed label came back in a new script
+- What happened: on the new IPO pages (js/ipo2.js, Change 6), the listing tile read "close on listing day vs issue", its sheet said the gain is "measured at the day's close" with a "Listing-day close" row, and "The IPO in 60 seconds" read "Listed at ₹142, +7.7% on day one" for Supreet Chemicals (₹142 is the issue price; it opened at ₹153). The stored `lg` is worked from the NSE opening price (UPDATE_RULES), the same fault fixed in js/study.js on 30 Dec (Bug #20). Found by Dobbie's read-through.
+- Root cause: the 30 Dec fix changed one script's label but added no check, so the rewrite in ipo2.js repeated it.
+- Fix (js/ipo2.js v=1231d): tile "Listing gain · NSE opening price vs issue"; sheet "Listing price (NSE opening), worked out from the gain ~₹153.0"; 60-second line "Issue price ₹142; opened +7.7% on listing day".
+- Check: audit.py fails if any js file describes the listing gain as a closing-price figure (proved on the old ipo2.js: 3 errors).
+- Principles: P2 (labels say exactly what the number is), P3 (every fix gets a check).

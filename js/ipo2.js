@@ -76,7 +76,7 @@
   if (K === "listed") {
     var info = D.info || {};
     TL = [["ip", "Issue price", info.issue != null ? "₹" + IN(info.issue, info.issue % 1 ? 2 : 0) : "–", "per share"],
-      ["lg", "Listing-day gain", info.lg != null ? SG(info.lg) : "–", "close on listing day vs issue"],
+      ["lg", "Listing gain", info.lg != null ? SG(info.lg) : "–", "NSE opening price vs issue"],
       ["cmp", "Latest price", info.cmp != null ? "₹" + IN(info.cmp, 2) : "–", D.pxwhen || "not live"],
       ["ret", "Return to date", info.ret != null ? SG(info.ret) : "–", "from the issue price"],
       peTile || ["sub", "Demand", subNow != null ? X(subNow) : "–", "final count"],
@@ -117,7 +117,7 @@
   if (K === "listed") {
     var inf = D.info || {};
     ex("ip", { k: "Key fact", t: "Issue price", one: "The price at which shares were given out in the IPO.", rows: [["Issue price", inf.issue != null ? "₹" + inf.issue : "–", 1]], why: "Every gain or loss is measured from this price." });
-    if (inf.lg != null) ex("lg", { k: "Key fact", t: "Listing-day gain", one: "How much the price moved on the first day of trading, measured at the day's close.", rows: [["Issue price", "₹" + inf.issue], ["Listing-day close", "₹" + IN(inf.issue * (1 + inf.lg / 100), 2)], ["Gain", SG(inf.lg), 1]], why: "It shows the first-day mood. What matters for a long-term holder is what happens after." });
+    if (inf.lg != null) ex("lg", { k: "Key fact", t: "Listing gain", one: "How far the first traded price on NSE (the listing price) was above or below the issue price.", rows: [["Issue price", "₹" + inf.issue], ["Listing price (NSE opening), worked out from the gain", "~₹" + IN(inf.issue * (1 + inf.lg / 100), 1)], ["Gain", SG(inf.lg), 1]], why: "It shows the first-day mood. What matters for a long-term holder is what happens after." });
     if (inf.cmp != null) ex("cmp", { k: "Key fact", t: "Latest price", one: "The last price we have. It is not live: tap through to NSE or BSE for the live price.", rows: [["Latest price", "₹" + inf.cmp, 1], ["When", D.pxwhen || "see the date shown"]], why: "Prices change all day; this is for learning, not trading." });
     if (inf.ret != null) ex("ret", { k: "Key fact", t: "Return to date", one: "How much the share has gained or lost since the IPO.", rows: [["Issue price", "₹" + inf.issue], ["Latest price", "₹" + inf.cmp], ["Latest ÷ issue − 1", SG(inf.ret), 1]], why: "It shows how IPO buyers who held on have done so far." });
   }
@@ -138,7 +138,7 @@
   var PN = [];
   if (A.gist || U.ind) PN.push(["who", "Who", E(U.ind || U.sector || "The company"), E(inr(A.gist || "")), "#fin", "See the financials"]);
   if (issue) PN.push(["deal", "The deal", CR(issue) + (freshPct != null ? (freshPct === 0 ? ", all sold by owners" : ", " + PC(freshPct, 0) + " new money") : ""), I && I.obj && I.obj.filter(function (o) { return o[1]; }).length ? "New money goes to: " + I.obj.filter(function (o) { return o[1]; }).map(function (o) { return E(o[0].charAt(0).toLowerCase() + o[0].slice(1)) + " (" + CR(o[1]) + ")"; }).join("; ") + "." : freshPct === 0 ? "The company gets none of the money; the selling shareholders do." : "", I ? "#issue" : "#fin", I ? "See the issue" : "See more"]);
-  if (K === "listed" && D.info && D.info.issue != null && D.info.ret != null) PN.push(["chart", "The result", "Listed at ₹" + IN(D.info.issue, D.info.issue % 1 ? 2 : 0) + (D.info.lg != null ? ", " + SG(D.info.lg) + " on day one" : ""), "Now " + (D.info.cmp != null ? "₹" + IN(D.info.cmp, 2) : "") + ": " + SG(D.info.ret) + " from the issue price" + (D.pxwhen ? " (" + E(D.pxwhen) + ")" : "") + ".", "#more", "See more"]);
+  if (K === "listed" && D.info && D.info.issue != null && D.info.ret != null) PN.push(["chart", "The result", "Issue price ₹" + IN(D.info.issue, D.info.issue % 1 ? 2 : 0) + (D.info.lg != null ? "; opened " + SG(D.info.lg) + " on listing day" : ""), "Now " + (D.info.cmp != null ? "₹" + IN(D.info.cmp, 2) : "") + ": " + SG(D.info.ret) + " from the issue price" + (D.pxwhen ? " (" + E(D.pxwhen) + ")" : "") + ".", "#more", "See more"]);
   if (subNow != null && (afterClose || biddingOpen || K === "listed")) PN.push(["crowd", "The crowd", X(subNow) + " bid: " + zone(subNow)[3].toLowerCase(), S ? "Institutions " + X(S.cat.filter(function (c) { return c[0] === "qib"; })[0][1]) + ", rich individuals " + X(S.nii[0]) + ", retail " + X(S.cat.filter(function (c) { return c[0] === "retail"; })[0][1]) + "." : d4 ? "Institutions " + X(d4[0]) + ", rich individuals " + X(d4[1]) + ", retail " + X(d4[2]) + "." : "", "#demand", "See the demand"]);
   else if (open_) PN.push(["cal", "When", "Bidding " + dd(open_) + (close_ ? " to " + dd(close_) : ""), list_ ? "Listing " + dw(list_) + ". The demand meter goes live when bidding opens." : "", "#dates", "See the dates"]);
   else if (F.R) PN.push(["chart", "The numbers", "Sales " + CR(F.R[0]), "Profit " + (F.P ? CR(F.P[0]) : "–") + " in the period to " + F.p.split(",")[0] + ".", "#fin", "See the financials"]);

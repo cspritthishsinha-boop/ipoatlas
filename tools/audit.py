@@ -234,6 +234,13 @@ for _dp, _dn, _fn in os.walk(_root):
             _ctx = _t[max(0, _m.start() - 12):_m.end() + 12]
             if re.search(r"nine market tests", _ctx, re.I): continue
             err(f"retired wording '{_m.group(0)}' in {os.path.relpath(os.path.join(_dp, _f), _root)}")
+# Listing gain `lg` is worked from the NSE opening (listing) price, never the day's close (LESSONS L18; Bug #20 in study.js, again in ipo2.js).
+_lgrx = re.compile(r"close on listing day vs issue|Listing-day close\"|measured at the day's close", re.I)
+for _f in sorted(os.listdir(os.path.join(_root, "js"))):
+    if not _f.endswith(".js"): continue
+    _t = open(os.path.join(_root, "js", _f), encoding="utf-8", errors="ignore").read()
+    for _m in _lgrx.finditer(_t):
+        err(f"js/{_f}: listing gain described as a closing-price figure ('{_m.group(0)}'); lg uses the NSE opening price")
 print(f"Audit {dt.datetime.now():%Y-%m-%d %H:%M}: {len(E)} errors, {len(W)} warnings")
 for m in E: print("ERROR", m)
 for m in W: print("WARN ", m)

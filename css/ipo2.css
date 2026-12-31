@@ -1,5 +1,5 @@
 /* IPO Atlas company page v2 (Change 6, 31 Dec 2026). Everything is scoped to .v2 so the rest of the site is untouched. */
-.v2{--t:#0E7C86;--td:#0A5F67;--sea:#0E3B40;--c:#F2725E;--cd:#9A3324;--mint:#E8F6F7;--m2:#CFE9EB;--line:#DDEDEF;--ink:#122B30;--body:#47636A;--mute:#5E777D;--g:#1D7A5A;--r:#C0392B;--cs:#FEEDEA;color:var(--ink);font:16px/1.55 "IBM Plex Sans",system-ui,sans-serif;text-align:left}
+.v2{--t:#0E7C86;--td:#0A5F67;--sea:#0E3B40;--c:#F2725E;--cd:#9A3324;--mint:#E8F6F7;--m2:#CFE9EB;--line:#DDEDEF;--ink:#122B30;--body:#47636A;--mute:#536C72;--g:#1D7A5A;--r:#C0392B;--cs:#FEEDEA;color:var(--ink);font:16px/1.55 "IBM Plex Sans",system-ui,sans-serif;text-align:left}
 .v2 *{box-sizing:border-box;min-width:0}
 .v2 p,.v2 li,.v2 span,.v2 div{text-align:left}
 .v2 h1,.v2 h2,.v2 h3{font-family:Newsreader,Georgia,serif;font-weight:600;line-height:1.12;margin:0;color:var(--ink)}
@@ -32,7 +32,7 @@ html{scroll-padding-top:120px}
 .v2 .upd{font-size:12.5px;color:var(--mute);margin:10px 0 0}
 .v2 .hero .shr{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
 .v2 .hero .shb{width:auto!important;flex:none;display:inline-flex;align-items:center;border-radius:18px;padding:7px 14px;font:600 13.5px "IBM Plex Sans",sans-serif;text-decoration:none;border:1px solid var(--m2);cursor:pointer}
-.v2 .hero .shb.wa{background:#1f9d55!important;border-color:#1f9d55!important;color:#fff!important}.v2 .hero .shb.tg{background:#2a8bc8!important;border-color:#2a8bc8!important;color:#fff!important}
+.v2 .hero .shb.wa{background:#18733F!important;border-color:#18733F!important;color:#fff!important}.v2 .hero .shb.tg{background:#1F6595!important;border-color:#1F6595!important;color:#fff!important}
 .v2 .hero .cmpb{display:inline-block;margin-top:12px;border:1px solid var(--m2);border-radius:18px;padding:7px 14px;text-decoration:none;font-weight:600;font-size:14px;background:#fff}
 .v2 .hero .cmpb{color:var(--td)!important;border-color:var(--m2);background:#fff}
 .v2 .hero .shb{color:var(--td)!important;border-color:var(--m2)!important;background:#fff!important}
@@ -156,3 +156,4 @@ html{scroll-padding-top:120px}
 .v2 .sring{width:110px;height:110px;border-radius:50%;display:grid;place-items:center}
 .v2 .sring>div{width:84px;height:84px;border-radius:50%;background:#fff;display:grid;place-items:center;text-align:center}
 .v2 .teaser{filter:blur(5px);pointer-events:none;user-select:none}
+.v2 .hero .small a,.fsnote a{color:#0A5F67}
