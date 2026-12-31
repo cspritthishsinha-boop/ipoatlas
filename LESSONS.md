@@ -156,3 +156,10 @@ Never loosen a check to make it pass. Fix the data.
 - Check: the pre-publish sweep opens every key-fact and financial sheet on all IPO pages and fails on script errors, NaN, undefined, Infinity or a ratio row without its name.
 - Rule change: every new field a page reads must have a missing-data path, shown as a plain note, never a blank or NaN.
 - Principles: P3, P8.
+
+## L20 · 31 Dec 2026 · Undated price in a quick answer; stray sector label
+- What happened: every listed IPO page's quick answer "How has X performed since listing?" gave "the latest price of ₹507.6" with no date, while the tiles above say "as of 30 Dec close". Hindustan Coca-Cola Holdings was filed under sector "Consumer", which matches no other company, so sector groupings would split it off.
+- Root cause: the FAQ text in make_pages.py was written before the "every price dated" rule and was not swept when px_when() was added; sector labels were free text with no list.
+- Fix: the answer now reads "At ₹507.60, as of 30 Dec close (our latest stored price, not live) …" (also in the FAQ structured data); sector set to "Consumer & retail" in master, members' and public data.
+- Check: audit.py fails on any sector outside the site's 13 labels (proved: 1 error on the old data).
+- Principles: P2 (every number carries its time), P3 (every fix gets a check).

@@ -1,6 +1,6 @@
 
 <style id="hpcss">
-#hp{--t:#0E7C86;--td:#0A5F67;--sea:#0E3B40;--c:#F2725E;--cd:#B83A28;--mint:#E8F6F7;--line:#DDEDEF;--ink:#122B30;--body:#47636A;--mute:#5E777D;--g:#1D7A5A;--r:#B83A28;--am:#9A6A12;color:var(--ink);font-family:"IBM Plex Sans",Inter,system-ui,sans-serif;text-align:left}
+#hp{--t:#0E7C86;--td:#0A5F67;--sea:#0E3B40;--c:#F2725E;--cd:#B83A28;--mint:#E8F6F7;--line:#DDEDEF;--ink:#122B30;--body:#47636A;--mute:#4E676D;--g:#1D7A5A;--r:#B83A28;--am:#80590C;color:var(--ink);font-family:"IBM Plex Sans",Inter,system-ui,sans-serif;text-align:left}
 #hp :where(*:not(svg,svg *)){all:revert}
 #hp *{box-sizing:border-box;min-width:0}
 #hp h1,#hp h2,#hp h3{font-family:Newsreader,"Source Serif 4",Georgia,serif;font-weight:600;line-height:1.1;margin:0;letter-spacing:-.01em;color:var(--ink)}
@@ -37,7 +37,7 @@
 #hp .st[aria-expanded=true] .dot{outline:2px solid #fff;outline-offset:3px}
 #hp .st .ws{margin-top:10px;font-size:13px;color:#fff;line-height:1.35;min-height:52px}
 #hp .st .ws small{display:block;color:#A9CBC8;font-size:12px}
-#hp .st.zero .ws{color:#7FA3A0}
+#hp .st.zero .ws{color:#8FB3B0}
 #hp .drawer{position:relative;margin-top:10px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:14px;padding:14px 16px}
 #hp .drawer h3{font-family:"IBM Plex Sans",sans-serif;font-size:15px;color:#fff;margin:0 0 4px}
 #hp .drawer p{margin:0 0 10px;font-size:14px;color:#BFD8D5}

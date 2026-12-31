@@ -290,7 +290,7 @@ GUIDES = [
 <h2>4. If you were allotted</h2><p>The shares appear in your demat account on T+2, and you can see them in your broker's holdings, but you can sell them only from listing day (T+3). The issue price is the final price fixed within the band; if you bid at the cut-off price and the final price is lower than the top of the band, the difference is released with the rest of the blocked amount.</p>
 <p class="small">Sources: SEBI circular of 9 August 2023 on reducing the listing timeline to T+3 (voluntary from 1 September 2023, mandatory from 1 December 2023), and SEBI's T+3 timetable as set out in its board papers; closing times also as published by Chittorgarh.</p>
 <p>See the dates for every open issue on <a href="/ipos-this-week/">IPOs this week</a>, and registrar links on the <a href="/ipo-allotment-status/">allotment status page</a>.</p>
-<script src="/js/guides.js?v=1230c" defer></script>""" + GFOOT),
+<script src="/js/guides.js?v=1231g" defer></script>""" + GFOOT),
  ("retail-vs-hni-quota", "Retail, HNI (NII) and QIB quotas in an IPO: how much you can apply for and how shares are allotted",
   "Who counts as retail, small HNI, big HNI and QIB in an Indian IPO, how much each can bid, what share of the issue each gets, and how allotment works when an IPO is oversubscribed.",
   "Retail, HNI and QIB quotas", "Who can bid how much, what share of the issue each group gets, and how shares are allotted when demand is high.",
@@ -312,7 +312,7 @@ GUIDES = [
 <p class="warn">Subscription figures show how much demand there was in each category, but they do not tell you your own chance of allotment exactly: that depends on the number of applications, not only the amount bid. The registrar's basis of allotment, published after T+1, gives the final figures.</p>
 <p class="small">Sources: SEBI (Issue of Capital and Disclosure Requirements) Regulations, 2018, as amended, including the 2022 changes to NII allotment and the anchor changes reported by Business Standard (6 November 2025); category limits as also published by Chittorgarh.</p>
 <p>Track demand by category on the <a href="/subscription/">live subscription page</a>, or work out your amount with the <a href="/calculators/#app">application calculator</a>.</p>
-<script src="/js/guides.js?v=1230c" defer></script>""" + GFOOT),
+<script src="/js/guides.js?v=1231g" defer></script>""" + GFOOT),
 ]
 import json as _json, datetime as _dt
 try: GN = _json.load(open(os.path.join(ROOT, "content", "guides_news.json")))

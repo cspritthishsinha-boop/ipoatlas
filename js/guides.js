@@ -63,7 +63,7 @@
     }
     if (k === "quota" && pick) {
       var one = pick.lot * pick.upper, rmax = Math.floor(200000 / one), smin = rmax + 1, smax = Math.floor(1000000 / one), bmin = smax + 1;
-      h = "<p>Worked example with <b>" + link(pick) + "</b>: price band upper end ₹" + pick.upper + ", lot of " + pick.lot + " shares.</p><table><tr><th>Category</th><th>Lots you can apply for</th><th>Amount at upper price</th></tr>" +
+      h = "<p>Worked example with <b>" + link(pick) + "</b>: price band upper end ₹" + pick.upper + ", lot of " + pick.lot + " shares." + (open.indexOf(pick) < 0 && soon.indexOf(pick) < 0 && pick.close ? " Its bidding closed on " + dm(pick.close) + ", so this is only an example of the arithmetic; no IPO is open for bidding today." : "") + "</p><table><tr><th>Category</th><th>Lots you can apply for</th><th>Amount at upper price</th></tr>" +
         "<tr><td>Retail (up to ₹2 lakh)</td><td>1 to " + rmax + "</td><td>" + inr(one) + " to " + inr(rmax * one) + "</td></tr>" +
         "<tr><td>Small HNI / sNII (₹2–10 lakh)</td><td>" + smin + " to " + smax + "</td><td>" + inr(smin * one) + " to " + inr(smax * one) + "</td></tr>" +
         "<tr><td>Big HNI / bNII (above ₹10 lakh)</td><td>" + bmin + " and more</td><td>" + inr(bmin * one) + "+</td></tr></table>";

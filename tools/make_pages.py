@@ -350,7 +350,7 @@ for l in d.get("listed", []):
     n = l["name"]; regn, regu = reg_link(n)
     faq = [(f"When did {n} list?", f"{n} listed on {dm(l.get('date'))} at an issue price of Rs {_ip(l.get('issue'))}."),
            (f"What was the {n} IPO listing gain?", (f"The listing-day gain was {sg(l['lg'])} over the issue price." if l.get("lg") is not None else "Not available.")),
-           (f"How has {n} performed since listing?", (f"At the latest price of Rs {l['cmp']}, the return from the issue price is {sg(l['ret'])}." if l.get("ret") is not None else "Not available."))]
+           (f"How has {n} performed since listing?", ((f"At Rs {l['cmp']:,.2f}, {re.sub(r'<[^>]+>', '', px_when(l)).replace(' · delayed', '')} (our latest stored price, not live), the return from the issue price is {sg(l['ret'])}." if isinstance(l.get("cmp"), (int, float)) else f"The return from the issue price is {sg(l['ret'])}.") if l.get("ret") is not None else "Not available."))]
     if regn: faq.append((f"Who is the {n} IPO registrar?", f"{esc(regn)}" + (f". Check allotment on its <a href='{regu}' rel='noopener'>allotment page</a>." if regu else ".")))
     desc = f"{n} IPO listed {dm(l.get('date'))} at Rs {_ip(l.get('issue'))}" + (f", listing gain {sg(l['lg'])}" if l.get("lg") is not None else "") + (f", return {sg(l['ret'])} since issue" if l.get("ret") is not None else "") + ". Financials, registrar and full study."
     _f = [("Issue price", f"₹{l.get('issue'):g}" if isinstance(l.get("issue"), (int, float)) else f"₹{l.get('issue')}"), ("Listing-day gain", sg(l["lg"]) if l.get("lg") is not None else "–"), ("Sector", str(l.get("sector") or "–"))]
@@ -374,11 +374,18 @@ def itemlist(items):
 lnk = lambda n: f'<a href="/ipo/{slug(n)}/">{esc(n)}</a>'
 sgn = lambda v: "–" if v is None else f'<span class="{"pos" if v >= 0 else "neg"}">{"+" if v > 0 else ""}{v}%</span>'
 up_rows = "".join(f"<tr><td>{lnk(u['name'])}</td><td>{esc(u.get('status'))}</td><td>{dm(u.get('open'))} – {dm(u.get('close'))}</td><td>{esc(u.get('band'))}</td><td>{u.get('lot') or '–'}</td><td>{('Rs ' + format(round(u['lot']*u['upper']), ',')) if u.get('lot') and u.get('upper') else '–'}</td><td>{('Rs ' + format(u['size'], ',') + ' cr') if u.get('size') else '–'}</td><td>{dm(u.get('listing')) or '–'}</td></tr>" for u in d.get("upcoming", []))
-pipe_rows = "".join(f"<tr><td>{lnk(p['name'])}</td><td>{esc(p.get('stage'))}</td><td>{dm(p.get('date')) or '–'}</td><td>{esc(p.get('sector'))}</td><td>{('Rs ' + format(p['size'], ',') + ' cr') if p.get('size') else '–'}</td></tr>" for p in d.get("pipeline", []))
+_STG = {"SEBI approved": 0, "DRHP filed": 1, "Pre-filing": 2}  # nearest to an IPO first, newest date first within a stage
+_pipe = sorted(d.get("pipeline", []), key=lambda p: (_STG.get(p.get("stage"), 3), -int(str(p.get("date") or "0000-00-00")[:10].replace("-", "") or 0)))
+pipe_rows = "".join(f"<tr><td>{lnk(p['name'])}</td><td>{esc(p.get('stage'))}</td><td>{dm(p.get('date')) or '–'}</td><td>{esc(p.get('sector'))}</td><td>{('Rs ' + format(p['size'], ',') + ' cr') if p.get('size') else '–'}</td></tr>" for p in _pipe)
+def ut(u):
+    """'2026-12-31T14:15+05:30' -> '31 Dec 2026, 2:15 PM'"""
+    try:
+        x = datetime.datetime.fromisoformat(str(u)[:16]); return f"{x.day} {x:%b %Y}, {(x.hour + 11) % 12 + 1}:{x:%M} {'AM' if x.hour < 12 else 'PM'}"
+    except Exception: return esc(str(u).replace("T", " ").split("+")[0])
 hubs = {}
 hubs["upcoming-ipo/"] = cpage("upcoming-ipo/", "Upcoming IPOs in India: this week, next week and the pipeline | IPO Atlas",
     f"Every upcoming mainboard IPO in India: open and close dates, price band, lot size, minimum investment, issue size and listing date, plus companies that have filed with SEBI. Updated {dm(upd[:10])}.",
-    "Upcoming IPOs in India", f"Mainboard IPOs opening this week and next, and every company in the SEBI pipeline. Updated {esc(upd.replace('T', ' ').split('+')[0])} IST.",
+    "Upcoming IPOs in India", f"Mainboard IPOs opening this week and next, and every company in the SEBI pipeline. Updated {ut(upd)} IST.",
     HUBCSS + '<div class="card hub"><h2 style="margin-top:0">IPO calendar: open, upcoming and closed</h2><table><tr><th>Company</th><th>Status</th><th>Bidding</th><th>Price band</th><th>Lot</th><th>Min. investment</th><th>Issue size</th><th>Listing</th></tr>' + up_rows + '</table></div>'
     + '<div class="card hub"><h2 style="margin-top:0">IPO pipeline: filed with SEBI</h2><table><tr><th>Company</th><th>Stage</th><th>Date</th><th>Sector</th><th>Proposed size</th></tr>' + pipe_rows + '</table></div>'
     + '<p class="hint">Tap any company for its dates, financials, timeline and allotment link. Check results after bidding on our <a href="/ipo-allotment-status/">IPO allotment status</a> page. IPO Atlas uses uses offer documents and exchange filings, names every news source and does not publish GMP. Information and education, not investment advice.</p>',
@@ -439,7 +446,7 @@ wk_body = (HUBCSS + f'<div class="card"><p style="font-size:17px;margin:0">{lead
     + '<div class="card"><h2 style="margin-top:0">Allotment</h2><ul style="line-height:1.9;padding-left:18px">' + evli(ev["allots"], lambda v: "") + '</ul><p class="hint"><a href="/ipo-allotment-status/">Check allotment status →</a></p></div>'
     + '<div class="card"><h2 style="margin-top:0">Listing</h2><ul style="line-height:1.9;padding-left:18px">' + evli(ev["lists"], lambda v: (f" · listing gain {sgn(v['listed'].get('lg'))}" if v.get('listed') else "")) + '</ul></div></div>'
     + '<div class="card hub"><h2 style="margin-top:0">Coming up next: SEBI pipeline</h2><table><tr><th>Company</th><th>Stage</th><th>Date</th><th>Sector</th><th>Proposed size</th></tr>' + pipe_rows + '</table></div>'
-    + f'<p class="hint">Updated automatically, last on {esc(upd.replace("T", " ").split("+")[0])} IST. Built from offer documents and exchange filings, with every news source named; IPO Atlas does not publish GMP. Information and education, not investment advice.</p>')
+    + f'<p class="hint">Updated automatically, last on {ut(upd)} IST. Built from offer documents and exchange filings, with every news source named; IPO Atlas does not publish GMP. Information and education, not investment advice.</p>')
 _wk = [v["name"] for k in ev for _, v in ev[k]]
 hubs["ipos-this-week/"] = cpage("ipos-this-week/", f"IPOs this week ({_mon.strftime('%d %b')}–{_sun.strftime('%d %b %Y')}): open, closing, allotment, listing | IPO Atlas",
     lead[:155], f"IPOs this week: {_mon.strftime('%d %b')} – {_sun.strftime('%d %b %Y')}", "Every mainboard IPO opening, closing, allotting and listing this week, updated through the week.",

@@ -59,6 +59,12 @@ for n in set(names):
     if names.count(n) > 1 and not (n in [u["name"] for u in D.get("upcoming", [])] and n in [u["name"] for u in D.get("listed", [])]):
         warn(f"{n}: appears more than once across lists")
 
+# ---------- one sector list (the sector record, scoreboard and hubs group by exact label; Bug #43, 31 Dec 2026) ----------
+SECTORS = {"Capital goods & electricals", "Tech & internet", "Financial services", "Consumer & retail", "Real estate & construction", "Metals, mining & energy", "Jewellery", "Chemicals & materials", "Healthcare & pharma", "Other", "Auto & auto components", "Defence & precision", "Textiles"}
+for _k in ("upcoming", "listed", "pipeline"):
+    for _r in D.get(_k, []):
+        if _r.get("sector") and _r["sector"] not in SECTORS: err(f"{_r.get('name')}: sector '{_r['sector']}' is not one of the site's sector labels")
+
 # ---------- one plan list: Join page and homepage must agree with content/plans.json ----------
 try:
     _PL = json.load(open("content/plans.json"))
