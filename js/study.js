@@ -31,8 +31,10 @@
       var anc = iso(t.anc) || (O ? wday(O, -1) : null), cred = A ? wday(A, 1) : null;
       if (!L && C) L = wday(C, 3);
       var guessOC = false; if (!C && L) { C = wday(L, -3); guessOC = true; } if (!O && C) { O = wday(C, -2); guessOC = true; } if (!A && C) A = wday(C, 1); if (!anc && O) anc = wday(O, -1); if (!cred && A) cred = wday(A, 1);
-      st = [{ l: "Anchor bidding", d: anc, e: !t.anc }, { l: "Opens", d: O, e: guessOC }, { l: "Closes", d: C, e: guessOC }, { l: "Allotment", d: A, e: !t.A }, { l: "Refunds & demat credit", d: cred, e: true }, { l: "Listing", d: L, e: !(t.L || I.listing || I.date) }];
-      st.forEach(function (s) { s.done = s.d && s.d <= today; s.est = s.e; });
+      st = [{ l: "Anchor bidding", d: anc, e: !t.anc, h: 17 }, { l: "Opens", d: O, e: guessOC, h: 10 }, { l: "Closes", d: C, e: guessOC, h: 17 }, { l: "Allotment", d: A, e: !t.A, h: 18 }, { l: "Refunds & demat credit", d: cred, e: true, h: 18 }, { l: "Listing", d: L, e: !(t.L || I.listing || I.date), h: 10 }];
+      /* a step counts as done only after its IST cut-off on the day (SEBI T+3 timetable: close 5 pm, basis of allotment by 6 pm, demat credit by 6 pm, listing 10 am) */
+      var istH = (Date.now() + 5.5 * 36e5) % 864e5 / 36e5;
+      st.forEach(function (s) { s.done = s.d && (s.d < today || (+s.d === +today && istH >= s.h)); s.est = s.e; });
     }
     var n = st.length, W = 800, H = 150, x0 = 70, x1 = W - 70, step = (x1 - x0) / (n - 1), y = 64;
     var lastDone = -1; st.forEach(function (s, i) { if (s.done) lastDone = i; });
@@ -123,6 +125,8 @@
     if (rc != null) sum.push((F.useS ? "Sales" : F.hasSplit ? "Total income" : "Revenue") + " grew <b>" + pc(rc, 0).replace("+", "") + " a year</b> from " + per[first].lab + " to " + per[last].lab + ".");
     else if (yrs > 0 && v("R", first) && v("R", last)) sum.push((F.useS ? "Sales" : F.hasSplit ? "Total income" : "Revenue") + " moved from " + cr(v("R", first)) + " cr to " + cr(v("R", last)) + " cr" + (tiny ? " (the early year is too small a base for a fair growth rate)." : "."));
     if (pcg != null) sum.push("Profit grew <b>" + pc(pcg, 0).replace("+", "") + " a year</b>" + (pcg > (rc || 0) ? ", faster than revenue, so margins widened." : (rc != null ? ", slower than revenue, so margins narrowed." : ".")));
+    var pyo = yo("P", last), ryo = yo("R", last), rw = F.useS ? "sales" : F.hasSplit ? "total income" : "revenue";
+    if (pcg != null && pyo != null && pyo < 0 && yrs > 1) sum.push("But in <b>" + per[last].lab + "</b> alone profit fell <b>" + Math.abs(pyo).toFixed(0) + "%</b>" + (ryo != null ? " while " + rw + (ryo < 0 ? " fell " : " rose ") + Math.abs(ryo).toFixed(0) + "%" : "") + ", so the yearly average hides the latest drop.");
     else if (lossAll) sum.push("The company made a <b>loss in every year</b> shown" + (v("P", last) > v("P", first) ? ", though losses are narrowing." : "."));
     else if (!allProfit) sum.push("Profits have been <b>uneven</b>, with at least one loss year.");
     var mw = function (m) { return m >= 0 ? "keeps about <b>₹" + m.toFixed(0) + "</b>" : "loses about <b>₹" + (-m).toFixed(0) + "</b>"; };
@@ -134,8 +138,9 @@
           (sh >= 10 || (ofp != null && ofp >= 25) ? ": a large part of the profit does not come from the core business." : sh >= 5 || (ofp != null && ofp >= 10) ? ", worth watching." : ", a small share.") + (peak ? " In " + per[peak.i].lab + " it was <b>" + (peak.s * 100).toFixed(1) + "%</b>, so that year's profit leaned on it." : "") + (F.oi ? " " + esc(F.oi) : "")); }
       else if (F.oi) sum.push(esc(F.oi)); }
     if (lr.de != null) sum.push("Borrowing is <b>" + lr.de.toFixed(2) + "×</b> its own funds" + (lr.de > 2 ? ", which is high unless it is a lender." : lr.de > 1 ? ", moderate." : ", comfortable."));
-    var ck = [[F.useS ? "Sales growing" : "Revenue growing", rc != null ? rc > 0 : null], ["Profitable in every period shown, including the latest", allProfit && !(lpP != null && lpP < 0)], ["Profit growing faster than revenue", pcg != null && rc != null ? pcg > rc : null],
-      ["Return on equity 15% or more", lr.roe != null ? lr.roe >= 15 : null], ["Borrowing below 1× own funds", lr.de != null ? lr.de < 1 : null], ["Profit margin improving", !tiny && lr.pm != null && fr.pm != null && yrs > 0 ? lr.pm > fr.pm : null]];
+    var span = yrs > 0 ? " (" + per[first].lab + " to " + per[last].lab + ")" : "";
+    var ck = [[(F.useS ? "Sales" : "Revenue") + " higher" + span, rc != null ? rc > 0 : null], ["Profitable in every period shown, including the latest", allProfit && !(lpP != null && lpP < 0)], ["Profit grew faster than " + (F.useS ? "sales" : "revenue") + span, pcg != null && rc != null ? pcg > rc : null],
+      ["Return on equity 15% or more", lr.roe != null ? lr.roe >= 15 : null], ["Borrowing below 1× own funds", lr.de != null ? lr.de < 1 : null], ["Profit margin higher" + span, !tiny && lr.pm != null && fr.pm != null && yrs > 0 ? lr.pm > fr.pm : null]];
     var score = ck.filter(function (c) { return c[1] === true; }).length, known = ck.filter(function (c) { return c[1] !== null; }).length;
     var head = '<div class="fhero"><div class="fdots">' + ck.map(function (c) { return '<i class="' + (c[1] === true ? "y" : c[1] === false ? "n" : "") + '"></i>'; }).join("") + '</div><div><b>' + score + " of " + known + "</b> financial health checks passed</div></div>" +
       '<p class="small" style="margin:6px 0 10px;color:#7a6a3e">Educational checklist only, not a rating, recommendation or investment advice. <a href="/disclaimer/#scores">Read the disclaimer</a></p>';

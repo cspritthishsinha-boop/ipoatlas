@@ -102,3 +102,10 @@ Never loosen a check to make it pass. Fix the data.
 - Fix: four 21–23 Dec items replaced with 28–30 Dec items (Business Today, Business Standard x2, ETV Bharat); the 24 Dec Nifty item's "issues opening 28 Dec" now reads in the past tense. Master data, premium 'full' and site updated.
 - Check: factcheck.py fails on any `market.news` item older than 7 days (the 30 Dec master data gives 4 items; the fixed data gives 0). Fewer than 8 items is fine in a quiet week; an old item is not.
 - Principle: P3 (every dated input has a freshness limit).
+
+**L13 · 31 Dec 2026 · Averages and calendar steps that read as more than the data shows**
+- What happened: on Shriram Food Industry's page, "In plain words" said profit "grew 49% a year … so margins widened" and all six health checks passed, while FY26 profit fell 24% on flat sales (margin 3.1% to 2.4%). The IPO timeline also showed Allotment as done from midnight on allotment day (registrar status comes only in the evening), and on a closing day it showed "Closes" as done before the 5 pm close.
+- Root cause: the summary and checks compare the first and last full years only, with no period in the label and nothing about the latest year; the timeline marked a step done when its date arrived, ignoring the time of day (the same fault as L9, in a different script).
+- Fix (js/study.js v=1231a): when the latest full year's profit fell, the summary adds "But in FY26 alone profit fell N% …"; the three trend checks now name their period ("Sales higher (FY24 to FY26)"); a timeline step counts as done only after its IST cut-off (anchor/close 5 pm, opens/listing 10 am, allotment/demat 6 pm).
+- Check: both are generated from the data (P2) and rendered on every IPO page that qa.py loads; explaincheck.js 0 problems.
+- Principle: P2 (labels say exactly what the number covers), and L9's 5 pm rule now applies to every date-driven label.
