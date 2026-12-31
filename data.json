@@ -1,6 +1,6 @@
 {
 "as_of": "2026-12-30",
-"updated_at": "2026-12-30T22:55+05:30",
+"updated_at": "2026-12-31T09:55+05:30",
 "market": {
 "nifty": 25078.65,
 "nifty_date": "2026-12-30",
@@ -1229,7 +1229,7 @@
 "upper": 106,
 "lot": 141,
 "size": 435,
-"sub": 5.89,
+"sub": 6.09,
 "limited": false
 },
 {
@@ -1518,7 +1518,7 @@
 "prev_rank": {},
 "log": [
 {
-"date": "2026-12-30",
+"date": "2026-12-31",
 "text": "Data updated."
 },
 {
@@ -1668,7 +1668,7 @@
 },
 {
 "k": "Institutional appetite",
-"read": "Mixed: Carlsberg and Anjali QIB books very strong; Sagar Defence (Rs 3,409 cr) QIB 1.47x; at the 30 Dec close, Shriram Food QIB 23.03x, Transline 1.64x, Oswal Cables 1.44x",
+"read": "Mixed: Carlsberg and Anjali QIB books very strong; Sagar Defence (Rs 3,409 cr) QIB 1.47x; at the 30 Dec close, Shriram Food QIB 23.03x, Transline 1.64x, Oswal Cables 1.46x",
 "v": 0.5
 }
 ]

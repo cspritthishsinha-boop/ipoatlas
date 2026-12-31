@@ -20,6 +20,7 @@ Never loosen a check to make it pass. Fix the data.
 - **P5 Tight tolerances.** A check's tolerance is display rounding, nothing wider. A loose tolerance hides errors.
 - **P6 One method, everywhere.** A ratio is worked out one way (UPDATE_RULES.md "Ratio method") on every page, in the app and in the Study Pack.
 - **P7 Smallest safe change to live data.** Read the record before writing, change only what is needed, read it back after. Prefer regenerating a record with its standard script.
+- **P8 Physical limits are checks.** Where a quantity can only move one way (bids during bidding, a cumulative count) or must sit inside a range (overall between its categories), the check enforces it, because two sources can agree and still be wrong.
 
 ## Lessons
 
@@ -109,3 +110,11 @@ Never loosen a check to make it pass. Fix the data.
 - Fix (js/study.js v=1231a): when the latest full year's profit fell, the summary adds "But in FY26 alone profit fell N% …"; the three trend checks now name their period ("Sales higher (FY24 to FY26)"); a timeline step counts as done only after its IST cut-off (anchor/close 5 pm, opens/listing 10 am, allotment/demat 6 pm).
 - Check: both are generated from the data (P2) and rendered on every IPO page that qa.py loads; explaincheck.js 0 problems.
 - Principle: P2 (labels say exactly what the number covers), and L9's 5 pm rule now applies to every date-driven label.
+
+**L14 · 31 Dec 2026 · Closing subscription stored below a reading taken before the close (second fault on the same figure)**
+- What happened: Oswal Cables' closing subscription was stored as 5.89x (QIB 1.44x, NII 14.01x, retail 4.89x) on the evening of 30 Dec, on two small trackers (IPO Nex, IPO Decode) that agreed with each other. HDFC Sky had already shown 6.08x (QIB 1.46x, NII 14.59x) at 4:59:54 pm, and Chittorgarh's post-close reading at 5:54 pm was 6.09x (QIB 1.46x, NII 14.59x, retail 5.09x). Found by Dobbie's manager re-verifying the figure; the 5.89x was entered by the manager's own 30 Dec review (L10).
+- Root cause: the rule "store the pair that agrees" let two lesser trackers outvote better sources, and nothing checked that the closing figure was at least as high as the readings already published. Bids only add up during bidding, so a close below an earlier reading is impossible.
+- Fix: 6.09x (QIB 1.46x, NII 14.59x, retail 5.09x) from Chittorgarh 5:54 pm, HDFC Sky 6.08x at 4:59 pm named; master data, financials.json `d`, a Correction item in updates.json, the Institutional appetite read and both premium_data rows. Score unchanged (QIB above 1x, overall above 3x either way).
+- Check: audit.py fails when any closing figure in financials.json `d` (overall, QIB, NII or retail) is below a reading published earlier in updates.json, including the second sources named in `src` (the 30 Dec data gives the error; current data passes). Swept all 119 companies with closing figures: no other case.
+- Rule change: a closing figure needs two sources from the Coverage list or the exchange, and must be at least every earlier reading; if a named source shows a higher figure, the close is rechecked, not stored.
+- Principles: P3, P5 and the new P8.

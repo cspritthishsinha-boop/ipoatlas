@@ -1,6 +1,14 @@
 {
- "updated_at": "2026-12-30T22:10+05:30",
+ "updated_at": "2026-12-31T09:55+05:30",
  "items": [
+  {
+   "time": "2026-12-31T09:55+05:30",
+   "name": "Oswal Cables",
+   "kind": "Correction",
+   "text": "Correction: at the close of bidding on 30 Dec the issue was subscribed 6.09 times (QIB 1.46x, NII 14.59x, retail 5.09x), not 5.89 times as shown earlier. Allotment is due on 31 Dec and listing on 4 Jan.",
+   "src": "Chittorgarh, 5:54 pm IST; HDFC Sky 6.08x (QIB 1.46x, NII 14.59x) at 4:59 pm",
+   "url": "https://www.chittorgarh.com/ipo_subscription/oswal-cables-ipo/2677/"
+  },
   {
    "time": "2026-12-30T22:10+05:30",
    "name": "MoveInSync Technology Solutions",

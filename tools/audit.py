@@ -14,6 +14,22 @@ VERIFIED_OK = {"Annu Projects", "Alpine Texworld", "Turtlemint Fintech", "Acevec
 # NSE trading holidays the audit knows about (extend each year from the NSE circular)
 HOL = {dt.date.fromisoformat(x) for x in json.load(open("holidays.json"))["nse"]}
 
+try: _UPD = json.load(open("updates.json")).get("items", [])
+except Exception: _UPD = []
+def _sub_readings(name, lab):
+    """Subscription readings (times) published in updates.json for one company and category (L14)."""
+    out = []
+    for it in _UPD:
+        if it.get("name") != name or it.get("kind") != "Subscription": continue
+        txt = (it.get("text") or "") + " | " + (it.get("src") or "")
+        if lab == "overall":
+            pats = [r"subscribed (\d+(?:\.\d+)?) times", r"(?<!not )(?<!anchors )(?<!mployees )(?<!QIBs )(?<!QIB )(?<!NII )(?<!etail )(?<!\d)(\d+\.\d+)x"]
+        else:
+            pats = [(r"QIB" if lab == "QIB" else r"(?<![bs])NII" if lab == "NII" else r"[Rr]etail") + r"(?: at| portion at)? (\d+\.\d+)(?:x| times)"]
+        for p in pats:
+            out += [float(x) for x in re.findall(p, txt)]
+    return out
+
 def iso(s):
     if not s: return None
     s = str(s)
@@ -114,6 +130,13 @@ for u in D.get("upcoming", []):
     if d and len(d) == 4:
         lo, hi = min(d[:3]), max(d[:3])
         if not (lo - 0.01 <= d[3] <= hi + 0.01): err(f"{n}: overall subscription {d[3]}x is outside its category range {d[:3]}")
+        # L14 (31 Dec 2026): bids only add up during bidding, so the closing figure can never be below a reading
+        # published earlier (in updates.json text or its named second sources). Oswal Cables was stored at 5.89x
+        # while HDFC Sky had shown 6.08x at 4:59 pm; the true close was 6.09x.
+        for i, lab in ((3, "overall"), (0, "QIB"), (1, "NII"), (2, "retail")):
+            seen = _sub_readings(n, lab)
+            if seen and d[i] is not None and max(seen) > d[i] + 0.01:
+                err(f"{n}: closing {lab} subscription {d[i]}x is below an earlier published reading {max(seen)}x (updates.json); recheck the close")
     st = u.get("status", "")
     want = "Upcoming" if o and today < o else "Open" if c and (today < c or (today == c and _ist_hour < 17)) else "Listed" if l and today >= l else "Closed"
     if want == "Open" and "Open" not in st or want == "Upcoming" and "Upcoming" not in st:
