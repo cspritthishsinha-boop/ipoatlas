@@ -25,7 +25,7 @@
   })();
   /* "Keep me signed in" unticked = sign out once the browser is closed (session cookie ia_live is gone) */
   (function () { try { if (localStorage.getItem("ia_keep") === "0" && !/(?:^|; )ia_live=1/.test(document.cookie)) { var ks = []; for (var i = 0; i < localStorage.length; i++) { var kk = localStorage.key(i); if (/^sb-.*-auth-token$/.test(kk)) ks.push(kk); } ks.concat(["ipoatlas_stage", "ipoatlas_name", "ia_keep"]).forEach(function (x) { localStorage.removeItem(x); }); } } catch (e) {} })();
-  (function () { var e = document.createElement("style"); e.id = "navfit"; e.textContent = "@media(min-width:961px){.mbar .w{max-width:1320px;flex-wrap:nowrap}.mbar .nplan,.mbar .who,.mbar .brand,.mbar .join,.mbar .mtog{flex:none}.mbar .mitems{flex:0 0 auto}.mbar .gs{flex:1 1 200px;width:auto!important;min-width:96px;max-width:240px}}@media(max-width:1600px) and (min-width:961px){.mbar .mlink,.mbar .dd>summary{padding:8px 7px;font-size:13.5px}.mbar .w{gap:6px}}"; document.head.appendChild(e); })();
+  (function () { var e = document.createElement("style"); e.id = "navfit"; e.textContent = "@media(min-width:961px){.mbar .w{max-width:1320px;flex-wrap:nowrap}.mbar .nplan,.mbar .who,.mbar .brand,.mbar .join,.mbar .mtog{flex:none}.mbar .mitems{flex:0 0 auto}.mbar .gs{flex:1 1 200px;width:auto!important;min-width:96px;max-width:240px}}@media(max-width:1600px) and (min-width:961px){.mbar .mlink,.mbar .dd>summary{padding:8px 7px;font-size:13.5px}.mbar .w{gap:6px}}"; (document.body || document.head).appendChild(e); })();
   var slug = function (s) { return String(s).toLowerCase().replace(/&/g, " and ").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, ""); };
   var items = null;
   function load(cb) {

@@ -36,6 +36,7 @@ for dp, dn, fn in os.walk(ROOT):
             h = h.replace("<header>", css + MENU + "\n<header>", 1)
         if f == "index.html" and rel == "." and "<!--plans-->" in h:
             h = re.sub(r"<!--plans-->.*?<!--/plans-->", lambda m: plan_cards(), h, count=1, flags=re.S)
+        h = h.replace('<div><b>IPO Atlas</b><p>An investor-education', '<div><img src="/brand/logo-notag-white.svg" alt="IPO Atlas" width="160" height="35" style="display:block;height:35px;width:auto;margin-bottom:12px"><p>An investor-education')  # footer logo everywhere
         h = themed(h)
         if h != o:
             open(p, "w", encoding="utf-8").write(h); n += 1
