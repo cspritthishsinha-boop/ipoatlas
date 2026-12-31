@@ -137,6 +137,6 @@
     } catch (e) {}
     await READY;
     try { render(D, u); } catch (e) { box.innerHTML = '<p class="small">The analysis could not be shown. Please open <a href="/premium.html">the full analysis page</a>.</p>'; }
-    try { if (window.__RV && window.__RV.launch_until && !window.__RV.lifetime && new Date() <= new Date(window.__RV.launch_until)) box.insertAdjacentHTML("afterbegin", '<p class="small" style="background:#fff8e8;border:1px solid #ecd9a8;border-radius:10px;padding:8px 12px;margin:0 0 12px">Launch offer: full analysis is free for everyone until <b>31 January 2027</b>. After that, members get 3 free, then any plan or a ₹9 pay-as-you-go pick.</p>'); } catch (e) {}
+    try { if (window.__RV && window.__RV.launch_until && !window.__RV.lifetime && new Date() <= new Date(window.__RV.launch_until)) box.insertAdjacentHTML("afterbegin", '<p class="small" style="background:#fff8e8;border:1px solid #ecd9a8;border-radius:10px;padding:8px 12px;margin:0 0 12px">Launch offer: the full analysis is free for you until <b>' + (function(d){var M=['January','February','March','April','May','June','July','August','September','October','November','December'];var x=new Date(new Date(d).getTime()+5.5*3600e3);return x.getUTCDate()+' '+M[x.getUTCMonth()]+' '+x.getUTCFullYear()})(window.__RV.launch_until) + '</b>. After that, members get 3 free, then any plan or a ₹9 pay-as-you-go pick.</p>'); } catch (e) {}
   });
 })();

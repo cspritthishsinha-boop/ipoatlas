@@ -162,7 +162,7 @@
     /* plans, in order; what each adds over the one before */
     var PLANS = {
       guest: ["Guest", "Free", "IPO pages, calendars, market reports"],
-      member: ["Free member", "Free", "Calculators, watchlist, 1 Study Pack, full analysis free till 31 Jan 2027"],
+      member: ["Free member", "Free", "Calculators, watchlist, 1 Study Pack, full analysis free during the launch offer"],
       chai: ["Chai Pass", "₹5 / mo", "Unlimited analysis"],
       founding: ["Founding Pass", "₹49 / mo", "Unlimited analysis, compare, 5 Study Packs + 5 alerts a month"],
       plus: ["Founding Plus", "₹99 / mo", "Everything unlimited, ₹500 off our services"]

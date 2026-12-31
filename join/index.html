@@ -134,7 +134,7 @@ html.phone .gs input{padding-left:30px;padding-right:6px;background-position:10p
 <div id="fstate"><p class="small">Loading…</p></div></div>
 <div class="fbadge"><div class="fb-ring"><span>★</span><b>FOUNDING</b><small>MEMBER</small></div></div></div>
 
-<div class="launch"><b>Launch offer:</b> the full analysis is <b>free for everyone until 31 January 2027</b>. Members who joined before 23 December 2026 keep it free for life, as promised. </div>
+<div class="launch"><b>Launch offer:</b> the full analysis is <b>free for everyone until 31 January 2027</b>. Members who joined before 23 December 2026 keep it free for life, as promised, and members who joined from 23 to 31 December 2026 keep it free until 31 March 2027. </div>
 
 <h2 id="plans">Choose how you join</h2>
 <div class="plans two">
@@ -169,7 +169,7 @@ html.phone .gs input{padding-left:30px;padding-right:6px;background-position:10p
 <h2>Good to know</h2>
 <div class="card faq2">
 <details><summary>When do I pay?</summary><p>Only if you choose a plan. During the launch offer the full analysis is free for everyone until 31 January 2027. Plans are paid securely through Razorpay by UPI, card or netbanking; monthly plans renew by Autopay, which you can turn off any time from your dashboard. The ₹9 pay-as-you-go is a one-time payment.</p></details>
-<details><summary>Is it all free right now?</summary><p>Yes. The full analysis is free for everyone until 31 January 2027. Members who joined before 23 December 2026 keep unlimited reading for life. Member Cards are free during launch too. After launch, free members get 3 full analyses free, then unlimited reading with the ₹5 a month Chai Pass or any Founding plan.</p></details>
+<details><summary>Is it all free right now?</summary><p>Yes. The full analysis is free for everyone until 31 January 2027. Members who joined before 23 December 2026 keep unlimited reading for life, and members who joined from 23 to 31 December 2026 keep it free until 31 March 2027. Member Cards are free during launch too. After launch, free members get 3 full analyses free, then unlimited reading with the ₹5 a month Chai Pass or any Founding plan.</p></details>
 <details><summary>How does the wallet work?</summary><p>You get ₹5 for every new friend who signs in with your link (up to 20 friends). Use it for the ₹9 pay-as-you-go (2 IPO picks) or towards any plan. Wallet credit is not cash and cannot be withdrawn.</p></details>
 <details><summary>What exactly am I paying for?</summary><p>Convenience and data: unlimited reading, alerts, downloadable Study Packs, a watchlist, Excel and an ad-free view. Founding Plus adds a yearly ₹500 discount on our firm's professional services. IPO Atlas does not sell recommendations or tips.</p></details>
 <details><summary>How do I use the ₹500 Founding Plus voucher?</summary><p>Once a year, quote your Member No. when you send an enquiry on our <a href="/services/">Services page</a>. ₹500 comes off that service's fee. It cannot be exchanged for cash.</p></details>
@@ -217,7 +217,7 @@ fetch('/data.json',{cache:'no-store'}).then(r=>r.json()).then(D=>{const e=s=>Str
  const h=L.map(r=>`<a class="ti" href="/ipo/${sl(r.name)}/"><b>${e(r.name)}</b><span>₹${(+r.cmp).toLocaleString('en-IN',{maximumFractionDigits:2})}</span><span class="ch ${r.ret>=0?'u':'d'}">${r.ret>=0?'▲':'▼'} ${sg(r.ret)}</span><span class="lg">issue ₹${(+r.issue).toLocaleString('en-IN')}</span></a>`).join('');
  const t=document.getElementById('ttrack');if(t)t.innerHTML=h+h;window.__D=D;document.dispatchEvent(new Event('ipodata'))}).catch(()=>{});
 </script>
-<script src="/js/nav.js?v=1231f" defer></script>
+<script src="/js/nav.js?v=1231h" defer></script>
 <script>(function(){var t=new Date(Date.now()+5.5*3600e3).toISOString().slice(0,10),r=/^\d{4}-\d{2}-\d{2}$/;
 document.querySelectorAll('[data-open]').forEach(function(e){var o=e.dataset.open,c=e.dataset.close,s;
  if(!r.test(o||'')&&!r.test(c||'')){s=e.dataset.def||'Announced';e.className='spill up';e.textContent=s;return}
