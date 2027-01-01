@@ -84,9 +84,9 @@
   } else if (K === "pipeline") {
     var R0 = (F.R || [])[0], P0 = (F.P || [])[0];
     TL = [["stage", "Stage", E(D.info && D.info.stage || "In the pipeline"), D.info && D.info.date ? dd(pd(D.info.date)) + " " + pd(D.info.date).getFullYear() : ""],
-      ["issue", "Proposed size", U.size ? CR(U.size) : "Not set", U.fresh_pct != null ? PC(U.fresh_pct, 0) + " new money" : "from the draft"],
-      ["sales", "Latest sales", R0 != null ? CR(R0) : "–", F.p ? "period to " + F.p.split(",")[0] : ""],
-      ["profit", "Latest profit", P0 != null ? CR(P0) : "–", "after tax"],
+      ["issue", "Proposed size", U.size ? CR(U.size) : "Not disclosed", U.fresh_pct != null ? PC(U.fresh_pct, 0) + " new money" : U.size ? "from the draft" : "added once disclosed"],
+      ["sales", "Latest sales", R0 != null ? CR(R0) : "Not yet", F.p ? "period to " + F.p.split(",")[0] : "added once sources agree"],
+      ["profit", "Latest profit", P0 != null ? CR(P0) : "Not yet", P0 != null ? "after tax" : "added once sources agree"],
       ["sector", "Sector", E(U.sector || "–"), E(U.ind || "")],
       ["listing", "Expected", E(D.info && D.info.expected || "Not announced"), "dates come with the price band", 1]];
   } else {

@@ -204,3 +204,10 @@ Never loosen a check to make it pass. Fix the data.
 - Rule change: a new pipeline entry cites a Coverage-list outlet, a broker page or the filing itself, and for a listed parent's subsidiary the parent's own exchange filing is read for size and structure.
 - Principles: true and complete wording; P3 (every fix gets a check).
 - Same review, own slip caught: the members' 'current' row was written from a retyped copy of premium.json and one value (Shriram peer P/E 11.5) became null; the read-back caught it and it was fixed within minutes. Write Supabase rows from the generated file's exact text and compare the read-back with the file (P7).
+
+## L26 · 1 Jan 2027 · A doubled word, and a "nothing new" line that was not true
+- What happened: the IPO calendar (/upcoming-ipo/) read "IPO Atlas uses uses offer documents". Every guide's press box said "No new reporting on this topic in the last 7 days" although the press feed held two 31 Dec allotment-check articles on the same topic, because the guides read only the hand-kept list in content/guides_news.json. Pipeline pages showed "Proposed size: Not set / from the draft" and bare dashes for sales and profit.
+- Root cause: no check looked for repeated words in page text; the guide press lists and the daily press feed were two separate lists, so a statement about "the last 7 days" was made from only one of them.
+- Fix: word removed (tools/make_pages.py); guide press lists now also take the press feed's items with the same topic (tools/make_others.py); pipeline tiles read "Not disclosed · added once disclosed" and "Not yet · added once sources agree" (js/ipo2.js v=0101c); the allotment guide names registrars as examples and links the full registrars list.
+- Check: audit.py fails on a doubled word in any page's visible text (old page: 1 error; fixed: 0).
+- Principles: P2 (a line must match its data); a claim such as "nothing new" must be worked out from every list that feeds the page.

@@ -294,7 +294,7 @@ def page(name, kind, rows, intro, extra="", info=None, faq=None, desc=None, card
 <div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="shT"><div class="bg" data-close></div><div class="pan"><button class="x" data-close aria-label="Close">×</button><div class="kick" id="shK"></div><h2 id="shT"></h2><div id="shB"></div></div></div>
 </div>
 <script>window.__IPO={json.dumps(dict(info or {}, name=name, kind=kind))};window.__IPO2={json.dumps(v2_data(name, kind, info), ensure_ascii=False).replace("</", "<\\/")}</script>
-<style>{STUDYCSS}</style><link rel="stylesheet" href="/css/ipo2.css?v=1231d"><script src="/js/ipo2.js?v=0101b" defer></script>{'<script src="/js/supabase.js"></script><script src="/js/join.js?v=1229y" defer></script>' if kind=="calendar" else ""}
+<style>{STUDYCSS}</style><link rel="stylesheet" href="/css/ipo2.css?v=1231d"><script src="/js/ipo2.js?v=0101c" defer></script>{'<script src="/js/supabase.js"></script><script src="/js/join.js?v=1229y" defer></script>' if kind=="calendar" else ""}
 {STATUS_JS}{FTBLOCK}{TICKER_JS}</body></html>"""
 
 out = {}
@@ -393,7 +393,7 @@ hubs["upcoming-ipo/"] = cpage("upcoming-ipo/", "Upcoming IPOs in India: this wee
     "Upcoming IPOs in India", f"Mainboard IPOs opening this week and next, and every company in the SEBI pipeline. Updated {ut(upd)} IST.",
     HUBCSS + '<div class="card hub"><h2 style="margin-top:0">IPO calendar: open, upcoming and closed</h2><table><tr><th>Company</th><th>Status</th><th>Bidding</th><th>Price band</th><th>Lot</th><th>Min. investment</th><th>Issue size</th><th>Listing</th></tr>' + up_rows + '</table></div>'
     + '<div class="card hub"><h2 style="margin-top:0">IPO pipeline: filed with SEBI</h2><table><tr><th>Company</th><th>Stage</th><th>Date</th><th>Sector</th><th>Proposed size</th></tr>' + pipe_rows + '</table></div>'
-    + '<p class="hint">Tap any company for its dates, financials, timeline and allotment link. Check results after bidding on our <a href="/ipo-allotment-status/">IPO allotment status</a> page. IPO Atlas uses uses offer documents and exchange filings, names every news source and does not publish GMP. Information and education, not investment advice.</p>',
+    + '<p class="hint">Tap any company for its dates, financials, timeline and allotment link. Check results after bidding on our <a href="/ipo-allotment-status/">IPO allotment status</a> page. IPO Atlas uses offer documents and exchange filings, names every news source and does not publish GMP. Information and education, not investment advice.</p>',
     "Upcoming IPOs", itemlist([u["name"] for u in d.get("upcoming", [])] + [p["name"] for p in d.get("pipeline", [])]))
 recent = [u for u in d.get("upcoming", []) if u.get("close")] + [dict(name=l["name"], close=None, listing=l.get("date")) for l in sorted(d.get("listed", []), key=lambda x: x.get("date") or "", reverse=True)[:20]]
 STKCSS = ("<style>.stk-btn{display:inline-block;background:#0E7C86;color:#fff!important;padding:6px 12px;border-radius:8px;font-weight:600;text-decoration:none;white-space:nowrap}"

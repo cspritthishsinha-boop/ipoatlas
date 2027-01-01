@@ -258,7 +258,7 @@ GUIDES = [
   "Seeing “No record found” on the registrar's IPO allotment page? The common reasons, how to search correctly, and when to worry.",
   "“No record found” in IPO allotment", "What the message usually means, how to search correctly, and what to do next.",
   """<div class="card gd"><p class="tip"><b>Short answer:</b> it usually means the search details don't match the application (wrong PAN, wrong IPO picked, or the registrar hasn't uploaded the file yet), or the bid never reached the exchange because the UPI mandate wasn't approved. It does <b>not</b> by itself mean you were rejected.</p>
-<h2>1. Check you're on the right page</h2><ol><li>Find the <b>registrar</b> named for that IPO (KFin Technologies, MUFG Intime or Bigshare): see our <a href="/ipo-allotment-status/">allotment status page</a>.</li><li>Pick the exact company from the list. Some registrars list the IPO only after the basis of allotment is final, usually the evening of allotment day.</li></ol>
+<h2>1. Check you're on the right page</h2><ol><li>Find the <b>registrar</b> (the firm that handles the allotment) named for that IPO on our <a href="/ipo-allotment-status/">allotment status page</a>. Common ones are KFin Technologies, MUFG Intime and Bigshare Services; the <a href="/registrars/">registrars page</a> lists the others.</li><li>Pick the exact company from the list. Some registrars list the IPO only after the basis of allotment is final, usually the evening of allotment day.</li></ol>
 <h2>2. Search the right way</h2><ul><li>Use the <b>PAN of the applicant</b>, not of the account holder if different.</li><li>Or search by <b>application number</b> or <b>DP ID / client ID</b>, exactly as shown in your broker's order book.</li><li>Try the <b>BSE</b> and <b>NSE</b> allotment pages too; they show bids received by each exchange.</li></ul>
 <h2>3. If it still says no record</h2><ol><li>Check your broker's order book: if the status is "mandate pending" or "failed", the bid didn't go through, and no money is blocked.</li><li>Check your bank: if money is blocked, the bid exists; wait a few hours and search again, or ask the registrar with your application number.</li><li>Money not allotted is released by the refund day (one working day after allotment under the T+3 timetable).</li></ol>
 <p>See every live IPO's dates on <a href="/ipos-this-week/">IPOs this week</a>.</p>""" + GFOOT),
@@ -343,6 +343,13 @@ def _guide_ld(gslug, title, desc, rev):
           "author": {"@type": "Organization", "name": "IPO Atlas (Sinha & Sinha Associates)", "url": "https://ipoatlas.in/about/"},
           "publisher": {"@type": "Organization", "name": "IPO Atlas", "url": "https://ipoatlas.in/"}}
     return '<script type="application/ld+json">' + _json.dumps(ld, ensure_ascii=False) + '</script>'
+# Guide press lists also take matching-topic items from the daily press feed, so "last 7 days" is true (QA 1 Jan 2027).
+try: _PF = _json.load(open(os.path.join(ROOT, "content", "press_feed.json"))).get("items", [])
+except Exception: _PF = []
+for _t0 in GN["topics"]:
+    _seen = {x.get("url") for x in _t0.get("press", [])}
+    _add = [x for x in _PF if x.get("topic") == _t0["id"] and x.get("date") and x.get("url") not in _seen and x.get("title") and x.get("outlet") and x.get("why")]
+    if _add: _t0["press"] = list(_t0.get("press", [])) + _add
 for gslug, title, desc, h1, sub, body in GUIDES:
     _t = next((t for t in GN["topics"] if t["id"] == GTOPIC.get(gslug)), None)
     _rev = GREVIEWED.get(gslug)

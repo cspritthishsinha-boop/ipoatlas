@@ -264,6 +264,16 @@ for _k, _keys in (("buyback", ("close",)), ("rights", ("close",)), ("ncd", ("clo
         _c = next((_r.get(x) for x in _keys if _r.get(x)), None)
         if _c and dt.date.fromisoformat(str(_c)[:10]) < today - dt.timedelta(days=60):
             err(f"others.json {_k}: {_r.get('name')} closed {_c}, more than 60 days ago: drop the row")
+# Doubled word in visible page text, e.g. "IPO Atlas uses uses" on /upcoming-ipo/ (QA sweep 1 Jan 2027, LESSONS L26)
+import html as _html
+for _dp, _dn, _fn in os.walk(_root):
+    _dn[:] = [d for d in _dn if d not in ("app", ".git", "node_modules", "supabase")]
+    for _f in _fn:
+        if not _f.endswith(".html"): continue
+        _t = re.sub(r"<(script|style)[^>]*>.*?</\1>", " ", open(os.path.join(_dp, _f), encoding="utf-8", errors="ignore").read(), flags=re.S | re.I)
+        for _seg in re.findall(r">([^<]+)<", _t):
+            for _m in re.finditer(r"\b([A-Za-z]{2,}) \1\b", _html.unescape(_seg), re.I):
+                err(f"doubled word '{_m.group(0)}' in {os.path.relpath(os.path.join(_dp, _f), _root)}")
 print(f"Audit {dt.datetime.now():%Y-%m-%d %H:%M}: {len(E)} errors, {len(W)} warnings")
 for m in E: print("ERROR", m)
 for m in W: print("WARN ", m)
