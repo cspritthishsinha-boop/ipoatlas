@@ -1,6 +1,6 @@
 {
 "as_of": "2027-01-01",
-"updated_at": "2027-01-01T17:07+05:30",
+"updated_at": "2027-01-01T18:40+05:30",
 "market": {
 "nifty": 25275.5,
 "nifty_date": "2027-01-01",
@@ -42,9 +42,9 @@
 "date": "2026-12-30",
 "issue": 142,
 "lg": 7.7,
-"cmp": 149.73,
-"ret": 5.4,
-"cmp_at": "2026-12-31"
+"cmp": 152.64,
+"ret": 7.5,
+"cmp_at": "2027-01-01T16:38+05:30"
 },
 {
 "name": "Sagar Defence Engineering",
@@ -82,9 +82,9 @@
 "date": "2026-12-24",
 "issue": 425,
 "lg": 19.8,
-"cmp": 511.25,
-"ret": 20.3,
-"cmp_at": "2026-12-31"
+"cmp": 517.55,
+"ret": 21.8,
+"cmp_at": "2027-01-01T16:38+05:30"
 },
 {
 "name": "Ujin Pharma",
@@ -102,9 +102,9 @@
 "date": "2026-12-24",
 "issue": 819,
 "lg": 3.8,
-"cmp": 856.95,
-"ret": 4.6,
-"cmp_at": "2026-12-31"
+"cmp": 872.85,
+"ret": 6.6,
+"cmp_at": "2027-01-01T16:38+05:30"
 },
 {
 "name": "Hotel Polo Towers",
@@ -142,9 +142,9 @@
 "date": "2026-12-18",
 "issue": 13.0,
 "lg": 3.8,
-"cmp": 16.91,
-"ret": 30.1,
-"cmp_at": "2026-12-31"
+"cmp": 16.9,
+"ret": 30.0,
+"cmp_at": "2027-01-01T16:38+05:30"
 },
 {
 "name": "Atomberg Technologies",
@@ -182,9 +182,9 @@
 "date": "2026-12-16",
 "issue": 351.0,
 "lg": -7.4,
-"cmp": 295.85,
-"ret": -15.7,
-"cmp_at": "2026-12-31"
+"cmp": 295.15,
+"ret": -15.9,
+"cmp_at": "2027-01-01T16:38+05:30"
 },
 {
 "name": "InCred Holdings",
@@ -222,9 +222,9 @@
 "date": "2026-12-14",
 "issue": 152.0,
 "lg": 0.0,
-"cmp": 164.55,
-"ret": 8.3,
-"cmp_at": "2026-12-31"
+"cmp": 167.75,
+"ret": 10.4,
+"cmp_at": "2027-01-01T16:38+05:30"
 },
 {
 "name": "TMC Transformers India",
@@ -262,9 +262,9 @@
 "date": "2026-12-10",
 "issue": 657.0,
 "lg": 43.8,
-"cmp": 1084.35,
-"ret": 65.0,
-"cmp_at": "2026-12-31"
+"cmp": 1103.2,
+"ret": 67.9,
+"cmp_at": "2027-01-01T16:38+05:30"
 },
 {
 "name": "Swara Baby Products",
@@ -302,9 +302,9 @@
 "date": "2026-12-03",
 "issue": 191.0,
 "lg": 0.5,
-"cmp": 140.53,
-"ret": -26.4,
-"cmp_at": "2026-12-31"
+"cmp": 143.74,
+"ret": -24.7,
+"cmp_at": "2027-01-01T16:38+05:30"
 },
 {
 "name": "Mahanadi Coalfields",
@@ -342,9 +342,9 @@
 "date": "2026-11-04",
 "issue": 162.0,
 "lg": 5.6,
-"cmp": 206.83,
-"ret": 27.7,
-"cmp_at": "2026-12-31"
+"cmp": 207.24,
+"ret": 27.9,
+"cmp_at": "2027-01-01T16:38+05:30"
 },
 {
 "name": "SFC Environmental Tech",
@@ -382,9 +382,9 @@
 "date": "2026-10-28",
 "issue": 1119.0,
 "lg": 21.4,
-"cmp": 1359.5,
-"ret": 21.5,
-"cmp_at": "2026-12-31"
+"cmp": 1368.7,
+"ret": 22.3,
+"cmp_at": "2027-01-01T16:38+05:30"
 },
 {
 "name": "Paras Healthcare",
@@ -402,9 +402,9 @@
 "date": "2026-10-23",
 "issue": 151.0,
 "lg": 5.5,
-"cmp": 246.0,
-"ret": 62.9,
-"cmp_at": "2026-12-31"
+"cmp": 243.53,
+"ret": 61.3,
+"cmp_at": "2027-01-01"
 },
 {
 "name": "Sahajanand Medical Tech",
@@ -422,9 +422,9 @@
 "date": "2026-10-23",
 "issue": 586.0,
 "lg": 0.0,
-"cmp": 727.3,
-"ret": 24.1,
-"cmp_at": "2026-12-31"
+"cmp": 743.65,
+"ret": 26.9,
+"cmp_at": "2027-01-01T16:38+05:30"
 },
 {
 "name": "Tonbo Imaging India",
@@ -462,9 +462,9 @@
 "date": "2026-10-08",
 "issue": 220.0,
 "lg": -2.3,
-"cmp": 114.62,
+"cmp": 114.7,
 "ret": -47.9,
-"cmp_at": "2026-12-31"
+"cmp_at": "2027-01-01T16:38+05:30"
 },
 {
 "name": "Nityas Gems & Jewellery",
@@ -502,9 +502,9 @@
 "date": "2026-10-05",
 "issue": 272.0,
 "lg": 65.4,
-"cmp": 319.9,
-"ret": 17.6,
-"cmp_at": "2026-12-31"
+"cmp": 325.5,
+"ret": 19.7,
+"cmp_at": "2027-01-01T16:38+05:30"
 },
 {
 "name": "Runwal Enterprises",
@@ -582,9 +582,9 @@
 "date": "2026-09-30",
 "issue": 362.0,
 "lg": -1.9,
-"cmp": 289.55,
-"ret": -20.0,
-"cmp_at": "2026-12-31"
+"cmp": 285.15,
+"ret": -21.2,
+"cmp_at": "2027-01-01T16:38+05:30"
 },
 {
 "name": "ArMee Infotech",
@@ -622,9 +622,9 @@
 "date": "2026-09-24",
 "issue": 99.0,
 "lg": 3.3,
-"cmp": 121.0,
-"ret": 22.2,
-"cmp_at": "2026-12-31"
+"cmp": 120.7,
+"ret": 21.9,
+"cmp_at": "2027-01-01T16:38+05:30"
 },
 {
 "name": "Hero Motors",
@@ -662,9 +662,9 @@
 "date": "2026-09-21",
 "issue": 43.0,
 "lg": 0.0,
-"cmp": 43.5,
-"ret": 1.2,
-"cmp_at": "2026-12-31"
+"cmp": 44.22,
+"ret": 2.8,
+"cmp_at": "2027-01-01T16:38+05:30"
 },
 {
 "name": "Veegaland Developers",
@@ -682,9 +682,9 @@
 "date": "2026-09-17",
 "issue": 254.0,
 "lg": 26.0,
-"cmp": 351.15,
-"ret": 38.2,
-"cmp_at": "2026-12-31"
+"cmp": 385.9,
+"ret": 51.9,
+"cmp_at": "2027-01-01T15:54+05:30"
 },
 {
 "name": "LCC Projects",
@@ -702,9 +702,9 @@
 "date": "2026-09-17",
 "issue": 81.0,
 "lg": 16.7,
-"cmp": 143.78,
-"ret": 77.5,
-"cmp_at": "2026-12-31"
+"cmp": 148.71,
+"ret": 83.6,
+"cmp_at": "2027-01-01T16:38+05:30"
 },
 {
 "name": "Manipal Payment & Identity",
@@ -742,9 +742,9 @@
 "date": "2026-09-16",
 "issue": 182.0,
 "lg": 6.6,
-"cmp": 225.25,
-"ret": 23.8,
-"cmp_at": "2026-12-31"
+"cmp": 235.7,
+"ret": 29.5,
+"cmp_at": "2027-01-01T16:38+05:30"
 },
 {
 "name": "Prasol Chemicals",
@@ -762,9 +762,9 @@
 "date": "2026-09-16",
 "issue": 632.0,
 "lg": 8.5,
-"cmp": 914.7,
-"ret": 44.7,
-"cmp_at": "2026-12-31"
+"cmp": 921.6,
+"ret": 45.8,
+"cmp_at": "2027-01-01T16:38+05:30"
 },
 {
 "name": "Pranav Constructions",
@@ -782,9 +782,9 @@
 "date": "2026-09-08",
 "issue": 177.0,
 "lg": 24.9,
-"cmp": 171.06,
-"ret": -3.4,
-"cmp_at": "2026-12-31"
+"cmp": 172.63,
+"ret": -2.5,
+"cmp_at": "2027-01-01T16:38+05:30"
 },
 {
 "name": "Rays of Belief",
@@ -832,9 +832,9 @@
 "date": "2026-09-03",
 "issue": 82.0,
 "lg": 34.1,
-"cmp": 80.59,
-"ret": -1.7,
-"cmp_at": "2026-12-31"
+"cmp": 82.2,
+"ret": 0.2,
+"cmp_at": "2027-01-01T16:38+05:30"
 },
 {
 "name": "Annu Projects",
@@ -842,9 +842,9 @@
 "date": "2026-09-02",
 "issue": 99.0,
 "lg": -27.3,
-"cmp": 33.2,
-"ret": -66.5,
-"cmp_at": "2026-12-31"
+"cmp": 33.48,
+"ret": -66.2,
+"cmp_at": "2027-01-01T16:38+05:30"
 },
 {
 "name": "Hy-Tech Engineers",
@@ -862,9 +862,9 @@
 "date": "2026-09-01",
 "issue": 988.0,
 "lg": 0.0,
-"cmp": 1746.4,
-"ret": 76.8,
-"cmp_at": "2026-12-31"
+"cmp": 1826.1,
+"ret": 84.8,
+"cmp_at": "2027-01-01T16:38+05:30"
 },
 {
 "name": "Skyways Air Services",
@@ -902,9 +902,9 @@
 "date": "2026-08-26",
 "issue": 160.0,
 "lg": 15.6,
-"cmp": 115.43,
-"ret": -27.9,
-"cmp_at": "2026-12-31"
+"cmp": 116.79,
+"ret": -27.0,
+"cmp_at": "2027-01-01T16:38+05:30"
 },
 {
 "name": "Sunshine Pictures",
@@ -982,9 +982,9 @@
 "date": "2026-08-17",
 "issue": 807.0,
 "lg": 21.4,
-"cmp": 1463.6,
-"ret": 81.4,
-"cmp_at": "2026-12-31"
+"cmp": 1456.3,
+"ret": 80.5,
+"cmp_at": "2027-01-01T16:38+05:30"
 },
 {
 "name": "Dhoot Transmission",
@@ -1022,9 +1022,9 @@
 "date": "2026-08-12",
 "issue": 53.0,
 "lg": 35.8,
-"cmp": 34.27,
-"ret": -35.3,
-"cmp_at": "2026-12-31"
+"cmp": 34.98,
+"ret": -34.0,
+"cmp_at": "2027-01-01T16:38+05:30"
 },
 {
 "name": "MV Electrosystems",
@@ -1042,9 +1042,9 @@
 "date": "2026-08-06",
 "issue": 225.0,
 "lg": 8.9,
-"cmp": 253.39,
-"ret": 12.6,
-"cmp_at": "2026-12-31"
+"cmp": 247.85,
+"ret": 10.2,
+"cmp_at": "2027-01-01T16:38+05:30"
 },
 {
 "name": "Manipal Health Enterprises",
@@ -1062,9 +1062,9 @@
 "date": "2026-07-30",
 "issue": 485.0,
 "lg": 44.3,
-"cmp": 1504.5,
-"ret": 210.2,
-"cmp_at": "2026-12-31"
+"cmp": 1596.1,
+"ret": 229.1,
+"cmp_at": "2027-01-01"
 },
 {
 "name": "Lohia Corp",
@@ -1102,9 +1102,9 @@
 "date": "2026-07-21",
 "issue": 105.0,
 "lg": 0.0,
-"cmp": 34.76,
+"cmp": 34.77,
 "ret": -66.9,
-"cmp_at": "2026-12-31"
+"cmp_at": "2027-01-01T16:38+05:30"
 },
 {
 "name": "SBI Funds Management",
@@ -1142,9 +1142,9 @@
 "date": "2026-07-08",
 "issue": 170.0,
 "lg": 9.4,
-"cmp": 172.02,
-"ret": 1.2,
-"cmp_at": "2026-12-31"
+"cmp": 172.89,
+"ret": 1.7,
+"cmp_at": "2027-01-01T16:38+05:30"
 },
 {
 "name": "Aastha Spintex",
@@ -1186,9 +1186,9 @@
 "date": "2026-07-01",
 "issue": 138.0,
 "lg": 36.9,
-"cmp": 272.9,
-"ret": 97.8,
-"cmp_at": "2026-12-31"
+"cmp": 276.7,
+"ret": 100.5,
+"cmp_at": "2027-01-01T16:38+05:30"
 },
 {
 "name": "Turtlemint Fintech",
@@ -1249,6 +1249,39 @@
 }
 ],
 "pipeline": [
+{
+"name": "MakeMyTrip (India)",
+"sector": "Tech & internet",
+"stage": "SEBI approved",
+"date": "2026-11-06",
+"size": null,
+"fresh_pct": 0,
+"expected": "",
+"note": "India arm of Nasdaq-listed online travel company MakeMyTrip. Filed through SEBI's confidential pre-filing route in July 2026; SEBI gave its final observations on 6 Nov 2026 (Inc42, YourStory), so the approval runs 18 months. The issue is only an offer for sale by the parent, MakeMyTrip Ltd, and its subsidiary ibibo Group Holdings, so the company gets no money; size not disclosed. Offer-document financials are not public yet.",
+"source": "https://inc42.com/buzz/sebi-clears-makemytrips-india-ipo/"
+},
+{
+"name": "Assetz",
+"sector": "Real estate & construction",
+"stage": "SEBI approved",
+"date": "2026-11-17",
+"size": null,
+"fresh_pct": null,
+"expected": "",
+"note": "Bengaluru housing developer with about 550 acres tied up, mostly through joint development. Filed through SEBI's confidential pre-filing route in August 2026; SEBI gave its final observations on 17 Nov 2026 (Upstox, IPO Guru), so the approval runs 18 months. PTI reports an issue of about ₹1,200 cr, citing people familiar with the matter; the split between fresh issue and offer for sale is not disclosed. Offer-document financials are not public yet.",
+"source": "https://upstox.com/news/market-news/ipo/upcoming-ipo-real-estate-firm-assetz-gets-sebi-nod-to-float-1-200-crore-issue/article-203654/"
+},
+{
+"name": "Assetgro Fintech",
+"sector": "Financial services",
+"stage": "SEBI approved",
+"date": "2026-12-07",
+"size": null,
+"fresh_pct": null,
+"expected": "",
+"note": "Parent of StockGro, a social investing and stock-market learning app. Filed through SEBI's confidential pre-filing route on 30 Sep 2026 (Chittorgarh); SEBI gave its observations on 7 Dec 2026 (IPO Guru, Chanakya Nipothi, both citing Moneycontrol), so the approval runs 18 months. Reports put the issue at ₹2,000–2,500 cr, a fresh issue plus an offer for sale, and differ on the size of the fresh part. Offer-document financials are not public yet.",
+"source": "https://chanakyanipothi.com/assetgro-fintech-ipo/"
+},
 {
 "name": "Abakkus Asset Manager",
 "sector": "Financial services",
@@ -1554,7 +1587,7 @@
 "size": 230,
 "fresh_pct": null,
 "expected": "",
-"note": "AI and software company. SEBI gave its observations on 5 Mar 2026 (Kotak Neo, Angel One) for an issue of about ₹230 cr; the approval is valid for 12 months.",
+"note": "AI and software company. SEBI gave its observations on 5 Mar 2026 (Kotak Neo, Angel One) for an issue of about ₹230 cr; the 12-month approval runs out on 5 Mar 2027 unless the issue opens by then.",
 "source": "https://www.kotakneo.com/news/market-news/sebi-clears-ipo-plans-of-bonbloc-technologies-milestone-gears-eastman-auto/"
 },
 {
@@ -1641,15 +1674,15 @@
 "text": "Data updated."
 },
 {
-"date": "2026-12-31",
+"date": "2027-01-01",
 "text": "Data updated."
 },
 {
-"date": "2026-12-31",
+"date": "2027-01-01",
 "text": "Data updated."
 },
 {
-"date": "2026-12-31",
+"date": "2027-01-01",
 "text": "Data updated."
 },
 {
@@ -1746,7 +1779,7 @@
 "url": "https://www.chittorgarh.com/ipo-recommendation/transline-technologies-ipo/2575/"
 }
 ],
-"take": "Six of the ten brokerage ratings listed by trackers are subscribe (among them Sushil Finance, Anand Rathi and SBICAP Securities), citing growth and the CCTV security-testing rules, while Chanakya Nipothi is selective and DSIJ and Swastika focus on negative operating cash flow and the June 2026 quarter loss. At the upper band of Rs 265 the issue is priced at about 34x FY26 earnings, inside a wide peer range. The offer is entirely an offer for sale, so the company receives no proceeds; anchors took Rs 128.7 cr and bidding closed on 30 Dec, the basis of allotment was finalised on 31 Dec, shares are due in demat accounts on 1 Jan and listing is set for 4 Jan.",
+"take": "Six of the ten brokerage ratings listed by trackers are subscribe (among them Sushil Finance, Anand Rathi and SBICAP Securities), citing growth and the CCTV security-testing rules, while Chanakya Nipothi is selective and DSIJ and Swastika focus on negative operating cash flow and the June 2026 quarter loss. At the upper band of Rs 265 the issue is priced at about 34x FY26 earnings, inside a wide peer range. The offer is entirely an offer for sale, so the company receives no proceeds; anchors took Rs 128.7 cr and bidding closed on 30 Dec, the basis of allotment was finalised on 31 Dec, shares were due to be credited to demat accounts on 1 Jan and listing is set for 4 Jan.",
 "news_adj": 0,
 "news_note": null,
 "lot": 56
@@ -1761,7 +1794,7 @@
 },
 {
 "k": "Foreign flows",
-"read": "Dec net buying Rs 31,958 cr to 24 Dec (latest weekly depository data); provisional exchange data show FIIs net bought Rs 1,493 cr on 31 Dec and DIIs Rs 1,283 cr; 2026 net outflow about Rs 1.06 lakh cr; 1 Jan provisional data not yet out at the 4 pm reading",
+"read": "Dec net buying Rs 31,958 cr to 24 Dec (latest weekly depository data); provisional exchange data show FIIs net bought Rs 1,493 cr on 31 Dec and DIIs Rs 1,283 cr; 2026 net outflow about Rs 1.06 lakh cr; 1 Jan provisional figures not yet confirmed by two sources",
 "v": 0.5
 },
 {

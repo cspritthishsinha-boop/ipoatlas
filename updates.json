@@ -1,6 +1,30 @@
 {
- "updated_at": "2027-01-01T17:07+05:30",
+ "updated_at": "2027-01-01T18:40+05:30",
  "items": [
+  {
+   "time": "2027-01-01T18:40+05:30",
+   "name": "MakeMyTrip (India)",
+   "kind": "Filing",
+   "text": "SEBI gave its final observations on the IPO of MakeMyTrip (India), the India arm of Nasdaq-listed MakeMyTrip, on 6 November 2026, after a confidential pre-filing. The issue is only an offer for sale by the parent and ibibo Group Holdings, so the company receives no money from it. Size, dates and price band are not yet announced.",
+   "src": "Inc42; YourStory",
+   "url": "https://inc42.com/buzz/sebi-clears-makemytrips-india-ipo/"
+  },
+  {
+   "time": "2027-01-01T18:40+05:30",
+   "name": "Assetz",
+   "kind": "Filing",
+   "text": "SEBI gave its final observations on the IPO of Bengaluru housing developer Assetz on 17 November 2026, after a confidential pre-filing. PTI reports an issue of about ₹1,200 cr; the split between fresh issue and offer for sale is not disclosed. Dates and price band are not yet announced.",
+   "src": "Upstox (PTI); IPO Guru",
+   "url": "https://upstox.com/news/market-news/ipo/upcoming-ipo-real-estate-firm-assetz-gets-sebi-nod-to-float-1-200-crore-issue/article-203654/"
+  },
+  {
+   "time": "2027-01-01T18:40+05:30",
+   "name": "Assetgro Fintech",
+   "kind": "Filing",
+   "text": "SEBI gave its observations on the IPO of Assetgro Fintech, parent of the StockGro investing app, on 7 December 2026, after a confidential pre-filing. Reports put the issue at ₹2,000–2,500 cr, a fresh issue plus an offer for sale. Dates and price band are not yet announced.",
+   "src": "Chanakya Nipothi; IPO Guru",
+   "url": "https://chanakyanipothi.com/assetgro-fintech-ipo/"
+  },
   {
    "time": "2027-01-01T17:07+05:30",
    "name": "Abakkus Asset Manager",
