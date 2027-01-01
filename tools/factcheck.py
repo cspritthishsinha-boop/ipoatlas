@@ -115,6 +115,14 @@ for _p in D.get("pipeline", []):
     _y, _m = divmod(_a.month - 1 + _mo, 12); _end = _a.replace(year=_a.year + _y, month=_m + 1, day=min(_a.day, 28))
     if _end <= _today:
         out.append((_p.get("name"), "pipeline", f"SEBI approval of {_pd} lapsed on about {_end.isoformat()} ({_mo} months): drop it unless an updated filing or open date is confirmed"))
+# Pipeline and calendar sources must be Coverage-list outlets, brokers or official pages, not round-up, AI-summary or
+# aggregator pages, which repeat news without the filing's details (LESSONS L21, L25).
+_WEAK = ("multibagg", "ipo360", "ceoreviewmagazine", "eletsonline", "whalesbook", "tulsian", "socialnews.xyz", "newkerala", "thereader.ai")
+for _p in D.get("pipeline", []) + D.get("upcoming", []):
+    _s = str(_p.get("source") or "").lower()
+    _w = [w for w in _WEAK if w in _s]
+    if _w:
+        out.append((_p.get("name"), "source", f"source is a round-up or aggregator page ({_w[0]}): replace it with a Coverage-list outlet, broker page or the filing"))
 # A price stored as a day's close (cmp_at = date only) must have been read at or after 16:00 IST that day from a page that
 # shows the close. A "CMP" read before then is the last traded price, not NSE's closing price (LESSONS L22).
 _cl = sorted({str(_l.get("cmp_at")) for _l in D.get("listed", []) if _re.fullmatch(r"\d{4}-\d{2}-\d{2}", str(_l.get("cmp_at")))})

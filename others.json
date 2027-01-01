@@ -1,6 +1,17 @@
 {
- "updated_at": "2026-12-22T12:30+05:30",
+ "updated_at": "2027-01-01T09:55+05:30",
  "buyback": [
+  {
+   "name": "KAMA Holdings",
+   "type": "Tender offer",
+   "price": 2500,
+   "size": 350,
+   "record": "2027-01-01",
+   "open": null,
+   "close": null,
+   "note": "Up to 14,00,000 shares (4.36% of equity). Board approved 20 Nov 2026; shareholders approved 28 Dec 2026. Tender dates not yet announced; KFin Technologies is the registrar.",
+   "source": "IPO Guru; Multibagg (company filing to BSE, 28 Dec 2026)"
+  },
   {
    "name": "DCW Ltd",
    "type": "Open market",
@@ -221,6 +232,17 @@
   }
  ],
  "ncd": [
+  {
+   "name": "ICL Fincorp",
+   "yield": "10.40% to 12.25% (effective)",
+   "tenure": "13 to 72 months",
+   "size": 100,
+   "rating": "IND BBB- (Stable)",
+   "open": "2026-12-18",
+   "close": "2027-01-01",
+   "note": "Base Rs 50 cr with option to retain Rs 50 cr more; coupon 10% to 11.5% a year by series. Face value Rs 1,000; minimum 10 NCDs (Rs 10,000). May close early if fully subscribed.",
+   "source": "IPO Guru, Asianet News"
+  },
   {
    "name": "Edelweiss Financial Services",
    "yield": "9.84% to 10.25%",

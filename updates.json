@@ -1,6 +1,30 @@
 {
- "updated_at": "2027-01-01T09:30+05:30",
+ "updated_at": "2027-01-01T09:55+05:30",
  "items": [
+  {
+   "time": "2027-01-01T09:55+05:30",
+   "name": "Oswal Cables",
+   "kind": "Allotment",
+   "text": "The basis of allotment for the Oswal Cables IPO was finalised on 31 December by the registrar, MUFG Intime India. Shares and refunds are due on 1 January; listing is set for 4 January on NSE and BSE.",
+   "src": "Chittorgarh; IPOGyani",
+   "url": "https://www.chittorgarh.com/ipo_allotment_status/oswal-cables-ipo/2677/"
+  },
+  {
+   "time": "2027-01-01T09:55+05:30",
+   "name": "Shriram Food Industry",
+   "kind": "Allotment",
+   "text": "The basis of allotment for the Shriram Food Industry IPO was finalised on 31 December by the registrar, MUFG Intime India. Shares and refunds are due on 1 January; listing is set for 4 January on NSE and BSE.",
+   "src": "Chittorgarh; IPOGyani",
+   "url": "https://www.chittorgarh.com/ipo_allotment_status/shriram-food-industry-ipo/2613/"
+  },
+  {
+   "time": "2027-01-01T09:55+05:30",
+   "name": "Himalayan Bio Organic Foods",
+   "kind": "Correction",
+   "text": "Our 9:30 am item said the issue structure had not been disclosed. Sarveshwar Foods, the parent, said on 28 December that it plans to sell shares worth up to ₹30 crore in the offer for sale; the total size and any fresh issue are still not disclosed.",
+   "src": "Ventura Securities; Sarveshwar Foods BSE filing (via Arthneeti)",
+   "url": "https://www.venturasecurities.com/news/ipo/sarveshwar-foods-share-price-rises-as-company-plans-30-crore-ofs-in-subsidiary-ipo/"
+  },
   {
    "time": "2027-01-01T09:30+05:30",
    "name": "Himalayan Bio Organic Foods",

@@ -1,6 +1,6 @@
 {
 "as_of": "2027-01-01",
-"updated_at": "2027-01-01T09:30+05:30",
+"updated_at": "2027-01-01T09:55+05:30",
 "market": {
 "nifty": 25309.9,
 "nifty_date": "2026-12-31",
@@ -1257,8 +1257,8 @@
 "size": null,
 "fresh_pct": null,
 "expected": "",
-"note": "Wholly owned subsidiary of listed Sarveshwar Foods; pre-filed draft papers (pre-DRHP) with SEBI, BSE and NSE on 31 Dec for a mainboard IPO, as reported from its exchange filing. Size and structure not disclosed; financials not public.",
-"source": "https://www.whalesbook.com/corporate-news/English/ipo/Sarveshwar-Foods-Subsidiary-Himalayan-Bio-Organic-Files-Pre-DRHP-for-IPO/6b369252c6c6dccbb9335faf"
+"note": "Wholly owned subsidiary of listed Sarveshwar Foods; pre-filed draft papers (pre-DRHP) with SEBI, BSE and NSE on 31 Dec for a mainboard IPO, as reported from its exchange filing. Sarveshwar plans to sell shares worth up to ₹30 cr in the offer for sale (board approval 28 Dec; Ventura, Sarveshwar BSE filing); total size and any fresh issue not disclosed; financials not public.",
+"source": "https://www.venturasecurities.com/news/ipo/sarveshwar-foods-share-price-rises-as-company-plans-30-crore-ofs-in-subsidiary-ipo/"
 },
 {
 "name": "Aggcon Equipments International",
@@ -1401,7 +1401,7 @@
 "fresh_pct": null,
 "expected": "",
 "note": "Maharashtra state power distributor; first Indian discom to file for an IPO.",
-"source": "https://www.socialnews.xyz/2026/12/03/msedcl-becomes-first-indian-discom-to-file-drhp-with-sebi-for-rs-10000-crore-ipo/"
+"source": "https://chanakyanipothi.com/msedcl-ipo/"
 },
 {
 "name": "Razorpay",
@@ -1554,8 +1554,8 @@
 "size": null,
 "fresh_pct": null,
 "expected": "2028 or later",
-"note": "Listing reportedly deferred.",
-"source": "https://ceoreviewmagazine.com/startups/upcoming-startup-ipos-india/"
+"note": "Listing reportedly deferred to 2028 while the company works towards profit (Inc42, Zerodha).",
+"source": "https://inc42.com/buzz/flipkart-to-defer-ipo-till-2028-eyes-ebitda-profitability-in-fy27/"
 },
 {
 "name": "Hindustan Coca-Cola Holdings",
@@ -1572,6 +1572,10 @@
 "changes": [],
 "prev_rank": {},
 "log": [
+{
+"date": "2027-01-01",
+"text": "Data updated."
+},
 {
 "date": "2027-01-01",
 "text": "Data updated."
@@ -1602,10 +1606,6 @@
 },
 {
 "date": "2026-12-31",
-"text": "Data updated."
-},
-{
-"date": "2026-12-30",
 "text": "Data updated."
 },
 {
@@ -1717,7 +1717,7 @@
 },
 {
 "k": "Foreign flows",
-"read": "Dec net buying Rs 31,958 cr to 24 Dec (latest weekly depository data); provisional exchange data show FIIs net sold Rs 369 cr on 30 Dec while DIIs bought Rs 2,479 cr; 2026 net outflow about Rs 1.06 lakh cr",
+"read": "Dec net buying Rs 31,958 cr to 24 Dec (latest weekly depository data); provisional exchange data show FIIs net bought Rs 1,493 cr on 31 Dec and DIIs Rs 1,283 cr; 2026 net outflow about Rs 1.06 lakh cr",
 "v": 0.5
 },
 {
