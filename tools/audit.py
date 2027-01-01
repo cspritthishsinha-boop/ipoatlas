@@ -94,6 +94,10 @@ if _stale: warn(f"{len(_stale)} listed prices are undated or older than the last
 # the next morning too, until the close (or a newer intraday price) is read.
 _intra = [u["name"] for u in D.get("listed", []) if len(str(u.get("cmp_at") or "")) > 10 and iso(u["cmp_at"]) <= _lc]
 if _intra: warn(f"{len(_intra)} listed prices carry a reading time on or before the last close ({_lc}), so they are older than that close: read the {_lc} close (or today's intraday price) and store it (LESSONS L22, L27)")
+# Deadline (manager review 1 Jan 2027, third stale-price case after L22 and L27): a reading time from an earlier
+# day still standing at 12:00 IST means the 08:07-11:07 runs did not finish it, so it fails rather than warns.
+_late = [u["name"] for u in D.get("listed", []) if len(str(u.get("cmp_at") or "")) > 10 and iso(u["cmp_at"]) <= _lc and iso(u["cmp_at"]) < today]
+if _late and _ist_hour >= 12: err(f"{len(_late)} listed prices still carry a reading time from {min(iso(u['cmp_at']) for u in D['listed'] if u['name'] in _late)} or earlier after 12:00 IST: store the close from a dated quote page's previous close (UPDATE_RULES Prices rule, LESSONS L27): " + ", ".join(_late[:6]) + ("…" if len(_late) > 6 else ""))
 # Every listed IPO has its NSE symbol (or BSE code) from listing day, so its page links the live price (L27).
 try:
     _SYM = json.load(open("symbols.json", encoding="utf-8"))
