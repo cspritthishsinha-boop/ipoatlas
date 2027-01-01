@@ -391,7 +391,7 @@ def ut(u):
 hubs = {}
 hubs["upcoming-ipo/"] = cpage("upcoming-ipo/", "Upcoming IPOs in India: this week, next week and the pipeline | IPO Atlas",
     f"Every upcoming mainboard IPO in India: open and close dates, price band, lot size, minimum investment, issue size and listing date, plus companies that have filed with SEBI. Updated {dm(upd[:10])}.",
-    "Upcoming IPOs in India", f"Mainboard IPOs opening this week and next, and every company in the SEBI pipeline. Updated {ut(upd)} IST.",
+    "Upcoming IPOs in India", f"Mainboard IPOs opening this week and next, every IPO SEBI has cleared since 3 Nov 2026, and notable draft filings. Updated {ut(upd)} IST.",
     HUBCSS + '<div class="card hub"><h2 style="margin-top:0">IPO calendar: open, upcoming and closed</h2><table><tr><th>Company</th><th>Status</th><th>Bidding</th><th>Price band</th><th>Lot</th><th>Min. investment</th><th>Issue size</th><th>Listing</th></tr>' + up_rows + '</table></div>'
     + '<div class="card hub"><h2 style="margin-top:0">IPO pipeline: filed with SEBI</h2><table><tr><th>Company</th><th>Stage</th><th>Date</th><th>Sector</th><th>Proposed size</th></tr>' + pipe_rows + '</table></div>'
     + '<p class="hint">Tap any company for its dates, financials, timeline and allotment link. Check results after bidding on our <a href="/ipo-allotment-status/">IPO allotment status</a> page. IPO Atlas uses offer documents and exchange filings, names every news source and does not publish GMP. Information and education, not investment advice.</p>',

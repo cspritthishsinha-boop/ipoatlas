@@ -1,6 +1,6 @@
 {
 "as_of": "2027-01-01",
-"updated_at": "2027-01-01T18:40+05:30",
+"updated_at": "2027-01-01T19:05+05:30",
 "market": {
 "nifty": 25275.5,
 "nifty_date": "2027-01-01",
@@ -1488,7 +1488,7 @@
 "size": null,
 "fresh_pct": null,
 "expected": "",
-"note": "Online payments company. SEBI gave its observations on 3 Nov 2026; updated DRHP filed 3 Dec 2026 with a fresh issue of up to ₹2,700 cr plus an offer for sale of up to 30.64 cr shares. FY26 loss ₹391.94 cr on revenue of ₹4,400.73 cr.",
+"note": "Online payments company. Filed through SEBI's confidential pre-filing route in June 2026; SEBI gave its observations on 3 Nov 2026 (SEBI processing status report, 13 Nov), so the approval runs 18 months. Updated DRHP filed 3 Dec 2026 with a fresh issue of up to ₹2,700 cr plus an offer for sale of up to 30.64 cr shares. FY26 loss ₹391.94 cr on revenue of ₹4,400.73 cr.",
 "source": "https://www.businesstoday.in/markets/ipo-corner/story/razorpay-ipo-updated-drhp-sebi-fresh-issue-ofs-570936-2026-12-03"
 },
 {
@@ -1565,7 +1565,7 @@
 "size": null,
 "fresh_pct": null,
 "expected": "",
-"note": "Managed office spaces; approved 111 days after filing.",
+"note": "Managed office space provider. SEBI issued its observations on 7 Dec 2026 (SEBI processing status report, 11 Dec; IPO Guru); the approval is valid for 12 months. Issue size not yet disclosed.",
 "source": "https://www.ipoguru.in/news/sebi-ipo-queue-94-drafts-11-december"
 },
 {
@@ -1644,6 +1644,160 @@
 "expected": "2027",
 "note": "Coca-Cola's India bottler; entire issue is an offer for sale of up to about 15% (99.75 crore shares); size not yet set",
 "source": "Kotak Neo, ipoguru (DRHP reports)"
+},
+{
+"name": "Arohan Financial Services",
+"sector": "Financial services",
+"stage": "SEBI approved",
+"date": "2026-11-13",
+"size": null,
+"fresh_pct": null,
+"expected": "",
+"note": "Kolkata microfinance lender (NBFC-MFI). SEBI issued its observations on 13 Nov 2026 (SEBI processing status report, 20 Nov; The Week/PTI); the approval is valid for 12 months. The issue is a fresh issue of ₹600 cr, which goes to the company, plus an offer for sale of 4.04 crore shares by existing investors (The Week/PTI, IPO Guru); total size not yet set.",
+"source": "https://www.theweek.in/wire-updates/business/2026/11/20/arohan-financial-services-secures-sebi-approval-to-launch-ipo.html"
+},
+{
+"name": "Advanced Sys-Tek",
+"sector": "Capital goods & electricals",
+"stage": "SEBI approved",
+"date": "2026-11-16",
+"size": null,
+"fresh_pct": null,
+"expected": "",
+"note": "Gujarat maker of automation and metering systems for oil, gas and petrochemical terminals. SEBI issued its observations on 16 Nov 2026 (SEBI processing status report, 20 Nov; Kotak Neo); the approval is valid for 12 months. The issue is a fresh issue of ₹98 cr plus an offer for sale of 26 lakh shares by the promoters and other shareholders (Kotak Neo, IPO Guru).",
+"source": "https://www.kotakneo.com/news/ipos/advanced-systek-ipo-receives-sebi-approval/"
+},
+{
+"name": "Pristine Logistics & Infraprojects",
+"sector": "Other",
+"stage": "SEBI approved",
+"date": "2026-11-19",
+"size": null,
+"fresh_pct": null,
+"expected": "",
+"note": "Rail-focused logistics company (container and bulk rail transport, terminals, warehousing). Filed through SEBI's confidential pre-filing route in June 2026; SEBI issued its observations on 19 Nov 2026 (SEBI processing status report, 20 Nov; The Week/PTI, HDFC Sky), so the approval runs 18 months. Issue size not disclosed.",
+"source": "https://www.theweek.in/wire-updates/business/2026/11/20/pristine-logistics-infraprojects-gets-sebi-s-nod-to-float-ipo.html"
+},
+{
+"name": "Sterlite Electric",
+"sector": "Capital goods & electricals",
+"stage": "SEBI approved",
+"date": "2026-11-20",
+"size": 1500,
+"fresh_pct": null,
+"expected": "",
+"note": "Vedanta Group maker of power cables, conductors and optical ground wire. Its draft, filed in October 2025 and held in abeyance by SEBI for a time, received SEBI's observations on 20 Nov 2026 (SEBI processing status report, 27 Nov); the approval is valid for 12 months. PTI puts the issue at about ₹1,500 cr (Business Today, Upstox); reports differ on the split between new and existing shares.",
+"source": "https://www.businesstoday.in/markets/ipo-corner/story/sebi-approves-8-ipo-svatantra-microfin-sterlite-electric-nobel-hygiene-mp-steel-4-others-get-nod-570048-2026-11-28"
+},
+{
+"name": "Gemini Edibles & Fats India",
+"sector": "Consumer & retail",
+"stage": "SEBI approved",
+"date": "2026-11-24",
+"size": null,
+"fresh_pct": 0,
+"expected": "",
+"note": "Hyderabad edible-oil maker (Freedom brand). SEBI issued its observations on 24 Nov 2026 (SEBI processing status report, 4 Dec; Kotak Neo dates it 30 Nov); the approval is valid for 12 months. The issue is only an offer for sale of about 4.1 crore shares by the promoters and investors, so the company gets no money (Kotak Neo, Angel One).",
+"source": "https://www.kotakneo.com/news/ipos/gemini-edibles-gets-sebi-approval-for-411-crore-share-ipo-through-offer-for-sale/"
+},
+{
+"name": "Gaurik Fashions",
+"sector": "Consumer & retail",
+"stage": "SEBI approved",
+"date": "2026-11-26",
+"size": null,
+"fresh_pct": null,
+"expected": "",
+"note": "Fashion and lifestyle retailer. SEBI issued its observations on 26 Nov 2026 (SEBI processing status report, 27 Nov); the approval is valid for 12 months. The issue is a fresh issue of 62 lakh shares plus an offer for sale of 8 lakh shares by Aries Opportunities Fund (Business Today, Upstox).",
+"source": "https://upstox.com/news/market-news/ipo/new-ipos-alert-sterlite-electric-svatantra-microfin-beauty-garage-5-others-get-sebi-approval-2-withdraw-papers/article-204127/"
+},
+{
+"name": "Beauty Garage",
+"sector": "Consumer & retail",
+"stage": "SEBI approved",
+"date": "2026-11-26",
+"size": null,
+"fresh_pct": null,
+"expected": "",
+"note": "Haircare products company selling through salons. SEBI issued its observations on 26 Nov 2026 (SEBI processing status report, 27 Nov); the approval is valid for 12 months. The issue is a fresh issue of ₹125 cr plus an offer for sale of 78.36 lakh shares by the promoters (Business Today, Upstox).",
+"source": "https://upstox.com/news/market-news/ipo/new-ipos-alert-sterlite-electric-svatantra-microfin-beauty-garage-5-others-get-sebi-approval-2-withdraw-papers/article-204127/"
+},
+{
+"name": "Emerald Jewel Industry India",
+"sector": "Jewellery",
+"stage": "SEBI approved",
+"date": "2026-11-27",
+"size": null,
+"fresh_pct": null,
+"expected": "",
+"note": "Coimbatore jewellery maker that supplies other jewellers and runs JewelOne stores. Filed through SEBI's confidential pre-filing route; SEBI issued its observations on 27 Nov 2026 (SEBI processing status report, 27 Nov; Business Today, Upstox), so the approval runs 18 months. Issue size not disclosed.",
+"source": "https://www.businesstoday.in/markets/ipo-corner/story/sebi-approves-8-ipo-svatantra-microfin-sterlite-electric-nobel-hygiene-mp-steel-4-others-get-nod-570048-2026-11-28"
+},
+{
+"name": "Nobel Hygiene",
+"sector": "Consumer & retail",
+"stage": "SEBI approved",
+"date": "2026-11-27",
+"size": null,
+"fresh_pct": null,
+"expected": "",
+"note": "Maker of adult, baby and feminine hygiene products (Friends, Teddyy), backed by Quadria Capital. SEBI issued its observations on 27 Nov 2026 (SEBI processing status report, 27 Nov); the approval is valid for 12 months. The issue is a fresh issue of ₹150 cr plus an offer for sale of 1.55 crore shares (Business Today, Upstox).",
+"source": "https://www.businesstoday.in/markets/ipo-corner/story/sebi-approves-8-ipo-svatantra-microfin-sterlite-electric-nobel-hygiene-mp-steel-4-others-get-nod-570048-2026-11-28"
+},
+{
+"name": "MP Steel (India)",
+"sector": "Metals, mining & energy",
+"stage": "SEBI approved",
+"date": "2026-11-27",
+"size": null,
+"fresh_pct": null,
+"expected": "",
+"note": "Gujarat maker of stainless-steel products. SEBI issued its observations on 27 Nov 2026 (SEBI processing status report, 27 Nov); the approval is valid for 12 months. The issue is a fresh issue of ₹95 cr plus an offer for sale of about 23 lakh shares by the promoters (Business Today, Upstox).",
+"source": "https://www.businesstoday.in/markets/ipo-corner/story/sebi-approves-8-ipo-svatantra-microfin-sterlite-electric-nobel-hygiene-mp-steel-4-others-get-nod-570048-2026-11-28"
+},
+{
+"name": "Kataria Dhulchand Pannalal Jewellers",
+"sector": "Jewellery",
+"stage": "SEBI approved",
+"date": "2026-11-27",
+"size": null,
+"fresh_pct": 100,
+"expected": "",
+"note": "Madhya Pradesh jeweller with three Kataria Jewellers stores. SEBI issued its observations on 27 Nov 2026 (SEBI processing status report, 27 Nov); the approval is valid for 12 months. The issue is only a fresh issue of 1.6 crore shares, mainly for new stores and debt repayment (Business Today, Upstox).",
+"source": "https://www.businesstoday.in/markets/ipo-corner/story/sebi-approves-8-ipo-svatantra-microfin-sterlite-electric-nobel-hygiene-mp-steel-4-others-get-nod-570048-2026-11-28"
+},
+{
+"name": "Madhur Iron & Steel (India)",
+"sector": "Metals, mining & energy",
+"stage": "SEBI approved",
+"date": "2026-12-02",
+"size": null,
+"fresh_pct": 100,
+"expected": "",
+"note": "Structural steel maker planning a plant at Berla, Chhattisgarh. SEBI issued its observations on 2 Dec 2026 (SEBI processing status report, 4 Dec; Kotak Neo); the approval is valid for 12 months. The issue is only a fresh issue of 1.1 crore shares, for the new plant, debt repayment and working capital (Kotak Neo, IPO Guru).",
+"source": "https://www.kotakneo.com/news/ipos/madhur-iron-and-steel-ipo-gets-sebi-approval-for-fresh-issue-of-1-1-crore-equity-shares/"
+},
+{
+"name": "T.C. Terrytex",
+"sector": "Textiles",
+"stage": "SEBI approved",
+"date": "2026-12-10",
+"size": null,
+"fresh_pct": null,
+"expected": "",
+"note": "Punjab maker and exporter of cotton towels and home textiles. SEBI issued its observations on 10 Dec 2026 (SEBI processing status report, 11 Dec; Chanakya Nipothi); the approval is valid for 12 months. The issue has a fresh issue and an offer for sale; size not yet set.",
+"source": "https://chanakyanipothi.com/tc-terrytex-ipo/"
+},
+{
+"name": "Maharashtra Oil Extractions",
+"sector": "Consumer & retail",
+"stage": "SEBI approved",
+"date": "2026-12-18",
+"size": null,
+"fresh_pct": null,
+"expected": "",
+"note": "Dhule soybean processor making edible oil (Murli brand) and soy protein. SEBI issued its observations on 18 Dec 2026 (SEBI processing status report, 18 Dec; Chanakya Nipothi); the approval is valid for 12 months. The issue is a fresh issue of up to ₹370 cr plus an offer for sale (Chanakya Nipothi, NewsBytes); total size not yet set.",
+"source": "https://chanakyanipothi.com/maharashtra-oil-extractions-ipo/"
 }
 ],
 "changes": [],
@@ -1686,7 +1840,7 @@
 "text": "Data updated."
 },
 {
-"date": "2026-12-31",
+"date": "2027-01-01",
 "text": "Data updated."
 }
 ],

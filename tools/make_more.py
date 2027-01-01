@@ -225,7 +225,7 @@ print("lead managers ok")
 
 # ---------------- Services ----------------
 SV = [("Free for everyone", "", [
-        ("", "IPO calendar and pipeline", "Every mainboard IPO from SEBI draft filing to listing, with price band, lot, minimum amount and countdowns.", "/#ipos"),
+        ("", "IPO calendar and pipeline", "Mainboard IPOs from SEBI approval (and notable draft filings) to listing, with price band, lot, minimum amount and countdowns.", "/#ipos"),
         ("", "Live subscription", "How many times each open IPO is booked, updated through the day.", "/subscription/"),
         ("", "Allotment help", "Every registrar's official allotment page and what happens each day after bidding.", "/registrars/"),
         ("", "Nine IPO calculators", "Application amount, allotment odds, listing gain after tax, buyback, rights, NCD and more.", "/calculators/"),

@@ -338,7 +338,7 @@ $('#hptasks').innerHTML=[['Check my allotment','Registrar links and what happens
  ['Compare two IPOs','Side by side: financials, demand, returns','/compare/','<path d="M7 4v16M17 4v16M3 8h8M13 16h8"/>'],
  ['Live subscription','How many times each IPO is bid','/subscription/','<path d="M4 19V5M4 19h16M8 15l3-4 3 2 5-6"/>'],
  ['Anchor unlocks','When the big holders can sell','/anchor-investors/','<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 7.5-2"/>'],
- ['The full pipeline','Every company from draft to listing','/upcoming-ipo/','<path d="M4 12h16M14 6l6 6-6 6"/>']].map(function(t){return '<a class="task" href="'+t[2]+'">'+ic(t[3])+'<div><b>'+t[0]+'</b><span>'+t[1]+'</span></div></a>'}).join('');
+ ['The full pipeline','SEBI approvals, drafts and listings','/upcoming-ipo/','<path d="M4 12h16M14 6l6 6-6 6"/>']].map(function(t){return '<a class="task" href="'+t[2]+'">'+ic(t[3])+'<div><b>'+t[0]+'</b><span>'+t[1]+'</span></div></a>'}).join('');
 
 /* public data for the price board and search */
 fetch('/data.json',{cache:'no-cache'}).then(function(r){return r.json()}).then(function(D){D.__today=T;window.__D=D;document.dispatchEvent(new Event('ipodata'))}).catch(function(){});

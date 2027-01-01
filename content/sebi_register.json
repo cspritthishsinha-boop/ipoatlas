@@ -1,0 +1,41 @@
+{
+ "_note": "Register of SEBI's weekly 'processing status' reports for draft offer documents (sebi.gov.in > Filings > Processing status; SME drafts go to the exchanges, so every company here is mainboard). Each week, read the newest report and add every company in Section VI (observations issued, withdrawn, returned) with the date SEBI gives. 'site' is the exact name in data.json (pipeline, upcoming or listed); status 'excluded' needs a 'reason' (e.g. withdrawn, opened and listed before we tracked it). factcheck.py fails when a register company is missing from the data, when a pipeline date differs from SEBI's, or when the newest report read is more than 11 days old (LESSONS L28).",
+ "reports": [
+  {"as_on": "2026-11-13", "url": "https://www.sebi.gov.in/sebi_data/attachdocs/nov-2026/1794567970546.pdf"},
+  {"as_on": "2026-11-20", "url": "https://www.sebi.gov.in/sebi_data/attachdocs/nov-2026/1795175784186.pdf"},
+  {"as_on": "2026-11-27", "url": "https://www.sebi.gov.in/sebi_data/attachdocs/nov-2026/1795777719900.pdf"},
+  {"as_on": "2026-12-04", "url": "https://www.sebi.gov.in/sebi_data/attachdocs/dec-2026/1796386621783.pdf"},
+  {"as_on": "2026-12-11", "url": "https://www.sebi.gov.in/sebi_data/attachdocs/dec-2026/1796986483586.pdf"},
+  {"as_on": "2026-12-18", "url": "https://www.sebi.gov.in/sebi_data/attachdocs/dec-2026/1797593675411.pdf"},
+  {"as_on": "2026-12-24", "url": "https://www.sebi.gov.in/sebi_data/attachdocs/dec-2026/1798113010678.pdf"}
+ ],
+ "items": [
+  {"sebi": "Razorpay Software Limited", "site": "Razorpay", "action": "observations", "date": "2026-11-03", "route": "pre-filing", "report": "2026-11-13"},
+  {"sebi": "MakeMyTrip India Limited", "site": "MakeMyTrip (India)", "action": "observations", "date": "2026-11-06", "route": "pre-filing", "report": "2026-11-13"},
+  {"sebi": "Sembcorp Green Infra Limited", "site": "Sembcorp Green Infra", "action": "observations", "date": "2026-11-13", "route": "ipo", "report": "2026-11-13"},
+  {"sebi": "Arohan Financial Services Limited", "site": "Arohan Financial Services", "action": "observations", "date": "2026-11-13", "route": "ipo", "report": "2026-11-20"},
+  {"sebi": "Advanced Sys-Tek Limited", "site": "Advanced Sys-Tek", "action": "observations", "date": "2026-11-16", "route": "ipo", "report": "2026-11-20"},
+  {"sebi": "Assetz Limited", "site": "Assetz", "action": "observations", "date": "2026-11-17", "route": "pre-filing", "report": "2026-11-20"},
+  {"sebi": "Pristine Logistics & Infraprojects Limited", "site": "Pristine Logistics & Infraprojects", "action": "observations", "date": "2026-11-19", "route": "pre-filing", "report": "2026-11-20"},
+  {"sebi": "Bvishal Oil and Energy Limited", "site": null, "action": "withdrawn", "date": "2026-11-19", "route": "ipo", "report": "2026-11-27", "status": "excluded", "reason": "draft withdrawn"},
+  {"sebi": "Sterlite Electric Limited", "site": "Sterlite Electric", "action": "observations", "date": "2026-11-20", "route": "ipo", "report": "2026-11-27"},
+  {"sebi": "Gemini Edibles & Fats India Ltd.", "site": "Gemini Edibles & Fats India", "action": "observations", "date": "2026-11-24", "route": "ipo", "report": "2026-12-04"},
+  {"sebi": "Pentacle Consultants (I) Limited", "site": null, "action": "withdrawn", "date": "2026-11-25", "route": "ipo", "report": "2026-11-27", "status": "excluded", "reason": "draft withdrawn"},
+  {"sebi": "Gaurik Fashions Limited", "site": "Gaurik Fashions", "action": "observations", "date": "2026-11-26", "route": "ipo", "report": "2026-11-27"},
+  {"sebi": "Beauty Garage Limited", "site": "Beauty Garage", "action": "observations", "date": "2026-11-26", "route": "ipo", "report": "2026-11-27"},
+  {"sebi": "Emerald Jewel Industry India Limited", "site": "Emerald Jewel Industry India", "action": "observations", "date": "2026-11-27", "route": "pre-filing", "report": "2026-11-27"},
+  {"sebi": "Svatantra Microfin Limited", "site": "Svatantra Microfin", "action": "observations", "date": "2026-11-27", "route": "ipo", "report": "2026-11-27"},
+  {"sebi": "Nobel Hygiene Limited", "site": "Nobel Hygiene", "action": "observations", "date": "2026-11-27", "route": "ipo", "report": "2026-11-27"},
+  {"sebi": "MP Steel (India) Limited", "site": "MP Steel (India)", "action": "observations", "date": "2026-11-27", "route": "ipo", "report": "2026-11-27"},
+  {"sebi": "Kataria Dhulchand Pannalal Jewellers Limited", "site": "Kataria Dhulchand Pannalal Jewellers", "action": "observations", "date": "2026-11-27", "route": "ipo", "report": "2026-11-27"},
+  {"sebi": "Madhur Iron & Steel India Limited", "site": "Madhur Iron & Steel (India)", "action": "observations", "date": "2026-12-02", "route": "ipo", "report": "2026-12-04"},
+  {"sebi": "Tablespace Technologies Limited", "site": "Tablespace Technologies", "action": "observations", "date": "2026-12-07", "route": "ipo", "report": "2026-12-11"},
+  {"sebi": "Assetgro Fintech Ltd.", "site": "Assetgro Fintech", "action": "observations", "date": "2026-12-07", "route": "pre-filing", "report": "2026-12-11"},
+  {"sebi": "T.C. Terrytex Limited", "site": "T.C. Terrytex", "action": "observations", "date": "2026-12-10", "route": "ipo", "report": "2026-12-11"},
+  {"sebi": "Maharashtra Oil Extractions Limited", "site": "Maharashtra Oil Extractions", "action": "observations", "date": "2026-12-18", "route": "ipo", "report": "2026-12-18"},
+  {"sebi": "Abakkus Asset Manager Limited", "site": "Abakkus Asset Manager", "action": "observations", "date": "2026-12-18", "route": "ipo", "report": "2026-12-24"},
+  {"sebi": "Vardaan Biotech Limited", "site": "Vardaan Biotech", "action": "observations", "date": "2026-12-22", "route": "ipo", "report": "2026-12-24"},
+  {"sebi": "Baanganga Gold & Diamond (I) Limited", "site": "Baanganga Gold & Diamond", "action": "observations", "date": "2026-12-23", "route": "ipo", "report": "2026-12-24"},
+  {"sebi": "Ekkaa Electronics India Limited", "site": "Ekkaa Electronics India", "action": "observations", "date": "2026-12-23", "route": "ipo", "report": "2026-12-24"}
+ ]
+}

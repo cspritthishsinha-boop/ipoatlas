@@ -132,5 +132,32 @@ if _cl:
         out.append(("Market", "prices", f"listed prices are stored as the {_cl[-1]} close but market.px_read (when they were read) is missing"))
     elif _pr[:10] == _cl[-1] and _pr[11:16] < "16:00":
         out.append(("Market", "prices", f"listed prices are stored as the {_cl[-1]} close but were read at {_pr[11:16]} IST, before 16:00: store them with that time, or re-read the close"))
+# Every mainboard approval SEBI lists in its weekly processing status report must be in the data, with SEBI's date, and the
+# register of those reports must be kept up to date, so a missed approval fails a check instead of waiting for a review (LESSONS L28).
+_rp = os.path.join(ROOT, "content", "sebi_register.json")
+if not os.path.exists(_rp):
+    out.append(("Pipeline", "sebi", "content/sebi_register.json is missing: read SEBI's weekly processing status reports into it"))
+else:
+    _rg = json.load(open(_rp, encoding="utf-8"))
+    _ason = max((r.get("as_on") or "" for r in _rg.get("reports", [])), default="")
+    if not _ason or _dt.date.fromisoformat(_ason) < _today - _dt.timedelta(days=11):
+        out.append(("Pipeline", "sebi", f"newest SEBI processing status report read is as on {_ason or 'none'}, more than 11 days ago: read the newer weekly reports into content/sebi_register.json"))
+    _pl = {p.get("name"): p for p in D.get("pipeline", [])}
+    _all = set(_pl) | {u.get("name") for u in D.get("upcoming", [])} | {l.get("name") for l in D.get("listed", [])}
+    for _it in _rg.get("items", []):
+        if _it.get("status") == "excluded":
+            if not _it.get("reason"):
+                out.append((_it.get("sebi"), "sebi", "register item excluded without a reason"))
+            continue
+        _sn = _it.get("site")
+        if _sn not in _all:
+            out.append((_it.get("sebi"), "sebi", f"SEBI {_it.get('action')} on {_it.get('date')} (report as on {_it.get('report')}) but the company is not in the data: add it to the pipeline (or mark the register item excluded with a reason)"))
+            continue
+        _p = _pl.get(_sn)
+        if _p and _it.get("action") == "observations" and _p.get("stage") == "SEBI approved":
+            if _p.get("date") != _it.get("date"):
+                out.append((_sn, "sebi", f"pipeline date {_p.get('date')} differs from SEBI's observation date {_it.get('date')}"))
+            if _it.get("route") == "pre-filing" and "confidential" not in (_p.get("note") or "").lower():
+                out.append((_sn, "sebi", "SEBI lists it on the pre-filing (confidential) route, but the note does not say 'confidential' (approval runs 18 months)"))
 for x in out: print(f"{x[1]:7} {x[0]}: {x[2]}")
 print(f"factcheck: {len(out)} items")
