@@ -356,7 +356,7 @@ for l in d.get("listed", []):
     n = l["name"]; regn, regu = reg_link(n)
     faq = [(f"When did {n} list?", f"{n} listed on {dm(l.get('date'))} at an issue price of Rs {_ip(l.get('issue'))}."),
            (f"What was the {n} IPO listing gain?", (f"The listing-day gain was {sg(l['lg'])} over the issue price." if l.get("lg") is not None else "Not available.")),
-           (f"How has {n} performed since listing?", ((f"At Rs {l['cmp']:,.2f}, {re.sub(r'<[^>]+>', '', px_when(l)).replace(' · delayed', '')} (our latest stored price, not live), the return from the issue price is {sg(l['ret'])}." if isinstance(l.get("cmp"), (int, float)) else f"The return from the issue price is {sg(l['ret'])}.") if l.get("ret") is not None else "Not available."))]
+           (f"How has {n} performed since listing?", ((f"At Rs {l['cmp']:,.2f}, {re.sub(r'<[^>]+>', '', px_when(l)).replace(' · delayed', '')} (our latest stored price, not live), the return from the issue price is {sg(l['ret'])}{(', ' + l['adj_note']) if l.get('adj_note') else ''}." if isinstance(l.get("cmp"), (int, float)) else f"The return from the issue price is {sg(l['ret'])}.") if l.get("ret") is not None else "Not available."))]
     if regn: faq.append((f"Who is the {n} IPO registrar?", f"{esc(regn)}" + (f". Check allotment on its <a href='{regu}' rel='noopener'>allotment page</a>." if regu else ".")))
     desc = f"{n} IPO listed {dm(l.get('date'))} at Rs {_ip(l.get('issue'))}" + (f", listing gain {sg(l['lg'])}" if l.get("lg") is not None else "") + (f", return {sg(l['ret'])} since issue" if l.get("ret") is not None else "") + ". Financials, registrar and full study."
     _f = [("Issue price", f"₹{l.get('issue'):g}" if isinstance(l.get("issue"), (int, float)) else f"₹{l.get('issue')}"), ("Listing-day gain", sg(l["lg"]) if l.get("lg") is not None else "–"), ("Sector", str(l.get("sector") or "–"))]
@@ -415,7 +415,7 @@ hubs["ipo-allotment-status/"] = cpage("ipo-allotment-status/", "IPO allotment st
 L = sorted(d.get("listed", []), key=lambda x: x.get("date") or "", reverse=True)
 lgs = [x["lg"] for x in L if x.get("lg") is not None]; rets = [x["ret"] for x in L if x.get("ret") is not None]
 avg = lambda a: round(sum(a) / len(a), 1) if a else 0
-li_rows = "".join(f"<tr><td>{lnk(x['name'])}</td><td>{dm(x.get('date'))}</td><td>Rs {_ip(x.get('issue'))}</td><td>{sgn(x.get('lg'))}</td><td>{('Rs ' + _px(x['cmp']) + px_when(x)) if x.get('cmp') else '–'}</td><td>{sgn(x.get('ret'))}</td><td>{esc(x.get('sector'))}</td></tr>" for x in L)
+li_rows = "".join(f"<tr><td>{lnk(x['name'])}</td><td>{dm(x.get('date'))}</td><td>Rs {_ip(x.get('issue'))}</td><td>{sgn(x.get('lg'))}</td><td>{('Rs ' + _px(x['cmp']) + px_when(x)) if x.get('cmp') else '–'}</td><td>{sgn(x.get('ret'))}{('<span class="pxw">' + esc(x['adj_note']) + '</span>') if x.get('adj_note') else ''}</td><td>{esc(x.get('sector'))}</td></tr>" for x in L)
 hubs["ipo-listing-performance/"] = cpage("ipo-listing-performance/", "IPO listing gains and returns: every recent Indian mainboard IPO | IPO Atlas",
     f"Listing-day gain and return since issue for {len(L)} recent mainboard IPOs in India. Average listing gain {avg(lgs)}%, {sum(1 for v in rets if v > 0)} of {len(rets)} trading above issue price.",
     "IPO listing performance", f"Listing-day gain and return since issue for {len(L)} recent mainboard IPOs. Each price shows its own date; anything older than the last market close is marked delayed. Not live.",
