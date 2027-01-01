@@ -1,7 +1,19 @@
 {
  "_note": "IPO Atlas press feed. Shown on the homepage runner and as 'From the press' on hub pages (js/nav.js reads this file; no rebuild needed). Rules: only links you opened or that a search result returned with that exact URL; headline exactly as published; one line 'why' in our own words, no copied text, no GMP figures, no buy/sell views of our own; tags from: news, gmp, subscription, listing, performance, allotment, reviews, anchor, apply, tax. Newest first; keep at most 60 items. Every item must have 'topic', one of: trends, rules, apply, issues, demand, listing, views (see 'topics'); choose the one that best fits what a reader learns from the article. The Learn page groups articles by topic.",
- "updated": "2026-12-31",
+ "updated": "2027-01-01",
  "items": [
+  {
+   "title": "India among buzziest IPO mkts; fundraising may hit ₹4 trn in '27: Pantomath",
+   "outlet": "Business Standard",
+   "date": "2026-12-31",
+   "url": "https://www.business-standard.com/markets/news/india-among-most-active-ipo-markets-fundraising-may-hit-4-trn-pantamoth-126123100271_1.html",
+   "why": "An investment bank's year-end report places India among the busiest IPO markets and sets out its fundraising estimate for 2027.",
+   "tags": [
+    "news",
+    "performance"
+   ],
+   "topic": "trends"
+  },
   {
    "title": "New IPO Alert: Premier Industrial Corporation files DRHP with SEBI for public offer",
    "outlet": "Upstox",
@@ -400,18 +412,6 @@
     "apply"
    ],
    "topic": "issues"
-  },
-  {
-   "title": "Krishna Buildspace IPO subscribed 6.52 times on final day",
-   "outlet": "The Week",
-   "date": "2026-12-24",
-   "url": "https://www.theweek.in/wire-updates/business/2026/12/24/krishna-buildspace-ipo-subscribed-6-52-times-on-final-day.html",
-   "why": "Final-day demand for the construction firm's small issue, with the listing date, from exchange data.",
-   "tags": [
-    "subscription",
-    "news"
-   ],
-   "topic": "demand"
   },
   {
    "title": "Ahead of IPO Transline Technologies secures Rs 129 cr from anchor investors",
