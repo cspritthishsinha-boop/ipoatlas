@@ -1,5 +1,8 @@
 {
 "_note": "NSE trading symbol per listed IPO (from NSE's equity list), or {\"bse\": code} for companies listed only on BSE. Used for 'live price' links. Add new listings on listing day.",
+"Supreet Chemicals": "SUPREET",
+"Sagar Defence Engineering": "SDE",
+"Krishna Buildspace": "KBUILD",
 "Svatantra Microfin": "SVATANTRA",
 "Oravel Stays (OYO)": "PRISMOYO",
 "Atomberg Technologies": "ATOMBERG",

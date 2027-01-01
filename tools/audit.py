@@ -90,8 +90,16 @@ _lc = today if _ist_hour >= 16 else today - dt.timedelta(days=1)  # last NSE clo
 while not _td(_lc): _lc -= dt.timedelta(days=1)
 _stale = [u["name"] for u in D.get("listed", []) if not u.get("cmp_at") or iso(u["cmp_at"]) < _lc]
 if _stale: warn(f"{len(_stale)} listed prices are undated or older than the last NSE close {_lc} (shown as delayed): " + ", ".join(_stale[:8]) + ("…" if len(_stale) > 8 else ""))
-_intra = [u["name"] for u in D.get("listed", []) if len(str(u.get("cmp_at") or "")) > 10 and iso(u["cmp_at"]) == _lc and _ist_hour >= 16]
-if _intra: warn(f"{len(_intra)} listed prices for {_lc} carry a reading time, not the close: read the {_lc} close (at or after 16:00 IST) and store it date-only (LESSONS L22)")
+# A price with a reading time on or before the last close day is older than that close (L22, L27): it stays flagged
+# the next morning too, until the close (or a newer intraday price) is read.
+_intra = [u["name"] for u in D.get("listed", []) if len(str(u.get("cmp_at") or "")) > 10 and iso(u["cmp_at"]) <= _lc]
+if _intra: warn(f"{len(_intra)} listed prices carry a reading time on or before the last close ({_lc}), so they are older than that close: read the {_lc} close (or today's intraday price) and store it (LESSONS L22, L27)")
+# Every listed IPO has its NSE symbol (or BSE code) from listing day, so its page links the live price (L27).
+try:
+    _SYM = json.load(open("symbols.json", encoding="utf-8"))
+    _nosym = [u["name"] for u in D.get("listed", []) if u["name"] not in _SYM]
+    if _nosym: err(f"{len(_nosym)} listed IPOs have no NSE symbol or BSE code in symbols.json (add it on listing day): " + ", ".join(_nosym[:8]))
+except FileNotFoundError: err("symbols.json is missing")
 _old = [u["name"] for u in D.get("listed", []) if u.get("cmp_at") and iso(u["cmp_at"]) < _lc - dt.timedelta(days=4)]
 if _old: err(f"{len(_old)} listed prices are more than 4 days older than the last close: " + ", ".join(_old[:8]))
 
