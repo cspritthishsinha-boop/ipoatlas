@@ -35,6 +35,10 @@ def px_when(r):
     else: t += " close"
     old = day < last_close()
     return f'<span class="pxw{" old" if old else ""}">{t}{" · delayed" if old else ""}</span>'
+def _px(v):
+    """A share price with 2 decimals and thousands commas (Rs 1,084.35, Rs 67.00), as on the IPO page tiles."""
+    try: return f"{float(v):,.2f}"
+    except (TypeError, ValueError): return str(v)
 PXCSS = "<style>.pxw{display:block;font:500 12px 'IBM Plex Sans',sans-serif;color:#5E777D}.pxw.old{color:#B8402F}</style>"
 def asof_txt():
     try:
@@ -290,7 +294,7 @@ def page(name, kind, rows, intro, extra="", info=None, faq=None, desc=None, card
 <div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="shT"><div class="bg" data-close></div><div class="pan"><button class="x" data-close aria-label="Close">×</button><div class="kick" id="shK"></div><h2 id="shT"></h2><div id="shB"></div></div></div>
 </div>
 <script>window.__IPO={json.dumps(dict(info or {}, name=name, kind=kind))};window.__IPO2={json.dumps(v2_data(name, kind, info), ensure_ascii=False).replace("</", "<\\/")}</script>
-<style>{STUDYCSS}</style><link rel="stylesheet" href="/css/ipo2.css?v=1231d"><script src="/js/ipo2.js?v=0101a" defer></script>{'<script src="/js/supabase.js"></script><script src="/js/join.js?v=1229y" defer></script>' if kind=="calendar" else ""}
+<style>{STUDYCSS}</style><link rel="stylesheet" href="/css/ipo2.css?v=1231d"><script src="/js/ipo2.js?v=0101b" defer></script>{'<script src="/js/supabase.js"></script><script src="/js/join.js?v=1229y" defer></script>' if kind=="calendar" else ""}
 {STATUS_JS}{FTBLOCK}{TICKER_JS}</body></html>"""
 
 out = {}
@@ -339,7 +343,7 @@ for l in d.get("listed", []):
         continue
     sg = lambda v: f"{'+' if v > 0 else ''}{v}%"
     rows = [("Sector", esc(l.get("sector"))), ("Listed on", dm(l.get("date"))), ("Issue price", f"Rs {_ip(l['issue'])}"),
-            ("Listing-day gain", sg(l["lg"]) if l.get("lg") is not None else ""), ("Latest price", (f"Rs {l['cmp']} " + px_when(l) + PXCSS + "<span class=\"small\">Not live.</span>" + live_links(l["name"])) if l.get("cmp") else ""),
+            ("Listing-day gain", sg(l["lg"]) if l.get("lg") is not None else ""), ("Latest price", (f"Rs {_px(l['cmp'])} " + px_when(l) + PXCSS + "<span class=\"small\">Not live.</span>" + live_links(l["name"])) if l.get("cmp") else ""),
             ("Return from issue price", sg(l["ret"]) if l.get("ret") is not None else "")]
     _sec = [x["ret"] for x in d.get("listed", []) if x.get("sector") == l.get("sector") and x.get("ret") is not None]
     if len(_sec) >= 3 and l.get("ret") is not None:
@@ -410,7 +414,7 @@ hubs["ipo-allotment-status/"] = cpage("ipo-allotment-status/", "IPO allotment st
 L = sorted(d.get("listed", []), key=lambda x: x.get("date") or "", reverse=True)
 lgs = [x["lg"] for x in L if x.get("lg") is not None]; rets = [x["ret"] for x in L if x.get("ret") is not None]
 avg = lambda a: round(sum(a) / len(a), 1) if a else 0
-li_rows = "".join(f"<tr><td>{lnk(x['name'])}</td><td>{dm(x.get('date'))}</td><td>Rs {_ip(x.get('issue'))}</td><td>{sgn(x.get('lg'))}</td><td>{('Rs ' + str(x['cmp']) + px_when(x)) if x.get('cmp') else '–'}</td><td>{sgn(x.get('ret'))}</td><td>{esc(x.get('sector'))}</td></tr>" for x in L)
+li_rows = "".join(f"<tr><td>{lnk(x['name'])}</td><td>{dm(x.get('date'))}</td><td>Rs {_ip(x.get('issue'))}</td><td>{sgn(x.get('lg'))}</td><td>{('Rs ' + _px(x['cmp']) + px_when(x)) if x.get('cmp') else '–'}</td><td>{sgn(x.get('ret'))}</td><td>{esc(x.get('sector'))}</td></tr>" for x in L)
 hubs["ipo-listing-performance/"] = cpage("ipo-listing-performance/", "IPO listing gains and returns: every recent Indian mainboard IPO | IPO Atlas",
     f"Listing-day gain and return since issue for {len(L)} recent mainboard IPOs in India. Average listing gain {avg(lgs)}%, {sum(1 for v in rets if v > 0)} of {len(rets)} trading above issue price.",
     "IPO listing performance", f"Listing-day gain and return since issue for {len(L)} recent mainboard IPOs. Each price shows its own date; anything older than the last market close is marked delayed. Not live.",
