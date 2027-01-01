@@ -1,6 +1,6 @@
 {
 "as_of": "2027-01-01",
-"updated_at": "2027-01-01T16:20+05:30",
+"updated_at": "2027-01-01T17:07+05:30",
 "market": {
 "nifty": 25275.5,
 "nifty_date": "2027-01-01",
@@ -1250,6 +1250,50 @@
 ],
 "pipeline": [
 {
+"name": "Abakkus Asset Manager",
+"sector": "Financial services",
+"stage": "SEBI approved",
+"date": "2026-12-18",
+"size": null,
+"fresh_pct": 0,
+"expected": "",
+"note": "Asset manager founded by Sunil Singhania in 2018 (portfolio management, AIFs, mutual fund). SEBI gave its observations on 18 Dec 2026 (ipoguru, Chanakya Nipothi; PTI: 18-23 Dec). The issue is only an offer for sale of up to 1.5 cr shares by the promoter, Abakkus Expert Professionals LLP, so the company gets no money. FY26 PAT ₹327.05 cr. The approval is valid for 12 months.",
+"source": "https://chanakyanipothi.com/abakkus-asset-manager-ipo/"
+},
+{
+"name": "Vardaan Biotech",
+"sector": "Other",
+"stage": "SEBI approved",
+"date": "2026-12-22",
+"size": null,
+"fresh_pct": 100,
+"expected": "",
+"note": "Ujjain seed company (mainly hybrid paddy, also wheat, maize and vegetables). SEBI gave its observations on 22 Dec 2026 (ipoguru, Chanakya Nipothi; PTI: 22-23 Dec). Fresh issue of up to 3.5 cr shares, no offer for sale; money for a bigger processing unit, land and general purposes. FY26 PAT ₹18.35 cr. The approval is valid for 12 months.",
+"source": "https://chanakyanipothi.com/vardaan-biotech-ipo/"
+},
+{
+"name": "Baanganga Gold & Diamond",
+"sector": "Jewellery",
+"stage": "SEBI approved",
+"date": "2026-12-23",
+"size": 720,
+"fresh_pct": 75,
+"expected": "",
+"note": "Mumbai maker of gold and diamond jewellery for retail chains and wholesalers. SEBI gave its observations on 23 Dec 2026 (ipoguru, Chanakya Nipothi; PTI: 22-23 Dec). Issue of up to ₹720 cr: fresh issue ₹540 cr (₹405 cr for working capital) and an offer for sale of ₹180 cr by the promoters. FY26 PAT ₹111.78 cr. The approval is valid for 12 months.",
+"source": "https://chanakyanipothi.com/baanganga-gold-diamond-ipo/"
+},
+{
+"name": "Ekkaa Electronics India",
+"sector": "Consumer & retail",
+"stage": "SEBI approved",
+"date": "2026-12-23",
+"size": 725,
+"fresh_pct": 72.4,
+"expected": "",
+"note": "Makes LED TVs, washing machines, air coolers and other appliances for brands (ODM and OEM). SEBI gave its observations on 23 Dec 2026 (Chittorgarh, ipoguru). Issue of up to ₹725 cr: fresh issue ₹525 cr (₹225 cr to repay loans, ₹150 cr working capital) and an offer for sale of ₹200 cr by the promoters. FY26 PAT ₹65.37 cr. The approval is valid for 12 months.",
+"source": "https://www.chittorgarh.com/ipo_faqs/ekkaa-electronics-ipo/3287/"
+},
+{
 "name": "Himalayan Bio Organic Foods",
 "sector": "Consumer & retail",
 "stage": "Pre-filing",
@@ -1593,7 +1637,7 @@
 "text": "Data updated."
 },
 {
-"date": "2026-12-31",
+"date": "2027-01-01",
 "text": "Data updated."
 },
 {

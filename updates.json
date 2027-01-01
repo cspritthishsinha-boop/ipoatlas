@@ -1,6 +1,38 @@
 {
- "updated_at": "2027-01-01T14:07+05:30",
+ "updated_at": "2027-01-01T17:07+05:30",
  "items": [
+  {
+   "time": "2027-01-01T17:07+05:30",
+   "name": "Abakkus Asset Manager",
+   "kind": "Filing",
+   "text": "SEBI issued its observations on the IPO of Abakkus Asset Manager, the asset manager founded by Sunil Singhania, on 18 December 2026. The issue is only an offer for sale of up to 1.5 crore shares by the promoter, so the company receives no money from it. Dates and price band are not yet announced.",
+   "src": "Chanakya Nipothi; ipoguru; The Week (PTI)",
+   "url": "https://chanakyanipothi.com/abakkus-asset-manager-ipo/"
+  },
+  {
+   "time": "2027-01-01T17:07+05:30",
+   "name": "Vardaan Biotech",
+   "kind": "Filing",
+   "text": "SEBI issued its observations on the IPO of Vardaan Biotech, an Ujjain seed company, on 22 December 2026. The issue is a fresh issue of up to 3.5 crore shares with no offer for sale. Dates and price band are not yet announced.",
+   "src": "Chanakya Nipothi; ipoguru; Free Press Journal",
+   "url": "https://chanakyanipothi.com/vardaan-biotech-ipo/"
+  },
+  {
+   "time": "2027-01-01T17:07+05:30",
+   "name": "Baanganga Gold & Diamond",
+   "kind": "Filing",
+   "text": "SEBI issued its observations on the IPO of Baanganga Gold & Diamond, a Mumbai jewellery maker, on 23 December 2026. The issue of up to ₹720 crore has a fresh issue of ₹540 crore and an offer for sale of ₹180 crore by the promoters. Dates and price band are not yet announced.",
+   "src": "Chanakya Nipothi; ipoguru; Free Press Journal",
+   "url": "https://chanakyanipothi.com/baanganga-gold-diamond-ipo/"
+  },
+  {
+   "time": "2027-01-01T17:07+05:30",
+   "name": "Ekkaa Electronics India",
+   "kind": "Filing",
+   "text": "SEBI issued its observations on the IPO of Ekkaa Electronics India, a maker of TVs and home appliances for brands, on 23 December 2026. The issue of up to ₹725 crore has a fresh issue of ₹525 crore and an offer for sale of ₹200 crore by the promoters. Dates and price band are not yet announced.",
+   "src": "Chittorgarh; ipoguru; The Week (PTI)",
+   "url": "https://www.chittorgarh.com/ipo_faqs/ekkaa-electronics-ipo/3287/"
+  },
   {
    "time": "2027-01-01T14:07+05:30",
    "name": "Premier Industrial Corporation",
