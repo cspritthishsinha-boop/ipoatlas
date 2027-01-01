@@ -3,6 +3,17 @@
  "updated": "2027-01-01",
  "items": [
   {
+   "title": "Qcom firm Zepto raises ₹444 crore in first tranche of pre-IPO placement",
+   "outlet": "Business Standard",
+   "date": "2027-01-01",
+   "url": "https://www.business-standard.com/markets/ipo/qcom-firm-zepto-raises-444-crore-in-first-tranche-of-pre-ipo-placement-127010100938_1.html",
+   "why": "Shows how a pre-IPO placement works and why the money raised is cut from the planned fresh issue of a big 2027 listing.",
+   "tags": [
+    "news"
+   ],
+   "topic": "issues"
+  },
+  {
    "title": "Shun FOMO, stick to asset allocation in 2027 to avoid investment pitfalls",
    "outlet": "Business Standard",
    "date": "2026-12-31",
@@ -409,18 +420,6 @@
    "topic": "trends"
   },
   {
-   "title": "पैसा रखें तैयार! इस हफ्ते 3 IPO से कमाई का मौका, ₹14,112 से निवेश शुरू",
-   "outlet": "Business Standard Hindi",
-   "date": "2026-12-27",
-   "url": "https://hindi.business-standard.com/markets/ipo/ipos-this-week-oswal-cables-shriram-food-industry-transline-technologies-price-band-lot-size-id-17950538173",
-   "why": "Hindi round-up of the three mainboard issues opening 28 December, with price bands, lot sizes and minimum application amounts.",
-   "tags": [
-    "news",
-    "apply"
-   ],
-   "topic": "issues"
-  },
-  {
    "title": "Big Offers, Uneven Rewards: Inside India’s 22 New-Age Tech IPOs Worth ₹32,860 Cr In 2026",
    "outlet": "Inc42",
    "date": "2026-12-25",
@@ -444,30 +443,6 @@
     "listing"
    ],
    "topic": "trends"
-  },
-  {
-   "title": "Transline Technologies IPO Opens December 28: Profit Up 45%, Cash Flow Turns Positive; Should You Subscribe?",
-   "outlet": "Goodreturns",
-   "date": "2026-12-24",
-   "url": "https://www.goodreturns.in/news/transline-technologies-ipo-opens-december-28-profit-up-cash-flow-turns-positive-should-you-subscribe-1556419.html",
-   "why": "Walks through Transline's prospectus numbers and notes the issue is a pure offer for sale, with one brokerage's view as reported.",
-   "tags": [
-    "reviews",
-    "news"
-   ],
-   "topic": "issues"
-  },
-  {
-   "title": "Shriram Food Industry IPO opens on December 28: Check price band, lot size and key risks",
-   "outlet": "News24",
-   "date": "2026-12-24",
-   "url": "https://news24online.com/business/ipo/shriram-food-industry-ipo-opens-on-december-28-check-price-band-lot-size-and-key-risks/965668/",
-   "why": "Lists the rice exporter's issue terms and the business risks a brokerage flagged, such as export dependence and low capacity use.",
-   "tags": [
-    "reviews",
-    "apply"
-   ],
-   "topic": "issues"
   },
   {
    "title": "Ahead of IPO Transline Technologies secures Rs 129 cr from anchor investors",
@@ -672,6 +647,30 @@
    "tags": [
     "subscription",
     "gmp"
+   ],
+   "topic": "apply"
+  },
+  {
+   "title": "Should you buy every IPO? Research suggests patience may be the smarter strategy",
+   "outlet": "Business Today",
+   "date": "2026-07-25",
+   "url": "https://www.businesstoday.in/amp/personal-finance/investment/story/should-you-buy-every-ipo-research-suggests-patience-may-be-the-smarter-strategy-545191-2026-07-25",
+   "why": "Explains why retail allotment in hot issues is small and why research favours valuation discipline over applying to every IPO.",
+   "tags": [
+    "apply",
+    "performance"
+   ],
+   "topic": "apply"
+  },
+  {
+   "title": "Understand risks and liquidity constraints before investing in an SME IPO",
+   "outlet": "Business Standard",
+   "date": "2026-06-01",
+   "url": "https://www.business-standard.com/finance/personal-finance/understand-risks-and-liquidity-constraints-before-investing-in-an-sme-ipo-126060100489_1.html",
+   "why": "A plain checklist of SME IPO risks: thin trading, circuit freezes on listing, weak governance and short track records.",
+   "tags": [
+    "apply",
+    "news"
    ],
    "topic": "apply"
   },
