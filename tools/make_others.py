@@ -280,7 +280,7 @@ GUIDES = [
 <div data-g="t3"></div>
 <h2>1. Day by day</h2>
 <div class="gtw"><table><tr><th>Day</th><th>What happens</th><th>Cut-off in SEBI's timetable</th></tr>
-<tr><td><b>T</b><br>closing day</td><td>Bidding ends. Bids can be changed until the close.</td><td>4 pm for QIB and NII bids; 5 pm for retail and reserved categories. UPI mandates must be approved by 5 pm.</td></tr>
+<tr><td><b>T</b><br>closing day</td><td>Bidding ends. Retail bids can be changed or cancelled until the close; QIB and NII bidders cannot withdraw or lower a bid once placed.</td><td>4 pm for QIB and NII bids; 5 pm for retail and reserved categories. UPI mandates must be approved by 5 pm.</td></tr>
 <tr><td><b>T+1</b></td><td>The registrar and the exchange finalise the <b>basis of allotment</b>. Registrar sites usually show your status in the evening.</td><td>Basis of allotment by 6 pm; exchange approval by 9 pm.</td></tr>
 <tr><td><b>T+2</b></td><td>Money blocked for bids that were not allotted is released. Allotted shares are credited to demat accounts.</td><td>Unblocking by 4 pm; demat credit by 6 pm.</td></tr>
 <tr><td><b>T+3</b></td><td>Listing day: the shares start trading on NSE and BSE.</td><td>Normal trading starts at 10 am, after a special pre-open session that sets the opening price.</td></tr></table></div>
@@ -288,7 +288,7 @@ GUIDES = [
 <h2>2. Why the dates move</h2><p>The count is in <b>working days</b>. If a weekend or an NSE trading holiday falls after closing, each later step moves by a day. For example, an IPO that closes on a Thursday lists on the following Tuesday, not on Sunday. Each IPO's offer document and its page on IPO Atlas show the dates for that issue.</p>
 <h2>3. If you were not allotted</h2><p>You do not need to do anything. The amount blocked in your bank account is released on T+2. If it is still blocked after that, ask your bank first, then the registrar, quoting your application number.</p>
 <h2>4. If you were allotted</h2><p>The shares appear in your demat account on T+2, and you can see them in your broker's holdings, but you can sell them only from listing day (T+3). The issue price is the final price fixed within the band; if you bid at the cut-off price and the final price is lower than the top of the band, the difference is released with the rest of the blocked amount.</p>
-<p class="small">Sources: SEBI circular of 9 August 2023 on reducing the listing timeline to T+3 (voluntary from 1 September 2023, mandatory from 1 December 2023), and SEBI's T+3 timetable as set out in its board papers; closing times also as published by Chittorgarh.</p>
+<p class="small">Sources: SEBI circular of 9 August 2023 on reducing the listing timeline to T+3 (voluntary from 1 September 2023, mandatory from 1 December 2023), and SEBI's T+3 timetable as set out in its board papers; closing times also as published by Chittorgarh; the bar on QIB and NII bidders withdrawing or lowering bids is in SEBI's ICDR Regulations, 2018.</p>
 <p>See the dates for every open issue on <a href="/ipos-this-week/">IPOs this week</a>, and registrar links on the <a href="/ipo-allotment-status/">allotment status page</a>.</p>
 <script src="/js/guides.js?v=1231g" defer></script>""" + GFOOT),
  ("retail-vs-hni-quota", "Retail, HNI (NII) and QIB quotas in an IPO: how much you can apply for and how shares are allotted",
