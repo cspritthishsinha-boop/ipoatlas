@@ -281,6 +281,24 @@ for _k, _keys in (("buyback", ("close",)), ("rights", ("close",)), ("ncd", ("clo
         _c = next((_r.get(x) for x in _keys if _r.get(x)), None)
         if _c and dt.date.fromisoformat(str(_c)[:10]) < today - dt.timedelta(days=60):
             err(f"others.json {_k}: {_r.get('name')} closed {_c}, more than 60 days ago: drop the row")
+# LESSONS L36 (five buyback rows, one source each, showed the size as the price): every row names two sources or the
+# company's own filing, and price x shares equals the size
+for _k in ("buyback", "rights", "ncd", "ofs"):
+    for _r in _oth.get(_k, []):
+        _sr = re.sub(r"\([^)]*\)", "", str(_r.get("source") or ""))
+        _nm = {x.strip().lower() for x in re.split(r"[;,]", _sr) if re.search(r"[a-z]{3}", x, re.I) and not re.match(r"^\s*\d", x)}
+        if len(_nm) < 2:
+            err(f"others.json {_k}: {_r.get('name')} rests on one source ('{_r.get('source')}'); confirm price, size and dates in a second")
+def _shares(note):
+    _m = re.search(r"([\d][\d,]*(?:\.\d+)?)\s*(lakh|crore|cr)?\s+shares\b", str(note or ""), re.I)
+    if not _m: return None
+    return float(_m.group(1).replace(",", "")) * {"lakh": 1e5, "crore": 1e7, "cr": 1e7}.get((_m.group(2) or "").lower(), 1)
+for _k in ("buyback", "rights"):
+    for _r in _oth.get(_k, []):
+        _n = _shares(_r.get("note"))
+        if str(_r.get("note") or "").startswith("Completed early"): continue   # shares actually bought, not the offer
+        if _n and _r.get("price") and _r.get("size") and abs(_r["price"] * _n / 1e7 / _r["size"] - 1) > 0.02:
+            err(f"others.json {_k}: {_r['name']}: price {_r['price']} x {_n:,.0f} shares = Rs {_r['price']*_n/1e7:,.2f} cr, but size says {_r['size']}")
 # Doubled word in visible page text, e.g. "IPO Atlas uses uses" on /upcoming-ipo/ (QA sweep 1 Jan 2027, LESSONS L26)
 import html as _html
 for _dp, _dn, _fn in os.walk(_root):

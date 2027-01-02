@@ -1,11 +1,11 @@
 {
 "as_of": "2027-01-02",
-"updated_at": "2027-01-02T14:12+05:30",
+"updated_at": "2027-01-02T14:32+05:30",
 "market": {
 "nifty": 25275.5,
 "nifty_date": "2027-01-01",
-"gsec": 7.3,
-"gsec_date": "2026-12-31",
+"gsec": 7.33,
+"gsec_date": "2027-01-01",
 "manual": [
 {
 "k": "Index trend",
@@ -1876,7 +1876,7 @@
 "text": "Data updated."
 },
 {
-"date": "2027-01-01",
+"date": "2027-01-02",
 "text": "Data updated."
 },
 {
@@ -1947,7 +1947,7 @@
 "take": "Brokerage views are split: Anand Rathi rates the issue subscribe for the long term on repeat customers and expansion, while Sushil Finance is cautious on weak cash conversion, high receivables and borrowings that rose to about Rs 314 cr. At the upper band the issue is priced at about 80x FY26 earnings on the post-issue market cap (about 69x on pre-issue EPS), above the RHP peer median of about 39x, although first-half FY27 profit already exceeds the whole of FY26. Anchors took Rs 130.5 cr; bidding closed on 30 Dec, the basis of allotment was finalised on 31 Dec, shares were due to be credited to demat accounts on 1 Jan and listing is on 4 Jan."
 },
 "market": {
-"gsec": 7.3,
+"gsec": 7.33,
 "manual": [
 {
 "k": "Index trend",
@@ -1961,7 +1961,7 @@
 },
 {
 "k": "Macro risk",
-"read": "Brent traded near $90.2 on 1 Jan (Reuters via Business Recorder $90.2; ANI $90.15), after a 7% jump on reports that the US is weighing new strikes on Iran and on Houthi attacks on Saudi Arabia (Reuters, HDFC Sky); above $90, the high-risk band",
+"read": "Brent settled at $90.33 on 31 Dec, up 7.1% on the day on reports that the US was weighing new strikes on Iran (The National, Business Today); the US and Israel then struck Iran on 2 Jan, while oil markets were shut, so this price does not yet reflect it; above $90, the high-risk band. India's 10-year government bond yield was 7.33% on 1 Jan (CCIL, Trading Economics)",
 "v": 0
 },
 {

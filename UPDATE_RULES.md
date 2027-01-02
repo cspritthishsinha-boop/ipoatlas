@@ -79,6 +79,7 @@ Never invent figures. Label intraday numbers as intraday. If a source fails, kee
 - Data file: `others.json` in the repo root, four lists: `buyback`, `rights`, `ncd`, `ofs`. Every row names its `source`.
 - On the 5:30 pm full refresh: web-search for new or changed buybacks (record date, tender dates), rights issues (price, ratio, record/open/close/renunciation dates), NCD public issues (yield, rating, dates) and OFS (floor price, dates). Add new rows, fix changed ones, drop rows that closed more than 60 days ago. Set `updated_at`.
 - Then run `python3 tools/make_others.py` to rebuild /buyback/, /rights-issue/, /ncd/, /ofs/, /subscription/ and the company pages, and commit.
+- (2 Jan 2027, LESSONS L36:) compare price, size and dates in two sources for every row and name both in `source` (audit.py fails on a single source); store the size as the source states it, never worked out from the price; put the share count in each buyback and rights row's note when a source gives it: audit.py fails when price × shares differs from the size by more than 2%. On each refresh, recheck open buyback and NCD windows for early closure.
 - Hourly runs don't need to touch others.json. The /subscription/ page reads data.json live, so it updates whenever `sub` changes.
 - Neutral wording only; no buy/sell words; never GMP.
 - Contact email shown on company pages: contact@ipoatlas.in (Zoho Mail group → Pritthish, Anirban, Subir). Operator: Sinha & Sinha Associates (set in tools/make_others.py and tools/chrome.py).

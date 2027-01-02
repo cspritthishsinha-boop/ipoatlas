@@ -1,82 +1,126 @@
 {
- "updated_at": "2027-01-01T09:55+05:30",
+ "updated_at": "2027-01-02T14:16+05:30",
  "buyback": [
+  {
+   "name": "Vedanta Aluminium Metal",
+   "type": "Tender offer",
+   "price": 425,
+   "size": 3400,
+   "record": "2026-12-29",
+   "open": "2027-01-01",
+   "close": "2027-01-07",
+   "note": "Up to 8 crore shares (2.05% of equity). KFin Technologies is the registrar.",
+   "source": "Chittorgarh; The Week (PTI)"
+  },
+  {
+   "name": "Sudarshan Chemical Industries",
+   "type": "Open market",
+   "price": 1250,
+   "size": 210,
+   "record": null,
+   "open": "2027-01-04",
+   "close": "2027-04-16",
+   "note": "Up to 16,80,000 shares at the maximum price; may end earlier.",
+   "source": "Cruxal (company filing); IPO Guru"
+  },
+  {
+   "name": "Dhampur Bio Organics",
+   "type": "Open market",
+   "price": 200,
+   "size": 50,
+   "record": null,
+   "open": "2027-01-01",
+   "close": "2027-04-07",
+   "note": "Up to 25,00,000 shares at the maximum price; may end earlier.",
+   "source": "DSIJ; IPO Guru"
+  },
+  {
+   "name": "Indigo Paints",
+   "type": "Tender offer",
+   "price": 1400,
+   "size": 200,
+   "record": null,
+   "open": null,
+   "close": null,
+   "note": "Up to 14,28,571 shares (2.99% of equity). Record date and tender dates not yet announced.",
+   "source": "Free Press Journal; IPO Guru"
+  },
+  {
+   "name": "NIIT Learning Systems",
+   "type": "Tender offer",
+   "price": 220,
+   "size": 181.5,
+   "record": null,
+   "open": null,
+   "close": null,
+   "note": "Up to 82.5 lakh shares (5.99% of equity). Record date and tender dates not yet announced.",
+   "source": "Kotak Neo; IPO Guru"
+  },
+  {
+   "name": "Oricon Enterprises",
+   "type": "Tender offer",
+   "price": 61,
+   "size": 167.75,
+   "record": null,
+   "open": null,
+   "close": null,
+   "note": "Up to 2.75 crore shares. Record date and tender dates not yet announced.",
+   "source": "Ventura Securities; IPO Guru"
+  },
   {
    "name": "KAMA Holdings",
    "type": "Tender offer",
    "price": 2500,
    "size": 350,
    "record": "2027-01-01",
-   "open": null,
-   "close": null,
-   "note": "Up to 14,00,000 shares (4.36% of equity). Board approved 20 Nov 2026; shareholders approved 28 Dec 2026. Tender dates not yet announced; KFin Technologies is the registrar.",
-   "source": "IPO Guru; Multibagg (company filing to BSE, 28 Dec 2026)"
+   "open": "2027-01-07",
+   "close": "2027-01-13",
+   "note": "Up to 14,00,000 shares (4.36% of equity). Board approved 20 Nov 2026; shareholders approved 28 Dec 2026. KFin Technologies is the registrar.",
+   "source": "IPO Guru; Blacklitt (company filings); Cruxal"
   },
   {
    "name": "DCW Ltd",
    "type": "Open market",
-   "price": 40,
-   "size": 27.59,
+   "price": 58,
+   "size": 40,
    "record": null,
    "open": "2026-11-03",
    "close": "2027-02-08",
-   "note": "Up to 6,896,551 shares. Offer window of about three months, which points to an open-market buyback; confirm the method in the company's announcement.",
-   "source": "IPO Watch"
+   "note": "Up to 6,896,551 shares at the maximum price of ₹58; bought through the stock exchange, so there is nothing to tender.",
+   "source": "IPO Guru; Chittorgarh"
   },
   {
    "name": "Prozone Realty",
    "type": "Open market",
-   "price": 81,
-   "size": 91.12,
+   "price": 72,
+   "size": 81,
    "record": null,
    "open": "2026-12-09",
    "close": "2027-03-15",
-   "note": "Up to 11,250,000 shares. Offer window of about three months, which points to an open-market buyback; confirm the method in the company's announcement.",
-   "source": "IPO Watch"
+   "note": "Up to 11,250,000 shares at the maximum price of ₹72; bought through the stock exchange, so there is nothing to tender.",
+   "source": "IPO Guru; IPO Watch (share count)"
   },
   {
    "name": "Panama Petrochem",
    "type": "Open market",
-   "price": 105,
-   "size": 19.34,
+   "price": 570,
+   "size": 105,
    "record": null,
    "open": "2026-12-10",
    "close": "2027-03-17",
-   "note": "Up to 1,842,105 shares. Offer window of about three months, which points to an open-market buyback; confirm the method in the company's announcement.",
-   "source": "IPO Watch"
+   "note": "Up to 1,842,105 shares at the maximum price of ₹570; bought through the stock exchange, so there is nothing to tender.",
+   "source": "IPO Guru; IPO Watch (share count)"
   },
   {
    "name": "Dalmia Bharat",
    "type": "Open market",
-   "price": 700,
-   "size": 264.86,
+   "price": 1850,
+   "size": 700,
    "record": null,
    "open": "2026-12-02",
    "close": "2027-03-05",
-   "note": "Up to 3,783,783 shares. Offer window of about three months, which points to an open-market buyback; confirm the method in the company's announcement.",
-   "source": "IPO Watch"
-  },
-  {
-   "name": "Emami Ltd",
-   "type": "Open market",
-   "price": 282,
-   "size": 167.42,
-   "record": null,
-   "open": "2026-09-22",
-   "close": "2026-12-29",
-   "note": "Up to 5,936,842 shares. Offer window of about three months, which points to an open-market buyback; confirm the method in the company's announcement.",
-   "source": "IPO Watch"
-  },
-  {
-   "name": "Atul Ltd",
-   "type": "Open market",
-   "price": 7600,
-   "size": 91.2,
-   "record": null,
-   "open": "2026-11-02",
-   "close": "2027-02-08",
-   "note": "Maximum price; company buys through the exchange over the period.",
-   "source": "gmpipowatch.in buyback tracker"
+   "note": "Up to 3,783,783 shares at the maximum price of ₹1,850; bought through the stock exchange, so there is nothing to tender.",
+   "source": "IPO Guru; IPO Watch (share count)"
   },
   {
    "name": "Medplus Health Services",
@@ -85,9 +129,9 @@
    "size": 130,
    "record": null,
    "open": "2026-11-13",
-   "close": "2027-02-16",
-   "note": "Maximum price; open-market purchases through the exchange.",
-   "source": "gmpipowatch.in buyback tracker"
+   "close": "2026-12-14",
+   "note": "Completed early: 20,91,722 shares bought back for ₹129.83 cr. The window could have run to 16 Feb 2027.",
+   "source": "Blacklitt (company filings); Chittorgarh"
   },
   {
    "name": "Sukhjit Starch & Chemicals",
@@ -95,21 +139,21 @@
    "price": 250,
    "size": 45,
    "record": "2026-12-08",
-   "open": null,
-   "close": null,
-   "note": "Up to 18 lakh shares. Tender dates to be announced in the letter of offer.",
-   "source": "DSIJ, 2 Dec 2026"
+   "open": "2026-12-14",
+   "close": "2026-12-18",
+   "note": "Up to 18 lakh shares (5.76% of equity).",
+   "source": "IPO Guru; DSIJ"
   },
   {
    "name": "Alldigi Tech",
    "type": "Tender offer",
    "price": 1000,
-   "size": 40,
-   "record": null,
-   "open": null,
-   "close": null,
-   "note": "Record date to be announced.",
-   "source": "gmpipowatch.in buyback tracker"
+   "size": 48,
+   "record": "2026-12-10",
+   "open": "2026-12-16",
+   "close": "2026-12-22",
+   "note": "Up to 4,80,000 shares (3.15% of equity).",
+   "source": "Chittorgarh; IPO Guru"
   },
   {
    "name": "Man Infraconstruction",
@@ -119,8 +163,8 @@
    "record": null,
    "open": "2026-09-09",
    "close": "2026-12-16",
-   "note": "Maximum price.",
-   "source": "gmpipowatch.in buyback tracker"
+   "note": "Up to 99 lakh shares at the maximum price.",
+   "source": "Chittorgarh; gmpipowatch.in buyback tracker"
   },
   {
    "name": "Fdc Ltd",
@@ -142,10 +186,80 @@
    "open": "2026-11-17",
    "close": "2026-11-23",
    "note": "",
-   "source": "gmpipowatch.in buyback tracker"
+   "source": "IPO Guru; gmpipowatch.in buyback tracker"
+  },
+  {
+   "name": "Jenburkt Pharmaceuticals",
+   "type": "Open market",
+   "price": 1125,
+   "size": 20,
+   "record": null,
+   "open": "2026-12-24",
+   "close": "2027-04-01",
+   "note": "Up to 1,77,778 shares (4.03% of equity) at the maximum price; may end earlier.",
+   "source": "Arihant Plus; IPO Guru"
+  },
+  {
+   "name": "Supriya Lifescience",
+   "type": "Open market",
+   "price": 835,
+   "size": 85,
+   "record": null,
+   "open": "2026-12-10",
+   "close": "2027-03-15",
+   "note": "Maximum price; purchases through the stock exchange may end earlier.",
+   "source": "IPO Guru; Arthneeti (company filing)"
   }
  ],
  "rights": [
+  {
+   "name": "Avio Smart Market Stack",
+   "price": 4.6,
+   "ratio": "22 for every 63",
+   "size": 49,
+   "record": "2026-12-30",
+   "open": "2027-01-07",
+   "close": "2027-01-21",
+   "renounce": "2027-01-15",
+   "note": "Up to 10.65 crore shares. The company revised the ratio on 28 Dec 2026.",
+   "source": "Arthneeti (company filing); IPO Guru; Univest"
+  },
+  {
+   "name": "Kairosoft AI Solutions",
+   "price": 5.25,
+   "ratio": "8 for every 1",
+   "size": 49.68,
+   "record": "2026-12-24",
+   "open": "2027-01-06",
+   "close": "2027-01-18",
+   "renounce": "2027-01-15",
+   "note": "9,46,36,480 shares.",
+   "source": "Zerodha TradingQnA; IPO Guru"
+  },
+  {
+   "name": "Camlin Fine Sciences",
+   "price": 74,
+   "ratio": "51 for every 290",
+   "size": 249.99,
+   "record": "2026-12-19",
+   "open": "2026-12-28",
+   "close": "2027-01-06",
+   "renounce": "2026-12-31",
+   "note": "3,37,82,718 shares.",
+   "source": "IPO Watch; Cruxal (company filing)"
+  },
+  {
+   "name": "Omega Ag-Seeds (Punjab)",
+   "price": 10,
+   "ratio": "1 for every 1",
+   "size": 7.9,
+   "record": "2026-12-11",
+   "open": "2026-12-21",
+   "close": "2027-01-19",
+   "renounce": "2027-01-14",
+   "note": "79,04,000 shares.",
+   "source": "IPO Guru; IPO Watch"
+  },
   {
    "name": "Womancart",
    "price": 150,
@@ -156,7 +270,7 @@
    "close": "2027-01-15",
    "renounce": null,
    "note": "7,96,641 shares.",
-   "source": "IPO Watch"
+   "source": "IPO Watch; Arthneeti (company filing)"
   },
   {
    "name": "Vellora Impact",
@@ -167,8 +281,8 @@
    "open": "2026-12-01",
    "close": "2026-12-28",
    "renounce": null,
-   "note": "6,96,29,250 shares.",
-   "source": "IPO Watch"
+   "note": "6,96,29,250 shares. IPO Guru records the close as 30 Dec 2026.",
+   "source": "IPO Watch; IPO Guru"
   },
   {
    "name": "Om Metallogic",
@@ -180,7 +294,7 @@
    "close": "2026-12-30",
    "renounce": null,
    "note": "78,62,279 shares.",
-   "source": "IPO Watch"
+   "source": "IPO Watch; IPO Guru"
   },
   {
    "name": "Indergiri Finance",
@@ -192,7 +306,7 @@
    "close": "2027-01-05",
    "renounce": "2026-12-29",
    "note": "Up to 88,56,750 shares.",
-   "source": "Multibagg / company advertisement"
+   "source": "IPO Guru; company advertisement"
   },
   {
    "name": "JTL Defence",
@@ -204,7 +318,7 @@
    "close": "2026-12-14",
    "renounce": "2026-12-09",
    "note": "Price 25.6% below the 3 Dec close of Rs 418.50.",
-   "source": "Multibagg"
+   "source": "IPO Guru; Multibagg"
   },
   {
    "name": "Praxis Home Retail",
@@ -215,8 +329,8 @@
    "open": "2026-11-27",
    "close": "2026-12-04",
    "renounce": "2026-11-30",
-   "note": "",
-   "source": "IPO Central"
+   "note": "10,32,29,005 shares.",
+   "source": "IPO Central; IPO Guru"
   },
   {
    "name": "Magnus Steel",
@@ -227,11 +341,22 @@
    "open": "2026-11-12",
    "close": "2026-12-01",
    "renounce": "2026-11-25",
-   "note": "",
-   "source": "IPO Central"
+   "note": "3,98,87,540 shares.",
+   "source": "IPO Central; IPO Guru"
   }
  ],
  "ncd": [
+  {
+   "name": "KLM Axiva Finvest",
+   "yield": "9.92% to 11.30% (effective)",
+   "tenure": "400 days to 79 months",
+   "size": 150,
+   "rating": "ACUITE BB+ (Stable)",
+   "open": "2027-01-08",
+   "close": "2027-01-21",
+   "note": "Base ₹75 cr with option to retain ₹75 cr more; coupon up to 11% a year by series. Face value ₹1,000; minimum 5 NCDs (₹5,000). BB+ is below investment grade.",
+   "source": "Chanakya Nipothi; IPO Watch"
+  },
   {
    "name": "ICL Fincorp",
    "yield": "10.40% to 12.25% (effective)",
@@ -250,9 +375,9 @@
    "size": 300,
    "rating": "CRISIL A+ / IVR AA-",
    "open": "2026-12-14",
-   "close": "2026-12-23",
-   "note": "Base Rs 150 cr with option to retain Rs 150 cr more. Face value Rs 1,000.",
-   "source": "Free Press Journal, IPO Guru"
+   "close": "2026-12-21",
+   "note": "Base Rs 150 cr with option to retain Rs 150 cr more. Face value Rs 1,000. Closed early; the original closing date was 23 Dec.",
+   "source": "Kalkine; IPO Guru; Free Press Journal"
   },
   {
    "name": "Adani Enterprises",
@@ -261,9 +386,31 @@
    "size": 1000,
    "rating": null,
    "open": "2026-12-09",
-   "close": "2026-12-22",
-   "note": "Face value Rs 1,000; minimum 10 NCDs (Rs 10,000).",
-   "source": "News24, IndiaIPO"
+   "close": "2026-12-11",
+   "note": "Face value Rs 1,000; minimum 10 NCDs (Rs 10,000). Closed early; the original closing date was 22 Dec.",
+   "source": "PSU Connect; IPO Guru; News24"
+  },
+  {
+   "name": "Muthoot Fincorp (Tranche II)",
+   "yield": "9.09% to 9.45% (effective)",
+   "tenure": "2 to 6 years",
+   "size": 700,
+   "rating": "CRISIL AA / BWR AA+",
+   "open": "2026-12-07",
+   "close": "2026-12-18",
+   "note": "Base ₹300 cr with option to retain ₹400 cr more.",
+   "source": "IPO Guru; Chanakya Nipothi"
+  },
+  {
+   "name": "Paisalo Digital",
+   "yield": "9.64% to 10.46% (effective)",
+   "tenure": "30 months to 5 years",
+   "size": 200,
+   "rating": "BWR AA / IVR AA",
+   "open": "2026-12-02",
+   "close": "2026-12-14",
+   "note": "Base ₹100 cr with option to retain ₹100 cr more.",
+   "source": "IPO Guru; Chanakya Nipothi"
   }
  ],
  "ofs": [

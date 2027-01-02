@@ -1,6 +1,22 @@
 {
- "updated_at": "2027-01-02T14:12+05:30",
+ "updated_at": "2027-01-02T14:32+05:30",
  "items": [
+  {
+   "time": "2027-01-02T14:32+05:30",
+   "name": "Market",
+   "kind": "News",
+   "text": "The US and Israel launched new strikes on Iran on Saturday 2 Jan, while markets were shut. Brent crude had settled at $90.33 a barrel on 31 Dec. Indian markets next trade on Monday 4 Jan, when Transline Technologies, Oswal Cables and Shriram Food Industry are due to list.",
+   "src": "Business Today; The National",
+   "url": "https://www.businesstoday.in/latest/economy/story/us-iran-conflict-brent-crude-faces-fresh-pressure-could-oil-prices-surge-past-100-a-barrel-576813-2027-01-02"
+  },
+  {
+   "time": "2027-01-02T14:16+05:30",
+   "name": "Market",
+   "kind": "Correction",
+   "text": "On our buybacks page, five rows (DCW, Prozone Realty, Panama Petrochem, Dalmia Bharat and Emami) showed the size of the offer in the price column. The maximum prices are ₹58, ₹72, ₹570, ₹1,850 and ₹475 a share. Emami's offer closed on 9 Oct 2026, so its row has been removed.",
+   "src": "IPO Guru; Chittorgarh",
+   "url": "https://www.ipoguru.in/buyback"
+  },
   {
    "time": "2027-01-02T14:12+05:30",
    "name": "Scripbox Wealth Managers",
