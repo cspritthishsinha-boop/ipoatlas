@@ -159,5 +159,29 @@ else:
                 out.append((_sn, "sebi", f"pipeline date {_p.get('date')} differs from SEBI's observation date {_it.get('date')}"))
             if _it.get("route") == "pre-filing" and "confidential" not in (_p.get("note") or "").lower():
                 out.append((_sn, "sebi", "SEBI lists it on the pre-filing (confidential) route, but the note does not say 'confidential' (approval runs 18 months)"))
+# L32: a sentence that says an approval lapsed must fit the dates. Chartered Speed's draft of 31 Dec 2026 was described as filed
+# "after its earlier approval lapsed", but that approval ran to 2 Jan 2027.
+import re as _re
+_lp = {x["site"]: x for x in (json.load(open(_rp, encoding="utf-8")).get("lapsed", []) if os.path.exists(_rp) else [])}
+_dates = {p.get("name"): (p.get("date") or "") for p in D.get("pipeline", [])}
+_txt = [(p.get("name"), "pipeline note", p.get("note") or "", "") for p in D.get("pipeline", [])]
+_txt += [(c.get("name"), "changes", c.get("text") or "", (c.get("time") or "")[:10]) for c in D.get("changes", [])]
+_txt += [("Market", "market news", n.get("gist") or "", n.get("date") or "") for n in D.get("market", {}).get("news", [])]
+_up = os.path.join(ROOT, "updates.json")
+if os.path.exists(_up):
+    _txt += [(i.get("name"), "updates.json", i.get("text") or "", "") for i in json.load(open(_up, encoding="utf-8")).get("items", []) if i.get("kind") != "Correction"]
+for _n, _w, _t, _d in _txt:
+    for _s in _re.split(r"(?<=[.;])\s+", _t):
+        if not _re.search(r"\b(lapsed|expired)\b", _s, _re.I) or not _re.search(r"approval|observation", _s, _re.I):
+            continue
+        _cos = [c for c in _lp if c in _t] or ([_n] if _n in _lp else [])
+        if not _cos:
+            if _n in _dates:
+                out.append((_n, "lapse", f"{_w} says an approval lapsed, but content/sebi_register.json 'lapsed' has no dates for it"))
+            continue
+        for _c in _cos:
+            _e = _lp[_c]["ends"]
+            if _re.search(r"\bafter\b.*\b(lapsed|expired)\b", _s, _re.I) and _dates.get(_c) and _dates[_c] <= _e:
+                out.append((_c, "lapse", f"{_w} says it filed after its approval lapsed, but it filed on {_dates[_c]} and the approval ran to {_e}"))
 for x in out: print(f"{x[1]:7} {x[0]}: {x[2]}")
 print(f"factcheck: {len(out)} items")

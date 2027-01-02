@@ -294,7 +294,7 @@ def page(name, kind, rows, intro, extra="", info=None, faq=None, desc=None, card
 <div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="shT"><div class="bg" data-close></div><div class="pan"><button class="x" data-close aria-label="Close">×</button><div class="kick" id="shK"></div><h2 id="shT"></h2><div id="shB"></div></div></div>
 </div>
 <script>window.__IPO={json.dumps(dict(info or {}, name=name, kind=kind))};window.__IPO2={json.dumps(v2_data(name, kind, info), ensure_ascii=False).replace("</", "<\\/")}</script>
-<style>{STUDYCSS}</style><link rel="stylesheet" href="/css/ipo2.css?v=1231d"><script src="/js/ipo2.js?v=0102a" defer></script>{'<script src="/js/supabase.js"></script><script src="/js/join.js?v=1229y" defer></script>' if kind=="calendar" else ""}
+<style>{STUDYCSS}</style><link rel="stylesheet" href="/css/ipo2.css?v=1231d"><script src="/js/ipo2.js?v=0102b" defer></script>{'<script src="/js/supabase.js"></script><script src="/js/join.js?v=1229y" defer></script>' if kind=="calendar" else ""}
 {STATUS_JS}{FTBLOCK}{TICKER_JS}</body></html>"""
 
 out = {}
@@ -331,12 +331,15 @@ for p in d.get("pipeline", []):
     faq = [(f"When will the {n} IPO open?", f"The dates are not announced yet. Current stage: {esc(p.get('stage'))}" + (f" ({dm(p.get('date'))})" if p.get("date") else "") + (f". Expected timing: {esc(p.get('expected'))}." if p.get("expected") else ". We update this page the day dates are announced."))]
     if p.get("size"): faq.append((f"What is the {n} IPO size?", f"The proposed issue is about Rs {p['size']:,} crore" + (f", with {p['fresh_pct']}% as fresh issue." if p.get("fresh_pct") is not None else ".")))
     if F.get("R") and F.get("p"):
-        per = F["p"].split(",")[0]; r0 = F["R"][0]; p0 = (F.get("P") or [None])[0]
-        faq.append((f"What are {n}’s latest financials?", f"For the period ended {per}, revenue was Rs {r0:,} crore" + (f" and profit after tax was Rs {p0:,} crore." if p0 is not None and p0 >= 0 else f" with a loss of Rs {abs(p0):,} crore." if p0 is not None else ".") + " The full multi-year table and charts are below."))
+        per = F["p"].split(",")[0]; p0 = (F.get("P") or [None])[0]
+        # LESSONS L33: R is total income; call a figure sales only when it is revenue from operations (O)
+        o0 = (F.get("O") or [None])[0]; r0 = o0 if o0 is not None else F["R"][0]; rw = "sales were" if o0 is not None else "total income was"
+        ps = F["p"].split(","); part = len(ps) > 1 and ps[0].split("-")[1] != ps[1].split("-")[1]
+        faq.append((f"What are {n}’s latest financials?", f"For the {'part year' if part else 'year' if '-Mar-' in per else 'period'} ended {per}, {rw} Rs {r0:,} crore" + (f" and profit after tax was Rs {p0:,} crore." if p0 is not None and p0 >= 0 else f" with a loss of Rs {abs(p0):,} crore." if p0 is not None else ".") + " The full multi-year table and charts are below."))
     faq.append((f"Does IPO Atlas show the {n} IPO GMP?", "No. SEBI has cautioned that grey market premium figures are unofficial and unregulated, so IPO Atlas uses only offer documents and exchange data."))
     desc = f"{n} IPO: {p.get('stage')}" + (f" on {dm(p.get('date'))}" if p.get("date") else "") + (f", issue size about Rs {p['size']:,} crore" if p.get("size") else "") + ". DRHP financials, timeline and expected date."
-    _r0 = (F.get("R") or [None])[0]; _p0 = (F.get("P") or [None])[0]
-    _f = [("Stage", str(p.get("stage") or "Pipeline")), ("Issue size", f"₹{p['size']:,} cr" if p.get("size") else "Not set"), ("Latest revenue", f"₹{round(_r0):,} cr" if _r0 is not None else "–")]
+    _o0 = (F.get("O") or [None])[0]; _r0 = _o0 if _o0 is not None else (F.get("R") or [None])[0]
+    _f = [("Stage", str(p.get("stage") or "Pipeline")), ("Issue size", f"₹{p['size']:,} cr" if p.get("size") else "Not set"), ("Latest total income" if _o0 is None and _r0 is not None else "Latest sales", f"₹{round(_r0):,} cr" if _r0 is not None else "–")]
     _c = ("In the pipeline", _f, str(p.get("sector") or "") + ("  ·  " + dm(p.get("date")) if p.get("date") else ""))
     out.update([page(n, "pipeline", rows, intro, info={"stage": p.get("stage"), "date": p.get("date"), "expected": p.get("expected")}, faq=faq, desc=desc, card=_c)])
 for l in d.get("listed", []):

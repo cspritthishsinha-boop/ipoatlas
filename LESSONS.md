@@ -252,3 +252,18 @@ Never loosen a check to make it pass. Fix the data.
 - Check: tools/sweep.py (home) fails when the press feed has news from the last 7 days but the home page shows no runner, at 1366 px and 390 px (proved: the old nav.js gives 2 problems; the fixed one 0).
 - Principle: a feature that attaches itself to the page must fail loudly, not silently, when its anchor moves; every visible home-page feature needs a check that it is there (P2, L19).
 
+
+## L32 · 2 Jan 2027 · "After its earlier approval lapsed": a cause and an order the dates do not support
+- What happened: the 11:07 hourly run wrote that Chartered Speed filed its new draft on 31 Dec 2026 "after its earlier approval lapsed" (changes and market news). The earlier approval (2 Jan 2026) ran for 12 months, to 2 Jan 2027, so the draft was filed two days before it ran out. Neither source cited (Business Standard, PTI) says the approval had lapsed. The same run left the SEBI register without the 1 Jan report because "SEBI's site could not be opened". Found by Dobbie's manager.
+- Root cause: the 02:10 sweep dropped the company as lapsed, and the next run joined that to the new filing in one sentence without comparing the two dates. No check compares wording with dates.
+- Fix: wording corrected in the pipeline note, changes and news; a Correction item in updates.json. SEBI's report as on 1 Jan 2027 read from its PDF into the register (Royal Chain 1 Jan, Shreejikrupa Project 30 Dec: both match the site); Imarticus Learning, on that report as received 31 Dec, added.
+- Check: content/sebi_register.json has a "lapsed" list (approved, ends). factcheck.py fails when a text says a company filed after its approval lapsed but its stored filing date is on or before the end date, and when a pipeline note says an approval lapsed with no dates on the list (old data: 2 items; fixed: 0).
+- Rule change: words that put events in order ("after", "before", "since", "following") are written only after comparing both dates. SEBI's weekly report is opened through its PDF link (WebFetch on the status page gives the link, then WebFetch on the PDF).
+- Principle: P2 (a sentence about order is a label on two dates).
+
+## L33 · 2 Jan 2027 · Total income shown as "Latest sales" on pipeline pages
+- What happened: on pipeline IPO pages the "Latest sales" tile, "The numbers" panel and the quick answer used total income (sales plus other income). Chartered Speed read "Latest sales ₹202.6 cr" above a chart showing ₹199 cr for the same period (sales ₹198.98 cr, total income ₹202.6 cr); Euro Safety Footwear ₹77.57 cr against ₹76.59 cr; PhonePe ₹4,174.5 cr against ₹3,918.5 cr. The quick answer also did not say that a period such as June 2026 is only part of a year. Found by Dobbie's manager reading the pages.
+- Root cause: `R` in financials.json is total income by definition, but three places in js/ipo2.js and the quick answer and sharing image in tools/make_pages.py printed it under the word "sales" or "revenue". The chart and the full study already used `O` (revenue from operations).
+- Fix: js/ipo2.js v=0102b and make_pages.py use `O` and say "sales"; when only total income is stored they say "total income". Part-year periods are called part year.
+- Check: tools/qa.py (also with --quick) opens every pipeline page and fails when the tile's figure is not revenue from operations, or when total income is called sales (old script: Chartered Speed, Euro Safety Footwear and PhonePe fail; fixed: 0).
+- Principles: P2, P6.

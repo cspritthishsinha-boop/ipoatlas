@@ -1,6 +1,22 @@
 {
- "updated_at": "2027-01-02T13:18+05:30",
+ "updated_at": "2027-01-02T14:05+05:30",
  "items": [
+  {
+   "time": "2027-01-02T14:05+05:30",
+   "name": "Imarticus Learning",
+   "kind": "Filing",
+   "text": "SEBI's processing status report of 1 Jan 2027 shows it received the professional education company's draft IPO papers on 31 Dec 2026, for a fresh issue plus an offer for sale. Size, dates and price band are not yet announced.",
+   "src": "SEBI processing status report",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/jan-2027/1798805407531.pdf"
+  },
+  {
+   "time": "2027-01-02T14:05+05:30",
+   "name": "Chartered Speed",
+   "kind": "Correction",
+   "text": "An earlier item said the company's previous SEBI approval had already ended. The new draft papers were filed on 31 Dec 2026, two days before that approval (2 Jan 2026) reached the end of its 12 months.",
+   "src": "Business Standard; IPO Guru",
+   "url": "https://www.business-standard.com/markets/ipo/chartered-speed-files-draft-papers-for-600-crore-initial-offering-127010100728_1.html"
+  },
   {
    "time": "2027-01-02T13:18+05:30",
    "name": "Euro Safety Footwear (India)",

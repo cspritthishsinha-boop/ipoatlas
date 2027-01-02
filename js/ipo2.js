@@ -72,6 +72,9 @@
   var setG = function (id, v) { var n = document.getElementById(id + "N"); if (n) n.style.transform = "rotate(" + (gf(v) * 180 - 90) + "deg)"; };
 
   /* ---------- 1. tiles ---------- */
+  /* Latest-period sales: revenue from operations (F.O) when known; F.R is total income, so it is never called sales (LESSONS L33) */
+  var PE = String(F.p || "").split(",").filter(Boolean), SL = { part: PE.length > 1 && PE[0].split("-")[1] !== PE[1].split("-")[1] };
+  if ((F.O || [])[0] != null) { SL.w = "sales"; SL.v = F.O[0]; } else if ((F.R || [])[0] != null) { SL.w = "total income"; SL.v = F.R[0]; } else { SL.w = "sales"; SL.v = null; }
   var TL = [];
   if (K === "listed") {
     var info = D.info || {};
@@ -82,10 +85,10 @@
       peTile || ["sub", "Demand", subNow != null ? X(subNow) : "–", "final count"],
       ["listing", "Listed on", list_ ? dw(list_) + " " + list_.getFullYear() : "–", list_ ? rel(list_) : "", 0]];
   } else if (K === "pipeline") {
-    var R0 = (F.R || [])[0], P0 = (F.P || [])[0];
+    var P0 = (F.P || [])[0];
     TL = [["stage", "Stage", E(D.info && D.info.stage || "In the pipeline"), D.info && D.info.date ? dd(pd(D.info.date)) + " " + pd(D.info.date).getFullYear() : ""],
       ["issue", "Proposed size", U.size ? CR(U.size) : "Not disclosed", U.fresh_pct != null ? PC(U.fresh_pct, 0) + " new money" : U.size ? "from the draft" : "added once disclosed"],
-      ["sales", "Latest sales", R0 != null ? CR(R0) : "Not yet", F.p ? "period to " + F.p.split(",")[0] : "added once sources agree"],
+      ["sales", "Latest " + SL.w, SL.v != null ? CR(SL.v) : "Not yet", SL.v != null && F.p ? (SL.part ? "part year to " : "period to ") + F.p.split(",")[0] : "added once sources agree"],
       ["profit", "Latest profit", P0 != null ? CR(P0) : "Not yet", P0 != null ? "after tax" : "added once sources agree"],
       ["sector", "Sector", E(U.sector || "–"), E(U.ind || "")],
       ["listing", "Expected", E(D.info && D.info.expected || "Not announced"), "dates come with the price band", 1]];
@@ -123,7 +126,7 @@
   }
   if (K === "pipeline") {
     ex("stage", { k: "Key fact", t: "Stage", one: "Where the IPO is on its way to listing: draft filed with SEBI, SEBI approved, price band out, bidding, listed.", rows: [["Stage", E(D.info && D.info.stage || ""), 1]], why: "Dates and price come only after SEBI approval and the price band announcement." });
-    if (F.R) ex("sales", { k: "Key fact", t: "Latest sales", one: "Money from what the company sells, in its latest reported period.", rows: [["Period", F.p.split(",")[0]], ["Sales", CR(F.R[0]), 1]], why: "Size and growth of sales show how big the business is and whether it is growing." });
+    if (SL.v != null) ex("sales", { k: "Key fact", t: "Latest " + SL.w, one: SL.w === "sales" ? "Money from what the company sells, in its latest reported period." : "Sales plus other income (such as interest), in the latest reported period. We show sales alone once checked sources give it.", rows: [["Period", F.p.split(",")[0] + (SL.part ? " (part of a year, not a full one)" : "")], [SL.w === "sales" ? "Sales" : "Total income", CR(SL.v), 1]], why: "Size and growth of sales show how big the business is and whether it is growing." });
     if (F.P) ex("profit", { k: "Key fact", t: "Latest profit", one: "What is left after every cost and tax, in the latest reported period.", rows: [["Period", F.p.split(",")[0]], ["Profit after tax", CR(F.P[0]), 1]], why: "Profit pays for growth and dividends; a loss means the company is still burning money." });
   }
 
@@ -141,7 +144,7 @@
   if (K === "listed" && D.info && D.info.issue != null && D.info.ret != null) PN.push(["chart", "The result", "Issue price ₹" + IN(D.info.issue, D.info.issue % 1 ? 2 : 0) + (D.info.lg != null ? "; opened " + SG(D.info.lg) + " on listing day" : ""), "Now " + (D.info.cmp != null ? "₹" + IN(D.info.cmp, 2) : "") + ": " + SG(D.info.ret) + " from the issue price" + (D.pxwhen ? " (" + E(D.pxwhen) + ")" : "") + ".", "#more", "See more"]);
   if (subNow != null && (afterClose || biddingOpen || K === "listed")) PN.push(["crowd", "The crowd", X(subNow) + " bid: " + zone(subNow)[3].toLowerCase(), S ? "Institutions " + X(S.cat.filter(function (c) { return c[0] === "qib"; })[0][1]) + ", rich individuals " + X(S.nii[0]) + ", retail " + X(S.cat.filter(function (c) { return c[0] === "retail"; })[0][1]) + "." : d4 ? "Institutions " + X(d4[0]) + ", rich individuals " + X(d4[1]) + ", retail " + X(d4[2]) + "." : "", "#demand", "See the demand"]);
   else if (open_) PN.push(["cal", "When", "Bidding " + dd(open_) + (close_ ? " to " + dd(close_) : ""), list_ ? "Listing " + dw(list_) + ". The demand meter goes live when bidding opens." : "", "#dates", "See the dates"]);
-  else if (F.R) PN.push(["chart", "The numbers", "Sales " + CR(F.R[0]), "Profit " + (F.P ? CR(F.P[0]) : "–") + " in the period to " + F.p.split(",")[0] + ".", "#fin", "See the financials"]);
+  else if (SL.v != null) PN.push(["chart", "The numbers", (SL.w === "sales" ? "Sales " : "Total income ") + CR(SL.v), "Profit " + (F.P ? CR(F.P[0]) : "–") + (SL.part ? " in the part year to " : " in the period to ") + F.p.split(",")[0] + ".", "#fin", "See the financials"]);
   if (watch) PN.push(["catch", "The catch", E(watch[0]), E(inr(watch[1])), "#notes", "See our notes"]);
   if (PN.length >= 3) {
     $("#v2story").innerHTML = '<div class="w"><h2>The IPO in 60 seconds</h2><div class="strip">' + PN.map(function (q, i) {

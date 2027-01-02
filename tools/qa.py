@@ -40,6 +40,25 @@ def loss_years():
         if len(fy) > 1 and P[fy[0]] is not None and P[fy[1]] is not None and (P[fy[0]] <= 0 or P[fy[1]] <= 0): out[_slug(n)] = (P[fy[0]], P[fy[1]])
     return out
 LOSS = loss_years()
+def pipeline_sales():
+    """slug -> (latest revenue from operations or None, latest total income) for pipeline companies (LESSONS L33)."""
+    try: F = json.load(open(os.path.join(ROOT, "financials.json"))); D = json.load(open(os.path.join(ROOT, "data.json")))
+    except Exception: return {}
+    out = {}
+    for p in D.get("pipeline", []):
+        f = F.get(p["name"]) or {}; o = (f.get("O") or [None])[0]; r = (f.get("R") or [None])[0]
+        if o is not None or r is not None: out[_slug(p["name"])] = (o, r)
+    return out
+SALES = pipeline_sales()
+def sales_problem(slug, txt):
+    """The 'Latest sales' tile must show revenue from operations; total income must be called total income (L33)."""
+    if slug not in SALES: return None
+    o, r = SALES[slug]; m = re.search(r"Latest (sales|total income)\s*\??\s*₹([\d,.]+)", txt, re.I)
+    if not m: return "no 'Latest sales' or 'Latest total income' tile, though the figure is stored"
+    w, v = m.group(1).lower(), float(m.group(2).replace(",", "").rstrip(".")); want = o if o is not None else r
+    if w == "sales" and o is None: return f"total income {r} is called sales"
+    if abs(v - want) > max(0.51, 0.006 * abs(want)) or (o is not None and r is not None and o != r and abs(v - r) < abs(v - o)): return f"tile says '{w}' {v}; revenue from operations is {o}, total income {r}"
+    return None
 def local_exists(h):
     p = unquote(urlparse(h).path)
     if p in ("/", ""): return True
@@ -71,6 +90,8 @@ async def run(sel):
                 for x in r["imgs"]: probs.append((u, tag, "broken image", x))
                 for x in r["gmp"]: probs.append((u, tag, "GMP figure", x))
                 _sl = u.strip("/").split("/")[-1] if u.startswith("/ipo/") else None
+                _sp = sales_problem(_sl, r["txt"]) if u.startswith("/ipo/") else None
+                if _sp: probs.append((u, tag, "sales label", _sp))
                 if _sl in LOSS and re.search(r"profit (up|down) \d", r["txt"]): probs.append((u, tag, "loss as growth", f"page says 'profit up/down N%' but FY profits are {LOSS[_sl]} (a loss is not a % rise or fall)"))
                 if r["emo"] and not u.startswith("/my"): probs.append((u, tag, "emoji", " ".join(r["emo"])))
                 if mob and r["ov"] > 2: probs.append((u, tag, "phone overflow", f"{r['ov']}px wider than screen"))
@@ -85,7 +106,7 @@ async def run(sel):
 if __name__ == "__main__":
     args = [a for a in sys.argv[1:] if not a.startswith("--")]
     sel = args or pages()
-    if "--quick" in sys.argv: sel = [u for u in sel if not u.startswith("/ipo/")] + [u for u in sel if u.startswith("/ipo/")][:12] + [u for u in sel if u.startswith("/ipo/") and u.strip("/").split("/")[-1] in LOSS][:40]
+    if "--quick" in sys.argv: sel = [u for u in sel if not u.startswith("/ipo/")] + [u for u in sel if u.startswith("/ipo/")][:12] + [u for u in sel if u.startswith("/ipo/") and u.strip("/").split("/")[-1] in LOSS][:40] + [u for u in sel if u.startswith("/ipo/") and u.strip("/").split("/")[-1] in SALES]
     sel = list(dict.fromkeys(sel))
     probs, n = asyncio.run(run(sel))
     seen = set()

@@ -7,7 +7,8 @@
   {"as_on": "2026-12-04", "url": "https://www.sebi.gov.in/sebi_data/attachdocs/dec-2026/1796386621783.pdf"},
   {"as_on": "2026-12-11", "url": "https://www.sebi.gov.in/sebi_data/attachdocs/dec-2026/1796986483586.pdf"},
   {"as_on": "2026-12-18", "url": "https://www.sebi.gov.in/sebi_data/attachdocs/dec-2026/1797593675411.pdf"},
-  {"as_on": "2026-12-24", "url": "https://www.sebi.gov.in/sebi_data/attachdocs/dec-2026/1798113010678.pdf"}
+  {"as_on": "2026-12-24", "url": "https://www.sebi.gov.in/sebi_data/attachdocs/dec-2026/1798113010678.pdf"},
+  {"as_on": "2027-01-01", "url": "https://www.sebi.gov.in/sebi_data/attachdocs/jan-2027/1798805407531.pdf"}
  ],
  "items": [
   {"sebi": "Razorpay Software Limited", "site": "Razorpay", "action": "observations", "date": "2026-11-03", "route": "pre-filing", "report": "2026-11-13"},
@@ -36,6 +37,13 @@
   {"sebi": "Abakkus Asset Manager Limited", "site": "Abakkus Asset Manager", "action": "observations", "date": "2026-12-18", "route": "ipo", "report": "2026-12-24"},
   {"sebi": "Vardaan Biotech Limited", "site": "Vardaan Biotech", "action": "observations", "date": "2026-12-22", "route": "ipo", "report": "2026-12-24"},
   {"sebi": "Baanganga Gold & Diamond (I) Limited", "site": "Baanganga Gold & Diamond", "action": "observations", "date": "2026-12-23", "route": "ipo", "report": "2026-12-24"},
-  {"sebi": "Ekkaa Electronics India Limited", "site": "Ekkaa Electronics India", "action": "observations", "date": "2026-12-23", "route": "ipo", "report": "2026-12-24"}
+  {"sebi": "Ekkaa Electronics India Limited", "site": "Ekkaa Electronics India", "action": "observations", "date": "2026-12-23", "route": "ipo", "report": "2026-12-24"},
+  {"sebi": "Shreejikrupa Project Limited", "site": "Shreejikrupa Project", "action": "observations", "date": "2026-12-30", "route": "ipo", "report": "2027-01-01"},
+  {"sebi": "Royal Chain Limited", "site": "Royal Chain", "action": "observations", "date": "2027-01-01", "route": "ipo", "report": "2027-01-01"}
+ ],
+ "_lapsed_note": "Approvals that ran out (L32). Any text that says an approval lapsed needs a row here; factcheck.py fails when a text says something happened after the lapse but the company's stored date is earlier.",
+ "lapsed": [
+  {"site": "Dhariwal Buildtech", "approved": "2025-12-15", "ends": "2026-12-15"},
+  {"site": "Chartered Speed", "approved": "2026-01-02", "ends": "2027-01-02"}
  ]
 }
