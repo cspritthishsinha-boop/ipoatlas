@@ -298,6 +298,15 @@ for _k in ("buyback", "rights", "ncd", "ofs"):
         _nm = {x.strip().lower() for x in re.split(r"[;,]", _sr) if re.search(r"[a-z]{3}", x, re.I) and not re.match(r"^\s*\d", x)}
         if len(_nm) < 2:
             err(f"others.json {_k}: {_r.get('name')} rests on one source ('{_r.get('source')}'); confirm price, size and dates in a second")
+# LESSONS L38: an open-market buyback has no record date (so never "TBA"), and share counts use Indian commas
+for _k in ("buyback", "rights", "ncd", "ofs"):
+    for _r in _oth.get(_k, []):
+        if re.search(r"\b\d{1,3},\d{3},\d{3}\b", str(_r.get("note") or "")):
+            err(f"others.json {_k}: {_r['name']}: note uses Western commas; write 68,96,551, not 6,896,551")
+_bb = open(os.path.join(_root, "buyback", "index.html")).read()
+for _tr in re.findall(r"<tr>.*?</tr>", _bb, re.S):
+    if "<td>Open market</td>" in _tr and re.search(r'<td class="num">TBA</td>\s*<td class="num">\d', _tr):
+        err("buyback page: an open-market row shows its record date as TBA; open-market buybacks have none")
 def _shares(note):
     _m = re.search(r"([\d][\d,]*(?:\.\d+)?)\s*(lakh|crore|cr)?\s+shares\b", str(note or ""), re.I)
     if not _m: return None

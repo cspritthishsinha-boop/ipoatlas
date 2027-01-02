@@ -43,9 +43,15 @@ NOTE = f'<p class="small">Compiled from company filings and the news sources nam
 pages = []
 
 # ---------- Buyback ----------
+# an open-market buyback has no record date at all, so "TBA" would promise one; list order: open, upcoming, announced, closed
+_today = (datetime.datetime.utcnow() + datetime.timedelta(hours=5, minutes=30)).date().isoformat()
+def _bbkey(r):
+    o, c = r["open"], r["close"]
+    g = 2 if not o else 3 if c and c < _today else 1 if o > _today else 0
+    return (g, c or "9999") if g != 3 else (3, "".join(chr(255 - ord(x)) for x in c))
 rows = "".join(f"""<tr><td><b>{esc(r['name'])}</b><div class="small">{esc(r['note'])}</div></td><td>{esc(r['type'])}</td>
-<td class="num">{rs(r['price'])}</td><td class="num">{cr(r['size'])}</td><td class="num">{d(r['record'])}</td>
-<td class="num">{per(r['open'],r['close'])}</td><td>{pill(r['open'], r['close'], 'Record date set' if r['record'] else 'Announced')}</td><td class="small">{esc(r['source'])}</td></tr>""" for r in O["buyback"])
+<td class="num">{rs(r['price'])}</td><td class="num">{cr(r['size'])}</td><td class="num">{'None (open market)' if r['type'] == 'Open market' and not r['record'] else d(r['record'])}</td>
+<td class="num">{per(r['open'],r['close'])}</td><td>{pill(r['open'], r['close'], 'Record date set' if r['record'] else 'Announced')}</td><td class="small">{esc(r['source'])}</td></tr>""" for r in sorted(O["buyback"], key=_bbkey))
 body = f"""<div class="stats"><div><b>{len(O['buyback'])}</b><span>buybacks tracked</span></div>
 <div><b>{sum(1 for r in O['buyback'] if r['type']=='Tender offer')}</b><span>tender offers</span></div>
 <div><b>{cr(sum(r['size'] for r in O['buyback']))}</b><span>total buyback value</span></div></div>
@@ -249,7 +255,7 @@ GUIDES = [
  ("upi-mandate-not-received", "UPI mandate not received for an IPO? What to do, step by step",
   "Applied for an IPO but no UPI mandate request arrived? Why it happens, how long to wait, and the exact steps to fix it before bidding closes.",
   "UPI mandate not received", "Why the request may not have arrived, how long to wait, and what to do before bidding closes.",
-  """<div class="card gd"><p class="tip"><b>Short answer:</b> the mandate request usually arrives within minutes, but it can take a few hours on busy days. Your bid is not final until you <b>approve the mandate in your UPI app</b> before the cut-off (5 pm on the closing day). If nothing arrives, check the UPI ID and your app's "pending requests", then re-apply or switch to net-banking ASBA.</p>
+  """<div class="card gd"><p class="tip"><b>Short answer:</b> a UPI mandate is your permission for the bank to block the bid amount in your account until allotment. The request usually arrives within minutes, but it can take a few hours on busy days. Your bid is not final until you <b>approve the mandate in your UPI app</b> before the cut-off (5 pm on the closing day). If nothing arrives, check the UPI ID and your app's "pending requests", then re-apply, or bid through your bank's net banking instead (called ASBA: the bank blocks the money itself, so no mandate is needed).</p>
 <h2>1. Check these first</h2><ol><li><b>The UPI ID you entered</b> in the broker app must be exactly the one linked to your bank (for example name@okhdfcbank). One wrong letter and the request goes nowhere.</li><li><b>Pending requests</b>: open your UPI app (BHIM, PhonePe, Google Pay, Paytm or your bank's app) and look under "Mandates", "Pending" or "Collect requests", not only notifications.</li><li><b>The bank account</b> must be in the same name as the PAN used for the bid, and must support UPI mandates (most do; some co-operative banks don't).</li><li><b>Your limit</b>: UPI IPO bids are allowed up to ₹5 lakh per application.</li></ol>
 <h2>2. How long to wait</h2><p>Requests normally arrive within a few minutes. On the last day of a popular IPO, the sponsor bank (the bank that sends the UPI requests for the issue) can be slow; allow up to a few hours, but don't wait until the last hour. The mandate must be approved by <b>5 pm on the closing day</b>.</p>
 <h2>3. If it still hasn't arrived</h2><ol><li>Cancel the bid in your broker app (if it shows as pending) and <b>apply again</b>, carefully re-typing the UPI ID.</li><li>Or apply through your bank's <b>net banking (ASBA)</b>: no mandate is needed, the bank blocks the money directly.</li><li>If money was blocked but you can't see a bid, keep the screenshot and contact your broker; blocked funds are released after allotment if you are not allotted.</li></ol>

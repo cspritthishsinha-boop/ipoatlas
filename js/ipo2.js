@@ -87,7 +87,7 @@
   } else if (K === "pipeline") {
     var P0 = (F.P || [])[0];
     TL = [["stage", "Stage", E(D.info && D.info.stage || "In the pipeline"), D.info && D.info.date ? dd(pd(D.info.date)) + " " + pd(D.info.date).getFullYear() : ""],
-      ["issue", "Proposed size", U.size ? CR(U.size) : "Not disclosed", U.fresh_pct != null ? PC(U.fresh_pct, 0) + " new money" : U.size ? "from the draft" : "added once disclosed"],
+      ["issue", "Proposed size", U.size ? CR(U.size) : "Total not set yet", U.fresh_pct != null ? PC(U.fresh_pct, 0) + " new money" : U.size ? "from the draft" : "added once published"],
       ["sales", "Latest " + SL.w, SL.v != null ? CR(SL.v) : "Not yet", SL.v != null && F.p ? (SL.part ? "part year to " : "period to ") + F.p.split(",")[0] : "added once sources agree"],
       ["profit", "Latest profit", P0 != null ? CR(P0) : "Not yet", P0 != null ? "after tax" : "added once sources agree"],
       ["sector", "Sector", E(U.sector || "–"), E(U.ind || "")],
