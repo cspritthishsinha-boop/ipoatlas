@@ -61,6 +61,9 @@ Every task reads this file together with UPDATE_RULES.md and LESSONS.md before i
 - One record per changed figure. A date stored with its figure (cmp_at, nifty_date, gsec_date) is proved by the figure's record.
 - `shows` is the date or time the source itself prints, copied exactly. Never type today's date into it.
 - `prev_close` (prices): the previous close the page shows. It proves the page is current and on the same exchange.
+- A date-only close (cmp_at with no time) needs every source to label the price the close ("close" or "closing"), or to
+  show it as the "previous close" the next morning. A price read after 16:00 without that label is stored with its reading
+  time. "Market closed" is not a close label.
 - Official sources count alone: sebi.gov.in, nseindia.com, bseindia.com, rbi.org.in, fbil.org.in, nsdl.co.in,
   cdslindia.com, the registrars' sites, and the offer document. Anything else needs two sites that agree, except a
   listed price that moved under 10% from a page whose previous close equals ours.

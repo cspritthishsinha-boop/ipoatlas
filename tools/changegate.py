@@ -21,7 +21,8 @@ What counts as evidence (one record per changed figure, path "list/Company name/
       - one dated quote page is enough when the move from the stored price is under 10% AND the page's previous
         close equals the stored close (prev_close), which proves the page is current and on the same exchange;
       - a closing price (cmp_at is a date with no time) needs every source to label it a close ("close",
-        "closing" or "prev"), or to have been read at or after 16:00 IST that day from a page dated that day;
+        "closing" or "prev"); a price read after 16:00 without that label is stored with its reading time
+        (UPDATE_RULES Prices rule, LESSONS L22). "Market closed" is not a close label;
   * time-sensitive figures (prices, subscription, market figures) must have been read within 36 hours of --now;
   * no source may be a known round-up or aggregator page (same list as factcheck.py);
   * a source's shows label must carry the date the figure is stored for (a page dated 01-01-1970 fails).
@@ -185,10 +186,12 @@ def verify(path, f, ov, nv, prev, row, rec, now):
                 errs.append(f"source {domain(url)} shows {shows!r}, which does not carry the stored date {stored_for}")
                 continue
         if f == "cmp" and stored_for is not None and len(row.get("cmp_at") or "") == 10:
-            lab = shows.lower()
-            after_close = ts.astimezone(IST).date() == stored_for and ts.astimezone(IST).time() >= dt.time(16, 0)
-            if not ("close" in lab or "prev" in lab or after_close):
-                errs.append(f"source {domain(url)} does not label the price a close and was not read after 16:00 that day (LESSONS L22)")
+            if not re.search(r"\b(close|closing|prev|previous)\b", shows.lower()):
+                errs.append(f"source {domain(url)} does not label the price a close; store it with its reading time (LESSONS L22)")
+                continue
+            rest = re.sub(r"\bprev(ious)?\b\.?\s*(close|closing)?\b", " ", shows.lower())
+            if not re.search(r"\b(close|closing)\b", rest) and ts.astimezone(IST).date() <= stored_for:
+                errs.append(f"source {domain(url)} shows a previous close read on {stored_for} itself, which is the day before's close; read it the next morning")
                 continue
         good.append(s)
     if not good:

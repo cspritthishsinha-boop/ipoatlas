@@ -41,12 +41,18 @@ case("move over 10% on two sites", new_price(570.0, T),
                                shows="as on 1 Jan 2027, 4:01 pm")), True)
 case("close stored from a 3:54 pm reading (L22)", new_price(510.05, "2027-01-01"),
      rec(510.05, "2027-01-01", dict(SAMCO, read_at="2027-01-01T15:54+05:30", shows="01-01-2027 15:54")), False)
+case("close stored from a 4:38 pm reading with no close label", new_price(517.55, "2027-01-01"),
+     rec(517.55, "2027-01-01", SAMCO), False)
+case("'market closed' is not a close label", new_price(517.55, "2027-01-01"),
+     rec(517.55, "2027-01-01", dict(SAMCO, shows="Market closed, 01-01-2027 4:38 PM")), False)
 case("close labelled as close", new_price(517.55, "2027-01-01"),
      rec(517.55, "2027-01-01", dict(SAMCO, shows="Close 01 Jan 2027")), True)
 case("label dated after it was read (impossible: a copied or made-up label)", new_price(517.55, "2027-01-01"),
      rec(517.55, "2027-01-01", dict(SAMCO, read_at="2027-01-01T17:35+05:30", shows="Prev. close (as on 2 Jan 2027)")), False)
 case("previous close read the next morning", new_price(517.55, "2027-01-01"),
      rec(517.55, "2027-01-01", dict(SAMCO, read_at="2027-01-02T08:20+05:30", shows="Prev. close (as on 2 Jan 2027, 8:15 am)")), True)
+case("previous close read the same day (it is the day before's close)", new_price(517.55, "2027-01-01"),
+     rec(517.55, "2027-01-01", dict(SAMCO, shows="Prev. close, 01-01-2027 4:38 PM")), False)
 case("aggregator source", new_price(517.55, T), rec(517.55, T, dict(SAMCO, url="https://multibagg.ai/x")), False)
 case("read 3 days ago", new_price(517.55, T), rec(517.55, T, dict(SAMCO, read_at="2026-12-29T10:00+05:30")), False)
 case("record for a different time", new_price(517.55, T), rec(517.55, "2027-01-01T15:59+05:30", SAMCO), False)
