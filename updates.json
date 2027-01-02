@@ -1,6 +1,14 @@
 {
- "updated_at": "2027-01-02T18:27+05:30",
+ "updated_at": "2027-01-02T18:55+05:30",
  "items": [
+  {
+   "time": "2027-01-02T18:55+05:30",
+   "name": "Arohan Financial Services",
+   "kind": "Correction",
+   "text": "Our Arohan page showed only profit and total assets, and stopped at March 2025. It now uses the lender's draft prospectus: sales of ₹1,691.75 cr and profit of ₹109.69 cr in the year to March 2025 (₹313.82 cr a year earlier), and sales of ₹1,128.13 cr and profit of ₹60.74 cr in the nine months to December 2025.",
+   "src": "Draft abridged prospectus (SEBI)",
+   "url": "https://www.sebi.gov.in/sebi_data/commondocs/jun-2026/Arohan%20Financial%20Services%20Limited%20-%20DRHP_p.pdf"
+  },
   {
    "time": "2027-01-02T18:27+05:30",
    "name": "PhonePe",

@@ -16,6 +16,10 @@
   var wday = function (d, n) { var x = new Date(d); var s = n > 0 ? 1 : -1; n = Math.abs(n); while (n > 0) { x.setUTCDate(x.getUTCDate() + s); var w = x.getUTCDay(); if (w !== 0 && w !== 6 && !HOLS[x.toISOString().slice(0, 10)]) n--; } return x; };
   var cr = function (v) { if (v == null) return "–"; var a = Math.abs(v); return (v < 0 ? "−" : "") + "₹" + (a >= 100 ? Math.round(a).toLocaleString("en-IN") : a.toLocaleString("en-IN", { maximumFractionDigits: 1 })); };
   var pc = function (v, d) { return v == null || !isFinite(v) ? "–" : (v > 0 ? "+" : v < 0 ? "−" : "") + Math.abs(v).toFixed(d == null ? 1 : d) + "%"; };
+  /* margins keep one decimal (on the charts only below 10%), so 6.5% and 6.48% never read as 7 against 6 (LESSONS L40) */
+  var r1 = function (x) { return Math.abs(x) < 10 ? x.toFixed(1).replace(/\.0$/, "") : x.toFixed(0); };
+  var d1 = function (x) { return x.toFixed(1).replace(/\.0$/, ""); };
+  var samePm = function (a, b) { return a != null && b != null && Math.abs(a - b) < 0.1; };
   var pl = function (v, d) { return v == null || !isFinite(v) ? "–" : v.toFixed(d == null ? 1 : d) + "%"; };
 
   /* ---------- 1. IPO timeline ---------- */
@@ -124,13 +128,13 @@
     if (lpP != null && lpP < 0) sum.push("<b>Loss in the latest period:</b> the company lost <b>" + cr(-lpP) + " cr</b> in " + per[lp].lab + (lpPart ? " (a part year, so not comparable in size with full years). The growth figures that follow cover full years only." : "."));
     if (rc != null) sum.push((F.useS ? "Sales" : F.hasSplit ? "Total income" : "Revenue") + " grew <b>" + pc(rc, 0).replace("+", "") + " a year</b> from " + per[first].lab + " to " + per[last].lab + ".");
     else if (yrs > 0 && v("R", first) && v("R", last)) sum.push((F.useS ? "Sales" : F.hasSplit ? "Total income" : "Revenue") + " moved from " + cr(v("R", first)) + " cr to " + cr(v("R", last)) + " cr" + (tiny ? " (the early year is too small a base for a fair growth rate)." : "."));
-    if (pcg != null) sum.push("Profit grew <b>" + pc(pcg, 0).replace("+", "") + " a year</b>" + (pcg > (rc || 0) ? ", faster than revenue, so margins widened." : (rc != null ? ", slower than revenue, so margins narrowed." : ".")));
+    if (pcg != null) sum.push("Profit grew <b>" + pc(pcg, 0).replace("+", "") + " a year</b>" + (rc != null && samePm(lr.pm, fr.pm) ? ", about as fast as revenue, so margins hardly changed." : pcg > (rc || 0) ? ", faster than revenue, so margins widened." : (rc != null ? ", slower than revenue, so margins narrowed." : ".")));
     var pyo = yo("P", last), ryo = yo("R", last), rw = F.useS ? "sales" : F.hasSplit ? "total income" : "revenue";
     if (pcg != null && pyo != null && pyo < 0 && yrs > 1) sum.push("But in <b>" + per[last].lab + "</b> alone profit fell <b>" + Math.abs(pyo).toFixed(0) + "%</b>" + (ryo != null ? " while " + rw + (ryo < 0 ? " fell " : " rose ") + Math.abs(ryo).toFixed(0) + "%" : "") + ", so the yearly average hides the latest drop.");
     else if (lossAll) sum.push("The company made a <b>loss in every year</b> shown" + (v("P", last) > v("P", first) ? ", though losses are narrowing." : "."));
     else if (!allProfit) sum.push("Profits have been <b>uneven</b>, with at least one loss year.");
-    var mw = function (m) { return m >= 0 ? "keeps about <b>₹" + m.toFixed(0) + "</b>" : "loses about <b>₹" + (-m).toFixed(0) + "</b>"; };
-    if (lr.pm != null) sum.push("For every ₹100 of " + (F.useS ? "sales" : F.hasSplit ? "total income" : "revenue") + " it " + mw(lr.pm).replace("</b>", " as profit</b>").replace("loses about <b>₹" + (-lr.pm).toFixed(0) + " as profit</b>", "loses about <b>₹" + (-lr.pm).toFixed(0) + "</b>") + (fr.pm != null && yrs > 0 ? " (" + per[first].lab + ": " + (fr.pm >= 0 ? "kept ₹" + fr.pm.toFixed(0) : "lost ₹" + (-fr.pm).toFixed(0)) + ")." : "."));
+    var mw = function (m) { return m >= 0 ? "keeps about <b>₹" + d1(m) + "</b>" : "loses about <b>₹" + d1(-m) + "</b>"; };
+    if (lr.pm != null) sum.push("For every ₹100 of " + (F.useS ? "sales" : F.hasSplit ? "total income" : "revenue") + " it " + mw(lr.pm).replace("</b>", " as profit</b>").replace("loses about <b>₹" + d1(-lr.pm) + " as profit</b>", "loses about <b>₹" + d1(-lr.pm) + "</b>") + (fr.pm != null && yrs > 0 ? " (" + per[first].lab + ": " + (fr.pm >= 0 ? "kept ₹" + d1(fr.pm) : "lost ₹" + d1(-fr.pm)) + ")." : "."));
     if (F.hasSplit) { var oiS = v("X", last), oiT = v("T", last);
       var peak = null; fy.forEach(function (i) { if (i === last) return; var a = v("X", i), b = v("T", i); if (a != null && b > 0 && a / b >= 0.1 && (!peak || a / b > peak.s)) peak = { s: a / b, i: i }; });
       if (oiS != null && oiT > 0) { var sh = oiS / oiT * 100, pat = v("P", last), ofp = pat > 0 ? oiS / pat * 100 : null;
@@ -167,7 +171,7 @@
       var s = '<svg viewBox="0 0 ' + W + " " + H + '" class="fch"><line x1="20" x2="' + (W - 6) + '" y1="' + y(0) + '" y2="' + y(0) + '" stroke="#c7d6d1"/>';
       series.forEach(function (se, k) { var p = se.v.map(function (x, i) { return x == null || !isFinite(x) ? null : xs(i) + "," + y(x); }).filter(Boolean);
         s += '<polyline fill="none" stroke="' + cols[k] + '" stroke-width="3" points="' + p.join(" ") + '"/>';
-        se.v.forEach(function (x, i) { if (x == null || !isFinite(x)) return; s += '<circle cx="' + xs(i) + '" cy="' + y(x) + '" r="4.5" fill="#fff" stroke="' + cols[k] + '" stroke-width="2.5"><title>' + esc(se.n + " " + labs[i] + ": " + pl(x)) + '</title></circle><text x="' + xs(i) + '" y="' + (y(x) - 9) + '" text-anchor="middle" class="tlv">' + x.toFixed(0) + "%</text>"; }); });
+        se.v.forEach(function (x, i) { if (x == null || !isFinite(x)) return; s += '<circle cx="' + xs(i) + '" cy="' + y(x) + '" r="4.5" fill="#fff" stroke="' + cols[k] + '" stroke-width="2.5"><title>' + esc(se.n + " " + labs[i] + ": " + pl(x)) + '</title></circle><text x="' + xs(i) + '" y="' + (y(x) - 9) + '" text-anchor="middle" class="tlv">' + r1(x) + "%</text>"; }); });
       labs.forEach(function (l, i) { s += '<text x="' + xs(i) + '" y="' + (H - 12) + '" text-anchor="middle" class="tld">' + esc(l) + "</text>"; });
       return '<div class="fc"><b>' + title + '</b><div class="lg">' + series.map(function (se, k) { return '<span><i style="background:' + cols[k] + '"></i>' + se.n + "</span>"; }).join("") + "</div>" + s + "</div>";
     };
@@ -219,7 +223,7 @@
         [["R", F.useS ? "Sales" : F.hasSplit ? "Total income" : "Revenue", C.rc], ["P", "Profit after tax", C.pcg]].forEach(function (k) {
           if (k[2] == null) return; var a = v(k[0], Fi), z = v(k[0], L);
           w.push(k[1] + ": (" + c(z) + " ÷ " + c(a) + ") ^ (1 ÷ " + yrs + ") − 1 = " + b(n(k[2], 1) + "%") + " a year (CAGR), from " + lab(Fi) + " to " + lab(L) + " (shown rounded as " + Math.round(k[2]) + "%)"); });
-        if (C.rc != null && C.pcg != null) here = C.pcg > C.rc ? "Profit grew faster than " + (F.useS ? "sales" : "revenue") + ", so margins widened over these years." : "Profit grew more slowly than " + (F.useS ? "sales" : "revenue") + ", so margins narrowed over these years.";
+        if (C.rc != null && C.pcg != null) here = samePm(C.R_[C.last].pm, C.R_[C.first].pm) ? "Profit grew about as fast as " + (F.useS ? "sales" : "revenue") + ", so margins hardly changed over these years." : C.pcg > C.rc ? "Profit grew faster than " + (F.useS ? "sales" : "revenue") + ", so margins widened over these years." : "Profit grew more slowly than " + (F.useS ? "sales" : "revenue") + ", so margins narrowed over these years.";
         break;
       default: return { ok: false };
     }

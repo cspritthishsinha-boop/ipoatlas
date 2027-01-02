@@ -296,6 +296,9 @@ for _k in ("buyback", "rights", "ncd", "ofs"):
     for _r in _oth.get(_k, []):
         _sr = re.sub(r"\([^)]*\)", "", str(_r.get("source") or ""))
         _nm = {x.strip().lower() for x in re.split(r"[;,]", _sr) if re.search(r"[a-z]{3}", x, re.I) and not re.match(r"^\s*\d", x)}
+        for _w in ("multibagg", "ipo360", "ceoreviewmagazine", "eletsonline", "whalesbook", "tulsian", "socialnews.xyz", "newkerala", "thereader.ai", "gmpipowatch"):
+            if _w in str(_r.get("source") or "").lower().replace(" ", ""):
+                err(f"others.json {_k}: {_r.get('name')} cites {_w}, an aggregator or grey-market site (LESSONS L25, L39); name an outlet, a broker page or the filing")
         if len(_nm) < 2:
             err(f"others.json {_k}: {_r.get('name')} rests on one source ('{_r.get('source')}'); confirm price, size and dates in a second")
 # LESSONS L38: an open-market buyback has no record date (so never "TBA"), and share counts use Indian commas

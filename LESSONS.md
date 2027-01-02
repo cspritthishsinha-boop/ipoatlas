@@ -275,7 +275,7 @@ Never loosen a check to make it pass. Fix the data.
 - Check: tools/sweep.py works out the return from the explainer's own rows on every listed page and fails when it is not the return shown (old pages: 2 problems); audit.py's pattern covers "nine IPO Atlas tests" (old page: 1 error); factcheck.py fails on a "DRHP filed" entry whose note says confidential or pre-filing with no updated draft (old data: 1 item).
 - Principles: P1 (a shown working must reproduce its result), P2, P6.
 
-## L34 · 2 Jan 2027 · The hand-started "update now" task could not publish
+## L34b · 2 Jan 2027 · The hand-started "update now" task could not publish
 - What happened: the on-demand update run of 2 Jan 13:38 stopped at its first step (push refused), so nothing was published. The owner had to ask which chat needed what.
 - Root cause: that task (and the old 5:23 pm refresh, Bug #23) had been created in a chat outside the IPO Atlas project, so its runs had no push access to the repository. Tasks created inside the project can push (the 13:07 hourly run did).
 - Fix: the on-demand task was recreated inside the project (trig_013WtatjXfREqHjZCZqcK7ky) and the old one switched off; a test run was started at 13:58 and passed the push check (it took the run lock at 14:25).
@@ -312,3 +312,19 @@ Never loosen a check to make it pass. Fix the data.
 - Fix: "None (open market)", rows ordered open, upcoming, announced, closed, Indian commas (tools/make_others.py, others.json); quick answer names the Financials section (tools/make_pages.py); tile reads "Total not set yet" (js/ipo2.js v=0102d); guide explains both terms.
 - Check: audit.py fails on an open-market row with record date TBA and on Western commas in an others.json note (old page and file: errors; fixed: 0).
 - Principle: "not known yet" and "does not apply" are different facts and need different words (P2); name a section, never "above" or "below".
+
+## L39 · 2 Jan 2027 · Losses shown as negative profits; a lender's page left half empty; aggregators still named as sources
+- What happened: (1) six loss-making pipeline pages (Zepto, Razorpay, Acko, Battery Smart, Cult.fit, Tablespace) showed "Latest profit ₹-5,905.2 cr": a loss called a profit, with the minus sign after the ₹. Full years read "period to 31-Mar-26". (2) Arohan Financial Services showed only profit and total assets, to March 2025, though its draft on SEBI's site gives every series to December 2025. (3) Five rows on the buyback, rights and OFS pages named Multibagg or a grey-market tracker as a source. Found by Dobbie's manager.
+- Root cause: (1) the money helper in js/ipo2.js printed any sign after the ₹, and the tile label was fixed text (the L17 and P9 fault, in tiles this time). (2) The run compared news sites with each other, found no agreeing pair and left the figures out without opening the draft itself. (3) L25's list of weak sources was checked for the pipeline only, not for others.json.
+- Fix: js/ipo2.js v=0102e ("Latest loss ₹5,905.19 cr", "year to 31-Mar-26", minus before ₹ everywhere); Arohan completed and Gaurik's total income added from their drafts on SEBI's site; the five rows re-sourced (Equity Bulls, Kotak Neo, IPO Guru, Free Press Journal, IPO Watch, IPOji).
+- Check: tools/qa.py fails on a minus sign after ₹ on any page and on a loss called "Latest profit" (old script: all six pages fail; fixed: 0). audit.py fails on an aggregator or grey-market tracker named in others.json (old file: 5 errors; fixed: 0).
+- Rule change: a series is left out for want of a second source only after the offer document on SEBI's site has been tried; that document counts alone. A weak-source list applies to every data file.
+- Principles: P9 (signs before labels), P4, P6.
+- Same review: the 14:07 run on 2 Jan found the lock busy and left its findings in the log book, but the 15:07 run read them only after its first publish, so Aggcon went out twice. Runs now read the last three "Scheduled tasks" rows before collecting (AUTOMATION.md step 3).
+
+## L40 · 2 Jan 2027 · Two nearly equal margins rounded to different whole numbers
+- What happened: once Arohan's full accounts were in, its study said "margins narrowed", kept "about ₹6 (FY23: kept ₹7)" and the chart showed 7% against 6%, while the year table gave 6.5% for both years. Found by Dobbie's manager reading the page before it was published.
+- Root cause: js/study.js rounded every margin to a whole rupee, so 6.48 and 6.50 landed on different sides, and called any difference, however small, "narrowed" or "widened".
+- Fix: margins keep one decimal in the summary, and in the chart when under 10%; when the two margins are within 0.1 point the summary and the explainer say "margins hardly changed" (js/study.js v=0102e).
+- Check: tools/sweep.py opens the study on every IPO page and fails when the summary's margins are not in the year table, or when it says "narrowed" or "widened" beside two equal margins (old script: 137 mismatches; fixed: 0).
+- Principles: P2, P5.

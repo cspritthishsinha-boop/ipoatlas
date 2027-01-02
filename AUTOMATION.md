@@ -31,7 +31,8 @@ Every task reads this file together with UPDATE_RULES.md and LESSONS.md before i
    `BUSY` means another run is editing: wait 2 minutes and try again, up to 5 times; then stop and log "skipped, lock busy".
    The press feed task does not touch the master data and does not take the lock.
 3. **Read** the master data.json and prov.json from the private artifact (slug 7147058b-fb54-4a70-96cb-f5a12ed85758).
-   Keep an untouched copy of data.json as OLD.
+   Keep an untouched copy of data.json as OLD. Read the last three rows of the log book's "Scheduled tasks" sheet too: a run
+   that was skipped or failed leaves its findings there, and this run finishes them first (LESSONS L39).
 4. **Collect and write evidence.** For every figure you change, append a record to prov.json (section 3) at the moment
    you read the source: copy the page's own date/time label exactly into `shows`.
 5. **Build**: when an IPO moved from upcoming to listed, FIRST run `python3 tools/freeze_score.py --old OLD --new NEW`

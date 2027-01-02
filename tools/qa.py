@@ -50,6 +50,12 @@ def pipeline_sales():
         if o is not None or r is not None: out[_slug(p["name"])] = (o, r)
     return out
 SALES = pipeline_sales()
+def latest_losses():
+    """slug -> newest profit figure, for pipeline companies whose newest period is a loss (LESSONS L39)."""
+    try: F = json.load(open(os.path.join(ROOT, "financials.json"))); D = json.load(open(os.path.join(ROOT, "data.json")))
+    except Exception: return {}
+    return {_slug(p["name"]): F[p["name"]]["P"][0] for p in D.get("pipeline", []) if ((F.get(p["name"]) or {}).get("P") or [None])[0] is not None and F[p["name"]]["P"][0] < 0}
+LATEST_LOSS = latest_losses()
 def sales_problem(slug, txt):
     """The 'Latest sales' tile must show revenue from operations; total income must be called total income (L33)."""
     if slug not in SALES: return None
@@ -92,6 +98,9 @@ async def run(sel):
                 _sl = u.strip("/").split("/")[-1] if u.startswith("/ipo/") else None
                 _sp = sales_problem(_sl, r["txt"]) if u.startswith("/ipo/") else None
                 if _sp: probs.append((u, tag, "sales label", _sp))
+                _mn = re.search(r"₹\s*[-−]\s*\d[\d,.]*", r["txt"])
+                if _mn: probs.append((u, tag, "minus sign", f"'{_mn.group(0)}': write a loss as −₹N or 'Loss ₹N' (L39)"))
+                if _sl in LATEST_LOSS and re.search(r"Latest profit\b|\bProfit −?₹[\d,.]+ cr in the ", r["txt"]): probs.append((u, tag, "loss called profit", f"latest result is a loss of {LATEST_LOSS[_sl]} cr (L39)"))
                 if _sl in LOSS and re.search(r"profit (up|down) \d", r["txt"]): probs.append((u, tag, "loss as growth", f"page says 'profit up/down N%' but FY profits are {LOSS[_sl]} (a loss is not a % rise or fall)"))
                 if r["emo"] and not u.startswith("/my"): probs.append((u, tag, "emoji", " ".join(r["emo"])))
                 if mob and r["ov"] > 2: probs.append((u, tag, "phone overflow", f"{r['ov']}px wider than screen"))

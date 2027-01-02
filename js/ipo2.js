@@ -8,7 +8,7 @@
   var $ = function (s) { return document.querySelector(s); };
   var E = function (s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); };
   var IN = function (v, d) { d = d || 0; return (+v).toLocaleString("en-IN", { minimumFractionDigits: d, maximumFractionDigits: d }); };
-  var CR = function (v) { return "₹" + (+v).toLocaleString("en-IN", { maximumFractionDigits: 2 }) + " cr"; };
+  var CR = function (v) { return (v < 0 ? "−" : "") + "₹" + Math.abs(+v).toLocaleString("en-IN", { maximumFractionDigits: 2 }) + " cr"; };
   var RS = function (v) { return "₹" + IN(Math.round(v)); };
   var X = function (v) { return IN(v, 2) + "×"; };
   var PC = function (v, d) { return IN(v, d == null ? 1 : d) + "%"; };
@@ -74,6 +74,7 @@
   /* ---------- 1. tiles ---------- */
   /* Latest-period sales: revenue from operations (F.O) when known; F.R is total income, so it is never called sales (LESSONS L33) */
   var PE = String(F.p || "").split(",").filter(Boolean), SL = { part: PE.length > 1 && PE[0].split("-")[1] !== PE[1].split("-")[1] };
+  SL.to = SL.part ? "part year to " : /-Mar-/.test(PE[0] || "") ? "year to " : "period to ";
   if ((F.O || [])[0] != null) { SL.w = "sales"; SL.v = F.O[0]; } else if ((F.R || [])[0] != null) { SL.w = "total income"; SL.v = F.R[0]; } else { SL.w = "sales"; SL.v = null; }
   var TL = [];
   if (K === "listed") {
@@ -88,8 +89,8 @@
     var P0 = (F.P || [])[0];
     TL = [["stage", "Stage", E(D.info && D.info.stage || "In the pipeline"), D.info && D.info.date ? dd(pd(D.info.date)) + " " + pd(D.info.date).getFullYear() : ""],
       ["issue", "Proposed size", U.size ? CR(U.size) : "Total not set yet", U.fresh_pct != null ? PC(U.fresh_pct, 0) + " new money" : U.size ? "from the draft" : "added once published"],
-      ["sales", "Latest " + SL.w, SL.v != null ? CR(SL.v) : "Not yet", SL.v != null && F.p ? (SL.part ? "part year to " : "period to ") + F.p.split(",")[0] : "added once sources agree"],
-      ["profit", "Latest profit", P0 != null ? CR(P0) : "Not yet", P0 != null ? "after tax" : "added once sources agree"],
+      ["sales", "Latest " + SL.w, SL.v != null ? CR(SL.v) : "Not yet", SL.v != null && F.p ? SL.to + F.p.split(",")[0] : "added once sources agree"],
+      ["profit", P0 < 0 ? "Latest loss" : "Latest profit", P0 != null ? CR(Math.abs(P0)) : "Not yet", P0 != null ? "after tax" : "added once sources agree"],
       ["sector", "Sector", E(U.sector || "–"), E(U.ind || "")],
       ["listing", "Expected", E(D.info && D.info.expected || "Not announced"), "dates come with the price band", 1]];
   } else {
@@ -127,7 +128,7 @@
   if (K === "pipeline") {
     ex("stage", { k: "Key fact", t: "Stage", one: "Where the IPO is on its way to listing: draft filed with SEBI, SEBI approved, price band out, bidding, listed.", rows: [["Stage", E(D.info && D.info.stage || ""), 1]], why: "Dates and price come only after SEBI approval and the price band announcement." });
     if (SL.v != null) ex("sales", { k: "Key fact", t: "Latest " + SL.w, one: SL.w === "sales" ? "Money from what the company sells, in its latest reported period." : "Sales plus other income (such as interest), in the latest reported period. We show sales alone once checked sources give it.", rows: [["Period", F.p.split(",")[0] + (SL.part ? " (part of a year, not a full one)" : "")], [SL.w === "sales" ? "Sales" : "Total income", CR(SL.v), 1]], why: "Size and growth of sales show how big the business is and whether it is growing." });
-    if (F.P) ex("profit", { k: "Key fact", t: "Latest profit", one: "What is left after every cost and tax, in the latest reported period.", rows: [["Period", F.p.split(",")[0]], ["Profit after tax", CR(F.P[0]), 1]], why: "Profit pays for growth and dividends; a loss means the company is still burning money." });
+    if (F.P) ex("profit", { k: "Key fact", t: F.P[0] < 0 ? "Latest loss" : "Latest profit", one: F.P[0] < 0 ? "How much more the company spent, tax included, than it earned in the latest reported period." : "What is left after every cost and tax, in the latest reported period.", rows: [["Period", F.p.split(",")[0]], [F.P[0] < 0 ? "Loss after tax" : "Profit after tax", CR(Math.abs(F.P[0])), 1]], why: "Profit pays for growth and dividends; a loss means the company is still burning money." });
   }
 
   /* ---------- 2. The IPO in 60 seconds ---------- */
@@ -144,7 +145,7 @@
   if (K === "listed" && D.info && D.info.issue != null && D.info.ret != null) PN.push(["chart", "The result", "Issue price ₹" + IN(D.info.issue, D.info.issue % 1 ? 2 : 0) + (D.info.lg != null ? "; opened " + SG(D.info.lg) + " on listing day" : ""), "Now " + (D.info.cmp != null ? "₹" + IN(D.info.cmp, 2) : "") + ": " + SG(D.info.ret) + " from the issue price" + (D.pxwhen ? " (" + E(D.pxwhen) + ")" : "") + ".", "#more", "See more"]);
   if (subNow != null && (afterClose || biddingOpen || K === "listed")) PN.push(["crowd", "The crowd", X(subNow) + " bid: " + zone(subNow)[3].toLowerCase(), S ? "Institutions " + X(S.cat.filter(function (c) { return c[0] === "qib"; })[0][1]) + ", rich individuals " + X(S.nii[0]) + ", retail " + X(S.cat.filter(function (c) { return c[0] === "retail"; })[0][1]) + "." : d4 ? "Institutions " + X(d4[0]) + ", rich individuals " + X(d4[1]) + ", retail " + X(d4[2]) + "." : "", "#demand", "See the demand"]);
   else if (open_) PN.push(["cal", "When", "Bidding " + dd(open_) + (close_ ? " to " + dd(close_) : ""), list_ ? "Listing " + dw(list_) + ". The demand meter goes live when bidding opens." : "", "#dates", "See the dates"]);
-  else if (SL.v != null) PN.push(["chart", "The numbers", (SL.w === "sales" ? "Sales " : "Total income ") + CR(SL.v), "Profit " + (F.P ? CR(F.P[0]) : "–") + (SL.part ? " in the part year to " : " in the period to ") + F.p.split(",")[0] + ".", "#fin", "See the financials"]);
+  else if (SL.v != null) PN.push(["chart", "The numbers", (SL.w === "sales" ? "Sales " : "Total income ") + CR(SL.v), (F.P && F.P[0] != null ? (F.P[0] < 0 ? "Loss " : "Profit ") + CR(Math.abs(F.P[0])) : "Profit not yet confirmed") + " in the " + SL.to + F.p.split(",")[0] + ".", "#fin", "See the financials"]);
   if (watch) PN.push(["catch", "The catch", E(watch[0]), E(inr(watch[1])), "#notes", "See our notes"]);
   if (PN.length >= 3) {
     $("#v2story").innerHTML = '<div class="w"><h2>The IPO in 60 seconds</h2><div class="strip">' + PN.map(function (q, i) {
@@ -266,7 +267,7 @@
       '<div class="grid2">' + (idx.length ? '<div class="card"><h3><button class="tap" data-k="sales">Sales and profit ' + Q + '</button></h3><div class="fcols" style="grid-template-columns:repeat(' + idx.length + ',minmax(0,1fr))">' + idx.map(function (i) { return '<div><span class="num">' + CR(Math.round(Rv[i])) + '</span><i style="height:' + (Rv[i] / mxR * 130) + 'px"></i><span class="num pv">' + (Pv[i] != null ? (Pv[i] < 0 ? "−" : "") + CR(Math.abs(Pv[i])) : "–") + '</span><span class="small">' + lab(per[i]) + "</span></div>"; }).join("") + '</div><div class="legend"><span><b style="background:#0E7C86"></b>Sales (bar, top number)</span><span><b style="background:#F2725E"></b>Profit (coral number)</span></div></div>' : '<div class="card"><h3>Profit by year</h3><table class="pyr">' + per.map(function (p, i) { return Pv[i] == null ? '' : '<tr><td>' + lab(p) + (/-Mar-/.test(p) ? '' : ' (part year)') + '</td><td class="num">' + (Pv[i] < 0 ? '−' : '') + CR(Math.abs(Pv[i])) + '</td></tr>'; }).join('') + '</table><p class="small">Sales are not shown yet: we publish them once checked sources agree.</p></div>') +
       (KK.length ? '<div class="card"><h3>Health numbers</h3><div class="k2">' + KK.map(function (k) { return '<button class="tile" data-k="' + k[0] + '"><span class="l">' + k[1] + Q + '</span><div class="v">' + k[2] + '</div><span class="s">' + k[3] + "</span></button>"; }).join("") + "</div></div>" : "") + "</div>" +
       '<details class="card fullst" id="fullst" style="margin-top:14px"><summary style="cursor:pointer;font-weight:600;color:#0A5F67">Open the full financial study: every year, every ratio, the health checklist and listed peers</summary><section id="study"><p class="small">Loading the study…</p></section></details>');
-    ex("sales", { k: "Financials", t: "Sales and profit", one: "Sales is the money from what the company sells. Profit is what is left after every cost and tax.", rows: idx.slice().reverse().map(function (i) { return [lab(per[i]) + (/-Mar-/.test(per[i]) ? "" : " (part year)"), CR(Rv[i]) + " sales · " + (Pv[i] != null ? CR(Pv[i]) : "–") + " profit"]; }).concat(gr != null ? [["Sales growth a year, " + lab(per[fyp[fyp.length - 1]]) + " to " + lab(per[fyp[0]]), SG(gr), 1]] : []), why: "Steady growth in both, with profit keeping pace with sales, is what you want to see." });
+    ex("sales", { k: "Financials", t: "Sales and profit", one: "Sales is the money from what the company sells. Profit is what is left after every cost and tax.", rows: idx.slice().reverse().map(function (i) { return [lab(per[i]) + (/-Mar-/.test(per[i]) ? "" : " (part year)"), CR(Rv[i]) + " sales · " + (Pv[i] != null ? CR(Math.abs(Pv[i])) : "–") + (Pv[i] < 0 ? " loss" : " profit")]; }).concat(gr != null ? [["Sales growth a year, " + lab(per[fyp[fyp.length - 1]]) + " to " + lab(per[fyp[0]]), SG(gr), 1]] : []), why: "Steady growth in both, with profit keeping pace with sales, is what you want to see." });
   }
 
   /* Members: price check and scorecard (filled by js/analysis.js) */
@@ -332,7 +333,7 @@
 
   /* full financial study loads only when opened */
   var fst = document.getElementById("fullst");
-  if (fst) fst.addEventListener("toggle", function () { if (!fst.open || fst.__l) return; fst.__l = 1; ["/js/explain.js?v=1231f", "/js/study.js?v=0102c"].forEach(function (src) { var sc = document.createElement("script"); sc.src = src; sc.async = false; document.head.appendChild(sc); }); });
+  if (fst) fst.addEventListener("toggle", function () { if (!fst.open || fst.__l) return; fst.__l = 1; ["/js/explain.js?v=1231f", "/js/study.js?v=0102e"].forEach(function (src) { var sc = document.createElement("script"); sc.src = src; sc.async = false; document.head.appendChild(sc); }); });
   /* demand meter behaviour */
   var mD = document.getElementById("mD"), red = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
   var showDay = function (i) {

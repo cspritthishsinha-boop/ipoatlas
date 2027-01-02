@@ -164,7 +164,7 @@
    "open": "2026-09-09",
    "close": "2026-12-16",
    "note": "Up to 99 lakh shares at the maximum price.",
-   "source": "Chittorgarh; gmpipowatch.in buyback tracker"
+   "source": "Chittorgarh; Free Press Journal (price, size); IPO Watch (dates)"
   },
   {
    "name": "FDC",
@@ -175,7 +175,7 @@
    "open": "2026-11-19",
    "close": "2026-11-26",
    "note": "24 lakh shares (1.47% of equity).",
-   "source": "Chittorgarh, gmpipowatch.in"
+   "source": "Chittorgarh; IPO Guru"
   },
   {
    "name": "Jyothy Labs",
@@ -186,7 +186,7 @@
    "open": "2026-11-17",
    "close": "2026-11-23",
    "note": "",
-   "source": "IPO Guru; gmpipowatch.in buyback tracker"
+   "source": "IPO Guru; IPOji (dates)"
   },
   {
    "name": "Jenburkt Pharmaceuticals",
@@ -317,8 +317,8 @@
    "open": "2026-12-04",
    "close": "2026-12-14",
    "renounce": "2026-12-09",
-   "note": "Price 25.6% below the 3 Dec close of Rs 418.50.",
-   "source": "IPO Guru; Multibagg"
+   "note": "7,89,472 shares. Price 25.6% below the 3 Dec close of Rs 418.50.",
+   "source": "IPO Guru; Equity Bulls"
   },
   {
    "name": "Praxis Home Retail",
@@ -423,7 +423,7 @@
    "nonretail": "2026-12-10",
    "retail": "2026-12-11",
    "note": "Floor about 8.8% below the 9 Dec close of Rs 162.25. 10% reserved for retail.",
-   "source": "Business Today, Multibagg"
+   "source": "Business Today; Kotak Neo"
   }
  ]
 }

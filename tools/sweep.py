@@ -49,6 +49,17 @@ FIG_JS = """()=>{const out=[],D=window.__IPO2||{},I=D.info||{};
  return out}"""
 
 
+# L40: "margins narrowed/widened" and "keeps about ₹a (FYnn: kept ₹b)" must agree with the margins in the year table.
+MARGIN_JS = """async()=>{const d=document.getElementById('fullst');if(!d)return [];d.open=true;
+ for(let i=0;i<20&&!/For every ₹100/.test(d.textContent);i++)await new Promise(r=>setTimeout(r,150));
+ const t=d.textContent,out=[];const m=t.match(/margins (narrowed|widened)/),k=t.match(/keeps about ₹([\\d.]+) as profit \\(FY\\d\\d: kept ₹([\\d.]+)\\)/);
+ const row=[...d.querySelectorAll('tr')].find(r=>/^\\s*Profit margin/.test(r.textContent));
+ if(!row)return out;const c=[...row.querySelectorAll('td')].map(x=>parseFloat(x.textContent.replace('−','-'))).filter(x=>!isNaN(x));
+ if(m&&k&&k[1]===k[2])out.push('says margins '+m[1]+' but shows the same margin twice');
+ if(k&&c.length){const a=+k[1],b=+k[2];for(const x of [a,b])if(!c.some(y=>Math.abs(y-x)<=(x<10?.051:.51)))out.push('summary margin '+x+' is not in the year table');}
+ return out}"""
+
+
 async def ipo_pages(b):
     pages = sorted(d for d in os.listdir(os.path.join(ROOT, "ipo")) if os.path.exists(os.path.join(ROOT, "ipo", d, "index.html")))
     ctx = await b.new_context(viewport={"width": 390, "height": 844})
@@ -61,6 +72,7 @@ async def ipo_pages(b):
             await pg.goto(f"{BASE}/ipo/{sl}/", wait_until="domcontentloaded"); await pg.wait_for_timeout(1300)
             for m in await pg.evaluate(TILE_JS): bad(f"/ipo/{sl}/: {m}")
             for m in await pg.evaluate(FIG_JS): bad(f"/ipo/{sl}/: {m}")
+            for m in await pg.evaluate(MARGIN_JS): bad(f"/ipo/{sl}/: {m}")
             for e in er: bad(f"/ipo/{sl}/: script error: {e}")
         except Exception as e:
             bad(f"/ipo/{sl}/: did not load ({str(e)[:80]})")
