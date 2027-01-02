@@ -81,7 +81,7 @@
     TL = [["ip", "Issue price", info.issue != null ? "₹" + IN(info.issue, info.issue % 1 ? 2 : 0) : "–", "per share"],
       ["lg", "Listing gain", info.lg != null ? SG(info.lg) : "–", "NSE opening price vs issue"],
       ["cmp", "Latest price", info.cmp != null ? "₹" + IN(info.cmp, 2) : "–", D.pxwhen || "not live"],
-      ["ret", "Return to date", info.ret != null ? SG(info.ret) : "–", "from the issue price"],
+      ["ret", "Return to date", info.ret != null ? SG(info.ret) : "–", info.adj_note ? E(info.adj_note) : "from the issue price"],
       peTile || ["sub", "Demand", subNow != null ? X(subNow) : "–", "final count"],
       ["listing", "Listed on", list_ ? dw(list_) + " " + list_.getFullYear() : "–", list_ ? rel(list_) : "", 0]];
   } else if (K === "pipeline") {
@@ -122,7 +122,7 @@
     ex("ip", { k: "Key fact", t: "Issue price", one: "The price at which shares were given out in the IPO.", rows: [["Issue price", inf.issue != null ? "₹" + inf.issue : "–", 1]], why: "Every gain or loss is measured from this price." });
     if (inf.lg != null) ex("lg", { k: "Key fact", t: "Listing gain", one: "How far the first traded price on NSE (the listing price) was above or below the issue price.", rows: [["Issue price", "₹" + inf.issue], ["Listing price (NSE opening), worked out from the gain", "~₹" + IN(inf.issue * (1 + inf.lg / 100), 1)], ["Listing price ÷ issue price − 1 = listing gain", SG(inf.lg), 1]], why: "It shows the first-day mood. What matters for a long-term holder is what happens after." });
     if (inf.cmp != null) ex("cmp", { k: "Key fact", t: "Latest price", one: "The last price we have. It is not live: tap through to NSE or BSE for the live price.", rows: [["Latest price", "₹" + inf.cmp, 1], ["When", D.pxwhen || "see the date shown"]], why: "Prices change all day; this is for learning, not trading." });
-    if (inf.ret != null) ex("ret", { k: "Key fact", t: "Return to date", one: "How much the share has gained or lost since the IPO.", rows: [["Issue price", "₹" + inf.issue], ["Latest price", "₹" + inf.cmp], ["Latest price ÷ issue price − 1 = return to date", SG(inf.ret), 1]], why: "It shows how IPO buyers who held on have done so far." });
+    if (inf.ret != null) ex("ret", { k: "Key fact", t: "Return to date", one: "How much the share has gained or lost since the IPO.", rows: [["Issue price", "₹" + inf.issue], ["Latest price", "₹" + inf.cmp]].concat(inf.adj ? [["Shares now held for each IPO share, " + E(inf.adj_note || ""), inf.adj], ["Value now of one IPO share (latest price × " + inf.adj + ")", "₹" + IN(inf.cmp * inf.adj, 2)], ["Value now ÷ issue price − 1 = return to date", SG(inf.ret), 1]] : [["Latest price ÷ issue price − 1 = return to date", SG(inf.ret), 1]]), why: "It shows how IPO buyers who held on have done so far." });
   }
   if (K === "pipeline") {
     ex("stage", { k: "Key fact", t: "Stage", one: "Where the IPO is on its way to listing: draft filed with SEBI, SEBI approved, price band out, bidding, listed.", rows: [["Stage", E(D.info && D.info.stage || ""), 1]], why: "Dates and price come only after SEBI approval and the price band announcement." });
@@ -298,7 +298,7 @@
   if (pts.length) {
     var good = pts.filter(function (p) { return !/watch|risk|customer|concentrat/i.test(p[0]); }), bad = pts.filter(function (p) { return /watch|risk|customer|concentrat/i.test(p[0]); });
     var card = function (lab, cls, a) { return a.length ? '<div class="card"><span class="pill ' + cls + '">' + lab + '</span><ul class="nl">' + a.map(function (p) { return "<li><b>" + E(p[0]) + ".</b> " + E(inr(p[1])) + "</li>"; }).join("") + "</ul></div>" : ""; };
-    ch("notes", "Notes", "Our notes", "The offer document in short", "Each line is one fact, with its source below." , '<div class="grid2">' + card("Good to know", "pg", good) + card("Watch", "pr", bad) + "</div>" + (A.src ? '<p class="small" style="margin:8px 0 0">Source: ' + E(A.src) + "</p>" : ""));
+    ch("notes", "Notes", "Our notes", "The offer document in short", "Each line is one fact, with its source below." , '<div class="grid2">' + card("Good to know", "pg", good) + card("Watch", "pr", bad) + "</div>" + (A.src ? '<p class="small" style="margin:8px 0 0">Source: ' + E(inr(A.src)) + "</p>" : ""));
   }
 
   /* More: updates and parties */

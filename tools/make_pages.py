@@ -294,7 +294,7 @@ def page(name, kind, rows, intro, extra="", info=None, faq=None, desc=None, card
 <div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="shT"><div class="bg" data-close></div><div class="pan"><button class="x" data-close aria-label="Close">×</button><div class="kick" id="shK"></div><h2 id="shT"></h2><div id="shB"></div></div></div>
 </div>
 <script>window.__IPO={json.dumps(dict(info or {}, name=name, kind=kind))};window.__IPO2={json.dumps(v2_data(name, kind, info), ensure_ascii=False).replace("</", "<\\/")}</script>
-<style>{STUDYCSS}</style><link rel="stylesheet" href="/css/ipo2.css?v=1231d"><script src="/js/ipo2.js?v=0102b" defer></script>{'<script src="/js/supabase.js"></script><script src="/js/join.js?v=1229y" defer></script>' if kind=="calendar" else ""}
+<style>{STUDYCSS}</style><link rel="stylesheet" href="/css/ipo2.css?v=1231d"><script src="/js/ipo2.js?v=0102c" defer></script>{'<script src="/js/supabase.js"></script><script src="/js/join.js?v=1229y" defer></script>' if kind=="calendar" else ""}
 {STATUS_JS}{FTBLOCK}{TICKER_JS}</body></html>"""
 
 out = {}
@@ -364,7 +364,7 @@ for l in d.get("listed", []):
     desc = f"{n} IPO listed {dm(l.get('date'))} at Rs {_ip(l.get('issue'))}" + (f", listing gain {sg(l['lg'])}" if l.get("lg") is not None else "") + (f", return {sg(l['ret'])} since issue" if l.get("ret") is not None else "") + ". Financials, registrar and full study."
     _f = [("Issue price", f"₹{l.get('issue'):g}" if isinstance(l.get("issue"), (int, float)) else f"₹{l.get('issue')}"), ("Listing-day gain", sg(l["lg"]) if l.get("lg") is not None else "–"), ("Sector", str(l.get("sector") or "–"))]
     _c = ("Listed " + dm(l.get("date")), _f, "Latest price, return since issue and lock-in dates on the page")
-    out.update([page(n, "listed", rows, intro, info={"date": l.get("date"), "issue": l.get("issue"), "lg": l.get("lg"), "cmp": l.get("cmp"), "ret": l.get("ret")}, faq=faq, desc=desc, card=_c)])
+    out.update([page(n, "listed", rows, intro, info={"date": l.get("date"), "issue": l.get("issue"), "lg": l.get("lg"), "cmp": l.get("cmp"), "ret": l.get("ret"), **({"adj": l["adj"], "adj_note": l.get("adj_note")} if l.get("adj") else {})}, faq=faq, desc=desc, card=_c)])
 
 try:
     from og_images import build as _ogb

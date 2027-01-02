@@ -118,6 +118,11 @@ for _p in D.get("pipeline", []):
 # Pipeline and calendar sources must be Coverage-list outlets, brokers or official pages, not round-up, AI-summary or
 # aggregator pages, which repeat news without the filing's details (LESSONS L21, L25).
 _WEAK = ("multibagg", "ipo360", "ceoreviewmagazine", "eletsonline", "whalesbook", "tulsian", "socialnews.xyz", "newkerala", "thereader.ai")
+# A draft filed through the confidential route is not public: its stage is "Pre-filing" until an updated DRHP is out (LESSONS L34).
+for _p in D.get("pipeline", []):
+    _n = _p.get("note") or ""
+    if _p.get("stage") == "DRHP filed" and _re.search(r"confidential|pre-fil|pre-DRHP", _n, _re.I) and not _re.search(r"updated (?:draft|DRHP)", _n, _re.I):
+        out.append((_p.get("name"), "pipeline", "stage says DRHP filed but the note says confidential pre-filing: use stage 'Pre-filing'"))
 for _p in D.get("pipeline", []) + D.get("upcoming", []):
     _s = str(_p.get("source") or "").lower()
     _w = [w for w in _WEAK if w in _s]

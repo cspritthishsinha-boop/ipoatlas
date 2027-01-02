@@ -40,6 +40,15 @@ TILE_JS = """()=>{const out=[];const t=document.body.innerText;
  return out}"""
 
 
+# L34: the "Return to date" working reproduces the return shown, splits and bonuses included.
+FIG_JS = """()=>{const out=[],D=window.__IPO2||{},I=D.info||{};
+ const num=s=>parseFloat(String(s).replace(/[^0-9.\\-−]/g,'').replace('−','-'));
+ const open=k=>{const el=document.querySelector('#v2tiles .tile[data-k="'+k+'"]');if(!el)return null;el.click();const sh=document.querySelector('.sheet:not([hidden]),[role=dialog]:not([hidden])');if(!sh)return null;
+  const r=[...sh.querySelectorAll('tr')].map(t=>[...t.querySelectorAll('td,th')].map(c=>c.textContent.trim()));const x=sh.querySelector('[data-close],.x,button[aria-label=Close]');if(x)x.click();return r};
+ if(D.kind==='listed'&&I.ret!=null&&I.cmp!=null){const r=open('ret');if(!r||r.length<3)out.push('return to date: explainer did not open');else{const a=num(r[0][1]),b=num(r[r.length-2][1]),c=(b/a-1)*100;if(Math.abs(c-I.ret)>.11)out.push('return working gives '+c.toFixed(1)+'%, page shows '+I.ret+'%')}}
+ return out}"""
+
+
 async def ipo_pages(b):
     pages = sorted(d for d in os.listdir(os.path.join(ROOT, "ipo")) if os.path.exists(os.path.join(ROOT, "ipo", d, "index.html")))
     ctx = await b.new_context(viewport={"width": 390, "height": 844})
@@ -51,6 +60,7 @@ async def ipo_pages(b):
         try:
             await pg.goto(f"{BASE}/ipo/{sl}/", wait_until="domcontentloaded"); await pg.wait_for_timeout(1300)
             for m in await pg.evaluate(TILE_JS): bad(f"/ipo/{sl}/: {m}")
+            for m in await pg.evaluate(FIG_JS): bad(f"/ipo/{sl}/: {m}")
             for e in er: bad(f"/ipo/{sl}/: script error: {e}")
         except Exception as e:
             bad(f"/ipo/{sl}/: did not load ({str(e)[:80]})")

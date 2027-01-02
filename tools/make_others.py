@@ -124,17 +124,18 @@ body = """<div class="stats" id="substats"></div>
 <script>
 document.addEventListener('ipodata',()=>{const D=window.__D,e=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
  const t=new Date(Date.now()+5.5*3600e3).toISOString().slice(0,10),f=s=>s?new Date(s+'T00:00:00Z').toLocaleDateString('en-IN',{day:'numeric',month:'short',timeZone:'UTC'}):'TBA';
- const st=u=>!u.open?'Announced':t<u.open?'Upcoming':(!u.close||t<=u.close)?'Open':(u.listing&&t>=u.listing)?'Listed':'Closed';
+ const hr=new Date(Date.now()+5.5*3600e3).getUTCHours();
+ const st=u=>!u.open?'Announced':t<u.open?'Upcoming':(!u.close||t<u.close||(t===u.close&&hr<17))?'Open':(u.listing&&t>=u.listing)?'Listed':'Closed';
  const L=D.upcoming.map(u=>({...u,s:st(u)})).filter(u=>u.s!=='Announced').sort((a,b)=>({Open:0,Closed:1,Upcoming:2,Listed:3}[a.s]-{Open:0,Closed:1,Upcoming:2,Listed:3}[b.s])||String(a.open).localeCompare(String(b.open)));
  const mx=Math.max(1,...L.map(u=>u.sub||0));
  document.getElementById('subbody').innerHTML=L.map(u=>{const cls=u.s==='Open'?'open':u.s==='Upcoming'?'up':'closed';
   const w=u.sub?Math.max(3,Math.log10(1+u.sub)/Math.log10(1+mx)*100):0;
   return `<tr><td><a href="/ipo/${String(u.name).toLowerCase().replace(/&/g,' and ').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')}/"><b>${e(u.name)}</b></a><div class="small">${e(u.sector)}</div></td><td class="num">${f(u.open)} – ${f(u.close)}</td>
   <td><span class="spill ${cls}">${u.s==='Open'?'<i></i>':''}${u.s}</span></td><td class="num"><b style="font-size:17px">${u.sub!=null?(+u.sub).toFixed(2)+'×':'—'}</b></td>
-  <td>${u.sub!=null?`<div style="background:#eef1f0;border-radius:6px;height:12px"><div style="width:${w}%;height:12px;border-radius:6px;background:linear-gradient(90deg,#3FA586,#d9a441)"></div></div>`:(u.s==='Open'?'<span class="small">First figures by this evening</span>':'<span class="small">Bidding not started</span>')}</td></tr>`}).join('');
+  <td>${u.sub!=null?`<div style="background:#eef1f0;border-radius:6px;height:12px"><div style="width:${w}%;height:12px;border-radius:6px;background:linear-gradient(90deg,#3FA586,#d9a441)"></div></div>`:(u.s==='Open'?'<span class="small">First figures by this evening</span>':u.s==='Closed'?'<span class="small">Final count awaited</span>':'<span class="small">Bidding not started</span>')}</td></tr>`}).join('');
  const op=L.filter(u=>u.s==='Open'),sb=L.filter(u=>u.sub!=null);
  document.getElementById('substats').innerHTML=`<div><b>${op.length}</b><span>open for bidding today</span></div><div><b>${sb.length?Math.max(...sb.map(u=>u.sub)).toFixed(1)+'×':'—'}</b><span>highest demand (${sb.length?e(sb.sort((a,b)=>b.sub-a.sub)[0].name):'—'})</span></div><div><b>${sb.filter(u=>u.sub>=10).length}</b><span>issues above 10×</span></div>`;
- document.getElementById('subasof').textContent='Figures as of '+(window.IA?IA.fmtTime(D.updated_at||D.as_of):(D.updated_at||D.as_of))+'. Updated through the day while issues are open. Bar length uses a log scale so small and huge numbers both stay readable.';
+ document.getElementById('subasof').textContent='Figures as of '+(window.IA?IA.fmtTime(D.updated_at||D.as_of):(D.updated_at||D.as_of))+'. '+(op.length?'Updated through the day while issues are open; closed issues show their closing figure.':'No issue is open for bidding now: these are closing figures, counted by the exchanges after bidding ended.')+' Bar length uses a log scale so small and huge numbers both stay readable.';
 });
 </script>"""
 write("subscription/index.html", page("subscription/", "Live IPO subscription status today | IPO Atlas",
@@ -373,7 +374,7 @@ else:
 write("guides/index.html", page("guides/", "IPO guides: UPI mandate, allotment, GMP, listing gains, lock-ins and tax | IPO Atlas",
     "Plain answers to the questions IPO investors ask most, with hand-picked reporting from Business Standard, SEBI notices and more, reviewed by a Company Secretary, a Chartered Accountant and a Cost Accountant.",
     "IPO guides", "Plain answers to the questions IPO investors ask most, with the best reporting on each topic from the financial press and SEBI.",
-    GCSS + '<div class="card" style="margin-bottom:16px"><h2 style="margin-top:0"><a href="/guides/ipo-ratios-explained/" style="color:inherit">IPO ratios explained</a></h2><p style="margin:0">P/E, peer P/E, P/B, justified P/B, PEG, ROE, debt to equity, margins and the nine IPO Atlas tests: what each one is, how it is worked out, and why it matters, with a worked example for every one. <a href="/guides/ipo-ratios-explained/">Read the guide</a></p></div>' + _jump + _secs + f'''<div class="card" id="peers"><h2 style="margin-top:0">Advice from industry peers</h2><p class="small">Short, practical pointers from practising professionals. Shared in their personal capacity; not investment advice and not a recommendation to buy or sell any security.</p><div class="peer">{_pc}</div>
+    GCSS + '<div class="card" style="margin-bottom:16px"><h2 style="margin-top:0"><a href="/guides/ipo-ratios-explained/" style="color:inherit">IPO ratios explained</a></h2><p style="margin:0">P/E, peer P/E, P/B, justified P/B, PEG, ROE, debt to equity, margins and the 14 power points behind the Atlas score: what each one is, how it is worked out, and why it matters, with a worked example for every one. <a href="/guides/ipo-ratios-explained/">Read the guide</a></p></div>' + _jump + _secs + f'''<div class="card" id="peers"><h2 style="margin-top:0">Advice from industry peers</h2><p class="small">Short, practical pointers from practising professionals. Shared in their personal capacity; not investment advice and not a recommendation to buy or sell any security.</p><div class="peer">{_pc}</div>
 <p class="small" style="margin-top:14px">Are you a CA, CS, CMA, analyst or market professional? <a href="mailto:{EMAIL}?subject=Advice%20for%20IPO%20Atlas%20guides">Send us a 2–3 line tip</a> with your name and designation; we publish only with your written consent.</p></div>''' + GFOOT, "Guides"))
 pages.append("guides/")
 

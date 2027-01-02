@@ -1,6 +1,14 @@
 {
- "updated_at": "2027-01-02T14:05+05:30",
+ "updated_at": "2027-01-02T14:12+05:30",
  "items": [
+  {
+   "time": "2027-01-02T14:12+05:30",
+   "name": "Scripbox Wealth Managers",
+   "kind": "Correction",
+   "text": "Our pipeline showed this company as \"DRHP filed\". Its draft papers, dated 22 Dec 2026, went to SEBI through the confidential pre-filing route, so they are not public yet; the stage now reads \"Pre-filing\".",
+   "src": "Inc42; Entrackr",
+   "url": "https://inc42.com/buzz/accel-backed-scripbox-files-ipo-papers-via-confidential-route/"
+  },
   {
    "time": "2027-01-02T14:05+05:30",
    "name": "Imarticus Learning",

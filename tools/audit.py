@@ -249,7 +249,7 @@ except FileNotFoundError:
     pass
 # Retired score wording anywhere on the site (Change 6, 31 Dec 2026): the score is 14 power points, not "nine tests".
 _root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-_rx = re.compile(r"nine[\s\u2011\-]*(?:tests?|checks?|checkpoints?)\b|\b9[\s\u2011\-]*(?:tests?|checks?)\b", re.I)
+_rx = re.compile(r"nine[\s\u2011\-]*(?:(?:IPO Atlas|Atlas|IPO|scoring|score)[\s\u2011\-]+)?(?:tests?|checks?|checkpoints?)\b|\b9[\s\u2011\-]*(?:tests?|checks?)\b", re.I)
 for _dp, _dn, _fn in os.walk(_root):
     _dn[:] = [d for d in _dn if d not in (".git", "app", "tools", "node_modules", "work")]
     for _f in _fn:
