@@ -1,6 +1,14 @@
 {
- "updated_at": "2027-01-02T14:32+05:30",
+ "updated_at": "2027-01-02T15:14+05:30",
  "items": [
+  {
+   "time": "2027-01-02T15:14+05:30",
+   "name": "Zepto",
+   "kind": "News",
+   "text": "Zepto raised ₹444.36 cr on 31 Dec 2026 by selling preference shares to 10 investors before its IPO (a pre-IPO placement) at ₹30.63 each. This is not the IPO price. The planned fresh issue falls by the same amount, from up to ₹8,010 cr to up to ₹7,565.64 cr. No IPO dates or price band have been announced.",
+   "src": "BW Businessworld; YourStory",
+   "url": "https://www.businessworld.in/article/zepto-raises-rs-444-cr-in-first-pre-ipo-placement-640927"
+  },
   {
    "time": "2027-01-02T14:32+05:30",
    "name": "Market",
