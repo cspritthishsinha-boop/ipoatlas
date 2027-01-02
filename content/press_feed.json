@@ -3,6 +3,18 @@
  "updated": "2027-01-02",
  "items": [
   {
+   "title": "BSE remains world's No. 1 in IPO listings for 2nd year",
+   "outlet": "Millennium Post",
+   "date": "2027-01-02",
+   "url": "https://www.millenniumpost.in/business/bse-remains-worlds-no-1-in-ipo-listings-for-2nd-year-689217",
+   "why": "BSE's 2026 count, main board and SME together, which helps explain why IPO totals differ from one report to another.",
+   "tags": [
+    "news",
+    "listing"
+   ],
+   "topic": "trends"
+  },
+  {
    "title": "SME IPO norms revised: SEBI reduces minimum application size to ₹1 lakh",
    "outlet": "Upstox",
    "date": "2027-01-01",
@@ -321,11 +333,11 @@
    "topic": "issues"
   },
   {
-   "title": "Microsoft, DHL, Elevation Capital-backed FarEye Tech files DRHP with SEBI to launch IPO",
-   "outlet": "Business Today",
+   "title": "Assetz plans ₹1,200 crore IPO in Q2 2027; eyes expansion in Maharashtra, Tamil Nadu",
+   "outlet": "Upstox",
    "date": "2026-12-29",
-   "url": "https://www.businesstoday.in/markets/ipo-corner/story/microsoft-dhl-elevation-capital-backed-fareye-tech-files-drhp-with-sebi-to-launch-ipo-576121-2026-12-29",
-   "why": "A fresh draft filing that is entirely an offer for sale, a handy example of how such issues send money to sellers, not the company.",
+   "url": "https://upstox.com/news/market-news/ipo/assetz-plans-1-200-crore-ipo-in-q2-2027-eyes-expansion-in-maharashtra-tamil-nadu/article-205738/",
+   "why": "An example of the confidential filing route: SEBI's approval came first, and the updated public draft follows before any issue opens.",
    "tags": [
     "news"
    ],
@@ -545,18 +557,6 @@
     "news",
     "apply",
     "anchor"
-   ],
-   "topic": "rules"
-  },
-  {
-   "title": "Sagar Defence IPO: SEBI examining potential conflict of interest in fund managers' personal stakes in firm",
-   "outlet": "Business Today",
-   "date": "2026-12-22",
-   "url": "https://www.businesstoday.in/markets/ipo-corner/story/sagar-defence-ipo-sebi-examining-potential-conflict-of-interest-in-fund-managers-personal-stakes-in-firm-575159-2026-12-22",
-   "why": "Explains why personal pre-IPO holdings by fund managers whose schemes joined the anchor book drew regulator attention; no finding yet.",
-   "tags": [
-    "anchor",
-    "news"
    ],
    "topic": "rules"
   },
