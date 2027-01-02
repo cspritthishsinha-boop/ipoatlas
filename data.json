@@ -1,6 +1,6 @@
 {
 "as_of": "2027-01-02",
-"updated_at": "2027-01-02T10:20+05:30",
+"updated_at": "2027-01-02T11:40+05:30",
 "market": {
 "nifty": 25275.5,
 "nifty_date": "2027-01-01",
@@ -1250,6 +1250,28 @@
 ],
 "pipeline": [
 {
+"name": "Royal Chain",
+"sector": "Jewellery",
+"stage": "SEBI approved",
+"date": "2027-01-01",
+"size": 1000,
+"fresh_pct": 85,
+"expected": "",
+"note": "Mumbai-based maker of gold chains and jewellery that it designs and makes for retail chains such as Titan and Kalyan Jewellers. SEBI issued its observations on 1 Jan 2027 (SEBI processing status report as on 1 Jan, as reported by IPO Guru; Business Standard: between 30 Dec and 1 Jan); the approval is valid for 12 months. Issue of up to ₹1,000 cr: fresh issue ₹850 cr and an offer for sale of ₹150 cr by promoters and investors (Business Standard, Chittorgarh, IPO Guru). FY26 PAT ₹173.34 cr.",
+"source": "https://www.ipoguru.in/ipo/royal-chain-ipo"
+},
+{
+"name": "Shreejikrupa Project",
+"sector": "Real estate & construction",
+"stage": "SEBI approved",
+"date": "2026-12-30",
+"size": 500,
+"fresh_pct": 82,
+"expected": "",
+"note": "Builder of colleges, hospitals, homes and office buildings. SEBI issued its observations on 30 Dec 2026 (SEBI processing status report as on 1 Jan, as reported by IPO Guru; Business Standard: between 30 Dec and 1 Jan); the approval is valid for 12 months. Issue of up to ₹500 cr: fresh issue ₹410 cr and an offer for sale of ₹90 cr by existing shareholders (Business Standard, Chittorgarh, IPO Guru).",
+"source": "https://www.ipoguru.in/news/shreejikrupa-project-ipo-sebi-nod-500-crore"
+},
+{
 "name": "MakeMyTrip (India)",
 "sector": "Tech & internet",
 "stage": "SEBI approved",
@@ -1336,6 +1358,17 @@
 "expected": "",
 "note": "Wholly owned subsidiary of listed Sarveshwar Foods; pre-filed draft papers (pre-DRHP) with SEBI, BSE and NSE on 31 Dec for a mainboard IPO, as reported from its exchange filing. Sarveshwar plans to sell shares worth up to ₹30 cr in the offer for sale (board approval 28 Dec; Ventura, Sarveshwar BSE filing); total size and any fresh issue not disclosed; financials not public.",
 "source": "https://www.venturasecurities.com/news/ipo/sarveshwar-foods-share-price-rises-as-company-plans-30-crore-ofs-in-subsidiary-ipo/"
+},
+{
+"name": "Chartered Speed",
+"sector": "Other",
+"stage": "DRHP filed",
+"date": "2026-12-31",
+"size": 600,
+"fresh_pct": 75,
+"expected": "",
+"note": "Ahmedabad bus operator with a fleet of over 2,175 vehicles (30 Sep 2026). Filed new draft papers with SEBI on 31 Dec 2026, its third attempt; its earlier SEBI approval has lapsed. Issue of up to ₹600 cr: fresh issue ₹450 cr (₹350 cr to repay loans) and an offer for sale of ₹150 cr by promoters Pankaj and Alka Gandhi; a pre-IPO placement of up to ₹90 cr would cut the fresh issue (Business Standard, Free Press Journal/PTI). FY26 PAT ₹89.48 cr.",
+"source": "https://www.business-standard.com/markets/ipo/chartered-speed-files-draft-papers-for-600-crore-initial-offering-127010100728_1.html"
 },
 {
 "name": "Aggcon Equipments International",
@@ -1805,7 +1838,7 @@
 "text": "Data updated."
 },
 {
-"date": "2027-01-01",
+"date": "2027-01-02",
 "text": "Data updated."
 },
 {
