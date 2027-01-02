@@ -104,10 +104,10 @@ Every task reads this file together with UPDATE_RULES.md and LESSONS.md before i
 2. Done: the new task set is running (hourly, on-demand, manager, QA, news, weekly). The old on-demand, old hourly and
    5:23 pm tasks are switched off. Bug #76 (13:38 failure) came from the old on-demand task.
 3. Done: sebi.gov.in and ipoatlas.in are reachable from the workspace.
-4. Open, owner's decision: licensed prices. NSE's end-of-day data for display on a website costs ₹1,00,000 a year per
+4. Parked by the owner (2 Jan, decide later): licensed prices. NSE's end-of-day data for display on a website costs ₹1,00,000 a year per
    site plus tax (NSE Data & Analytics domestic pricing, March 2026; an app is a separate medium). Until then prices come
    from dated quote pages, guarded by the change gate, and always show "as of".
-5. Open, owner to confirm: Settings > Notifications > Scheduled tasks on, with notifications allowed in the Claude app.
+5. Done (owner confirmed 2 Jan): scheduled-task notifications are on.
 
 ## 8. Owner desk: the one list of what needs the owner
 
