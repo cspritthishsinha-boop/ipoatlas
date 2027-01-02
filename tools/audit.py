@@ -322,6 +322,10 @@ if "total being raised" in _rt: err("/rights-issue/: the total counts closed iss
 for _pg in ("rights-issue", "ncd"):
     _cl = [bool(x) and x < str(today) for x in re.findall(r'class="spill up" data-open="[^"]*" data-close="([^"]*)"', open(os.path.join(_root, _pg, "index.html"), encoding="utf-8").read())]
     if _cl != sorted(_cl): warn(f"/{_pg}/: a closed issue is listed above an open one; run tools/make_others.py")
+# LESSONS L42: a price a share shows whole rupees or two decimals on the buyback, rights and OFS pages too (Bug #57 fixed the IPO pages only)
+for _pg in ("buyback", "rights-issue", "ofs"):
+    for _v in re.findall(r'<td class="num">(₹[\d,]+\.\d)</td>', open(os.path.join(_root, _pg, "index.html"), encoding="utf-8").read()):
+        err(f"/{_pg}/: price {_v} has one decimal; write two (tools/make_others.py rs())")
 def _shares(note):
     _m = re.search(r"([\d][\d,]*(?:\.\d+)?)\s*(lakh|crore|cr)?\s+shares\b", str(note or ""), re.I)
     if not _m: return None

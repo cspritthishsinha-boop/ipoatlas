@@ -335,3 +335,10 @@ Never loosen a check to make it pass. Fix the data.
 - Fix: a "What we know so far" chapter with the note and its source on every pipeline page; no sector record for "Other" (tools/make_pages.py, js/ipo2.js v=0102f). Rights page counts only open and upcoming issues, lists closed ones last and says "Not confirmed" where no two sources agree; titles take their years from the rows (tools/make_others.py). Last day to sell added for Om Metallogic (23 Dec 2026) and Womancart (11 Jan 2027), each from two sources.
 - Check: qa.py fails when a pipeline page does not show its stored note, or shows a sector record for "Other" (old pages: 3 problems on two pages; fixed: 0). audit.py fails on a title that leaves out a year its rows cover, on "TBA" or "total being raised" on the rights page, and warns on a closed row above an open one (old pages: 5 errors, 1 warning; fixed: 0).
 - Principles: P2, P4. When a page layout is replaced, list what the old one showed and account for every item; a fix made on one page is made on its sister pages in the same run.
+
+## L42 · 2 Jan 2027 · Rights prices shown with one decimal, a fix never carried to the sister pages
+- What happened: /rights-issue/ showed "₹4.6" (Avio Smart Market Stack) and "₹311.4" (JTL Defence), while every IPO page and table writes a price as ₹4.60. The figures were right; the format was not. Found by Dobbie's manager reading the page.
+- Root cause: Bug #57 (1 Jan) set the two-decimal format in tools/make_pages.py and tools/chrome.py only; the buyback, rights and OFS pages have their own price helper in tools/make_others.py, which cut trailing zeros, and no check looked at the format.
+- Fix: that helper writes whole rupees or exactly two decimals.
+- Check: audit.py fails on a one-decimal price on the buyback, rights and OFS pages (old page: 2 errors; fixed: 0).
+- Principles: P6 (one method, everywhere); L41's rule again: a fix made on one page is made on its sister pages in the same run.

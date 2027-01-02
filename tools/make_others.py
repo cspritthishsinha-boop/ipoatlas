@@ -17,7 +17,8 @@ def d(s):
 
 def rs(v, dec=2):
     if v is None: return "TBA"
-    return "₹" + (f"{v:,.{dec}f}".rstrip("0").rstrip(".") if isinstance(v, float) else f"{v:,}")
+    # a price a share: whole rupees, or exactly two decimals (₹4.60, not ₹4.6), as on the IPO pages (L42)
+    return "₹" + (f"{v:,.{dec}f}" if isinstance(v, float) and v != int(v) else f"{int(v):,}")
 
 
 def cr(v):
