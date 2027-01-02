@@ -3,6 +3,19 @@
  "updated": "2027-01-02",
  "items": [
   {
+   "title": "SME IPO norms revised: SEBI reduces minimum application size to ₹1 lakh",
+   "outlet": "Upstox",
+   "date": "2027-01-01",
+   "url": "https://upstox.com/news/market-news/ipo/sme-ipo-norms-revised-sebi-reduces-minimum-application-size-to-1-lakh/article-205918/",
+   "why": "The notified SME rules: a smaller minimum bid, no compulsory underwriting, a 90% minimum subscription, and when the changes start.",
+   "tags": [
+    "important",
+    "news",
+    "apply"
+   ],
+   "topic": "rules"
+  },
+  {
    "title": "Domestic MFs committed ₹27,895 cr to IPO anchors in 2026, overtaking FPIs",
    "outlet": "Business Standard",
    "date": "2027-01-01",
@@ -318,6 +331,17 @@
     "listing"
    ],
    "topic": "listing"
+  },
+  {
+   "title": "VerSe Innovation to start IPO process in January 2027, says CEO Umang Bedi",
+   "outlet": "Business Standard",
+   "date": "2026-12-28",
+   "url": "https://www.business-standard.com/companies/news/verse-innovation-to-start-ipo-process-in-january-2027-says-ceo-umang-bedi-126122801215_1.html",
+   "why": "Dailyhunt's parent sets out its listing timetable, revenue expectation and planned use of IPO money, ahead of any draft papers.",
+   "tags": [
+    "news"
+   ],
+   "topic": "issues"
   },
   {
    "title": "India's IPO in 2026: Jio, NSE headline acts but many others sink",
@@ -666,30 +690,6 @@
    "tags": [
     "apply",
     "news"
-   ],
-   "topic": "apply"
-  },
-  {
-   "title": "52 of 112 FY26 IPOs below issue price; analysts advise selective buying",
-   "outlet": "Business Standard",
-   "date": "2026-05-04",
-   "url": "https://www.business-standard.com/markets/ipo/over-50-fy26-ipos-fall-below-issue-price-analysts-advise-selective-buying-126050400834_1.html",
-   "why": "Nearly half of last financial year's mainboard IPOs fell below their offer price.",
-   "tags": [
-    "performance",
-    "listing"
-   ],
-   "topic": "trends"
-  },
-  {
-   "title": "Subscribed to Fabtech Tech IPO? Here's how to check allotment status online",
-   "outlet": "Business Standard",
-   "date": "2025-10-03",
-   "url": "https://www.business-standard.com/amp/markets/ipo/subscribed-to-fabtech-tech-ipo-here-s-how-to-check-allotment-status-online-direct-links-latest-gmp-125100300156_1.html",
-   "why": "Step-by-step walk-through of BSE, NSE and registrar status pages (works for any IPO).",
-   "tags": [
-    "allotment",
-    "apply"
    ],
    "topic": "apply"
   },
