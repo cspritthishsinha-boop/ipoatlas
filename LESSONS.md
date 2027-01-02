@@ -245,3 +245,10 @@ Never loosen a check to make it pass. Fix the data.
 - Rule change: AUTOMATION.md (run steps, provenance, task lineup, owner alerts); UPDATE_RULES checklist A step 0.
 - Principles: P1 and P3 extended to sources (every figure is reproducible from stored evidence, and every source is dated); a fix that lands after publication is a check that ran too late.
 
+## L31 · 2 Jan 2027 · The home page's news runner vanished for two days without any check noticing
+- What happened: the "In the press" runner (latest headlines from content/press_feed.json, scrolling under the menu) was missing from the home page from 31 Dec to 2 Jan. The owner noticed. The feed itself was current (items dated 1 Jan) and topic pages still showed their press cards.
+- Root cause: js/nav.js placed the runner right after the page's `<header>`; home page v2 (31 Dec) builds its menu as `<nav class="mbar">` and has no `<header>`, so the script found nothing and silently skipped the runner. No check looked for the runner.
+- Fix: js/nav.js falls back to `nav.mbar` (then any `nav`, then the top of the page) when there is no `<header>`; nav.js version bumped to v=0102r on every page (tools/chrome.py and the built pages).
+- Check: tools/sweep.py (home) fails when the press feed has news from the last 7 days but the home page shows no runner, at 1366 px and 390 px (proved: the old nav.js gives 2 problems; the fixed one 0).
+- Principle: a feature that attaches itself to the page must fail loudly, not silently, when its anchor moves; every visible home-page feature needs a check that it is there (P2, L19).
+

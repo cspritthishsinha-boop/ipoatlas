@@ -440,7 +440,7 @@
         var bar = document.createElement("div"); bar.className = "prun"; bar.setAttribute("aria-label", "In the press");
         bar.innerHTML = '<div class="pl"><span>In the press</span></div><div class="pv"><div class="pt">' + one + one + '</div></div><div class="pm"><button type="button" aria-label="Pause">❚❚</button><a href="/guides/">More reading →</a></div>';
         bar.querySelector("button").onclick = function () { var p = bar.classList.toggle("paused"); this.textContent = p ? "▶" : "❚❚"; this.setAttribute("aria-label", p ? "Play" : "Pause"); };
-        var h = document.querySelector("header"); if (h && h.parentNode) h.parentNode.insertBefore(bar, h.nextSibling);
+        var h = document.querySelector("header") || document.querySelector("nav.mbar") || document.querySelector("nav"); if (h && h.parentNode) h.parentNode.insertBefore(bar, h.nextSibling); else document.body.insertBefore(bar, document.body.firstChild); /* home page v2 has no <header> (L31) */
         return;
       }
       var pn = document.getElementById("pressnow"), pl = document.getElementById("presslearn"), rb = document.getElementById("rbites");

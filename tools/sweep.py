@@ -11,7 +11,8 @@ Fails (exit 1) on any problem. Checks:
     "Value ÷ profit = P/E ratio").
  2. Home page (1366 px and 390 px): no script error, no overflow; every row of "This fortnight's IPOs" shows the
     same P/E, demand, listing gain and return as that company's own page; the journey board counts equal the data;
-    the market score equals the members' page method; the "Learn" lessons match the IPO pages (P/E, lot, chance).
+    the market score equals the members' page method; the "Learn" lessons match the IPO pages (P/E, lot, chance);
+    the "In the press" news runner shows whenever the press feed has news from the last 7 days (L31).
 """
 import asyncio, json, os, re, sys
 
@@ -74,6 +75,14 @@ async def home(b):
         pg.on("pageerror", lambda e: er.append(str(e)[:120]))
         await pg.goto(BASE + "/"); await pg.wait_for_timeout(3000)
         for e in er: bad(f"home {w}px: script error: {e}")
+        # the "In the press" runner must show whenever the press feed has news from the last 7 days (LESSONS L31:
+        # home page v2 had no <header>, so the runner silently had nowhere to attach from 31 Dec to 2 Jan)
+        import datetime as _d
+        _pf = json.load(open(os.path.join(ROOT, "content", "press_feed.json"), encoding="utf-8")).get("items", [])
+        _cut = (_d.datetime.utcnow() + _d.timedelta(hours=5, minutes=30) - _d.timedelta(days=7)).strftime("%Y-%m-%d")
+        if any((x.get("date") or "") >= _cut and x.get("url") and x.get("title") for x in _pf):
+            _n = await pg.locator(".prun a[target=_blank]").count()
+            if _n == 0: bad(f"home {w}px: the 'In the press' news runner is missing although the press feed has news from the last 7 days")
         r = await pg.evaluate("""()=>({ov:document.documentElement.scrollWidth>innerWidth+1,txt:/\\bNaN\\b|undefined|Infinity/.test(document.querySelector('#hp').innerText),
           rail:[...document.querySelectorAll('#hprail .st')].map(b=>[b.querySelector('.nm').textContent,+b.querySelector('.dot').textContent]),
           gauge:document.querySelector('#hpgnum').textContent,h1:document.querySelector('#hph1').textContent})""")
