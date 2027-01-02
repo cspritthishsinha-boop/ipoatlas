@@ -233,7 +233,7 @@ def v2_status(name, kind):
     return "Listed" if kind == "listed" else (r.get("stage") or "In the pipeline") if kind == "pipeline" else (r.get("status") or "Upcoming").replace(", awaiting listing", "")
 def v2_tag(name, kind):
     r = _row(name, kind); a = ABOUT.get(name, {})
-    bits = [r.get("ind") or "", r.get("sector") or ""]
+    bits = [r.get("ind") or "", "Other sectors" if r.get("sector") == "Other" else r.get("sector") or ""]
     return " · ".join(b for b in bits if b) or (a.get("gist", "")[:90])
 def v2_data(name, kind, info):
     r = _row(name, kind); F = FIN.get(name, {})
@@ -242,13 +242,14 @@ def v2_data(name, kind, info):
     rec = []
     for x in d.get("listed", []):
         try:
-            if x.get("sector") == sec and x.get("name") != name and (today - datetime.date.fromisoformat(x["date"])).days <= 365:
+            if sec != "Other" and x.get("sector") == sec and x.get("name") != name and (today - datetime.date.fromisoformat(x["date"])).days <= 365:
                 rec.append({"lg": x.get("lg"), "ret": x.get("ret")})
         except Exception:
             pass
     pub = {k: r.get(k) for k in ("sector", "ind", "status", "open", "close", "listing", "band", "upper", "lot", "size", "sub", "fresh_pct", "stage", "date", "expected") if r.get(k) is not None}
     lm = LM.get(name, {})
     out = {"name": name, "kind": kind, "info": info or {}, "u": pub, "fin": F, "iss": ISS.get(name), "about": ABOUT.get(name, {}),
+           "note": (r.get("note") or "") if kind == "pipeline" else "", "nsrc": (r.get("source") or "") if kind == "pipeline" else "",
            "rec": rec if sec else [], "ups": [x for x in UPDS if x.get("name") == name][:30], "lm": lm.get("lm") or [], "reg": lm.get("reg")}
     if kind == "listed":
         try: out["pxwhen"] = re.sub(r"<[^>]+>", "", px_when(r))
@@ -294,7 +295,7 @@ def page(name, kind, rows, intro, extra="", info=None, faq=None, desc=None, card
 <div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="shT"><div class="bg" data-close></div><div class="pan"><button class="x" data-close aria-label="Close">×</button><div class="kick" id="shK"></div><h2 id="shT"></h2><div id="shB"></div></div></div>
 </div>
 <script>window.__IPO={json.dumps(dict(info or {}, name=name, kind=kind))};window.__IPO2={json.dumps(v2_data(name, kind, info), ensure_ascii=False).replace("</", "<\\/")}</script>
-<style>{STUDYCSS}</style><link rel="stylesheet" href="/css/ipo2.css?v=1231d"><script src="/js/ipo2.js?v=0102e" defer></script>{'<script src="/js/supabase.js"></script><script src="/js/join.js?v=1229y" defer></script>' if kind=="calendar" else ""}
+<style>{STUDYCSS}</style><link rel="stylesheet" href="/css/ipo2.css?v=1231d"><script src="/js/ipo2.js?v=0102f" defer></script>{'<script src="/js/supabase.js"></script><script src="/js/join.js?v=1229y" defer></script>' if kind=="calendar" else ""}
 {STATUS_JS}{FTBLOCK}{TICKER_JS}</body></html>"""
 
 out = {}

@@ -91,7 +91,7 @@
       ["issue", "Proposed size", U.size ? CR(U.size) : "Total not set yet", U.fresh_pct != null ? PC(U.fresh_pct, 0) + " new money" : U.size ? "from the draft" : "added once published"],
       ["sales", "Latest " + SL.w, SL.v != null ? CR(SL.v) : "Not yet", SL.v != null && F.p ? SL.to + F.p.split(",")[0] : "added once sources agree"],
       ["profit", P0 < 0 ? "Latest loss" : "Latest profit", P0 != null ? CR(Math.abs(P0)) : "Not yet", P0 != null ? "after tax" : "added once sources agree"],
-      ["sector", "Sector", E(U.sector || "–"), E(U.ind || "")],
+      ["sector", "Sector", E(U.sector || "–"), E(U.ind || (U.sector === "Other" ? "outside our 12 sector groups" : ""))],
       ["listing", "Expected", E(D.info && D.info.expected || "Not announced"), "dates come with the price band", 1]];
   } else {
     var sl = !open_ || tod < open_ ? (open_ ? "Opens " + dw(open_) : "Not open yet") : biddingOpen ? "bids so far, live" : "final count";
@@ -140,7 +140,7 @@
     catch: '<svg viewBox="0 0 64 56" height="54" aria-hidden="true"><circle cx="26" cy="24" r="16" fill="#FEEDEA" stroke="#0E3B40" stroke-width="3"/><path d="M38 36l16 16" stroke="#0E3B40" stroke-width="6" stroke-linecap="round"/><text x="26" y="30" text-anchor="middle" fill="#9A3324" style="font:700 16px IBM Plex Sans,sans-serif">!</text></svg>',
     chart: '<svg viewBox="0 0 64 56" height="54" aria-hidden="true"><rect x="8" y="30" width="10" height="18" rx="2" fill="#9ED6DB"/><rect x="24" y="20" width="10" height="28" rx="2" fill="#0E7C86"/><rect x="40" y="10" width="10" height="38" rx="2" fill="#0E3B40"/><path d="M6 50h52" stroke="#0E3B40" stroke-width="2.5"/></svg>'};
   var PN = [];
-  if (A.gist || U.ind) PN.push(["who", "Who", E(U.ind || U.sector || "The company"), E(inr(A.gist || "")), "#fin", "See the financials"]);
+  if (A.gist || U.ind) PN.push(["who", "Who", E(U.ind || (U.sector !== "Other" && U.sector) || "The company"), E(inr(A.gist || "")), "#fin", "See the financials"]);
   if (issue) PN.push(["deal", "The deal", CR(issue) + (freshPct != null ? (freshPct === 0 ? ", all sold by owners" : ", " + PC(freshPct, 0) + " new money") : ""), I && I.obj && I.obj.filter(function (o) { return o[1]; }).length ? "New money goes to: " + I.obj.filter(function (o) { return o[1]; }).map(function (o) { return E(o[0].charAt(0).toLowerCase() + o[0].slice(1)) + " (" + CR(o[1]) + ")"; }).join("; ") + "." : freshPct === 0 ? "The company gets none of the money; the selling shareholders do." : "", I ? "#issue" : "#fin", I ? "See the issue" : "See more"]);
   if (K === "listed" && D.info && D.info.issue != null && D.info.ret != null) PN.push(["chart", "The result", "Issue price ₹" + IN(D.info.issue, D.info.issue % 1 ? 2 : 0) + (D.info.lg != null ? "; opened " + SG(D.info.lg) + " on listing day" : ""), "Now " + (D.info.cmp != null ? "₹" + IN(D.info.cmp, 2) : "") + ": " + SG(D.info.ret) + " from the issue price" + (D.pxwhen ? " (" + E(D.pxwhen) + ")" : "") + ".", "#more", "See more"]);
   if (subNow != null && (afterClose || biddingOpen || K === "listed")) PN.push(["crowd", "The crowd", X(subNow) + " bid: " + zone(subNow)[3].toLowerCase(), S ? "Institutions " + X(S.cat.filter(function (c) { return c[0] === "qib"; })[0][1]) + ", rich individuals " + X(S.nii[0]) + ", retail " + X(S.cat.filter(function (c) { return c[0] === "retail"; })[0][1]) + "." : d4 ? "Institutions " + X(d4[0]) + ", rich individuals " + X(d4[1]) + ", retail " + X(d4[2]) + "." : "", "#demand", "See the demand"]);
@@ -157,6 +157,12 @@
   /* ---------- chapters ---------- */
   var H = "", CH = [];
   var ch = function (id, nav, kick, h, lead, body) { CH.push([id, nav]); H += '<section class="ch" id="' + id + '"><div class="w"><div class="kick">' + kick + "</div><h2>" + h + "</h2>" + (lead ? '<p class="lead">' + lead + "</p>" : "") + body + "</div></section>"; };
+
+  /* What we know so far: pipeline companies (LESSONS L41: the 31 Dec layout had dropped this note) */
+  if (K === "pipeline" && D.note) {
+    var nu = /^https?:/.test(D.nsrc || "") ? D.nsrc : "", nh = nu.replace(/^https?:\/\/(www\.)?/, "").split("/")[0];
+    ch("about", "About", "About", "What we know so far", "", '<div class="card"><p style="margin:0">' + E(inr(D.note)) + '</p><p class="small" style="margin:10px 0 0">' + (nu ? 'Main source: <a href="' + E(nu) + '" rel="noopener" target="_blank">' + E(nh) + "</a>" : "Source: " + E(D.nsrc)) + "</p></div>");
+  }
 
   /* Dates */
   var steps = [];
@@ -293,6 +299,8 @@
       '<div class="card"><h3><button class="tap" data-k="sector">Listing-day gains, one dot each ' + Q + '</button></h3><div class="dots"><div class="ax"></div><div class="zero" style="left:' + xp(0) + '%"></div>' + lgs.map(function (v, i) { return '<i title="' + IN(v, 1) + '%" style="left:calc(' + xp(v) + "% - 7px);top:" + (22 + (i % 3 - 1) * 9) + "px;background:" + (v >= 0 ? "#0E7C86" : "#F2725E") + '"></i>'; }).join("") + '<div class="med" style="left:calc(' + xp(ml) + '% - 1px)"></div></div><div class="dlab small"><span style="left:0">' + IN(lo, 0) + '%</span><span style="left:' + xp(0) + '%;transform:translateX(-50%)">0%</span><span style="right:0">+' + IN(hi, 0) + '%</span></div><p class="small" style="margin:4px 0 0">Dark red line: the middle (median). Teal dots gained on listing day, coral dots fell.</p><div class="grid3" style="margin-top:12px"><div><div class="small">Median listing gain</div><div class="big">' + SG(ml) + '</div></div><div><div class="small">Median return to date</div><div class="big">' + (mr != null ? SG(mr) : "–") + '</div></div><div><div class="small">Above issue price now</div><div class="big">' + upn + " of " + rets.length + "</div></div></div></div>");
     ex("sector", { k: "Sector", t: "Sector record", one: "How similar companies did when they listed. Each dot is one IPO.", rows: [["IPOs in the sector, last 12 months", rc.length], ["Middle (median) listing-day gain", SG(ml)], ["Middle return from issue price today", mr != null ? SG(mr) : "–"], ["Trading above issue price", upn + " of " + rets.length, 1]], why: "It shows how the market has treated similar companies lately. It does not tell you how this IPO will list." });
   }
+
+  else if (K === "pipeline") ex("sector", { k: "Sector", t: "Sector", one: "The kind of business the company is in.", rows: [["Sector", E(U.sector === "Other" ? "Other (outside our 12 sector groups)" : U.sector || "–"), 1]], why: U.sector === "Other" ? "Companies under Other are not alike, so we do not compare them as a group." : "We show how recent IPOs from a sector listed once at least three have done so in the last 12 months." });
 
   /* Notes */
   var pts = (A.points || []);

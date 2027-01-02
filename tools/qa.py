@@ -56,6 +56,12 @@ def latest_losses():
     except Exception: return {}
     return {_slug(p["name"]): F[p["name"]]["P"][0] for p in D.get("pipeline", []) if ((F.get(p["name"]) or {}).get("P") or [None])[0] is not None and F[p["name"]]["P"][0] < 0}
 LATEST_LOSS = latest_losses()
+def pipeline_notes():
+    """slug -> first words of the stored note, which each pipeline page must show (LESSONS L41)."""
+    try: D = json.load(open(os.path.join(ROOT, "data.json")))
+    except Exception: return {}
+    return {_slug(p["name"]): " ".join(re.sub(r"\bINR ?", "₹", p["note"]).split())[:60] for p in D.get("pipeline", []) if p.get("note")}
+NOTES = pipeline_notes()
 def sales_problem(slug, txt):
     """The 'Latest sales' tile must show revenue from operations; total income must be called total income (L33)."""
     if slug not in SALES: return None
@@ -98,6 +104,8 @@ async def run(sel):
                 _sl = u.strip("/").split("/")[-1] if u.startswith("/ipo/") else None
                 _sp = sales_problem(_sl, r["txt"]) if u.startswith("/ipo/") else None
                 if _sp: probs.append((u, tag, "sales label", _sp))
+                if u.startswith("/ipo/") and _sl in NOTES and NOTES[_sl] not in " ".join(r["txt"].split()): probs.append((u, tag, "note missing", "the page does not say what the company does (L41)"))
+                if re.search(r"\d+ recent other IPOs", r["txt"]): probs.append((u, tag, "other as sector", "'Other' companies are unrelated, so they have no sector record (L41)"))
                 _mn = re.search(r"₹\s*[-−]\s*\d[\d,.]*", r["txt"])
                 if _mn: probs.append((u, tag, "minus sign", f"'{_mn.group(0)}': write a loss as −₹N or 'Loss ₹N' (L39)"))
                 if _sl in LATEST_LOSS and re.search(r"Latest profit\b|\bProfit −?₹[\d,.]+ cr in the ", r["txt"]): probs.append((u, tag, "loss called profit", f"latest result is a loss of {LATEST_LOSS[_sl]} cr (L39)"))

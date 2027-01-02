@@ -45,6 +45,8 @@ pages = []
 # ---------- Buyback ----------
 # an open-market buyback has no record date at all, so "TBA" would promise one; list order: open, upcoming, announced, closed
 _today = (datetime.datetime.utcnow() + datetime.timedelta(hours=5, minutes=30)).date().isoformat()
+def _yrs(k):   # the years the listed rows cover, for page titles ("2026 and 2027"), never typed by hand (L41)
+    return " and ".join(sorted({str(r[x])[:4] for r in O[k] for x in ("open", "close", "nonretail", "retail") if r.get(x)}))
 def _bbkey(r):
     o, c = r["open"], r["close"]
     g = 2 if not o else 3 if c and c < _today else 1 if o > _today else 0
@@ -61,17 +63,20 @@ body = f"""<div class="stats"><div><b>{len(O['buyback'])}</b><span>buybacks trac
 <div class="card"><p><b>Tender offer:</b> the company offers to buy shares at a fixed price, usually above the market price. Only people holding shares on the <b>record date</b> can take part. Because the company buys a fixed number of shares, it may accept only part of what you offer (the "acceptance ratio"); retail holders (holding up to ₹2 lakh of the shares) have a reserved 15% of the offer.</p>
 <p><b>Open market:</b> the company buys through the stock exchange over a period of weeks, up to a maximum price. There is no record date and nothing to apply for.</p>
 <p class="small">Tax: since Budget 2026, buyback proceeds are taxed as capital gains for the shareholder (between October 2024 and then they were taxed as dividends). Check with your tax adviser.</p></div>"""
-write("buyback/index.html", page("buyback/", "Share buybacks in India 2026: price, record date, offer period | IPO Atlas",
+write("buyback/index.html", page("buyback/", f"Share buybacks in India {_yrs('buyback')}: price, record date, offer period | IPO Atlas",
       "Current and upcoming share buybacks on NSE and BSE: buyback price, size, record date and tender period.",
       "Share buybacks", "Tender-offer and open-market buybacks: the price, the size, the record date and the offer window.", body, "Others · Buyback"))
 pages.append("buyback/")
 
 # ---------- Rights ----------
+# closed issues go last and are not "being raised"; an unknown last day to sell is "Not confirmed", never "TBA" (L41)
+_closed = lambda r: bool(r["close"] and r["close"] < _today)
 rows = "".join(f"""<tr><td><b>{esc(r['name'])}</b><div class="small">{esc(r['note'])}</div></td><td class="num">{rs(r['price'])}</td>
 <td>{esc(r['ratio'])}</td><td class="num">{cr(r['size'])}</td><td class="num">{d(r['record'])}</td><td class="num">{per(r['open'],r['close'])}</td>
-<td class="num">{d(r['renounce'])}</td><td>{pill(r['open'], r['close'])}</td><td class="small">{esc(r['source'])}</td></tr>""" for r in O["rights"])
+<td class="num">{d(r['renounce']) if r['renounce'] else 'Not confirmed'}</td><td>{pill(r['open'], r['close'])}</td><td class="small">{esc(r['source'])}</td></tr>""" for r in sorted(O["rights"], key=_bbkey))
 body = f"""<div class="stats"><div><b>{len(O['rights'])}</b><span>rights issues tracked</span></div>
-<div><b>{cr(sum(r['size'] for r in O['rights']))}</b><span>total being raised</span></div></div>
+<div><b>{sum(1 for r in O['rights'] if not _closed(r))}</b><span>open or upcoming</span></div>
+<div><b>{cr(round(sum(r['size'] for r in O['rights'] if not _closed(r)), 2))}</b><span>planned by open and upcoming issues</span></div></div>
 <div class="card scroll"><table><thead><tr><th>Company</th><th>Rights price</th><th>Ratio</th><th>Size</th><th>Record date</th><th>Issue period</th><th>Last day to sell rights</th><th>Status</th><th>Source</th></tr></thead><tbody>{rows}</tbody></table></div>
 {NOTE}
 <h2>Rights issue calculator</h2>
@@ -87,8 +92,8 @@ body = f"""<div class="stats"><div><b>{len(O['rights'])}</b><span>rights issues 
 document.getElementById('rout').innerHTML=`You can apply for <b>${{n.toLocaleString('en-IN')}}</b> rights shares, costing <b>₹${{cost.toLocaleString('en-IN',{{maximumFractionDigits:0}})}}</b>. Your holding becomes ${{(h+n).toLocaleString('en-IN')}} shares at an average of <b>₹${{avg.toFixed(2)}}</b>.`}}
 ['rh','rb','ra','rr','rp'].forEach(i=>document.getElementById(i).addEventListener('input',c));c()}})();</script>
 <h2>What a rights issue means</h2>
-<div class="card"><p>A listed company offers new shares to its existing shareholders, in proportion to what they hold on the record date, usually at a discount to the market price. The entitlement (the "RE") is credited to your demat account. You can apply, sell the entitlement on the exchange before the renunciation deadline, or let it lapse. If you do nothing, your share of the company shrinks.</p></div>"""
-write("rights-issue/index.html", page("rights-issue/", "Rights issues in India 2026: price, ratio, record date | IPO Atlas",
+<div class="card"><p>A listed company offers new shares to its existing shareholders, in proportion to what they hold on the record date, usually at a discount to the market price. The entitlement (the "RE") is credited to your demat account. You can apply, sell the entitlement on the exchange by the last day to sell rights (called the renunciation date), or let it lapse. If you do nothing, you get no money for the entitlement and your share of the company shrinks.</p></div>"""
+write("rights-issue/index.html", page("rights-issue/", f"Rights issues in India {_yrs('rights')}: price, ratio, record date | IPO Atlas",
       "Current and upcoming rights issues on NSE and BSE: rights price, entitlement ratio, record date, issue and renunciation dates, with a calculator.",
       "Rights issues", "New shares offered to existing shareholders: the price, the ratio, and every date that matters.", body, "Others · Rights issue"))
 pages.append("rights-issue/")
@@ -96,13 +101,13 @@ pages.append("rights-issue/")
 # ---------- NCD ----------
 rows = "".join(f"""<tr><td><b>{esc(r['name'])}</b><div class="small">{esc(r['note'])}</div></td><td>{esc(r['yield'])}</td><td>{esc(r['tenure'])}</td>
 <td>{esc(r['rating'] or 'See offer document')}</td><td class="num">{cr(r['size'])}</td><td class="num">{per(r['open'],r['close'])}</td>
-<td>{pill(r['open'], r['close'])}</td><td class="small">{esc(r['source'])}</td></tr>""" for r in O["ncd"])
+<td>{pill(r['open'], r['close'])}</td><td class="small">{esc(r['source'])}</td></tr>""" for r in sorted(O["ncd"], key=_bbkey))
 body = f"""<div class="card scroll"><table><thead><tr><th>Issuer</th><th>Effective yield</th><th>Tenure</th><th>Credit rating</th><th>Issue size</th><th>Issue period</th><th>Status</th><th>Source</th></tr></thead><tbody>{rows}</tbody></table></div>
 {NOTE}
 <h2>Reading an NCD issue</h2>
 <div class="card"><p>A non-convertible debenture is a bond: you lend the company money for a fixed term and receive interest. Each issue has several <b>series</b> with different tenures and payout frequencies (monthly, annual, or all at maturity). The <b>credit rating</b> is the agency's view of how likely you are to be repaid: AAA is strongest, A and below carry noticeably more risk. Higher yields usually mean higher risk.</p>
 <p>NCDs are listed, but trading volumes are often thin, so selling before maturity can be hard. They carry <b>no deposit insurance</b> and no government guarantee. Interest is taxed at your slab rate.</p></div>"""
-write("ncd/index.html", page("ncd/", "NCD public issues in India 2026: yield, rating, dates | IPO Atlas",
+write("ncd/index.html", page("ncd/", f"NCD public issues in India {_yrs('ncd')}: yield, rating, dates | IPO Atlas",
       "Current and upcoming NCD (non-convertible debenture) public issues: effective yield, tenure, credit rating, size and issue dates.",
       "NCD issues", "Corporate bond issues open to the public: the yield, the rating and the dates.", body, "Others · NCD"))
 pages.append("ncd/")
@@ -115,7 +120,7 @@ body = f"""<div class="card scroll"><table><thead><tr><th>Company</th><th>Seller
 {NOTE}
 <h2>How an OFS works</h2>
 <div class="card"><p>In an offer for sale, a promoter (often the Government of India) sells part of its stake in an already-listed company through the stock exchange. Non-institutional and institutional investors bid on day one; retail investors bid on day two. The <b>floor price</b> is the minimum bid and is usually at a discount to the market price. At least 10% of the offer is reserved for retail investors, who can bid at the cut-off price. The company itself receives no money: the proceeds go to the seller.</p></div>"""
-write("ofs/index.html", page("ofs/", "Offer for sale (OFS) in India 2026: floor price, dates | IPO Atlas",
+write("ofs/index.html", page("ofs/", f"Offer for sale (OFS) in India {_yrs('ofs')}: floor price, dates | IPO Atlas",
       "Promoter and government stake sales through the stock exchange (OFS): floor price, stake, size, and retail and non-retail dates.",
       "Offer for sale (OFS)", "Promoter and government stake sales on the exchange: floor price, stake and the two bidding days.", body, "Others · OFS"))
 pages.append("ofs/")

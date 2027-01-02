@@ -310,6 +310,18 @@ _bb = open(os.path.join(_root, "buyback", "index.html")).read()
 for _tr in re.findall(r"<tr>.*?</tr>", _bb, re.S):
     if "<td>Open market</td>" in _tr and re.search(r'<td class="num">TBA</td>\s*<td class="num">\d', _tr):
         err("buyback page: an open-market row shows its record date as TBA; open-market buybacks have none")
+# LESSONS L41: page titles name the years their rows cover; no "TBA" for a date no source gives; closed rights issues are
+# listed after open ones and are not counted as money "being raised"
+for _k, _pg in (("buyback", "buyback"), ("rights", "rights-issue"), ("ncd", "ncd"), ("ofs", "ofs")):
+    _t = open(os.path.join(_root, _pg, "index.html"), encoding="utf-8").read(); _ti = re.search(r"<title>([^<]*)", _t).group(1)
+    for _y in sorted({str(_r[x])[:4] for _r in _oth.get(_k, []) for x in ("open", "close", "nonretail", "retail") if _r.get(x)}):
+        if _y not in _ti: err(f"/{_pg}/: title '{_ti[:60]}' leaves out {_y}, though a row has {_y} dates")
+_rt = open(os.path.join(_root, "rights-issue", "index.html"), encoding="utf-8").read()
+if '<td class="num">TBA</td>' in _rt: err("/rights-issue/: a date reads TBA; write 'Not confirmed' when no two sources give it")
+if "total being raised" in _rt: err("/rights-issue/: the total counts closed issues as money being raised")
+for _pg in ("rights-issue", "ncd"):
+    _cl = [bool(x) and x < str(today) for x in re.findall(r'class="spill up" data-open="[^"]*" data-close="([^"]*)"', open(os.path.join(_root, _pg, "index.html"), encoding="utf-8").read())]
+    if _cl != sorted(_cl): warn(f"/{_pg}/: a closed issue is listed above an open one; run tools/make_others.py")
 def _shares(note):
     _m = re.search(r"([\d][\d,]*(?:\.\d+)?)\s*(lakh|crore|cr)?\s+shares\b", str(note or ""), re.I)
     if not _m: return None
