@@ -1,6 +1,14 @@
 {
- "updated_at": "2027-01-02T18:55+05:30",
+ "updated_at": "2027-01-02T20:20+05:30",
  "items": [
+  {
+   "time": "2027-01-02T20:20+05:30",
+   "name": "Assetz",
+   "kind": "News",
+   "text": "PTI reported on 29 December 2026, citing merchant banking sources, that Bengaluru housing developer Assetz plans its IPO of about ₹1,200 cr for April–June 2027. It is reported to be filing updated draft papers with SEBI in early January. The company has not announced dates or a price band.",
+   "src": "Upstox (PTI); Free Press Journal",
+   "url": "https://upstox.com/news/market-news/ipo/assetz-plans-1-200-crore-ipo-in-q2-2027-eyes-expansion-in-maharashtra-tamil-nadu/article-205738/"
+  },
   {
    "time": "2027-01-02T18:55+05:30",
    "name": "Arohan Financial Services",
