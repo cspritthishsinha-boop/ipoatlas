@@ -98,14 +98,24 @@ Every task reads this file together with UPDATE_RULES.md and LESSONS.md before i
   the publish gate failing on two runs in a row for the same reason; the site down. Nothing else.
 - Everything else goes in the log book (Log, Scheduled tasks and Bugs sheets).
 
-## 7. Owner's one-time steps (status)
+## 7. Owner's one-time steps (status, 2 Jan 2027)
 
-1. Confirm a chat inside the IPO Atlas project can push (Bug #23 root cause: the 5:23 pm and on-demand tasks were made
-   outside the project).
-2. Approve the task changes in section 4 (cards shown in that project chat).
-3. Settings > Capabilities > Allowed websites: sebi.gov.in (SEBI's weekly report read by script) and ipoatlas.in (the
-   live site checked after every publish).
-4. Decide on licensed prices: NSE's end-of-day data for display on a website costs ₹1,00,000 a year per site plus tax
-   (NSE Data & Analytics domestic pricing, March 2026; an app is a separate medium). Until then prices come from dated
-   quote pages, guarded by the change gate, and always show "as of".
-5. Settings > Notifications > Scheduled tasks: on, with notifications allowed in the Claude phone app.
+1. Done: tasks made inside the IPO Atlas project can push (hourly run of 2 Jan 13:07 pushed 7dc27129).
+2. Done: the new task set is running (hourly, on-demand, manager, QA, news, weekly). The old on-demand, old hourly and
+   5:23 pm tasks are switched off. Bug #76 (13:38 failure) came from the old on-demand task.
+3. Done: sebi.gov.in and ipoatlas.in are reachable from the workspace.
+4. Open, owner's decision: licensed prices. NSE's end-of-day data for display on a website costs ₹1,00,000 a year per
+   site plus tax (NSE Data & Analytics domestic pricing, March 2026; an app is a separate medium). Until then prices come
+   from dated quote pages, guarded by the change gate, and always show "as of".
+5. Open, owner to confirm: Settings > Notifications > Scheduled tasks on, with notifications allowed in the Claude app.
+
+## 8. Owner desk: the one list of what needs the owner
+
+The "Owner desk" sheet (first tab of the log book) is the ONLY list of things waiting on the owner. Columns: # | Raised |
+What needs you | Why | What to do (exact steps) | Status | Where it came from.
+- Dobbie never writes there. Dobbie puts owner items on the Bugs sheet as "Needs owner".
+- Dobbie's manager, on every review: copies each new "Needs owner" Bugs row to the Owner desk in plain words with exact
+  steps; re-checks every open Owner desk row and sets it to "Done" (with the date) once it is resolved; never deletes rows.
+- Any chat in the IPO Atlas project that finishes or opens an owner item updates the Owner desk in the same turn.
+- The owner gives answers in one place: the main IPO Atlas chat (or any chat inside the IPO Atlas project; all of them
+  read the same Owner desk, repo and log book).
