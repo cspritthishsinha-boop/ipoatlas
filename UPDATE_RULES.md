@@ -318,6 +318,12 @@ Do this on every run (hourly, 5:30 pm, on-demand) and whenever the owner reports
 - factcheck.py also fails when `market.nifty_date` is more than 2 trading days old, or when the "Index trend" read does not name that same date (added 30 Dec 2026: the Nifty figure was moved to 29 Dec but the five reads still described 24 Dec). Whenever you change any market figure, rewrite all five `market.manual` reads and their `v` scores the same run.
 
 ## Dobbie and the three-tier rule (owner's instruction, 30 Dec 2026)
+
+**Owner's standard for every problem (2 Jan 2027, word for word in spirit): do not just report.** Identify the problem,
+find the root cause, fix it, re-run what failed, add the lesson and a check so it is caught next time (LESSONS.md), and
+only then report: what was wrong, what was learnt, that it is fixed. A failed run is re-run after the fix, not left for
+the owner. Only a decision that is his (money, plans, legal text, payments) or a step that needs his own hands goes to
+the Owner desk, with the exact steps.
 IPO Atlas is run by **Dobbie**, the set of scheduled tasks whose names start with "Dobbie:".
 1. **Dobbie manages the site**: news, prices, dates, analysis, pages, checks and fixes.
 2. **Claude (the "Dobbie manager" task) manages Dobbie's work**: reviews every change Dobbie made, re-checks figures against sources, corrects mistakes, and keeps Dobbie's instructions right.

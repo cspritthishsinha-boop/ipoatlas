@@ -100,6 +100,9 @@ Every task reads this file together with UPDATE_RULES.md and LESSONS.md before i
   plans, legal text, payments, a method change that moves scores); a "Needs owner" row (for example, lost push access);
   the publish gate failing on two runs in a row for the same reason; the site down. Nothing else.
 - Everything else goes in the log book (Log, Scheduled tasks and Bugs sheets).
+- A problem is never just reported. Whoever finds it (Dobbie, the manager or a chat) identifies the cause, fixes it,
+  re-runs what failed, writes the lesson and its check (LESSONS.md), then logs it. If a Dobbie run failed, the manager
+  re-runs that task after the fix (fire it once) and confirms the re-run passed before closing the Bugs row.
 
 ## 7. Owner's one-time steps (status, 2 Jan 2027)
 
