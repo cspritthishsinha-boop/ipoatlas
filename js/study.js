@@ -135,7 +135,7 @@
       var peak = null; fy.forEach(function (i) { if (i === last) return; var a = v("X", i), b = v("T", i); if (a != null && b > 0 && a / b >= 0.1 && (!peak || a / b > peak.s)) peak = { s: a / b, i: i }; });
       if (oiS != null && oiT > 0) { var sh = oiS / oiT * 100, pat = v("P", last), ofp = pat > 0 ? oiS / pat * 100 : null;
         sum.push("Other income was <b>" + cr(oiS) + " cr (" + sh.toFixed(1) + "% of total income" + (ofp != null ? ", equal to " + ofp.toFixed(0) + "% of net profit" : "") + ")</b> in " + per[last].lab +
-          (sh >= 10 || (ofp != null && ofp >= 25) ? ": a large part of the profit does not come from the core business." : sh >= 5 || (ofp != null && ofp >= 10) ? ", worth watching." : ", a small share.") + (peak ? " In " + per[peak.i].lab + " it was <b>" + (peak.s * 100).toFixed(1) + "%</b>, so that year's profit leaned on it." : "") + (F.oi ? " " + esc(F.oi) : "")); }
+          (sh >= 10 || (ofp != null && ofp >= 25) ? ": a large part of the profit does not come from the core business." : sh >= 5 || (ofp != null && ofp >= 10) ? ", worth watching." : ", a small share.") + (peak ? " In " + per[peak.i].lab + " it was <b>" + (peak.s * 100).toFixed(1) + "%</b>, so that year's " + (v("P", peak.i) > 0 ? "profit leaned on it." : "loss would have been larger without it.") : "") + (F.oi ? " " + esc(F.oi) : "")); }
       else if (F.oi) sum.push(esc(F.oi)); }
     if (lr.de != null) sum.push("Borrowing is <b>" + lr.de.toFixed(2) + "×</b> its own funds" + (lr.de > 2 ? ", which is high unless it is a lender." : lr.de > 1 ? ", moderate." : ", comfortable."));
     var span = yrs > 0 ? " (" + per[first].lab + " to " + per[last].lab + ")" : "";

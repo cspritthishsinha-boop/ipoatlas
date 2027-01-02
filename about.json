@@ -221,9 +221,23 @@
   "src": "Pipeline notes compiled by IPO Atlas from named news reports (checked 23 Dec 2026)"
  },
  "AGS Health": {
-  "gist": "AGS Health provides revenue-cycle services to healthcare providers, handling billing, coding and claims. Its IPO of about INR 4,800 crore is reported as approved by SEBI.",
-  "points": [],
-  "src": "Pipeline notes compiled by IPO Atlas from named news reports (checked 23 Dec 2026)"
+  "gist": "AGS Health provides revenue-cycle services to healthcare providers, handling billing, coding and claims. SEBI has cleared its IPO of up to INR 4,800 crore.",
+  "points": [
+   [
+    "The issue",
+    "Fresh issue of up to INR 1,800 crore, which goes to the company, and an offer for sale of up to INR 3,000 crore by its Blackstone-owned parent."
+   ],
+   [
+    "Use of money",
+    "INR 1,600 crore of the new money is to repay borrowings of two subsidiaries."
+   ],
+   [
+    "Watch",
+    "The group had borrowings of INR 4,238.81 crore in March 2026, and its operations used INR 126.24 crore of cash in the year to March 2026."
+   ]
+  ],
+  "src": "Draft abridged prospectus, updated draft dated 7 Aug 2026 (SEBI), checked 2 Jan 2027",
+  "issue": "Fresh issue up to INR 1,800 crore + offer for sale up to INR 3,000 crore"
  },
  "Sembcorp Green Infra": {
   "gist": "Sembcorp Green Infra generates renewable power. SEBI's review of its IPO of about INR 3,750 crore is reported as complete.",
@@ -256,18 +270,22 @@
   "src": "Pipeline notes compiled by IPO Atlas from named news reports (checked 23 Dec 2026)"
  },
  "PhonePe": {
-  "gist": "PhonePe runs a digital payments and financial services app. Its IPO is reported as approved by SEBI.",
+  "gist": "PhonePe runs a digital payments and financial services app. SEBI has cleared its IPO.",
   "points": [
    [
     "The issue",
-    "The whole issue is an offer for sale by existing shareholders, so the company receives none of the money. Reports put its valuation at USD 12–15 billion."
+    "The whole issue is an offer for sale of up to 5.07 crore shares by existing shareholders, so the company receives none of the money. Press reports put its valuation at USD 12–15 billion."
    ],
    [
     "Results",
-    "It made a profit of INR 201 crore in the half year to September 2026."
+    "It made a profit of INR 201.16 crore in the half year to September 2026, after a loss of INR 2,791.59 crore in the year to March 2026."
+   ],
+   [
+    "Watch",
+    "It handled about 45% of UPI payments in November 2026. NPCI, which runs UPI, limits any one app to 30%; apps above the limit have until 31 December 2027 to comply."
    ]
   ],
-  "src": "Pipeline notes compiled by IPO Atlas from named news reports (checked 23 Dec 2026)",
+  "src": "Addendum dated 8 Dec 2026 to the updated draft prospectus (SEBI); Business Standard, 31 Dec 2026 (checked 2 Jan 2027)",
   "issue": "Offer for sale only"
  },
  "Zepto": {

@@ -1,6 +1,6 @@
 {
 "as_of": "2027-01-02",
-"updated_at": "2027-01-02T15:26+05:30",
+"updated_at": "2027-01-02T18:27+05:30",
 "market": {
 "nifty": 25275.5,
 "nifty_date": "2027-01-01",
@@ -1596,10 +1596,10 @@
 "stage": "SEBI approved",
 "date": "2026-06-19",
 "size": 4800,
-"fresh_pct": null,
+"fresh_pct": 37.5,
 "expected": "",
-"note": "Healthcare revenue-cycle services company owned by Blackstone. SEBI gave its observations in the week of 16–19 Jun 2026 (Free Press Journal, Groww); the approval is valid for 12 months; issue size of about ₹4,800 cr as reported.",
-"source": "https://www.freepressjournal.in/business/four-companies-including-ags-health-and-pgp-glass-secure-sebi-nod-for-upcoming-ipos"
+"note": "Healthcare revenue-cycle services company owned by Blackstone. Filed through SEBI's confidential pre-filing route in March-April 2026; SEBI gave its observations in the week of 16–19 Jun 2026 (Free Press Journal, Groww), so the approval runs 18 months. Updated draft prospectus dated 7 Aug 2026: fresh issue of up to ₹1,800 cr plus an offer for sale of up to ₹3,000 cr by its Blackstone-owned parent; ₹1,600 cr of the new money is to repay borrowings of two subsidiaries. FY26 sales ₹2,041.42 cr, profit ₹206.95 cr and borrowings ₹4,238.81 cr are for the whole group, including the US business bought with effect from 1 Aug 2025. FY25 sales of ₹1,194.89 cr and profit of ₹142.93 cr covered the Indian company alone, so the two years are not like for like.",
+"source": "https://www.sebi.gov.in/sebi_data/commondocs/aug-2026/AGS%20Health%20Limited%20-%20AP_p.pdf"
 },
 {
 "name": "Sembcorp Green Infra",
@@ -1652,9 +1652,9 @@
 "date": "2026-01-20",
 "size": null,
 "fresh_pct": 0,
-"expected": "",
-"note": "Digital payments company. Filed through SEBI's confidential pre-filing route; SEBI clearance reported on 20 Jan 2026 (Business Standard citing Reuters; YourStory), so the approval runs 18 months. The whole issue is an offer for sale by existing shareholders.",
-"source": "https://www.business-standard.com/markets/ipo/phonepe-gets-sebi-approval-for-ipo-listing-drhp-size-126012000783_1.html"
+"expected": "Late January or early February 2027 (reported)",
+"note": "Digital payments company. Filed through SEBI's confidential pre-filing route; SEBI clearance reported on 20 Jan 2026 (Business Standard citing Reuters; YourStory), so the approval runs 18 months. The whole issue is an offer for sale of up to 5.07 cr shares by existing shareholders, so the company receives none of the money. An update to its draft prospectus dated 8 Dec 2026 shows a profit of ₹201.16 cr in the six months to September 2026, its first half-year profit, after a loss of ₹2,791.59 cr in FY26. Press reports put the listing in late January or early February 2027 (Free Press Journal and NewsBytes, citing Moneycontrol); no dates are announced. Its share of about 45% of UPI payments (November 2026) is above NPCI's 30% limit, which now applies from the end of 2027 (Business Standard).",
+"source": "https://www.sebi.gov.in/sebi_data/attachdocs/dec-2026/1796790587268.pdf"
 },
 {
 "name": "Zepto",
@@ -1956,7 +1956,7 @@
 },
 {
 "k": "Foreign flows",
-"read": "Dec net buying Rs 31,958 cr to 24 Dec (latest weekly depository data); provisional exchange data show FIIs net bought Rs 1,493 cr on 31 Dec, then net sold Rs 684 cr on 1 Jan, when DIIs also net sold Rs 1,216 cr (NewsBytes, Quantsapp); 2026 net outflow about Rs 1.06 lakh cr",
+"read": "Foreign portfolio investors net bought Rs 39,027 cr of Indian shares in December (full month) but net sold Rs 99,629 cr over 2026 (depository data from NSDL, via FinBizNet and The Kakistocrat); provisional exchange data show FIIs net bought Rs 1,493 cr on 31 Dec, then net sold Rs 684 cr on 1 Jan, when DIIs also net sold Rs 1,216 cr (NewsBytes, Quantsapp)",
 "v": 0.5
 },
 {

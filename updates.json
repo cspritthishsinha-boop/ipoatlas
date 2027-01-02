@@ -1,6 +1,30 @@
 {
- "updated_at": "2027-01-02T15:26+05:30",
+ "updated_at": "2027-01-02T18:27+05:30",
  "items": [
+  {
+   "time": "2027-01-02T18:27+05:30",
+   "name": "PhonePe",
+   "kind": "News",
+   "text": "NPCI, which runs UPI, said on 31 Dec 2026 that payment apps now have until 31 Dec 2027 to come within its 30% limit on any one app's share of UPI payments. It is the third extension. PhonePe had about 45% of UPI payments in November 2026.",
+   "src": "Business Standard",
+   "url": "https://www.business-standard.com/finance/news/npci-extends-upi-market-share-cap-deadline-for-third-time-to-december-2027-126123101218_1.html"
+  },
+  {
+   "time": "2027-01-02T18:27+05:30",
+   "name": "PhonePe",
+   "kind": "Correction",
+   "text": "Our PhonePe page stopped at the September 2025 figures. It now uses the company's update to its draft prospectus dated 8 Dec 2026: sales of ₹4,888.71 cr and a profit of ₹201.16 cr in the six months to September 2026, and a loss of ₹2,791.59 cr on sales of ₹7,920.49 cr in the year to March 2026.",
+   "src": "Addendum to the updated draft prospectus (SEBI)",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/dec-2026/1796790587268.pdf"
+  },
+  {
+   "time": "2027-01-02T18:27+05:30",
+   "name": "AGS Health",
+   "kind": "Correction",
+   "text": "Our AGS Health page stopped at March 2025 and said its SEBI approval runs 12 months. It now uses the updated draft prospectus of 7 Aug 2026: a fresh issue of up to ₹1,800 cr and an offer for sale of up to ₹3,000 cr, with FY26 group sales of ₹2,041.42 cr, profit of ₹206.95 cr and borrowings of ₹4,238.81 cr. It filed by the confidential route, so the approval runs 18 months.",
+   "src": "Draft abridged prospectus (SEBI)",
+   "url": "https://www.sebi.gov.in/sebi_data/commondocs/aug-2026/AGS%20Health%20Limited%20-%20AP_p.pdf"
+  },
   {
    "time": "2027-01-02T15:26+05:30",
    "name": "Aggcon Equipments International",

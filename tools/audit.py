@@ -271,6 +271,15 @@ for _f in ("js/ipo2.js", "js/analysis.js"):
     _t = open(os.path.join(_root, _f), encoding="utf-8").read()
     for _m in re.finditer(r'\["([^"\[\]]*[÷][^"\[\]]*)"\s*(?:\+[^,]*)?,[^\[\]]*?,\s*1\]', _t):
         if " = " not in _m.group(1): err(f"{_f}: result row '{_m.group(1)[:60]}' does not name its ratio (add ' = <ratio name>')")
+# a loss year's "profit" cannot lean on other income: the summary line must check the sign first (LESSONS L17, L37)
+if "so that year's profit leaned on it" in open(os.path.join(_root, "js/study.js"), encoding="utf-8").read(): err("js/study.js says 'that year's profit leaned on it' without checking that the year made a profit")
+# LESSONS L37 (PhonePe stopped at Sep 2025 after a Dec 2026 addendum; AGS Health at Mar 2025 after an Aug 2026 updated draft):
+# a pipeline company whose newest accounts are over 12 months old may have filed an updated draft or addendum since
+_old = []
+for _p in D.get("pipeline", []):
+    _per = [iso(x) for x in str((F.get(_p.get("name")) or {}).get("p", "")).split(",") if x.strip()]
+    if _per and _per[0] and (today - _per[0]).days > 365: _old.append(f"{_p['name']} ({_per[0]})")
+if _old: warn(f"{len(_old)} pipeline companies show accounts more than 12 months old; look for an updated draft or addendum on SEBI's Filings > Public issues list: " + ", ".join(_old))
 # Buyback / rights / NCD / OFS (others.json): refreshed on every 5:23 pm run; rows closed more than 60 days ago are dropped (LESSONS L23)
 _oth = json.load(open(os.path.join(_root, "others.json")))
 _ou = str(_oth.get("updated_at") or "")[:10]

@@ -332,7 +332,7 @@
 
   /* full financial study loads only when opened */
   var fst = document.getElementById("fullst");
-  if (fst) fst.addEventListener("toggle", function () { if (!fst.open || fst.__l) return; fst.__l = 1; ["/js/explain.js?v=1231f", "/js/study.js?v=1231f"].forEach(function (src) { var sc = document.createElement("script"); sc.src = src; sc.async = false; document.head.appendChild(sc); }); });
+  if (fst) fst.addEventListener("toggle", function () { if (!fst.open || fst.__l) return; fst.__l = 1; ["/js/explain.js?v=1231f", "/js/study.js?v=0102c"].forEach(function (src) { var sc = document.createElement("script"); sc.src = src; sc.async = false; document.head.appendChild(sc); }); });
   /* demand meter behaviour */
   var mD = document.getElementById("mD"), red = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
   var showDay = function (i) {
