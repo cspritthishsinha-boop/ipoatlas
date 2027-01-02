@@ -236,3 +236,12 @@ Never loosen a check to make it pass. Fix the data.
 - Check: audit.py fails from 12:00 IST on any later day when a listed price is still dated before the last NSE close (proved: AUDIT_NOW=2027-01-02T12:30 on the old data gives the error for all three; fixed data 0).
 - Rule change: a price missing from the list a run reads is looked up on two dated quote pages the same run; "keep as before" is not an outcome once a newer close exists.
 - Principle: P3 (a freshness limit must fail, not only warn, once the runs that should fix it have passed).
+
+## L30 · 2 Jan 2027 · A price from a page dated 1970, and fixes that kept arriving after publication
+- What happened: on 1 Jan the 5:23 pm run stored National Stock Exchange at ₹2,574.50 from one Samco page whose header read "01-01-1970" and which showed no previous close; the 17:07 and 17:23 runs edited the master data within minutes of each other; seven SEBI approvals were found missing the same day; the 5:23 pm run could not publish at all (Bug #23). Each was caught, but only by a later review, after the data had been saved. Found by Dobbie's manager; owner asked for the system to be made "ironclad, once and for all".
+- Root cause: the checks test the data, not where a changed figure came from, so a figure from a stale, undated or wrong page passes if it looks plausible; nothing stopped two runs writing at once; the 5:23 pm and on-demand tasks were created outside the IPO Atlas project, where the repository is not authorised.
+- Fix: the NSE price was put back to its dated close (the 2 Jan review later set the 1 Jan close from two dated pages, L29).
+- Check: tools/changegate.py refuses any changed figure without a provenance record whose sources carry the stored date, were read within 36 hours, are not aggregators, and are official or two sites (a one-page price needs a previous close equal to ours and a move under 10%). Proved on the 1 Jan runs: it passes the 23 good prices and blocks the NSE price; tools/test_changegate.py keeps 17 real cases. tools/publish_gate.py runs preflight (push access), the change gate and every existing check in one command. Supabase `run_lock` keeps one writer at a time.
+- Rule change: AUTOMATION.md (run steps, provenance, task lineup, owner alerts); UPDATE_RULES checklist A step 0.
+- Principles: P1 and P3 extended to sources (every figure is reproducible from stored evidence, and every source is dated); a fix that lands after publication is a check that ran too late.
+

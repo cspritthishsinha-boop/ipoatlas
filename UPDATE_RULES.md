@@ -386,6 +386,7 @@ This is an educational site; students and first-time investors learn from it. Ev
 Owner's words: "No compromise on any updates, checks, audits of any kind, figure or news or anything else. Presentation of data and data accuracy with educational value should be of top priority."
 
 **A. Before EVERY push (all must be clean; never loosen a check to pass)**
+0. (2 Jan 2027, AUTOMATION.md, LESSONS L30) Follow the run steps in AUTOMATION.md section 2: preflight, take the lock, record provenance (prov.json) for every changed figure, then `python3 tools/publish_gate.py --old <OLD full data.json> --new <NEW full data.json> --prov <prov.json>` runs items 1-5 below plus the change gate and the calculator tests in one go. Only `PUBLISH GATE: PASS` allows a push. High-stakes changes (listing price, final subscription, new band, lot or dates, new SEBI approval) also need the independent check in AUTOMATION.md section 2, step 7.
 1. `python3 tools/audit.py` → 0 errors (includes issuecheck, retired wording, ratio-name rule, listing-gain wording, L15 closing-time rule).
 2. `python3 tools/factcheck.py <full data.json>` → 0 items.
 3. `python3 tools/issuecheck.py` → 0 problems; `node tools/explaincheck.js <full data.json>` → 0 problems.
