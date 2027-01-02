@@ -1,6 +1,6 @@
 {
 "as_of": "2027-01-02",
-"updated_at": "2027-01-02T11:40+05:30",
+"updated_at": "2027-01-02T13:18+05:30",
 "market": {
 "nifty": 25275.5,
 "nifty_date": "2027-01-01",
@@ -1393,6 +1393,17 @@
 "source": "https://www.businesstoday.in/markets/ipo-corner/story/nexus-ventures-bvp-india-qualcomm-backed-moveinsync-technology-solutions-files-drhp-for-ipo-576406-2026-12-30"
 },
 {
+"name": "Euro Safety Footwear (India)",
+"sector": "Consumer & retail",
+"stage": "DRHP filed",
+"date": "2026-12-29",
+"size": null,
+"fresh_pct": null,
+"expected": "",
+"note": "Agra maker of industrial safety footwear, sold in 19 export markets. Filed draft papers with SEBI on 29 Dec 2026: a fresh issue of up to 1.28 cr shares plus an offer for sale of up to 16 lakh shares by promoters Deepak Budhiraja and Dalbir Kaur; a pre-IPO placement of up to ₹20 cr would cut the fresh issue. Planned uses include ₹62.86 cr for a new factory and ₹38 cr for working capital. FY26 PAT ₹19.91 cr. The ten largest customers gave 75% of FY26 revenue.",
+"source": "https://www.chittorgarh.com/ipo/euro-safety-footwear-india-ipo/3425/"
+},
+{
 "name": "FarEye Technologies",
 "sector": "Tech & internet",
 "stage": "DRHP filed",
@@ -1842,7 +1853,7 @@
 "text": "Data updated."
 },
 {
-"date": "2027-01-01",
+"date": "2027-01-02",
 "text": "Data updated."
 },
 {
