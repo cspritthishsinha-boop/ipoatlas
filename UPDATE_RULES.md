@@ -376,6 +376,19 @@ This is an educational site; students and first-time investors learn from it. Ev
 
 **The Atlas score.** 14 power points in 4 groups of 25 (business strength, safety, price, demand and backing), computed only by js/score2.js and used by the IPO pages, premium.html and compare. The word is "power points" (owner, 31 Dec 2026); never "tests". Zero-points and ten-points are set in js/score2.js and described in content/metrics.json (pp_*); change them only with the owner's approval and together. A missing figure scores a neutral 5 and says so; fill `ocf`, `top10`, `kpi` and the anchor book so fewer points are neutral.
 
+## Score before listing (owner, 2 Jan 2027)
+
+- When an IPO moves from upcoming to listed, its Atlas score is frozen from the last pre-listing data with
+  `tools/freeze_score.py --old OLD --new NEW` and stored on the listed row as `pre: {score, band, on, m:"14pp"}`.
+  It is worked out once and never recomputed, even if financials or the method change later.
+- The home table shows it in the Atlas score column as "<score> · <band>, before listing" beside the listing result.
+  Members see the number; visitors see the Members lock, as for current IPOs. `pre` is members' data: make_public.py
+  drops it and keeps only `pre_on` (the date).
+- IPOs that listed before 31 Dec 2026 (when the 14-power-point score began) have no frozen score and read "listed before
+  the score began". Never backfill them: their detailed issue data (issues.json) was never collected, so a score worked
+  out now would not be the score they had.
+- publish_gate.py step 2b fails when a newly listed IPO has no `pre`.
+
 ## Home page v2 and ratio naming (31 Dec 2026, owner-approved)
 - The home page's main block (headline, IPO journey board, "This fortnight's IPOs" table, 6-month scoreboard, market score, "Learn one thing in 60 seconds", tasks, promises) is built by `tools/make_home.py` from `tools/home_body.tpl` between `<!--home2-->` and `<!--/home2-->` in index.html. `make_pages.py` runs it at the end of every build, so never edit that block by hand.
 - Its data: data.json (upcoming, listed, pipeline, free_sample market readings), financials.json (`d` final subscription, `t.A` allotment date), issues.json and each built IPO page (company value). The P/E is the same figure as the IPO page tile (company value ÷ latest full-year profit). Bidding / allotment / listing stages are worked out in the reader's browser in IST from the stored dates.

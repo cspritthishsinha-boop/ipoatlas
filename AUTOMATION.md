@@ -34,7 +34,10 @@ Every task reads this file together with UPDATE_RULES.md and LESSONS.md before i
    Keep an untouched copy of data.json as OLD.
 4. **Collect and write evidence.** For every figure you change, append a record to prov.json (section 3) at the moment
    you read the source: copy the page's own date/time label exactly into `shows`.
-5. **Build**: make_public, make_pages, apply_menu (and make_others, make_more when their inputs changed).
+5. **Build**: when an IPO moved from upcoming to listed, FIRST run `python3 tools/freeze_score.py --old OLD --new NEW`
+   (it stores the IPO's Atlas score from its last pre-listing data as `pre` on the listed row, once, never recomputed;
+   owner, 2 Jan 2027). Then make_public, make_pages, apply_menu (and make_others, make_more when their inputs changed).
+   The publish gate fails if a newly listed IPO has no frozen score.
 6. **Publish gate**: `python3 tools/publish_gate.py --old OLD --new NEW --prov prov.json` (`--prices-only` when only
    prices changed). Anything but `PUBLISH GATE: PASS` means fix the data or the evidence and run it again. If it cannot be
    made to pass, publish nothing, log it, release the lock.

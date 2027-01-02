@@ -8,6 +8,7 @@ Run from the repo root AFTER the build steps (make_public, make_pages, apply_men
 It runs, in order, and stops nothing early so every problem is listed at once:
   1 preflight      the repository can be pushed and is not behind origin/main (Bug #23)
   2 changegate     every changed figure has dated, named evidence (tools/changegate.py)
+  2b freeze        every IPO that moved to listed carries its frozen pre-listing score (tools/freeze_score.py)
   3 audit          tools/audit.py
   4 factcheck      tools/factcheck.py NEW
   5 issuecheck     tools/issuecheck.py
@@ -80,6 +81,7 @@ def main():
         results.append(("preflight", preflight()))
     py = sys.executable
     results.append(("changegate", run("changegate", [py, "tools/changegate.py", old, new, prov])))
+    results.append(("freeze", run("freeze", [py, "tools/freeze_score.py", "--old", old, "--new", new, "--check"])))
     results.append(("audit", run("audit", [py, "tools/audit.py"])))
     results.append(("factcheck", run("factcheck", [py, "tools/factcheck.py", new])))
     results.append(("issuecheck", run("issuecheck", [py, "tools/issuecheck.py"])))

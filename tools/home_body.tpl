@@ -159,7 +159,7 @@
  <div class="sh"><div><h2 id="hpft">This fortnight's IPOs</h2><p>Every mainboard IPO coming up, bidding, waiting to list or listed in the last 14 days. Tap a name for its full page.</p></div>
   <div class="seg" role="group" aria-label="Filter IPOs" id="hpseg"></div></div>
  <div class="hp-tbl"><table><thead><tr><th scope="col">Company</th><th scope="col">Where it is</th><th scope="col">Price</th><th scope="col">Demand</th><th scope="col">P/E</th><th scope="col">Atlas score</th><th scope="col">Listing</th></tr></thead><tbody id="hptb"></tbody></table></div>
- <div class="tblf"><span class="hp-small">Demand: times subscribed, the exchanges' final count once bidding closes. P/E: company value at the top price ÷ latest full-year profit. Listed prices show their own date; not live.</span><button class="more" id="hpmore" type="button"></button></div>
+ <div class="tblf"><span class="hp-small">Demand: times subscribed, the exchanges' final count once bidding closes. P/E: company value at the top price ÷ latest full-year profit. Atlas score of a listed IPO: worked out once, just before it listed, and never changed afterwards, so you can set it beside the result. Listed prices show their own date; not live.</span><button class="more" id="hpmore" type="button"></button></div>
 </div></section>
 
 <section class="blk" id="year" aria-labelledby="hpyr"><div class="hp-w">
@@ -261,13 +261,17 @@ drawer(now>=0?now:2);
 
 /* fortnight table */
 var lg10=function(v){return Math.max(0,Math.min(1,(Math.log10(Math.max(v,.1))+1)/3))};
-var F='all',all=false,SC={};
+var F='all',all=false,SC={},PRE={};
 var cur=C.filter(function(r){return r.st!=='done'});
 var LL=L.concat(C.filter(function(r){return r.st==='done'}));
 var cnt={all:cur.length+LL.length,cur:cur.length,listed:LL.length};
 $('#hpseg').innerHTML=[['all','All'],['cur','Coming up or waiting'],['listed','Listed']].map(function(x){return '<button type="button" data-f="'+x[0]+'" aria-pressed="'+(x[0]==='all')+'">'+x[1]+'<b>'+cnt[x[0]]+'</b></button>'}).join('');
 var lock='<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>';
-var scoreCell=function(r){if(r.kind!=='cur'||r.st==='done')return '<span class="hp-small">not scored</span>';var s=SC[r.name];
+var scoreCell=function(r){if(r.kind==='listed'){var p=PRE[r.name];
+  if(p)return '<a class="sc mem" href="/ipo/'+SL(r.name)+'/">'+p.score+' · '+E(p.band)+'</a><br><span class="hp-small">before listing</span>';
+  if(r.pre_on)return '<a class="sc lk" href="/join/" title="Score worked out on '+dd(r.pre_on)+', before listing">'+lock+'Members</a><br><span class="hp-small">before listing</span>';
+  return '<span class="hp-small" title="The Atlas score (14 power points) began on 31 Dec 2026, after this IPO had closed">listed before<br>the score began</span>'}
+ var s=SC[r.name];
  if(s)return '<a class="sc '+(s.free?'fr':'mem')+'" href="/ipo/'+SL(r.name)+'/#anaw"'+(s.free?' title="Today\'s free score, open to everyone"':'')+'>'+s.score+' · '+E(s.band)+'</a>';
  return '<a class="sc lk" href="/ipo/'+SL(r.name)+'/#anaw">'+lock+'Members</a>'};
 var row=function(r){var isL=r.kind==='listed'||r.st==='done';
@@ -295,7 +299,8 @@ draw();
    var R=window.__ipoScore(D2,f.row);if(R){SC[f.name]={score:Math.round(R.score),band:band(Math.round(R.score)),free:1};draw()}}}catch(e){}
  try{if(!window.supabase)return;var sb=window.supabase.createClient('https://ykxbypjgkrcfuddtkwks.supabase.co','sb_publishable_Hl1g73gVKz87w1tx9UCwag_LHuMW8UK');
   var s=await sb.auth.getSession();if(!s.data.session)return;var r=await sb.from('premium_data').select('data').eq('id','full').maybeSingle();var PD=r.data&&r.data.data;if(!PD)return;
-  (PD.upcoming||[]).forEach(function(u){try{var x=window.__ipoScore(PD,u);if(x)SC[u.name]={score:Math.round(x.score),band:band(Math.round(x.score))}}catch(e){}});draw()}catch(e){}
+  (PD.upcoming||[]).forEach(function(u){try{var x=window.__ipoScore(PD,u);if(x)SC[u.name]={score:Math.round(x.score),band:band(Math.round(x.score))}}catch(e){}});
+  (PD.listed||[]).forEach(function(l){if(l.pre&&l.pre.score!=null)PRE[l.name]={score:l.pre.score,band:l.pre.band}});draw()}catch(e){}
 };if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go()})();
 
 /* scoreboard */

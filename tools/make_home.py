@@ -74,7 +74,7 @@ def build():
         if (asof - datetime.date.fromisoformat(x["date"])).days <= 14:
             D = ipo2(x["name"]); dd = (fin.get(x["name"]) or {}).get("d")
             rows.append({"name": x["name"], "kind": "listed", "sector": x.get("sector"), "listing": x["date"], "issue": x.get("issue"), "lg": x.get("lg"),
-                         "ret": x.get("ret"), "cmp": x.get("cmp"), "cmp_at": x.get("cmp_at"), "pe": pe_of(D) if D else None,
+                         "ret": x.get("ret"), "cmp": x.get("cmp"), "cmp_at": x.get("cmp_at"), "pe": pe_of(D) if D else None, "pre_on": x.get("pre_on"),
                          "sub": dd[3] if isinstance(dd, list) and len(dd) > 3 else None, "final": bool(dd), "retail": dd[2] if isinstance(dd, list) and len(dd) > 3 else None,
                          "page": os.path.exists(P("ipo", slug(x["name"]), "index.html"))})
 

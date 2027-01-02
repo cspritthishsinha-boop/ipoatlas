@@ -11,7 +11,8 @@ pub = {
     "as_of": full.get("as_of"), "updated_at": full.get("updated_at"),
     "market": {"nifty": m.get("nifty"), "nifty_date": m.get("nifty_date"), "gsec": m.get("gsec"), "gsec_date": m.get("gsec_date"),
                "manual": [{"k": x.get("k"), "read": "Premium", "v": 0.5} for x in m.get("manual", [])], "news": []},
-    "listed": full.get("listed", []),
+    # the frozen pre-listing score (tools/freeze_score.py) is members' data: the public file keeps only the date it was taken
+    "listed": [dict({k: v for k, v in r.items() if k != "pre"}, **({"pre_on": r["pre"].get("on")} if r.get("pre") else {})) for r in full.get("listed", [])],
     "upcoming": [{k: u.get(k) for k in BASIC} for u in full.get("upcoming", [])],
     "pipeline": full.get("pipeline", []),
     "changes": [], "prev_rank": {},
