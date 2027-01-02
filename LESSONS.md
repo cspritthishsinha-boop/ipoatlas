@@ -274,3 +274,17 @@ Never loosen a check to make it pass. Fix the data.
 - Fix: `adj` passed to the page; the explainer shows shares now held per IPO share and their value now; guide card reworded; Scripbox set to Pre-filing (Inc42, Entrackr); the subscription page uses the 5 pm IST rule and says when its figures are closing figures.
 - Check: tools/sweep.py works out the return from the explainer's own rows on every listed page and fails when it is not the return shown (old pages: 2 problems); audit.py's pattern covers "nine IPO Atlas tests" (old page: 1 error); factcheck.py fails on a "DRHP filed" entry whose note says confidential or pre-filing with no updated draft (old data: 1 item).
 - Principles: P1 (a shown working must reproduce its result), P2, P6.
+
+## L34 · 2 Jan 2027 · The hand-started "update now" task could not publish
+- What happened: the on-demand update run of 2 Jan 13:38 stopped at its first step (push refused), so nothing was published. The owner had to ask which chat needed what.
+- Root cause: that task (and the old 5:23 pm refresh, Bug #23) had been created in a chat outside the IPO Atlas project, so its runs had no push access to the repository. Tasks created inside the project can push (the 13:07 hourly run did).
+- Fix: the on-demand task was recreated inside the project (trig_013WtatjXfREqHjZCZqcK7ky) and the old one switched off; a test run was started at 13:58 and passed the push check (it took the run lock at 14:25).
+- Check: AUTOMATION.md step 1 (preflight push check) stops any run that cannot push before it changes anything; the manager's step 1 now re-runs any failed task after fixing the cause and confirms the re-run passed before closing the Bugs row. Every Dobbie task must be created from a chat inside the IPO Atlas project (AUTOMATION.md section 4).
+- Principle: fix the cause, re-run, confirm; a failure is closed only by a passing re-run, never by a report (owner's standard, 2 Jan 2027).
+
+## L35 · 2 Jan 2027 · "not scored" on listed IPOs, and a wrong explanation of it
+- What happened: the home table showed "not scored" in the Atlas score column for every listed IPO. The owner asked why. I first said each had a score on its IPO page; that was wrong: IPO pages stop showing the score once an IPO lists, and the score was never stored.
+- Root cause: the home table (31 Dec) only scored current IPOs and used a label that reads as missing data; the pre-listing score was not kept anywhere when an IPO moved to listed. I answered from memory instead of checking the code.
+- Fix: tools/freeze_score.py stores each IPO's score from its last pre-listing data when it moves to listed (never recomputed); the home table shows it "before listing" beside the result; earlier listings read "listed before the score began". Publish gate step 2b fails when a newly listed IPO has no frozen score.
+- Check: publish_gate.py step 2b (freeze --check); tools/sweep.py (home) fails when any score cell says "not scored", or when an IPO with a frozen score reads "listed before the score began" (proved: the old label gives 20 problems; fixed 0).
+- Principle: answer the owner from the code and data, not memory (P6); a label must say what is true, not hint at missing data.

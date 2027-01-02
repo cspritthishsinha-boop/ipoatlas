@@ -98,6 +98,16 @@ async def home(b):
           gauge:document.querySelector('#hpgnum').textContent,h1:document.querySelector('#hph1').textContent})""")
         if r["ov"]: bad(f"home {w}px: sideways overflow")
         if r["txt"]: bad(f"home {w}px: NaN/undefined/Infinity in the new block")
+        # a score cell must never say "not scored" (LESSONS L35): a listed IPO shows its frozen pre-listing score, the
+        # Members lock, or "listed before the score began"; and a listed row with a frozen score must not claim otherwise
+        sc = await pg.evaluate("""()=>{const b=document.querySelector('#hpseg button[data-f=all]');if(b)b.click();const m=document.querySelector('#hpmore');
+          if(m&&!m.hidden&&/Show all/.test(m.textContent))m.click();
+          const out=[...document.querySelectorAll('#hptb tr')].map(t=>[(t.querySelector('.co a, .co span')||{}).textContent,(t.querySelector("td[data-l='Atlas score']")||{}).innerText||'']);
+          if(b)b.click();return out}""")
+        pre_on = {x["name"] for x in d.get("listed", []) if x.get("pre_on")}
+        for nm_, cell in sc:
+            if re.search(r"not scored", cell, re.I): bad(f"home {w}px: {nm_}: score cell says 'not scored'")
+            if nm_ in pre_on and "score began" in cell: bad(f"home {w}px: {nm_}: has a frozen score but reads 'listed before the score began'")
         if not r["h1"].strip(): bad(f"home {w}px: empty headline")
         if w == 1366:
             # journey board counts against data.json
