@@ -98,6 +98,11 @@ if _intra: warn(f"{len(_intra)} listed prices carry a reading time on or before 
 # day still standing at 12:00 IST means the 08:07-11:07 runs did not finish it, so it fails rather than warns.
 _late = [u["name"] for u in D.get("listed", []) if len(str(u.get("cmp_at") or "")) > 10 and iso(u["cmp_at"]) <= _lc and iso(u["cmp_at"]) < today]
 if _late and _ist_hour >= 12: err(f"{len(_late)} listed prices still carry a reading time from {min(iso(u['cmp_at']) for u in D['listed'] if u['name'] in _late)} or earlier after 12:00 IST: store the close from a dated quote page's previous close (UPDATE_RULES Prices rule, LESSONS L27): " + ", ".join(_late[:6]) + ("…" if len(_late) > 6 else ""))
+# Same deadline for a whole close missed (LESSONS L29, manager review 2 Jan 2027): a price dated before the last
+# close is still standing at 12:00 IST on a later day means no run read that close (ArMee Infotech, Milky Mist and
+# NSE kept the 31 Dec close all of 1 Jan and into 2 Jan, because the ipoguru list does not carry them).
+_missed = [u["name"] for u in D.get("listed", []) if u.get("cmp_at") and iso(u["cmp_at"]) < _lc]
+if _missed and _lc < today and _ist_hour >= 12: err(f"{len(_missed)} listed prices are still dated before the last close ({_lc}) after 12:00 IST: read the {_lc} close for each from two dated quote pages (UPDATE_RULES Prices rule, LESSONS L29): " + ", ".join(_missed[:6]) + ("…" if len(_missed) > 6 else ""))
 # Every listed IPO has its NSE symbol (or BSE code) from listing day, so its page links the live price (L27).
 try:
     _SYM = json.load(open("symbols.json", encoding="utf-8"))
